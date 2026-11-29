@@ -114,7 +114,11 @@ const NETFLIX_TITLE_ID = {
   'ko/drama7': '81422314', 'ko/drama8': '81243996', 'ko/drama9': '82024852',
   /* 2026-11-29 新增电影卡《寄生虫》：Netflix 条目 81221938 只在日区、韩区上架（2026-11-29 实查），
      美区与港台当时未上架 → 这两页改挂 Google Play 数字租购页，不得挂 Netflix 深链。 */
-  'jp/parasite': '81221938', 'ko/parasite': '81221938'
+  'jp/parasite': '81221938', 'ko/parasite': '81221938',
+  /* 2026-11-30 站长新规：「港澳台有就挂，没有不挂」。中文页按台区实查：
+     《拥抱太阳的月亮》台湾 Netflix 在架（JustWatch TW 第 1 季页标 Netflix），条目 80031790；
+     《奇皇后》台湾 Netflix 在架，条目 80093324。两片港区均未见条目，红字如实写明，港区观众走 Viu。 */
+  'zh/drama6': '80031790', 'zh/drama14': '80093324'
 };
 const NETFLIX_LABEL = {
   zh: '在 Netflix 观看（订阅）', en: 'Watch on Netflix (subscription)',
@@ -427,12 +431,10 @@ const DRAMA_NOTE = {
 const NO_NF_CH = {
   'zh/drama2': '英文区 Prime Video · Kocowa 频道 / 英文区 OnDemandKorea',
   'zh/drama5': '英文区 Prime Video · Kocowa 频道',
-  'zh/drama6': '香港 Viu',
   'zh/drama10': '英文区 Prime Video',
   'zh/drama11': '英文区 Prime Video',
   'zh/drama12': '英文区 Viki',
   'zh/drama13': '英文区 Tubi',
-  'zh/drama14': '香港 Viu',
   'zh/film': '台湾 Catchplay',
   'en/drama2': 'Prime Video (Kocowa) or OnDemandKorea',
   'en/drama5': 'Prime Video (Kocowa)',
