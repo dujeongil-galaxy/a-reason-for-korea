@@ -298,10 +298,10 @@ const PC_GAME_DATE = { lineage2: '2003-10-01', bnb: '2003-04-01' };
    每区按 label 节点在 DOM 出现顺序比对年份，缺年/倒序/串位一律判红。 */
 const SORT_RULES = {
   drama: { grid: 'picks-dramas',
-    order: ['drama9','drama1','drama10','film','drama7','drama8','parasite','drama11','drama13',
+    order: ['drama9','drama1','drama10','kingtheland','film','drama7','drama8','parasite','drama11','drama13','taeyang',
             'drama2','drama12','drama3','drama14','drama4','dakter','drama6','drama5'],
-    year: { drama9:2025, drama1:2023, drama10:2023, film:2020, drama7:2020, drama8:2020,
-            parasite:2019, drama11:2016, drama13:2016, drama2:2015, drama12:2015, drama3:2013,
+    year: { drama9:2025, drama1:2023, drama10:2023, kingtheland:2023, film:2020, drama7:2020, drama8:2020,
+            parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
     order: ['jangminho','hangroove','seoeve','minty','sospecial','ussoboy','misskorea','music1','study','jjarappappa','milksong'],
