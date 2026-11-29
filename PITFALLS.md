@@ -574,3 +574,18 @@
 
 - **规则四（AI 参与制作必须写明）**：有些小众音乐是**用 AI 参与制作**的，官方自己在视频说明里写明（如 한그루브 每条都写「제작 과정에 AI를 활용했어요」）。这类内容必须**照实标注**，不能写成纯人工创作。判定依据不是猜：把**频道全部视频的说明**抓一遍，看这句声明是「仅此一条」还是**频道通例**——本例是通例（抽查 6 条全部带这句），所以写「官方每条视频都写明这一点」。
 - **另（按语言块改字典，别用全局搜索）**：`assets/i18n.js` 里 `zh/en/jp/ko` 四段各有同名键（如 `picks.hangroove.desc`），**只按字符串全局替换会串到别的语言块**。改写前先切出语言块（`^  (zh|en|jp|ko): {`），在块内定位再替换；同理 `zh` 段**没有 `html` 子段**（中文文案在 `index.html` 源页），所以断言不能去读 `dict.zh.html`，要直接读页面节点（`extractNodes(page)`）。
+
+## 77. Netflix 条目页的 `isAvailable:false` 不能用来判断「某区有没有上架」
+
+- **现象**：给《寄生虫》(기생충 / Parasite, 2019) 找按区正版渠道时，`netflix.com/title/81221938` 的页面 JSON 里 `metaData.isAvailable` 是 `false`，DOM 里还带 `data-uia="locally-unavailable"`，看起来像「各地都没有」。
+- **坑（必须先做校准）**：这个字段**对未登录访客一律为 false**。把站内早就挂着的 Netflix 条目（`82024852`《暴君的厨师》、`81422314`《我的解放日志》）同样抓一遍，`isAvailable` **也是 false**、同样带 `locally-unavailable` 标记——也就是说该字段根本不代表上架与否。**先拿站内已知可看的条目校准，再决定要不要信这个字段**，否则会把正常片源误判成「没片源」。
+- **可用的判据**：① 官方条目页的 `og:title` 是否**按地区本地化**——韩区返回「기생충, 지금 시청하세요 | 넷플릭스」，这是「韩区在架」最硬的证据；英/港/台/美区都返回 "Watch Parasite | Netflix" 说明这些区只是回退到英文元数据，**不能据此说在架**。② 再用第三方目录站的地区表交叉（JustWatch / isitonnetflix）：本片在 139 个国家/地区中的 34 个上架（含日本、韩国），**美区与港台未上架**；美区另有多家来源一致（Netflix 无订阅片源，只有 Kanopy/Paramount+ 与数字租购）。
+- **结论**：Netflix 条目 ID 跨区通用（与 PITFALLS 59 一致），但**能不能看要按区查**，查不到就别挂。本卡日区、韩区挂 Netflix 深链；美区与按港区的中文页不挂。
+
+## 78. 给老电影找正版落地页：Prime Video / Apple TV / iTunes / Google Play 各自的坑
+
+- **Prime Video 搜索页是 CSR，搜不出 ASIN**：`primevideo.com/search?phrase=…` 返回的是**个性化推荐条**（"Top results" 里的热门片），不是关键词结果；分区页 `/-/ja_JP/search?phrase=パラサイト` 同样如此。别在搜索页里找片名 ID。
+- **JustWatch 页面里的 amazon 链接可能是蓝光碟，不是数字片源**：本片在 JustWatch 美区页只吐出一个 `amazon.com/dp/B07VP784TB`，打过去标题是 "Parasite 3-D (Special Edition) [Blu-ray]"——**碟片 ASIN**。拿 ASIN 必须回打 `primevideo.com/detail/<ASIN>`，看标题是不是 `Prime Video: Parasite`；碟片 ASIN 在 primevideo.com 上全是 404。数字片源在 Prime Video 上还可能只有 `watch.amazon.com/detail?gti=amzn1.dv.gti.<uuid>` 形式（本机没搜到，别硬凑）。
+- **iTunes Search / Lookup API 在本机整体返回 0**：连 `term=iron man` 都是 `resultCount: 0`，`amp-api-search-edge` 返 401，`tv.apple.com` 整站对本机 404 —— **Apple TV / iTunes 这条路在本机不可用**，别在这上面耗时间，更不要挂没验证过的 Apple TV 链接。
+- **Google Play 影片页可用，但必须按年份排除同名片**：页面 HTML 里 `h1 > span[itemprop=name]` 给片名，紧跟的 `class="ulKokd">2019 • <span>132 minutes` 给年份与时长，**三元组齐全才算核验通过**。但搜 "Parasite" 会同时命中 **2004 年（93 分钟）**与 **2014 年（66 分钟）**两部同名片，只看 og:title 一律是 "Parasite - Movies on Google Play"，必须按年份挑。另外**只有美国区（`gl=US`）在本机能渲染**，换 `gl=TW/HK/JP/KR` 一律 403（按 IP 拦，不是 URL 错），所以本轮只能挂美区商店页，文案里写明「美国区」不误导。
+- **可落地的做法**：本片最终按区配 —— **日区、韩区挂 Netflix 官方条目深链**（Netflix 条目 ID 81221938）；**美区与中文页（按港区当时无片源）挂 Google Play（YouTube 电影）数字租购页** `play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P`（页面内价格 $3.99 租 / $14.99 买）。**港台没有片源就不挂合租平台入口**：nfshare 只能开 Netflix，而 Netflix 港台当时没有这部片，挂了是死路（与《医生》卡同口径）。

@@ -111,7 +111,10 @@ const NETFLIX_TITLE_ID = {
   'jp/drama1': '81682438', 'jp/drama4': '81033650', 'jp/drama7': '81422314',
   'jp/drama8': '81243996', 'jp/drama9': '82024852',
   'ko/drama1': '81682438', 'ko/drama3': '80025266', 'ko/drama4': '81033650',
-  'ko/drama7': '81422314', 'ko/drama8': '81243996', 'ko/drama9': '82024852'
+  'ko/drama7': '81422314', 'ko/drama8': '81243996', 'ko/drama9': '82024852',
+  /* 2026-11-29 新增电影卡《寄生虫》：Netflix 条目 81221938 只在日区、韩区上架（2026-11-29 实查），
+     美区与港台当时未上架 → 这两页改挂 Google Play 数字租购页，不得挂 Netflix 深链。 */
+  'jp/parasite': '81221938', 'ko/parasite': '81221938'
 };
 const NETFLIX_LABEL = {
   zh: '在 Netflix 观看（订阅）', en: 'Watch on Netflix (subscription)',
@@ -295,10 +298,10 @@ const PC_GAME_DATE = { lineage2: '2003-10-01', bnb: '2003-04-01' };
    每区按 label 节点在 DOM 出现顺序比对年份，缺年/倒序/串位一律判红。 */
 const SORT_RULES = {
   drama: { grid: 'picks-dramas',
-    order: ['drama9','drama1','drama10','film','drama7','drama8','drama11','drama13',
+    order: ['drama9','drama1','drama10','film','drama7','drama8','parasite','drama11','drama13',
             'drama2','drama12','drama3','drama14','drama4','dakter','drama6','drama5'],
     year: { drama9:2025, drama1:2023, drama10:2023, film:2020, drama7:2020, drama8:2020,
-            drama11:2016, drama13:2016, drama2:2015, drama12:2015, drama3:2013,
+            parasite:2019, drama11:2016, drama13:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
     order: ['jangminho','hangroove','seoeve','minty','sospecial','ussoboy','misskorea','music1','study','jjarappappa','milksong'],
@@ -1936,6 +1939,86 @@ function verify(state) {
       if (!page.includes('dakter-poster.jpg')) errors.push(tag + 'dakter 海报未引用');
     }
   }
+  /* ---------- 2026-11-29 新增电影卡《寄生虫》(기생충 / Parasite, 2019)：四语按区挂正版渠道 ----------
+     渠道实查（2026-11-29）：
+     ① Netflix 官方条目 title/81221938 —— 韩区页面 og:title 为「기생충, 지금 시청하세요 | 넷플릭스」，
+        日/英/港/台/美页面均 HTTP 200 且 og:title = "Watch Parasite | Netflix"；Netflix 当期在 34 个国家/地区上架
+        （含日本、韩国），美区与港台未上架 → 这两页不挂 Netflix 深链，改挂 Google Play（YouTube 电影）数字租购页
+        /store/movies/details/Parasite?id=jo7G1ZX3Gik.P（页面内 h1=Parasite、2019、132 minutes、$3.99 租 / $14.99 买）。
+     ② 中文源禁 Netflix 深链（站内红线），同样只挂正版租购入口；四语一律不挂合租平台入口
+        （本片在港台 Netflix 无条目，nfshare 通道帮不上忙，挂了反而是死路）。
+     ③ 海报取自英文维基百科收录的韩国官方院线海报（265×378 原图，按站内 2:3 裁切放大为 500×750），图注写明来源，不假称 TMDB。 */
+  {
+    const PARASITE_POSTER = 'assets/parasite-poster.jpg';
+    const PARASITE_YEAR = '2019';
+    const PARASITE_GP = 'https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&hl=en_US&gl=US';
+    const PARASITE_NF = NETFLIX_TITLE_PREFIX + '81221938';
+    const PARASITE_REVIEW = {
+      zh: '站长点评：奉俊昊把「穷」和「富」放进同一栋楼里对照，前半段笑着笑着后背发凉。奥斯卡史上第一部非英语片拿下最佳影片，韩国电影是真敢拍。',
+      en: "Webmaster's note: Bong puts the poor and the rich in the same building and lets them argue. You laugh for the first hour, then the back of your neck goes cold. The first non-English film ever to win Best Picture — Korean cinema really does dare.",
+      jp: '運営者のメモ：ポン・ジョンホは「貧しさ」と「豊かさ」を同じ建物に置いて突き合わせる。前半は笑い、後半は背筋が冷える。アカデミー作品賞史上初の非英語映画。韓国映画は元和気だ。',
+      ko: '운영자의 한마디: 봉준호는 가난과 부자가 같은 건물에 살게 놓고 정면으로 밀어붙인다. 앞부분은 웃기다가 어느 순간 등줄기가 서늘해진다. 아카데미 작품상 역대 최초 비영어 영화. 한국 영화는 진짜 용감하다.'
+    };
+    const PARASITE_DATE = {
+      zh: '2019 年 5 月 30 日', en: '2019-05-30', jp: '2019年5月30日', ko: '2019년 5월 30일'
+    };
+    const PARASITE_RUNTIME = {
+      zh: '132 分钟', en: '132 minutes', jp: '全132分', ko: '132분'
+    };
+    const PARASITE_CREDIT_SRC = {
+      zh: '维基百科', en: 'Wikipedia', jp: 'ウィキペディア', ko: '위키백과'
+    };
+    const PARASITE_FILM_WORD = { zh: '电影', en: 'Film', jp: '映画', ko: '영화' };
+    const PARASITE_LINKS = {
+      zh: [PARASITE_GP], en: [PARASITE_GP], jp: [PARASITE_NF], ko: [PARASITE_NF]
+    };
+    /* 别区渠道禁入：Netflix 深链只许出现在日区 / 韩区；美区租购页只许出现在中文页 / 英文页。 */
+    const PARASITE_FOREIGN = {
+      zh: ['netflix.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com'],
+      en: ['netflix.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com'],
+      jp: ['play.google.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com'],
+      ko: ['play.google.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com']
+    };
+    if (!state.parasitePosterExists) errors.push('parasite: 海报文件缺失 -> ' + PARASITE_POSTER);
+    const parasitePages = [['zh', state.source]].concat(LANGS.map(l => [l, state.pages[l] || '']));
+    for (const [lang, page] of parasitePages) {
+      const tag = lang + ': ';
+      const nodes = extractNodes(page);
+      const attrs = extractAttrs(page);
+      const actions = (nodes['picks.parasite.actions'] || '').replace(/&amp;/g, '&');
+      const label = nodes['picks.parasite.label'] || '';
+      if (!label.includes(PARASITE_YEAR)) errors.push(tag + 'parasite 缺 label 年份');
+      if (!label.includes(PARASITE_FILM_WORD[lang])) errors.push(tag + 'parasite label 必须是电影卡');
+      if (!nodes['picks.parasite.title']) errors.push(tag + 'parasite 缺 title');
+      const desc = nodes['picks.parasite.desc'] || '';
+      if (!desc) errors.push(tag + 'parasite 缺 desc');
+      if (!desc.includes(PARASITE_DATE[lang])) errors.push(tag + 'parasite 缺上映日期');
+      if (!desc.includes(PARASITE_RUNTIME[lang])) errors.push(tag + 'parasite 缺片长');
+      const credit = nodes['picks.parasite.imageCredit'] || '';
+      if (!credit) errors.push(tag + 'parasite 缺 imageCredit');
+      else if (!credit.includes(PARASITE_CREDIT_SRC[lang])) errors.push(tag + 'parasite 图注必须写明维基百科来源');
+      if (!nodes['picks.parasite.note']) errors.push(tag + 'parasite 缺 note');
+      if (!attrs['picks.parasite.imageAlt']) errors.push(tag + 'parasite 缺 imageAlt');
+      const review = nodes['picks.parasite.review'] || '';
+      if (review !== PARASITE_REVIEW[lang]) errors.push(tag + 'parasite 站长点评文案漂移 -> ' + review);
+      const hrefs = [...actions.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+      const want = PARASITE_LINKS[lang];
+      if (hrefs.length !== want.length) errors.push(tag + 'parasite 渠道数量不符（应为 ' + want.length + '，实为 ' + hrefs.length + '）');
+      for (const w of want) if (!actions.includes(w)) errors.push(tag + 'parasite 缺渠道链接 -> ' + w);
+      for (const f of PARASITE_FOREIGN[lang]) if (actions.includes(f)) errors.push(tag + 'parasite 混入别区渠道 -> ' + f);
+      if (lang === 'zh' || lang === 'en') {
+        /* 该区 Netflix 未上架 → 禁挂深链、禁挂合租平台入口 */
+        if (actions.includes(NETFLIX_TITLE_PREFIX)) errors.push(tag + 'parasite 该区 Netflix 未上架，不得挂 Netflix 深链');
+      } else {
+        if (!actions.includes(PARASITE_NF)) errors.push(tag + 'parasite 缺 Netflix 条目深链');
+        if (!actions.includes(NETFLIX_LABEL[lang])) errors.push(tag + 'parasite Netflix 按钮文案漂移');
+      }
+      if (actions.includes(AFF_LINK)) errors.push(tag + 'parasite 不得挂合租平台入口');
+      if (!actions.includes('pick-netflix-note')) errors.push(tag + 'parasite 缺渠道说明');
+      for (const dom of FORBIDDEN_PIRATE_DOMAINS) if (actions.includes(dom)) errors.push(tag + 'parasite 盗版域名 -> ' + dom);
+      if (!page.includes('parasite-poster.jpg')) errors.push(tag + 'parasite 海报未引用');
+    }
+  }
   /* 英文区 drama10/11/13 正版按钮写死：链接、文案、位置（红字之前）。 */
   {
     const enNodes = extractNodes(state.pages.en || '');
@@ -2127,14 +2210,15 @@ function verify(state) {
      每张卡的 label/title/desc/imageCredit/imageAlt/actions/note 七键四语齐全；
      四语页面均引用对应海报文件。 */
   const FIXED_SLUGS = ['drama6','drama7','drama8','drama9','drama10','drama11',
-    'drama12','drama13','bnb','kart','audition','rbeat'];
+    'drama12','drama13','bnb','kart','audition','rbeat','parasite'];
   const FIXED_IMAGE = {
     drama6: 'moon-embracing-sun-poster.jpg', drama7: 'mr-queen-poster.jpg',
     drama8: 'hi-bye-mama-poster.jpg', drama9: 'tyrants-chef-poster.jpg',
     drama10: 'deaths-game-poster.jpg', drama11: 'fight-ghost-poster.jpg',
     drama12: 'beloved-eundong-poster.jpg', drama13: 'dear-my-friends-poster.jpg',
     bnb: 'bnb-poster.jpg', kart: 'kart-poster.jpg',
-    audition: 'audition-poster.jpg', rbeat: 'rbeat-poster.jpg' };
+    audition: 'audition-poster.jpg', rbeat: 'rbeat-poster.jpg',
+    parasite: 'parasite-poster.jpg' };
   /* 2026-11-28：BGM 推荐行暂只挂中文区，源页允许出现**元素级** data-zh-only；
      但整卡仍必须四语齐全，卡片上不得出现 data-zh-only。 */
   if (/<article[^>]*\bdata-zh-only\b/.test(state.source)) errors.push('zh: 源页仍有 data-zh-only 卡片');
@@ -2550,6 +2634,7 @@ const state = {
   dramaImages: Object.fromEntries(DRAMA_SLUGS.map(slug => [slug,
     fs.existsSync(path.join(ROOT, DRAMA_IMAGE[slug]))])),
   dakterPosterExists: fs.existsSync(path.join(ROOT, 'assets/dakter-poster.jpg')),
+  parasitePosterExists: fs.existsSync(path.join(ROOT, 'assets/parasite-poster.jpg')),
   gameImages: Object.fromEntries(GAME_SLUGS.map(slug => [slug,
     fs.existsSync(path.join(ROOT, GAME_IMAGE[slug]))])),
   officialGameImages: Object.fromEntries(PC_OFFICIAL_SLUGS.map(slug => [slug,
@@ -3458,6 +3543,36 @@ const faults = [
   } },
   { name: 'dakter card moved out of release order', mutate: s => {
     const re = /(<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.dakter\.label">[\s\S]*?<\/article>)(\s*)(<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.drama6\.label">[\s\S]*?<\/article>)/;
+    if (re.test(s.source)) s.source = s.source.replace(re, (_m, a, sp, b) => b + sp + a);
+  } },
+  /* 2026-11-29 新增电影卡《寄生虫》：别区渠道 / 点评被改 / 卡被删 / 海报丢失 / 排序漂移 / 深链被换。 */
+  { name: 'parasite Chinese card points to a Netflix deep link', mutate: s => {
+    s.source = s.source.replace('https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US', 'https://www.netflix.com/title/81221938');
+  } },
+  { name: 'parasite English card leaks the Korean Netflix link', mutate: s => {
+    const old = 'https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US';
+    s.dict.en.html['picks.parasite.actions'] = s.dict.en.html['picks.parasite.actions'].replace(old, 'https://www.netflix.com/title/81221938');
+    s.pages.en = s.pages.en.replace(old, 'https://www.netflix.com/title/81221938');
+  } },
+  { name: 'parasite Japanese page swapped the Netflix title ID', mutate: s => {
+    s.dict.jp.html['picks.parasite.actions'] = s.dict.jp.html['picks.parasite.actions'].replace('https://www.netflix.com/title/81221938', 'https://www.netflix.com/title/80025266');
+    s.pages.jp = s.pages.jp.replace('https://www.netflix.com/title/81221938', 'https://www.netflix.com/title/80025266');
+  } },
+  { name: 'parasite Korean page leaks the US rent link', mutate: s => {
+    s.dict.ko.html['picks.parasite.actions'] = s.dict.ko.html['picks.parasite.actions'].replace('<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938"', '<a class="pick-link pick-link-sub" href="https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US"');
+    s.pages.ko = s.pages.ko.replace('<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938"', '<a class="pick-link pick-link-sub" href="https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US"');
+  } },
+  { name: 'parasite webmaster review text altered on Japanese page', mutate: s => {
+    const old = s.dict.jp.html['picks.parasite.review'];
+    s.dict.jp.html['picks.parasite.review'] = '運営者のメモ：すごい映画です。';
+    s.pages.jp = s.pages.jp.replace(old, '運営者のメモ：すごい映画です。');
+  } },
+  { name: 'parasite card removed from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.parasite\.label">[\s\S]*?<\/article>/, '');
+  } },
+  { name: 'parasite poster file missing', mutate: s => { s.parasitePosterExists = false; } },
+  { name: 'parasite card moved out of release order', mutate: s => {
+    const re = /(<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.parasite\.label">[\s\S]*?<\/article>)(\s*)(<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.drama11\.label">[\s\S]*?<\/article>)/;
     if (re.test(s.source)) s.source = s.source.replace(re, (_m, a, sp, b) => b + sp + a);
   } },
   /* 2026-11-27 手机端导航：菜单键位置 / 三级菜单方向 / 层级锚点 / 移动端显示。 */

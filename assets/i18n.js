@@ -65,6 +65,7 @@ window.SITE_I18N = {
       'picks.milksong.imageAlt': '7공주《우유송》MV 官方缩略图',
       'picks.misskorea.imageAlt': '임효라《미스코리아》现场演出缩略图',
       'picks.study.imageAlt': 'Stellar《공부하세요》MV 官方缩略图',      'picks.dakter.imageAlt': '电影《医生》官方海报：金昌完饰演的整形医生崔仁范与手术灯下的阴影',
+      'picks.parasite.imageAlt': '电影《寄生虫》官方海报：蒙着眼的金家与朴家站在别墅前的草坪上',
 
       'picks.jjarappappa.imageAlt': '《짜라빠빠》MV 官方缩略图',
       'picks.1thek.imageAlt': '1theK 平台上的 NCT DREAM 表演画面',
@@ -201,6 +202,13 @@ window.SITE_I18N = {
       'picks.dakter.review': 'Webmaster\'s note: Only Korea dares to make a film like this — human ugliness at its worst, heart-pounding from start to finish.',
       'picks.dakter.actions': '<a class="pick-link pick-link-sub" href="https://tubitv.com/movies/100008859" target="_blank" rel="noopener noreferrer">Watch free on Tubi (with ads)</a><a class="pick-link pick-link-featured" href="https://watch.amazon.com/detail?gti=amzn1.dv.gti.b5d80bce-0867-4453-8b4c-6f315d617142" target="_blank" rel="noopener noreferrer">Rent or buy on Prime Video</a><p class="pick-netflix-note">Not on Netflix in this region — use the channels above; they bill by the store in your country (checked 2026-11-28).</p>',
       'picks.dakter.note': 'This site neither hosts nor links to pirated copies. Prices and availability follow each regional store (checked 2026-11-28).',
+      'picks.parasite.label': 'Film · 2019',
+      'picks.parasite.imageCredit': 'Poster for Parasite (2019) — official Korean theatrical poster (via English Wikipedia)',
+      'picks.parasite.title': 'Parasite (기생충, 2019)',
+      'picks.parasite.desc': 'Directed by Bong Joon-ho (봉준호), starring Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong, Choi Woo-sik and Park So-dam. The Kim family lives in a semi-basement; with forged credentials they work their way one by one into the household of the wealthy Parks — a black comedy for the first hour, then a runaway thriller. Released in South Korea on 2019-05-30; 132 minutes. Palme d’Or at Cannes 2019, and Best Picture at the 2020 Oscars — the first non-English-language film ever to win it.',
+      'picks.parasite.review': 'Webmaster\'s note: Bong puts the poor and the rich in the same building and lets them argue. You laugh for the first hour, then the back of your neck goes cold. The first non-English film ever to win Best Picture — Korean cinema really does dare.',
+      'picks.parasite.actions': '<a class="pick-link pick-link-sub" href="https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US" target="_blank" rel="noopener noreferrer">Rent or buy on Google Play (YouTube Movies) — US store, from $3.99</a><p class="pick-netflix-note">Not on Netflix in the US — it streams on Netflix in other markets such as Japan and South Korea (checked 2026-11-29). Please buy, rent or stream it through an official store.</p>',
+      'picks.parasite.note': 'This site neither hosts nor links to pirated copies. Prices and availability follow each regional store (checked 2026-11-29).',
 
       'picks.drama1.label': 'TV series · 2023',
       'picks.drama1.imageCredit': 'Poster: JTBC Doctor Cha official material (via TMDB)',
@@ -619,6 +627,7 @@ window.SITE_I18N = {
       'picks.milksong.imageAlt': 'Official MV thumbnail for 7 Princess — Milk Song',
       'picks.misskorea.imageAlt': 'Thumbnail of Im Hyo-ra performing Mis Korea live',
       'picks.study.imageAlt': 'Official MV thumbnail for Stellar — Study (공부하세요)',      'picks.dakter.imageAlt': 'Official poster for Doctor (2013): Kim Chang-wan as plastic surgeon Choi In-beom under the surgical light',
+      'picks.parasite.imageAlt': 'Parasite poster: the blindfolded Kim and Park families on the lawn in front of the villa',
 
       'picks.jjarappappa.imageAlt': 'Official MV thumbnail for Jjarappappa',
       'picks.1thek.imageAlt': 'NCT DREAM performance on 1theK platform',
@@ -755,6 +764,13 @@ window.SITE_I18N = {
       'picks.dakter.review': '運営者のメモ：こういう映画を撮れるのは韓国だけだ。人間の醜悪さを極限まで突き詰めて、見る間ずっと息を呑む。',
       'picks.dakter.actions': '<a class="pick-link pick-link-featured" href="https://www.primevideo.com/-/ja_JP/detail/%E3%83%89%E3%82%AF%E3%82%BF%E3%83%BC/0PX65SCPDHH3DU6GTVCH4438EA" target="_blank" rel="noopener noreferrer">Prime Video で見る（サブスク / レンタル）</a><p class="pick-netflix-note">この地域の Netflix には掲載されていません。上の Prime Video をご利用ください（お住まいの地域のストアで決済されます）。</p>',
       'picks.dakter.note': '当サイトは海賊版を提供したり、リンクしたりしません。価格と配信状況は各地域のストアに従います（2026-11-28 確認）。',
+      'picks.parasite.label': '映画 · 2019',
+      'picks.parasite.imageCredit': '映画『パラサイト 半地下の家族』（2019）韓国公式ポスター（英語ウィキペディア掲載）',
+      'picks.parasite.title': 'パラサイト 半地下の家族（기생충 / Parasite）',
+      'picks.parasite.desc': 'ポン・ジョンホ（奉俊昊）監督、宋康昊・李善均・曹汝貞・崔宇植・朴素丹主演。半地下室に暮らす金家の4人が、偽の学歴を武器に金持ち朴家の家中に一人ずつ潜り込む。前半はブラックコメディ、後半は制御不能のスリラー。2019年5月30日 韓国公開、全132分。第72回カンヌ国際映画祭 パルムドール、第92回アカデミー賞 作品賞（史上初の非英語作品）。',
+      'picks.parasite.review': '運営者のメモ：ポン・ジョンホは「貧しさ」と「豊かさ」を同じ建物に置いて突き合わせる。前半は笑い、後半は背筋が冷える。アカデミー作品賞史上初の非英語映画。韓国映画は元和気だ。',
+      'picks.parasite.actions': '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938" target="_blank" rel="noopener noreferrer">Netflix で見る（定額制）</a><p class="pick-netflix-note">Netflix は地域ごとに掲載状況が異なります。日本・韓国では視聴できます（2026-11-29 確認）。お住まいの地域のストアで必ずご確認ください。</p>',
+      'picks.parasite.note': '当サイトは海賊版を提供したり、リンクしたりしません。価格と配信状況は各地域のストアに従います（2026-11-29 確認）。',
 
       'picks.drama1.label': 'ドラマ · 2023',
       'picks.drama1.imageCredit': 'ポスター：JTBC『ドクター・チャ・ジョンスク』公式素材（TMDB 掲載）',
@@ -1173,6 +1189,7 @@ window.SITE_I18N = {
       'picks.milksong.imageAlt': '7プリンセス「우유송（牛乳の歌）」公式 MV サムネイル',
       'picks.misskorea.imageAlt': 'イム・ヒョラが「미스코리아」を歌うライブ映像のサムネイル',
       'picks.study.imageAlt': 'Stellar「공부하세요」公式 MV サムネイル',      'picks.dakter.imageAlt': '映画『ドクター』公式ポスター：手術灯の下の形成外科医チェ・インベム（金昌完）',
+      'picks.parasite.imageAlt': '映画『パラサイト 半地下の家族』ポスター：目をつぶった金家と、目をつぶったまま芝生に立つ朴家の人々',
 
       'picks.jjarappappa.imageAlt': '「짜라빠빠」公式 MV サムネイル',
       'picks.1thek.imageAlt': '1theK プラットフォームでの NCT DREAM のパフォーマンス',
@@ -1309,6 +1326,13 @@ window.SITE_I18N = {
       'picks.dakter.review': '운영자의 한마디: 이런 영화는 한국만 만들 수 있다. 인간의 추악함을 극한까지 밀어붙여, 보는 내내 숨이 막힌다.',
       'picks.dakter.actions': '<a class="pick-link pick-link-featured" href="https://www.wavve.com/player/movie?movieid=MV_CK01_TCO000011312" target="_blank" rel="noopener noreferrer">wavve에서 대여로 보기</a><p class="pick-netflix-note">이 지역 Netflix에는 아직 없습니다. 위 채널을 이용하세요(결제·가격은 계정 지역 기준, 2026-11-28 확인).</p>',
       'picks.dakter.note': '이 사이트는 불법 복제본을 제공하거나 연결하지 않습니다. 가격과 제공 여부는 각 지역 스토어 기준입니다(2026-11-28 확인).',
+      'picks.parasite.label': '영화 · 2019',
+      'picks.parasite.imageCredit': '영화 『기생충』(2019) 한국 공식 포스터(영문 위키백과 게시본)',
+      'picks.parasite.title': '기생충 (Parasite, 2019)',
+      'picks.parasite.desc': '봉준호 감독, 송강호·이선균·조여정·최우식·박소담 주연. 반지하에 사는 김 가족 네 명이 위조한 학력을 들고 차유 부잣집에 하나씩 발을 들이더니, 어느새 온 식구가 저택 곳곳에 자리 잡는다. 전반은 블랙 코미디, 후반은 통제 불능 스릴러. 2019년 5월 30일 한국 개봉, 132분. 칸 제72회 영화제 팜도르, 제92회 아카데미 작품상(역대 최초 비영어 영화 수상).',
+      'picks.parasite.review': '운영자의 한마디: 봉준호는 가난과 부자가 같은 건물에 살게 놓고 정면으로 밀어붙인다. 앞부분은 웃기다가 어느 순간 등줄기가 서늘해진다. 아카데미 작품상 역대 최초 비영어 영화. 한국 영화는 진짜 용감하다.',
+      'picks.parasite.actions': '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938" target="_blank" rel="noopener noreferrer">Netflix에서 보기 (정액제)</a><p class="pick-netflix-note">Netflix 편성은 지역마다 다릅니다. 한국·일본에는 게재되어 있습니다(2026-11-29 확인). 계정 지역의 스토어에서 확인해 주세요.</p>',
+      'picks.parasite.note': '이 사이트는 불법 복제본을 제공하거나 연결하지 않습니다. 가격과 제공 여부는 각 지역 스토어 기준입니다(2026-11-29 확인).',
 
       'picks.drama1.label': '드라마 · 2023',
       'picks.drama1.imageCredit': '포스터: JTBC 『닥터 차정숙』 공식 자료 (TMDB 수록)',
@@ -1727,6 +1751,7 @@ window.SITE_I18N = {
       'picks.milksong.imageAlt': '7공주 「우유송」 공식 MV 썸네일',
       'picks.misskorea.imageAlt': '임효라가 「미스코리아」를 부르는 라이브 영상 썸네일',
       'picks.study.imageAlt': 'Stellar 「공부하세요」 공식 MV 썸네일',      'picks.dakter.imageAlt': '영화 『닥터』 공식 포스터: 수술등 아래 성형외과 의사 최인범(김창완)',
+      'picks.parasite.imageAlt': '영화 『기생충』 공식 포스터: 눈을 가린 김 가족과 눈을 가린 채 정원 앞에 선 박 집안',
 
       'picks.jjarappappa.imageAlt': '「짜라빠빠」 공식 MV 썸네일',
       'picks.1thek.imageAlt': '1theK 플랫폼의 NCT DREAM 공연 장면',

@@ -4,6 +4,17 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-11-29 · 电影区新增《寄生虫》(기생충 / Parasite, 2019)
+
+- 站长给了一条片名线索页（网飞猫 `ncat30.com`）。按站内红线，**该域名只用于离线确认片名**，页面、注释、校验表里一律不出现它——`FORBIDDEN_PIRATE_DOMAINS` 早已含 `ncat30.com`，本次新增的卡照此执行，并在专项断言里再锁一次。
+- 片名核实：奉俊昊执导，2019-05-30 韩国上映，片长 132 分钟，第 72 届戛纳金棕榈、2020 年第 92 届奥斯卡最佳影片（史上首部非英语片），主演宋康昊、李善均、曹汝贞、崔宇植、朴素丹。
+- **海报**：TMDB / IMDb / Amazon 图源在本机一律被 Cloudflare 403 挡住（沿用 PITFALLS 45、49 的取图优先序），退到英文维基百科收录的**韩国官方院线海报**（265×378），按站内 2:3 裁切放大为 500×750，存 `assets/parasite-poster.jpg`，图注写明「经英文维基百科收录」，不假称 TMDB；并用多模态模型核对过画面（蒙眼人物 + 彩虹球 + 绿色调 + 戛纳金棕榈横幅 + 片名「기생충」）确属本片。
+- **渠道实查（2026-11-29）**：Netflix 官方条目 `title/81221938` 逐区 curl —— 韩区 og:title 为「기생충, 지금 시청하세요 | 넷플릭스」，日/英/港/台/美区均 200 且 og:title = "Watch Parasite | Netflix"；第三方目录站快照显示 Netflix 当期在 139 个国家/地区中的 34 个上架（含日本、韩国），**美区与港台未上架**。因此：日区、韩区挂 Netflix 官方条目深链；美区与中文页（按港区无片源）挂 Google Play（YouTube 电影）数字租购页 `play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P`（页面内 h1=Parasite、2019、132 minutes、$3.99 租 / $14.99 买）。
+- **合租平台入口一律不挂**：本片在港台 Netflix 没有条目，nfshare 帮不上忙，挂了是死路（与《医生》卡同口径）。
+- 卡片排在电影区 2020 年《哦！文姬》与 2016 年《打架吧鬼神》之间（年份 2019），四语齐全：标签 / 海报 / 标题 / 简介 / 站长点评 / 按钮 / 渠道说明 / 注释 / alt。校验新增 `SORT_RULES.drama` 的 `parasite`（order + year）、`NETFLIX_TITLE_ID` 的 `jp/parasite` 与 `ko/parasite`、`FIXED_SLUGS` / `FIXED_IMAGE` 的海报与七键齐套，外加《寄生虫》专项断言（逐语年份/片长/上映日期/图注来源/点评文案/渠道数量与归属/别区渠道禁入/美区与港台禁挂 Netflix 深链/禁合租入口/禁盗版域名）与 8 条故障注入。结果 `VERIFY OK · 477 translated nodes · 71 translated attributes · 4 languages`，`SELF-TEST 290/290 injected faults rejected`。
+- 验收：Edge headless + CDP 四语逐项核对（标签 / 标题 / 海报 500×750 实际加载 / 渠道链接 / 无横向溢出 / 网格 17 张卡），截图 `outputs/寄生虫-新增卡片-{zh,en,jp,ko}.png`。
+- 取渠道时踩的坑记进 PITFALLS 77、78：Netflix 条目页 `isAvailable:false` 对未登录访客一律为 false（拿站内已知可看条目校准才敢用）、Prime Video 搜索页是 CSR 搜不出 ASIN、JustWatch 给的 amazon 链接可能是蓝光碟、iTunes API 本机整体返 0、Google Play 同名片必须按年份排除。
+
 ## 2026-11-28 · 《哲仁王后》的 BGM 改按 OST 合辑前两首
 
 - 站长给了一条合辑视频（`youtu.be/bho7F4Vm8Qg`，bambooforest 频道「Mr. Queen OST & BGM (All 22 tracks)」），指示「按这个弄，只推前 2 个；YouTube 那边视频要自己去找了」。
