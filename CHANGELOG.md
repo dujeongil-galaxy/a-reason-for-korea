@@ -4,14 +4,6 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
-## 2026-11-29 · 《寄生虫》中文页撤下 Hami Video（境外预告片 CDN 返 451，播放器卡死）
-
-- **站长实测反馈**：「第一个链接（Hami Video）我是没有打开的，未登录也打不开预告片，加载卡死；第二个（MyVideo）成功了。」本机随后复现了根因：
-  - Hami 的预告片是独立页 `hamivideo.hinet.net/trailer/329722.do`（页内 JSON-LD 的 `trailer.embedUrl` 与「播放預告片」链接都指向它），其 HLS 清单 `previewvod-hamivideo.cdn.hinet.net/vod/hamivideo3/hamivideo-2370-2370100429_p_007/_/hd_6840-hls-ae-all-ma-6sv2/index.m3u8` 在**非台湾 IP 返回 HTTP 451**（Unavailable For Legal Reasons，响应体 8 字节）→ manifest 永远拿不到，播放器就一直转圈；产品页本身 200 只是因为 HTML/图片走 `static-hamivideo.cdn.hinet.net` 正常。
-  - 结论：**Hami Video 限台湾网络 + 中华电信账号**，对站外读者是不可用入口 → 从中文页撤下，只在说明里交代原因。
-- **中文页现在两条入口**：台湾正版：MyVideo（订阅或单次租借）· friDay 影音（会员方案或购买数位珍藏）。说明改为：「以上两家均为台版发行：2019·韩国·132 分钟·辅 12 级，字幕语种各平台未公开标注（中文字幕以平台实际为准）。Hami Video 也有本片（授权到 2033 年 05 月 20 日），但限台湾网络 + 中华电信账号，境外打开时预告片 CDN 直接返回 451、播放器一直卡住，故本页不挂。Netflix 港台（片名《上流寄生族》）未上架，内地暂无片源 · 请支持正版。」
-- 校验：中文页渠道数锁 2（MyVideo + friDay）；必须出现「台湾」「MyVideo」「friDay 影音」「台版发行」「中文字幕」「Hami Video」（说明里要交代为什么不挂）；**禁止 `hamivideo.hinet.net`**（境外放不了）、禁止 `play.google.com`、禁止 `today.line.me`、禁止 friDay 尾斜杠。故障注入重写为 8 条（删光台湾渠道 / 重新挂 Hami / 删掉 Hami 说明 / 重新挂聚合页 / 重新挂美区英文版 / friDay 加尾斜杠 / 删「中文字幕」/ 删「台版发行」/ 口径退回「按地区上架」）。结果 `VERIFY OK · 477 translated nodes · 71 translated attributes · 4 languages`，`SELF-TEST 299/299 injected faults rejected`。
-
 ## 2026-11-29 · 《寄生虫》中文页挂台湾三家正版产品页（站长直接给出 URL）
 
 - **站长直接给出三条台湾产品页 URL**，本机逐条验实后全部采用（此前是我自己猜域名猜错了）：
