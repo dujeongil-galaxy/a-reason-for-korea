@@ -4,6 +4,14 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-11-30 · 《太阳的后裔》补挂 Netflix 与港区邀请码（9ad161c）
+
+- 站长指出：Netflix 港区、台湾都有《太阳的后裔》，卡片当时却只挂 Viu —— 有 Netflix 的地区，入口和港区邀请码都得挂上。
+- 中文页 `picks.taeyang.actions` 改成三段式：Netflix（`title/80123798`，订阅）→ 港区第三方合租入口（邀请码 `5rfpUarUEd`，双标签明示非官方渠道）→ 香港 Viu（免费带广告）；红字说明改为「Netflix 香港 / 台湾在架（日本走 U-NEXT，美国走 Viki / Kocowa）」。
+- 英文页补 Kocowa（Prime Video 频道详情页实测 200）；韩文页补 TVING 搜索入口（Netflix 韩国不在架，本地走 Wavve / TVING）；日文页维持 U-NEXT 独占不动。
+- 顺手核到《拥抱太阳的月亮》《奇皇后》Netflix 台湾也在架，但站内 `NO_NF_CH` / `NO_NF_LINK` 与自检项把这两张锁成「港区未见 Netflix、不得挂合租入口」，本次未改，留待站长单独拍板是否解锁。
+- 校验：`VERIFY OK · 491 translated nodes · 73 translated attributes · 4 languages`，`SELF-TEST 297/297`。
+
 ## 2026-11-30 · 卡片标题改成「一页一语」：不再中／原文／英文并列
 
 - 站长指出《欢迎来到王之国》（킹더랜드 / King the Land）、《寄生虫》（기생충 / Parasite）这类写法不对：**什么语言页面写什么语言的版本**，标题里不并列其他语言。
