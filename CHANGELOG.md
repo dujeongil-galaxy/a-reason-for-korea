@@ -19,7 +19,8 @@
   - 港台其余持牌平台全部落空：Apple TV / iTunes 不可达、Disney+ 404、MUBI 404、Viki 404、HBO Max 404、Catchplay 跳首页、nowTV 403、myTV SUPER 是 CSR、iQIYI 国际版搜 parasite `total:1` 但 `videos:[]`、JustWatch 港台没有该片的地区页。
 - **中文页文案改写**：渠道说明由「本片在 Netflix 按地区上架（含日本、韩国），美国与港台暂未见条目」改为「**Netflix 港台（片名《上流寄生族》）与内地目前都没有上架，只在日本、韩国等地上架**；中文字幕请查所在商店当前上架情况」。校验新增断言：中文页必须出现「港台」与「未上架」，防止口径退回到笼统的「按地区上架」。
 - 方法论写进 PITFALLS 80：**判某区有没有片要去那个区的 IP 上问 + 双向校准**（同一台机器从韩区 IP 请求时，连站内早已下架的片子都返回 locally-unavailable 标记）；**Amazon 店内有无片用 suggestions 接口判**（商品页对自动化请求返 202 验证页）。
-- 结果 `VERIFY OK · 477 translated nodes · 71 translated attributes · 4 languages`，`SELF-TEST 290/290 injected faults rejected`。
+- 结果 `VERIFY OK · 477 translated nodes · 71 translated attributes · 4 languages`，`SELF-TEST 291/291 injected faults rejected`。
+- **还差两格没在本机闭合（记为「没验到」，不写成「没有」）**：Netflix 日/韩区的**字幕语种**（未登录条目页不暴露本片「音语与字幕」清单，必须登录日/韩账号进播放器看）、以及 Apple TV 港台 / MUBI / Kanopy（`tv.apple.com` 对本机 404；MUBI 对本机 IP 直接回 "Your access is temporarily blocked"；Kanopy 不可达）。判「某区没有正版」的四步顺序写进 PITFALLS 80：Netflix 分区标记 → Amazon 店 suggestions 是否为空 → Prime Video 分区页能否搜到片名 → 其余持牌平台逐个试，四步全落空才能下结论。
 
 ## 2026-11-29 · 电影区新增《寄生虫》(기생충 / Parasite, 2019)
 
