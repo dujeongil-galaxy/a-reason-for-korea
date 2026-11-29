@@ -597,3 +597,14 @@
 - **查中文片源的平台接口哪些能用（本机实测）**：优酷 `search.youku.com/search_video?q=` 的 **SSR 页可直接解析**（`<div class="show-name">/show-feature/show-director` 能拿到片名·年份·地区·导演），是唯一能用的；爱奇艺 `so.iqiyi.com`、腾讯 `v.qq.com/x/search`、芒果 `so.mgtv.com` 都是纯 CSR（HTML 里只有壳），`pbaccess.video.qq.com` 搜索接口返 `{"ret":10401}`，`s.video.qq.com/smartbox` 直接连不上。
 - **别用无头浏览器硬闯有滑块的站**：优酷对 headless 会弹「请按住滑块，拖动到最右边」，`Page.navigate` 后只能拿到验证页，剧集列表读不到。此时唯一可靠的是静态 HTML 里的 JSON-LD 与 SSR 卡片——**靠它们判断「是正片还是剪辑」**，别硬凑。（纯 HTTP 请求同一地址时，返回体长度会在 15 KB 与 325 KB 之间跳变，滑块页只有 1.5 KB —— 拿到短响应就是被拦了，别把空页面当成「没有该条目」。）
 - **同片名先按年份/别名分流**：优酷搜「寄生虫」同时返回 2012 年《铁线虫入侵(别名:寄生虫)》（导演朴正宇）和 2019 年奉俊昊那部；搜「기생충」「寄生上流」「寄生虫 奉俊昊」都能收敛到 2019 那条（showId `0fc66bdb72ed470abfbf`）。检索时**先用年份 + 导演交叉确认**，别看到片名就挂。
+
+## 80. 判「某区有没有片」必须去那个区的 IP 上问，而且要双向校准；Amazon 店内有无片用 suggestions 接口判
+
+- **换到目标地区 IP 才是有效探测（2026-11-29 港台 IP 实测）**：同一台机器换香港 IP 后，Netflix 分区页才给出可判定的信号 —— `netflix.com/hk|title/81221938` 的 `og:title` 变成当地片名「**觀賞《上流寄生族》 | Netflix**」（繁体中文），并且 DOM 里 `data-uia="locally-unavailable"` 标记**此时才有区分度**。校准必须**双向**：
+  - 站内已挂、港台**在架**的《暴君的厨师》`82024852` → 「觀賞《暴君的廚師》 | Netflix 正式網頁」，**无** locally-unavailable 标记；
+  - 站内已挂、港台**已下架**的《来自星星的你》`80025266` → 「觀賞《來自星星的你》 | Netflix」，**有**该标记；
+  - 《寄生虫》`81221938` → 「觀賞《上流寄生族》 | Netflix」，**有**该标记 → **港台不可看**。
+  从第三国 IP 请求时，连站内早就下架的片子也会返回该标记（本次从韩区 IP 请求，全部 `locally-unavailable=true`），**不校准就会把「有片」误判成「没片」**（PITFALLS 77 说的 `isAvailable` 不可信，指的是这个字段；DOM 标记在正确地区 IP + 双向校准后是可靠的）。
+- **Amazon 店内有没有片，用 suggestions 接口判，别去搜商品页**：`completion.amazon.com/api/2017/suggestions?limit=11&prefix=寄生蟲&alias=aps&mid=ATVPDKIKX0DER`（`mid` = 港店 ID）返回 **`suggestions: []`** —— 港店连关键词索引都没有；英文 `prefix=parasite` 只返回「parasite cleanse for humans」这类保健品词。**空建议 = 该店没有这部片**，比商品页 202 挑战页好使得多（港店商品页 `amazon.com.hk/s?k=…` 对自动化请求直接返 202 验证页，`amazon.com.tw` 直接 TLS reset）。
+- **Prime Video 分区页能开 ≠ 能搜到片**：港台分区页对站内已挂的《医生》《打架吧鬼神》都 200 且返回本地化标题（说明探测手段没问题），但 `/‑/zh_HK/search?phrase=寄生蟲` 返回的是**通用推荐条**、搜不到片名，也就拿不到 ASIN。**拿不到港台 ASIN 就挂不了港台 Prime Video**，这不是「有片没找到链接」，是「没有片源」——两条结论要分清。
+- **港台其余持牌平台全落空（港 IP 实测）**：Apple TV / iTunes（`tv.apple.com` 404、`itunes.apple.com/search` 连 "iron man" 都返 0）、Disney+ 港台 404、MUBI 港台片名页 404、Rakuten Viki 港台 404、HBO Max 港台 404、Catchplay 港台跳首页、nowTV 403、myTV SUPER 搜索页是 CSR、iQIYI 国际版搜 parasite 返回 `total:1` 但 `videos:[]`（无可播条目）、JustWatch 港台**没有该片的地区页**（佐证港台几乎无片源）。
