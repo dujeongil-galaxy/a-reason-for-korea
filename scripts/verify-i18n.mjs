@@ -2042,19 +2042,20 @@ function verify(state) {
     const PARASITE_POSTER = 'assets/parasite-poster.jpg';
     const PARASITE_YEAR = '2019';
     const PARASITE_GP = 'https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&hl=en_US&gl=US';
-    /* 《寄生虫》的中文页渠道（2026-11-29 终版：站长直接给出台湾三家产品页 URL，逐条验实后采用）：
-       ① Hami Video（中华电信）https://hamivideo.hinet.net/product/329722.do —— HTTP 200，
-          title「寄生上流 - 線上看 - 電影 - 劇情 | HamiVideo」；影片页写明 2019．韓國．132分鐘．輔12級．
-          評分8.6．HD畫質、**發音 韓語**、**下架時間 2033年05月20日**、導演奉俊昊、演員宋康昊/李善均/崔宇植…；
-          觀看方式为「訂閱」或「單次付費」，需登入。
-       ② MyVideo https://www.myvideo.net.tw/details/0/214106 —— HTTP 200，
+    /* 《寄生虫》的中文页渠道（2026-11-29 终版：站长直接给出台湾三家产品页 URL，逐条验实后采用；
+       Hami Video 经站长实测 + 本机 451 复现后从入口撤下，只在说明里交代原因）：
+       ① MyVideo https://www.myvideo.net.tw/details/0/214106 —— HTTP 200，
           title「寄生上流 線上看-深度品味-電影-MyVideo」；JSON-LD Movie（導演奉俊昊、演員宋康昊…），
-          觀看方式为「直接觀看 / 立即訂閱 / 單次付費租借」。
-       ③ friDay 影音 https://video.friday.tw/movie/detail/47238 —— HTTP 200，
+          觀看方式为「直接觀看 / 立即訂閱 / 單次付費租借」（站长实测可打开）。
+       ② friDay 影音 https://video.friday.tw/movie/detail/47238 —— HTTP 200，
           title「寄生上流 - 電影 線上看 - friDay影音」；資訊欄 2019 | 韓國 | 每集 132 分鐘 | 分級 輔12級+ |
           導演 奉俊昊 | 演員 宋康昊…，正片時長 02:12:00；觀看方式为「購買方案 / 數位珍藏」。
           **末尾不能带斜杠**：带 / 的 /movie/detail/47238/ 返回 404（校验里有断言）。
-       ④ 台湾三家均未公开标注字幕语种 → 中文页只写「字幕语种各平台未公开标注（中文字幕以平台实际为准）」，不宣称。
+       ③ Hami Video https://hamivideo.hinet.net/product/329722.do —— 产品页 200（寄生上流 Parasite 2019．韓國．
+          132分鐘．輔12級、發音 韓語、下架時間 2033年05月20日），但**预告片流媒体在境外 IP 返回 HTTP 451**
+          （previewvod-hamivideo.cdn.hinet.net/.../index.m3u8 → 451，manifest 拿不到 → 播放器一直转圈，
+          站长实测「未登录也打不开预告片，加载卡死」）→ 限台湾网络 + 中华电信账号，**不作为入口挂**。
+       ④ 台湾两家均未公开标注字幕语种 → 中文页只写「字幕语种各平台未公开标注（中文字幕以平台实际为准）」，不宣称。
        ⑤ Netflix 港台（片名《上流寄生族》）未上架、内地暂无片源 → 中文页不挂美区英文版租购；
           LINE TODAY 聚合页的平台徽章点不动（url 为空、无 href、点击零请求）→ 不得当入口挂。 */
     const PARASITE_HAMI = 'https://hamivideo.hinet.net/product/329722.do';
@@ -2081,7 +2082,7 @@ function verify(state) {
        没有中文字幕 —— 中文页若不写清楚，等于用「正版租购」误导中文观众。 */
     const PARASITE_SUBTITLE_WORD = { zh: '中文字幕', en: 'English subtitles', jp: '字幕', ko: '자막' };
     const PARASITE_LINKS = {
-      zh: [PARASITE_HAMI, PARASITE_MYVIDEO, PARASITE_FRIDAY], en: [PARASITE_GP], jp: [PARASITE_NF], ko: [PARASITE_NF]
+      zh: [PARASITE_MYVIDEO, PARASITE_FRIDAY], en: [PARASITE_GP], jp: [PARASITE_NF], ko: [PARASITE_NF]
     };
     /* 别区渠道禁入：Netflix 深链只许出现在日区 / 韩区；美区租购页只许出现在中文页 / 英文页；
        台湾「在哪看」页只许出现在中文页。 */
@@ -2134,16 +2135,20 @@ function verify(state) {
       if (lang === 'zh' && (!actions.includes('港台') || !actions.includes('未上架'))) {
         errors.push(tag + 'parasite 必须写明 Netflix 港台与内地未上架');
       }
-      /* 中文页按站内规则「港区 → 台湾」：港区 Netflix 未上架 → 落到台湾三家正版（2026-11-29 逐条验实）。
-         中文页不挂美区英文版租购（那是英文页的事），也不挂点不动的聚合页；
+      /* 中文页按站内规则「港区 → 台湾」：港区 Netflix 未上架 → 落到台湾正版（2026-11-29 逐条验实 + 站长实测）。
+         中文页不挂美区英文版租购（那是英文页的事），不挂点不动的聚合页，也不挂境外放不了片的 Hami
+         （预告片 CDN 在境外 IP 返 451、播放器卡死，站长实测「未登录也打不开」）；
          friDay 产品页末尾不能带斜杠（带 / 返回 404）。 */
       if (lang === 'zh') {
         if (!actions.includes('台湾')) errors.push(tag + 'parasite 必须写明台湾正版渠道');
-        if (!actions.includes('Hami Video') || !actions.includes('MyVideo') || !actions.includes('friDay 影音')) {
-          errors.push(tag + 'parasite 必须写明台湾三家平台名');
+        if (!actions.includes('MyVideo') || !actions.includes('friDay 影音')) {
+          errors.push(tag + 'parasite 必须写明台湾两家平台名');
         }
         if (!actions.includes('中文字幕')) errors.push(tag + 'parasite 必须说明中文字幕的获取方式');
-        if (!actions.includes('台版发行')) errors.push(tag + 'parasite 必须写明台湾三家均为台版发行');
+        if (!actions.includes('台版发行')) errors.push(tag + 'parasite 必须写明台湾两家均为台版发行');
+        /* Hami Video 有片但境外放不了 → 只能在说明里交代，不得挂成入口 */
+        if (actions.includes('hamivideo.hinet.net')) errors.push(tag + 'parasite 中文页不得挂 Hami Video（预告片 CDN 境外返 451，播放器卡死）');
+        if (!actions.includes('Hami Video')) errors.push(tag + 'parasite 必须说明 Hami Video 为何不挂');
         if (actions.includes('play.google.com')) errors.push(tag + 'parasite 中文页不得挂美区英文版租购入口');
         /* LINE TODAY 聚合页的「播出平台」徽章点不动（url 为空、无 href、点击零请求）→ 不得当入口挂 */
         if (actions.includes('today.line.me')) errors.push(tag + 'parasite 中文页不得挂 LINE TODAY 聚合页（平台徽章不可点）');
@@ -3626,10 +3631,16 @@ const faults = [
   } },
   { name: 'parasite Chinese card drops the Taiwan channels', mutate: s => {
     for (const a of [
-      '<a class="pick-link pick-link-sub" href="https://hamivideo.hinet.net/product/329722.do" target="_blank" rel="noopener noreferrer">台湾正版：Hami Video（中华电信）· 订阅或单次付费</a>',
       '<a class="pick-link pick-link-sub" href="https://www.myvideo.net.tw/details/0/214106" target="_blank" rel="noopener noreferrer">台湾正版：MyVideo · 订阅或单次租借</a>',
       '<a class="pick-link pick-link-sub" href="https://video.friday.tw/movie/detail/47238" target="_blank" rel="noopener noreferrer">台湾正版：friDay 影音 · 会员方案或购买数位珍藏</a>',
     ]) s.source = s.source.replace(a, '');
+  } },
+  { name: 'parasite Chinese card adds the Hami link again (451 overseas)', mutate: s => {
+    s.source = s.source.replace('<div class="pick-actions" data-i18n="picks.parasite.actions">',
+      '<div class="pick-actions" data-i18n="picks.parasite.actions"><a class="pick-link pick-link-sub" href="https://hamivideo.hinet.net/product/329722.do" target="_blank" rel="noopener noreferrer">台湾正版：Hami Video</a>');
+  } },
+  { name: 'parasite Chinese note drops the Hami explanation', mutate: s => {
+    s.source = s.source.replace('Hami Video 也有本片（授权到 2033 年 05 月 20 日），但限台湾网络 + 中华电信账号，境外打开时预告片 CDN 直接返回 451、播放器一直卡住，故本页不挂。', '');
   } },
   { name: 'parasite Chinese card links the dead LINE TODAY aggregator again', mutate: s => {
     s.source = s.source.replace('<div class="pick-actions" data-i18n="picks.parasite.actions">',
@@ -3646,7 +3657,7 @@ const faults = [
     s.source = s.source.replace('中文字幕以平台实际为准', '字幕以平台实际为准');
   } },
   { name: 'parasite Chinese note drops the Taiwan release wording', mutate: s => {
-    s.source = s.source.replace('以上三家均为台版发行', '以上三家均为各版发行');
+    s.source = s.source.replace('以上两家均为台版发行', '以上两家均为各版发行');
   } },
   /* 2026-11-27 手机端导航：菜单键位置 / 三级菜单方向 / 层级锚点 / 移动端显示。 */
   { name: 'mobile nav toggle removed from Chinese source', mutate: s => {
