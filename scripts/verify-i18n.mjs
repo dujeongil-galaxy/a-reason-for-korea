@@ -2042,6 +2042,11 @@ function verify(state) {
     const PARASITE_POSTER = 'assets/parasite-poster.jpg';
     const PARASITE_YEAR = '2019';
     const PARASITE_GP = 'https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&hl=en_US&gl=US';
+    /* 台湾正版渠道：LINE TODAY 台湾版《寄生上流》节目页（HTTP 200，正片时长 2:12:00，
+       播出平台列出 LINE TV / friDay 影音 / MyVideo）。Hami Video / MyVideo / friDay 的
+       影片页在本机网络不可达（ECONNRESET），LINE TV 站内搜索 URL 形态查不中，
+       故用官方 LINE TODAY 节目页作为「台湾在哪看」入口，字幕语种不写死。 */
+    const PARASITE_TW = 'https://today.line.me/tw/v3/drama/Mz9Jk';
     const PARASITE_NF = NETFLIX_TITLE_PREFIX + '81221938';
     const PARASITE_REVIEW = {
       zh: '站长点评：奉俊昊把「穷」和「富」放进同一栋楼里对照，前半段笑着笑着后背发凉。奥斯卡史上第一部非英语片拿下最佳影片，韩国电影是真敢拍。',
@@ -2063,14 +2068,15 @@ function verify(state) {
        没有中文字幕 —— 中文页若不写清楚，等于用「正版租购」误导中文观众。 */
     const PARASITE_SUBTITLE_WORD = { zh: '英文字幕', en: 'English subtitles', jp: '字幕', ko: '자막' };
     const PARASITE_LINKS = {
-      zh: [PARASITE_GP], en: [PARASITE_GP], jp: [PARASITE_NF], ko: [PARASITE_NF]
+      zh: [PARASITE_TW, PARASITE_GP], en: [PARASITE_GP], jp: [PARASITE_NF], ko: [PARASITE_NF]
     };
-    /* 别区渠道禁入：Netflix 深链只许出现在日区 / 韩区；美区租购页只许出现在中文页 / 英文页。 */
+    /* 别区渠道禁入：Netflix 深链只许出现在日区 / 韩区；美区租购页只许出现在中文页 / 英文页；
+       台湾「在哪看」页只许出现在中文页。 */
     const PARASITE_FOREIGN = {
       zh: ['netflix.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com'],
-      en: ['netflix.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com'],
-      jp: ['play.google.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com'],
-      ko: ['play.google.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com']
+      en: ['netflix.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com', 'today.line.me'],
+      jp: ['play.google.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com', 'today.line.me'],
+      ko: ['play.google.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com', 'today.line.me']
     };
     if (!state.parasitePosterExists) errors.push('parasite: 海报文件缺失 -> ' + PARASITE_POSTER);
     const parasitePages = [['zh', state.source]].concat(LANGS.map(l => [l, state.pages[l] || '']));
@@ -2114,6 +2120,11 @@ function verify(state) {
          中文页必须写明「港台未上架」，不能笼统说「按地区上架」。 */
       if (lang === 'zh' && (!actions.includes('港台') || !actions.includes('未上架'))) {
         errors.push(tag + 'parasite 必须写明 Netflix 港台与内地未上架');
+      }
+      /* 中文页按站内规则「港区 → 台湾」：台湾正版渠道必须在，且必须写明字幕语种以平台为准 */
+      if (lang === 'zh') {
+        if (!actions.includes('台湾')) errors.push(tag + 'parasite 必须写明台湾正版渠道');
+        if (!actions.includes('字幕语种以平台为准')) errors.push(tag + 'parasite 台湾渠道字幕语种不得写死');
       }
       for (const dom of FORBIDDEN_PIRATE_DOMAINS) if (actions.includes(dom)) errors.push(tag + 'parasite 盗版域名 -> ' + dom);
       if (!page.includes('parasite-poster.jpg')) errors.push(tag + 'parasite 海报未引用');
@@ -3587,6 +3598,9 @@ const faults = [
   } },
   { name: 'parasite Chinese note reverted to the vague regional wording', mutate: s => {
     s.source = s.source.replace('Netflix 港台（片名《上流寄生族》）与内地目前都未上架', '本片在 Netflix 按地区上架');
+  } },
+  { name: 'parasite Chinese card drops the Taiwan channel', mutate: s => {
+    s.source = s.source.replace('<a class="pick-link pick-link-sub" href="https://today.line.me/tw/v3/drama/Mz9Jk" target="_blank" rel="noopener noreferrer">台湾：正版观看渠道（LINE TV / friDay 影音 / MyVideo）· 字幕语种以平台为准</a>', '');
   } },
   /* 2026-11-27 手机端导航：菜单键位置 / 三级菜单方向 / 层级锚点 / 移动端显示。 */
   { name: 'mobile nav toggle removed from Chinese source', mutate: s => {
