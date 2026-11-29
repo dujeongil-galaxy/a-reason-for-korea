@@ -2042,16 +2042,18 @@ function verify(state) {
     const PARASITE_POSTER = 'assets/parasite-poster.jpg';
     const PARASITE_YEAR = '2019';
     const PARASITE_GP = 'https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&hl=en_US&gl=US';
-    /* 台湾正版渠道（2026-11-29 两轮实测后的定论，中文页据此**不挂任何链接**）：
-       ① LINE TODAY 台湾版《寄生上流》节目页 today.line.me/tw/v3/drama/Mz9Jk 虽 HTTP 200（title/description 写明
-          「寄生上流｜奉俊昊執導」、2019 年首播、type=MOVIE、演員宋康昊/李善均/曹汝贞…），但它的「播出平台」徽章
-          **不是片源入口**：platformLinks[].url 全为空字符串，渲染出来是无 href 的 <span>，真点 friDay 影音
-          URL 不变、无新标签、零网络请求；页面自己的说明写「感謝由以下影音串流平台提供…資料」→ 这些平台是
-          **海报/剧照/简介的资料提供方**，不是「在哪看」→ 该页已从中文页撤下。
-       ② LINE TV 自有站内搜索（/search?action_value=<词>&q=<词>）对「寄生上流」返回「找不到符合字詞」，
-          同批次对照组「異形寄生：起源」「頭腦共助」均命中 → LINE TV 没有本片。
-       ③ 台湾发行版含中文字幕（台版公播片明写「韓語發音、中英文字幕」），所以中文页**不挂美区英文版租购**。
-       → 中文页改为：0 条链接，只在说明里写清去哪看（台湾 friDay 影音 / MyVideo）。 */
+    /* 《寄生虫》的中文页渠道（2026-11-29 三轮实测后的最终口径，站长定：中文各区没有正版 → 换英文区）：
+       ① 中文各区（内地 / 港区 / 台湾）查不到**可确认**的正版入口：
+          Netflix 港台（片名《上流寄生族》）未上架（港台 IP 实测 + 双向校准）；台湾 friDay 影音 / MyVideo 的
+          《寄生上流》产品页无法核实（官网不可达、搜索路由猜不中）；LINE TV 自有站内搜索无本片
+          （/search?action_value=寄生上流 → 「找不到符合字詞」，对照组「異形寄生：起源」「頭腦共助」均命中）。
+       ② LINE TODAY 台湾版《寄生上流》节目页 today.line.me/tw/v3/drama/Mz9Jk 虽 HTTP 200，但**不是观看入口**：
+          它的「播出平台」徽章是无 href 的纯文字 <span>，platformLinks[].url 全为空字符串，真点 friDay 影音
+          URL 不变、零网络请求；页面说明写的是「感謝由以下影音串流平台提供…資料」→ 那是**资料提供方**不是片源方。
+       ③ 站长口径：中文都没正版 → 中文页改挂**英文区（美区）数字租购版** Google Play（YouTube 电影）
+          /store/movies/details/Parasite?id=jo7G1ZX3Gik.P（页面内 h1=Parasite、2019、132 minutes、$3.99 租 /
+          $14.99 买、Audio: Korean、Subtitles: English），并在说明里写明「中文各区查不到可确认的正版入口」+
+          英文版只有英文字幕。英文页/日文页/韩文页各挂自己的区（美区租购 / Netflix 日本 / Netflix 韩国）。 */
     const PARASITE_NF = NETFLIX_TITLE_PREFIX + '81221938';
     const PARASITE_REVIEW = {
       zh: '站长点评：奉俊昊把「穷」和「富」放进同一栋楼里对照，前半段笑着笑着后背发凉。奥斯卡史上第一部非英语片拿下最佳影片，韩国电影是真敢拍。',
@@ -2073,7 +2075,7 @@ function verify(state) {
        没有中文字幕 —— 中文页若不写清楚，等于用「正版租购」误导中文观众。 */
     const PARASITE_SUBTITLE_WORD = { zh: '英文字幕', en: 'English subtitles', jp: '字幕', ko: '자막' };
     const PARASITE_LINKS = {
-      zh: [], en: [PARASITE_GP], jp: [PARASITE_NF], ko: [PARASITE_NF]
+      zh: [PARASITE_GP], en: [PARASITE_GP], jp: [PARASITE_NF], ko: [PARASITE_NF]
     };
     /* 别区渠道禁入：Netflix 深链只许出现在日区 / 韩区；美区租购页只许出现在中文页 / 英文页；
        台湾「在哪看」页只许出现在中文页。 */
@@ -2126,20 +2128,18 @@ function verify(state) {
       if (lang === 'zh' && (!actions.includes('港台') || !actions.includes('未上架'))) {
         errors.push(tag + 'parasite 必须写明 Netflix 港台与内地未上架');
       }
-      /* 中文页按站内规则「港区 → 台湾」：港区 Netflix 未上架 → 落到台湾；台湾有中文版，
-         所以中文页不挂美区那支只有英文字幕的租购版，也不挂点不动的聚合页。 */
+      /* 站长定稿口径（2026-11-29）：中文各区没有可确认的正版入口 → 中文页改挂英文区（美区）数字租购版，
+         并写明「中文各区查不到可确认的正版入口」+ 英文版只有英文字幕；不挂点不动的聚合页，
+         也不得再宣称「台湾发行版含中文字幕」（该说法基于未能核实的产品页，已撤回）。 */
       if (lang === 'zh') {
-        if (!actions.includes('台湾')) errors.push(tag + 'parasite 必须写明台湾正版渠道');
-        if (!actions.includes('friDay 影音') || !actions.includes('MyVideo')) errors.push(tag + 'parasite 必须写明台湾平台名');
-        if (!actions.includes('字幕语种以平台为准')) errors.push(tag + 'parasite 台湾渠道字幕语种不得写死');
-        if (!actions.includes('台湾发行版含中文字幕')) errors.push(tag + 'parasite 必须写明台湾发行版含中文字幕');
+        if (!actions.includes('查不到可确认的正版入口')) errors.push(tag + 'parasite 必须写明中文各区查不到可确认的正版入口');
         if (!actions.includes('中文字幕')) errors.push(tag + 'parasite 必须说明中文字幕的获取方式');
-        /* 英文版只有英文字幕 → 中文页不得再挂美区租购入口 */
+        /* 英文版只有英文字幕 → 中文页必须写明字幕实情 */
         if (!actions.includes('英文字幕')) errors.push(tag + 'parasite 必须写明英文版仅有英文字幕');
-        if (actions.includes('play.google.com')) errors.push(tag + 'parasite 中文页不得挂美区英文版租购入口');
+        /* 已撤回的说法不得复活 */
+        if (actions.includes('台湾发行版含中文字幕')) errors.push(tag + 'parasite 不得再宣称「台湾发行版含中文字幕」（依据未能核实）');
         /* LINE TODAY 聚合页的「播出平台」徽章点不动（url 为空、无 href、点击零请求）→ 不得当入口挂 */
         if (actions.includes('today.line.me')) errors.push(tag + 'parasite 中文页不得挂 LINE TODAY 聚合页（平台徽章不可点）');
-        if (hrefs.length !== 0) errors.push(tag + 'parasite 中文页不该有链接（台湾有中文版，不推英文版）');
       }
       for (const dom of FORBIDDEN_PIRATE_DOMAINS) if (actions.includes(dom)) errors.push(tag + 'parasite 盗版域名 -> ' + dom);
       if (!page.includes('parasite-poster.jpg')) errors.push(tag + 'parasite 海报未引用');
@@ -3613,21 +3613,23 @@ const faults = [
     if (re.test(s.source)) s.source = s.source.replace(re, (_m, a, sp, b) => b + sp + a);
   } },
   { name: 'parasite Chinese note reverted to the vague regional wording', mutate: s => {
-    s.source = s.source.replace('Netflix 港台（片名《上流寄生族》）与内地目前都未上架', '本片在 Netflix 按地区上架');
+    s.source = s.source.replace('Netflix 港台（片名《上流寄生族》）未上架', '本片在 Netflix 按地区上架');
   } },
-  { name: 'parasite Chinese card lists the US English rental again', mutate: s => {
-    s.source = s.source.replace('<div class="pick-actions" data-i18n="picks.parasite.actions">',
-      '<div class="pick-actions" data-i18n="picks.parasite.actions"><a class="pick-link pick-link-sub" href="https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US" target="_blank" rel="noopener noreferrer">正版租购：Google Play</a>');
+  { name: 'parasite Chinese card drops the only channel', mutate: s => {
+    s.source = s.source.replace('<a class="pick-link pick-link-sub" href="https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US" target="_blank" rel="noopener noreferrer">正版租购：Google Play（YouTube 电影）· 美国区 $3.99 起（韩语音轨 + 英文字幕）</a>', '');
   } },
   { name: 'parasite Chinese card links the dead LINE TODAY aggregator again', mutate: s => {
     s.source = s.source.replace('<div class="pick-actions" data-i18n="picks.parasite.actions">',
       '<div class="pick-actions" data-i18n="picks.parasite.actions"><a class="pick-link pick-link-sub" href="https://today.line.me/tw/v3/drama/Mz9Jk" target="_blank" rel="noopener noreferrer">台湾：正版观看渠道</a>');
   } },
-  { name: 'parasite Chinese note drops the Chinese-subtitle statement', mutate: s => {
-    s.source = s.source.replace('台湾发行版含中文字幕（字幕语种以平台为准', '台湾平台字幕待确认（字幕语种以平台为准');
+  { name: 'parasite Chinese note drops the no-Chinese-source statement', mutate: s => {
+    s.source = s.source.replace('查不到可确认的正版入口', '各区上架情况不一');
   } },
-  { name: 'parasite Chinese note drops the Taiwan platform names', mutate: s => {
-    s.source = s.source.replace('friDay 影音 / MyVideo', '台湾各家平台');
+  { name: 'parasite Chinese note re-claims a Chinese-subtitle Taiwan release', mutate: s => {
+    s.source = s.source.replace('中文字幕请查所在商店实际为准', '台湾发行版含中文字幕，请直接观看');
+  } },
+  { name: 'parasite Chinese note drops the English-subtitle wording', mutate: s => {
+    s.source = s.source.split('（韩语音轨 + 英文字幕）').join('（原声）');
   } },
   /* 2026-11-27 手机端导航：菜单键位置 / 三级菜单方向 / 层级锚点 / 移动端显示。 */
   { name: 'mobile nav toggle removed from Chinese source', mutate: s => {
