@@ -2042,10 +2042,16 @@ function verify(state) {
     const PARASITE_POSTER = 'assets/parasite-poster.jpg';
     const PARASITE_YEAR = '2019';
     const PARASITE_GP = 'https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&hl=en_US&gl=US';
-    /* 台湾正版渠道：LINE TODAY 台湾版《寄生上流》节目页（HTTP 200，正片时长 2:12:00，
-       播出平台列出 LINE TV / friDay 影音 / MyVideo）。Hami Video / MyVideo / friDay 的
-       影片页在本机网络不可达（ECONNRESET），LINE TV 站内搜索 URL 形态查不中，
-       故用官方 LINE TODAY 节目页作为「台湾在哪看」入口，字幕语种不写死。 */
+    /* 台湾正版渠道：LINE TODAY 台湾版《寄生上流》节目页（HTTP 200，节目页 title/description 写明
+       「寄生上流｜奉俊昊執導」、2019 年首播、type=MOVIE、演員宋康昊/李善均/曹汝贞…；
+       该片标题的 platformLinks 只列 3 家：friDay 影音 / LINE TV / MyVideo，url 字段为空）。
+       2026-11-29 复核（韩国出口，CDP 真键盘输入跑站内搜索，URL 形态
+       /search?action_value=<词>&q=<词>&source=SEARCH_BAR）：
+       搜「寄生上流」→ 页面显示「找不到符合字詞『寄生上流』的搜尋結果」；
+       同批次对照组「異形寄生：起源」→ 命中 /drama/17254、「頭腦共助」→ 命中 /drama/14289，
+       证明搜索功能有效 → **LINE TV 自有片库没有本片**（它 /api/drama 目录 7217 部、电影 2855 部，
+       片名/演员/기생충 全变体 0 命中；老片也不在其中，该目录只含在架内容，故以站内搜索为准）。
+       因此平台列表不写 LINE TV，只留 friDay 影音 / MyVideo；字幕语种仍不写死。 */
     const PARASITE_TW = 'https://today.line.me/tw/v3/drama/Mz9Jk';
     const PARASITE_NF = NETFLIX_TITLE_PREFIX + '81221938';
     const PARASITE_REVIEW = {
@@ -2125,6 +2131,22 @@ function verify(state) {
       if (lang === 'zh') {
         if (!actions.includes('台湾')) errors.push(tag + 'parasite 必须写明台湾正版渠道');
         if (!actions.includes('字幕语种以平台为准')) errors.push(tag + 'parasite 台湾渠道字幕语种不得写死');
+        /* 2026-11-29 定论：查不到可确认的中文字幕正版入口 —— 中文页必须写明这个事实，
+           不许让「正版渠道」被读成「有中文字幕」。 */
+        if (!actions.includes('尚未查到可确认的简体／繁体中文字幕正版入口')) {
+          errors.push(tag + 'parasite 必须写明尚无可确认的中文字幕正版入口');
+        }
+        /* 2026-11-29 LINE TV 站内搜索实测无本片（对照组有效）：台湾平台列表不得再写 LINE TV，
+           只能留 LINE TODAY 节目页 platformLinks 里另两家 —— friDay 影音 / MyVideo。 */
+        const twAnchor = (actions.match(/<a[^>]*today\.line\.me[^>]*>([^<]*)</) || [])[1] || '';
+        if (lang === 'zh' && twAnchor) {
+          if (!twAnchor.includes('friDay 影音') || !twAnchor.includes('MyVideo')) {
+            errors.push(tag + 'parasite 台湾渠道必须写出 friDay 影音 / MyVideo -> ' + twAnchor);
+          }
+          if (twAnchor.includes('LINE TV')) {
+            errors.push(tag + 'parasite 台湾渠道不得再列 LINE TV（站内搜索已无本片）-> ' + twAnchor);
+          }
+        }
       }
       for (const dom of FORBIDDEN_PIRATE_DOMAINS) if (actions.includes(dom)) errors.push(tag + 'parasite 盗版域名 -> ' + dom);
       if (!page.includes('parasite-poster.jpg')) errors.push(tag + 'parasite 海报未引用');
@@ -3600,7 +3622,13 @@ const faults = [
     s.source = s.source.replace('Netflix 港台（片名《上流寄生族》）与内地目前都未上架', '本片在 Netflix 按地区上架');
   } },
   { name: 'parasite Chinese card drops the Taiwan channel', mutate: s => {
-    s.source = s.source.replace('<a class="pick-link pick-link-sub" href="https://today.line.me/tw/v3/drama/Mz9Jk" target="_blank" rel="noopener noreferrer">台湾：正版观看渠道（LINE TV / friDay 影音 / MyVideo）· 字幕语种以平台为准</a>', '');
+    s.source = s.source.replace('<a class="pick-link pick-link-sub" href="https://today.line.me/tw/v3/drama/Mz9Jk" target="_blank" rel="noopener noreferrer">台湾：正版观看渠道（friDay 影音 / MyVideo）· 字幕语种以平台为准</a>', '');
+  } },
+  { name: 'parasite Taiwan channel lists LINE TV again', mutate: s => {
+    s.source = s.source.replace('台湾：正版观看渠道（friDay 影音 / MyVideo）· 字幕语种以平台为准', '台湾：正版观看渠道（LINE TV / friDay 影音 / MyVideo）· 字幕语种以平台为准');
+  } },
+  { name: 'parasite Taiwan channel drops the remaining platforms', mutate: s => {
+    s.source = s.source.replace('台湾：正版观看渠道（friDay 影音 / MyVideo）· 字幕语种以平台为准', '台湾：正版观看渠道 · 字幕语种以平台为准');
   } },
   /* 2026-11-27 手机端导航：菜单键位置 / 三级菜单方向 / 层级锚点 / 移动端显示。 */
   { name: 'mobile nav toggle removed from Chinese source', mutate: s => {
