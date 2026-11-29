@@ -4,6 +4,14 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-11-30 · 《拥抱太阳的月亮》《奇皇后》按台区补挂 Netflix（9682991）
+
+- 站长定口径：**港澳台有 Netflix 就挂，没有不挂；确实找不到正版才考虑其他区带中文字幕的 Netflix**。按此复核，这两部台湾区在架（JustWatch TW 剧集页明确标 Netflix），此前「本片未见 Netflix 条目」的说法不准确。
+- 中文页两张卡改成「Netflix（订阅）→ 港区合租入口（邀请码 `5rfpUarUEd`，标注非官方）→ 原香港 Viu」，《拥抱太阳的月亮》条目 `80031790`、《奇皇后》条目 `80093324`；红字如实写明「台湾区在架、香港区未见条目，香港观众走 Viu」，不冒充港区有片。
+- `scripts/verify-i18n.mjs` 同步解锁：`NO_NF_CH` 里删掉 `zh/drama6`、`zh/drama14`，`NETFLIX_TITLE_ID` 新增这两条，自检 297 项未削减。
+- 校验：`VERIFY OK · 491 translated nodes · 73 translated attributes · 4 languages`，`SELF-TEST 297/297`。
+- 未动：《死期将至》台区为 Prime Video、韩区 TVING，本就无 Netflix；《大长今》各区均无 Netflix（日本两个站点实测 ×）；《无理的前进》《打架吧鬼神》《亲爱的恩东啊》《我亲爱的朋友们》《医生》《哦！文姬》仍查不到港台 Netflix 在架证据，维持原渠道。
+
 ## 2026-11-30 · 《太阳的后裔》补挂 Netflix 与港区邀请码（9ad161c）
 
 - 站长指出：Netflix 港区、台湾都有《太阳的后裔》，卡片当时却只挂 Viu —— 有 Netflix 的地区，入口和港区邀请码都得挂上。
