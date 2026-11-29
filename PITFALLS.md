@@ -589,3 +589,11 @@
 - **iTunes Search / Lookup API 在本机整体返回 0**：连 `term=iron man` 都是 `resultCount: 0`，`amp-api-search-edge` 返 401，`tv.apple.com` 整站对本机 404 —— **Apple TV / iTunes 这条路在本机不可用**，别在这上面耗时间，更不要挂没验证过的 Apple TV 链接。
 - **Google Play 影片页可用，但必须按年份排除同名片**：页面 HTML 里 `h1 > span[itemprop=name]` 给片名，紧跟的 `class="ulKokd">2019 • <span>132 minutes` 给年份与时长，**三元组齐全才算核验通过**。但搜 "Parasite" 会同时命中 **2004 年（93 分钟）**与 **2014 年（66 分钟）**两部同名片，只看 og:title 一律是 "Parasite - Movies on Google Play"，必须按年份挑。另外**只有美国区（`gl=US`）在本机能渲染**，换 `gl=TW/HK/JP/KR` 一律 403（按 IP 拦，不是 URL 错），所以本轮只能挂美区商店页，文案里写明「美国区」不误导。
 - **可落地的做法**：本片最终按区配 —— **日区、韩区挂 Netflix 官方条目深链**（Netflix 条目 ID 81221938）；**美区与中文页（按港区当时无片源）挂 Google Play（YouTube 电影）数字租购页** `play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P`（页面内价格 $3.99 租 / $14.99 买）。**港台没有片源就不挂合租平台入口**：nfshare 只能开 Netflix，而 Netflix 港台当时没有这部片，挂了是死路（与《医生》卡同口径）。
+
+## 79. 挂正版按钮前必须先看「字幕 / 音轨」字段；中文片源平台上「有这条片子」不等于「有正片」
+
+- **字幕要单独核**：Google Play 影片页除了 h1/年份/时长，还有一段 `["Audio language",[[[null,"Korean [5.1]"]]]],["Subtitles",[[[null,"English"]]]]` 的语言表。本片美区数字租购**只有英文字幕、没有中文字幕**——中文页若只写「正版租购 · $3.99 起」而不写清字幕，等于拿「正版」两个字误导中文观众。**按钮文案或渠道说明里必须写明音轨 + 字幕语种**（本轮已补，四语逐语断言锁死）。Netflix 未登录的条目页看不到字幕清单，只能写「字幕语言随所在商店与账号语言设置而定」，别写成「有中文字幕」。
+- **中文平台「有这部片」≠「有正片」**：优酷确实有《寄生虫》(2019 · 韩国 · 导演奉俊昊) 的官方条目——JSON-LD 里带正式剧情简介、`regionsAllowed: "CN"`、`isAccessibleForFree: false`（会员观看）、关键词含奉俊昊与角色名，看着像正版正片。但其公开播放条目是**「娱乐 / 电影」类的剪解读说**（「寄生虫 有些人光是活着就已经竭尽全力了！」2021-12-05、「韩国影史经典电影《寄生虫》奉俊昊宋康昊巅峰之作！」2024-05-08），**都不是 132 分钟正片**。站内规矩是「不挂切片、不挂来源不明的条目」，所以这种只能记录、不能上按钮。
+- **查中文片源的平台接口哪些能用（本机实测）**：优酷 `search.youku.com/search_video?q=` 的 **SSR 页可直接解析**（`<div class="show-name">/show-feature/show-director` 能拿到片名·年份·地区·导演），是唯一能用的；爱奇艺 `so.iqiyi.com`、腾讯 `v.qq.com/x/search`、芒果 `so.mgtv.com` 都是纯 CSR（HTML 里只有壳），`pbaccess.video.qq.com` 搜索接口返 `{"ret":10401}`，`s.video.qq.com/smartbox` 直接连不上。
+- **别用无头浏览器硬闯有滑块的站**：优酷对 headless 会弹「请按住滑块，拖动到最右边」，`Page.navigate` 后只能拿到验证页，剧集列表读不到。此时唯一可靠的是静态 HTML 里的 JSON-LD 与 SSR 卡片——**靠它们判断「是正片还是剪辑」**，别硬凑。
+- **同片名先按年份/别名分流**：优酷搜「寄生虫」同时返回 2012 年《铁线虫入侵(别名:寄生虫)》（导演朴正宇）和 2019 年奉俊昊那部；搜「기생충」「寄生上流」「寄生虫 奉俊昊」都能收敛到 2019 那条（showId `0fc66bdb72ed470abfbf`）。检索时**先用年份 + 导演交叉确认**，别看到片名就挂。

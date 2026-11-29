@@ -1969,6 +1969,9 @@ function verify(state) {
       zh: '维基百科', en: 'Wikipedia', jp: 'ウィキペディア', ko: '위키백과'
     };
     const PARASITE_FILM_WORD = { zh: '电影', en: 'Film', jp: '映画', ko: '영화' };
+    /* 字幕实情必须写在按钮/说明里：Google Play 美区数字租购页明示「Subtitles: English」，
+       没有中文字幕 —— 中文页若不写清楚，等于用「正版租购」误导中文观众。 */
+    const PARASITE_SUBTITLE_WORD = { zh: '英文字幕', en: 'English subtitles', jp: '字幕', ko: '자막' };
     const PARASITE_LINKS = {
       zh: [PARASITE_GP], en: [PARASITE_GP], jp: [PARASITE_NF], ko: [PARASITE_NF]
     };
@@ -2015,6 +2018,8 @@ function verify(state) {
       }
       if (actions.includes(AFF_LINK)) errors.push(tag + 'parasite 不得挂合租平台入口');
       if (!actions.includes('pick-netflix-note')) errors.push(tag + 'parasite 缺渠道说明');
+      if (!actions.includes(PARASITE_SUBTITLE_WORD[lang])) errors.push(tag + 'parasite 必须写明字幕语言实情');
+      if (lang === 'zh' && !actions.includes('中文字幕')) errors.push(tag + 'parasite 必须说明中文字幕的获取方式');
       for (const dom of FORBIDDEN_PIRATE_DOMAINS) if (actions.includes(dom)) errors.push(tag + 'parasite 盗版域名 -> ' + dom);
       if (!page.includes('parasite-poster.jpg')) errors.push(tag + 'parasite 海报未引用');
     }

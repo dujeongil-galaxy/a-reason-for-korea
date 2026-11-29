@@ -207,8 +207,8 @@ window.SITE_I18N = {
       'picks.parasite.title': 'Parasite (기생충, 2019)',
       'picks.parasite.desc': 'Directed by Bong Joon-ho (봉준호), starring Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong, Choi Woo-sik and Park So-dam. The Kim family lives in a semi-basement; with forged credentials they work their way one by one into the household of the wealthy Parks — a black comedy for the first hour, then a runaway thriller. Released in South Korea on 2019-05-30; 132 minutes. Palme d’Or at Cannes 2019, and Best Picture at the 2020 Oscars — the first non-English-language film ever to win it.',
       'picks.parasite.review': 'Webmaster\'s note: Bong puts the poor and the rich in the same building and lets them argue. You laugh for the first hour, then the back of your neck goes cold. The first non-English film ever to win Best Picture — Korean cinema really does dare.',
-      'picks.parasite.actions': '<a class="pick-link pick-link-sub" href="https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US" target="_blank" rel="noopener noreferrer">Rent or buy on Google Play (YouTube Movies) — US store, from $3.99</a><p class="pick-netflix-note">Not on Netflix in the US — it streams on Netflix in other markets such as Japan and South Korea (checked 2026-11-29). Please buy, rent or stream it through an official store.</p>',
-      'picks.parasite.note': 'This site neither hosts nor links to pirated copies. Prices and availability follow each regional store (checked 2026-11-29).',
+      'picks.parasite.actions': '<a class="pick-link pick-link-sub" href="https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US" target="_blank" rel="noopener noreferrer">Rent or buy on Google Play (YouTube Movies) — US store, from $3.99 (Korean audio, English subtitles)</a><p class="pick-netflix-note">Not on Netflix in the US — it streams on Netflix in other markets such as Japan and South Korea (checked 2026-11-29). Subtitles and availability follow each regional store; please check your own store for a Chinese-subtitle edition.</p>',
+      'picks.parasite.note': 'This site neither hosts nor links to pirated copies. Prices, subtitles and availability follow each regional store (checked 2026-11-29).',
 
       'picks.drama1.label': 'TV series · 2023',
       'picks.drama1.imageCredit': 'Poster: JTBC Doctor Cha official material (via TMDB)',
@@ -769,8 +769,8 @@ window.SITE_I18N = {
       'picks.parasite.title': 'パラサイト 半地下の家族（기생충 / Parasite）',
       'picks.parasite.desc': 'ポン・ジョンホ（奉俊昊）監督、宋康昊・李善均・曹汝貞・崔宇植・朴素丹主演。半地下室に暮らす金家の4人が、偽の学歴を武器に金持ち朴家の家中に一人ずつ潜り込む。前半はブラックコメディ、後半は制御不能のスリラー。2019年5月30日 韓国公開、全132分。第72回カンヌ国際映画祭 パルムドール、第92回アカデミー賞 作品賞（史上初の非英語作品）。',
       'picks.parasite.review': '運営者のメモ：ポン・ジョンホは「貧しさ」と「豊かさ」を同じ建物に置いて突き合わせる。前半は笑い、後半は背筋が冷える。アカデミー作品賞史上初の非英語映画。韓国映画は元和気だ。',
-      'picks.parasite.actions': '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938" target="_blank" rel="noopener noreferrer">Netflix で見る（定額制）</a><p class="pick-netflix-note">Netflix は地域ごとに掲載状況が異なります。日本・韓国では視聴できます（2026-11-29 確認）。お住まいの地域のストアで必ずご確認ください。</p>',
-      'picks.parasite.note': '当サイトは海賊版を提供したり、リンクしたりしません。価格と配信状況は各地域のストアに従います（2026-11-29 確認）。',
+      'picks.parasite.actions': '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938" target="_blank" rel="noopener noreferrer">Netflix で見る（定額制）</a><p class="pick-netflix-note">Netflix は地域ごとに掲載状況が異なります。日本・韓国では視聴できます（2026-11-29 確認）。字幕の言語はお住まいの地域のストアと、アカウントの言語設定に従います。</p>',
+      'picks.parasite.note': '当サイトは海賊版を提供したり、リンクしたりしません。価格・字幕・配信状況は各地域のストアに従います（2026-11-29 確認）。',
 
       'picks.drama1.label': 'ドラマ · 2023',
       'picks.drama1.imageCredit': 'ポスター：JTBC『ドクター・チャ・ジョンスク』公式素材（TMDB 掲載）',
@@ -1331,8 +1331,8 @@ window.SITE_I18N = {
       'picks.parasite.title': '기생충 (Parasite, 2019)',
       'picks.parasite.desc': '봉준호 감독, 송강호·이선균·조여정·최우식·박소담 주연. 반지하에 사는 김 가족 네 명이 위조한 학력을 들고 차유 부잣집에 하나씩 발을 들이더니, 어느새 온 식구가 저택 곳곳에 자리 잡는다. 전반은 블랙 코미디, 후반은 통제 불능 스릴러. 2019년 5월 30일 한국 개봉, 132분. 칸 제72회 영화제 팜도르, 제92회 아카데미 작품상(역대 최초 비영어 영화 수상).',
       'picks.parasite.review': '운영자의 한마디: 봉준호는 가난과 부자가 같은 건물에 살게 놓고 정면으로 밀어붙인다. 앞부분은 웃기다가 어느 순간 등줄기가 서늘해진다. 아카데미 작품상 역대 최초 비영어 영화. 한국 영화는 진짜 용감하다.',
-      'picks.parasite.actions': '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938" target="_blank" rel="noopener noreferrer">Netflix에서 보기 (정액제)</a><p class="pick-netflix-note">Netflix 편성은 지역마다 다릅니다. 한국·일본에는 게재되어 있습니다(2026-11-29 확인). 계정 지역의 스토어에서 확인해 주세요.</p>',
-      'picks.parasite.note': '이 사이트는 불법 복제본을 제공하거나 연결하지 않습니다. 가격과 제공 여부는 각 지역 스토어 기준입니다(2026-11-29 확인).',
+      'picks.parasite.actions': '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938" target="_blank" rel="noopener noreferrer">Netflix에서 보기 (정액제)</a><p class="pick-netflix-note">Netflix 편성은 지역마다 다릅니다. 한국·일본에는 게재되어 있습니다(2026-11-29 확인). 자막 언어는 계정 지역의 스토어와 언어 설정에 따릅니다.</p>',
+      'picks.parasite.note': '이 사이트는 불법 복제본을 제공하거나 연결하지 않습니다. 가격·자막·제공 여부는 각 지역 스토어 기준입니다(2026-11-29 확인).',
 
       'picks.drama1.label': '드라마 · 2023',
       'picks.drama1.imageCredit': '포스터: JTBC 『닥터 차정숙』 공식 자료 (TMDB 수록)',
