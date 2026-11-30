@@ -1230,6 +1230,26 @@ function verify(state) {
   if (!/\.nav-dropdown:hover \.nav-dropdown-menu[\s\S]*?display:\s*block/.test(state.css)) {
     errors.push('css: nav dropdown hover/focus open rule missing');
   }
+  /* 2026-11-30 站长指令：鼠标从导航文字移向四个子项会经过 8px 空隙，
+     菜单不能一离开 :hover 就秒收。CSS 侧要有 .is-open 保活 + 透明桥，
+     app.js 侧要有 mouseenter/mouseleave 延迟关闭（含取消待关闭定时器）。 */
+  if (!/\.nav-dropdown\.is-open \.nav-dropdown-menu[^{]*\{[^}]*display:\s*block/.test(state.css)) {
+    errors.push('css: nav dropdown .is-open keep-open rule missing (delay close)');
+  }
+  if (!/\.nav-dropdown-menu::before\s*\{[^}]*top:\s*-12px[^}]*height:\s*12px/.test(state.css)) {
+    errors.push('css: nav dropdown 8px hover bridge missing');
+  }
+  const dropdownJs = state.appJs || '';
+  if (!/dd\.addEventListener\('mouseenter', openNow\)/.test(dropdownJs))
+    errors.push('app.js: dropdown mouseenter open handler missing');
+  if (!/dd\.addEventListener\('mouseleave', closeLater\)/.test(dropdownJs))
+    errors.push('app.js: dropdown mouseleave delayed-close handler missing');
+  if (!/var CLOSE_DELAY = \d+/.test(dropdownJs))
+    errors.push('app.js: dropdown CLOSE_DELAY missing');
+  if (!/window\.setTimeout\(function \(\) \{[\s\S]*?dd\.classList\.remove\('is-open'\)[\s\S]*?\}, CLOSE_DELAY\)/.test(dropdownJs))
+    errors.push('app.js: dropdown delayed close timer missing');
+  if (!/window\.clearTimeout\(timer\)/.test(dropdownJs))
+    errors.push('app.js: dropdown cancel-pending-close missing');
 
   /* 1e. 极窄屏：320px 视口曾被语言切换器撑宽 6px，收紧规则不得回退 */
   if (!state.css.includes('@media (max-width: 360px)')) {
@@ -3721,6 +3741,25 @@ const faults = [
   } },
   { name: 'Mr. Queen foreign BGM row pointed at the 22-track compilation video', mutate: s => {
     s.pages.en = s.pages.en.replace('https://youtu.be/8FS2pOOixSo', 'https://youtu.be/bho7F4Vm8Qg');
+  } },
+  /* 2026-11-30 站长新增：站长推荐下拉菜单必须延迟关闭（8px 空隙曾让四个子项点不上） */
+  { name: 'nav dropdown .is-open keep-open rule removed', mutate: s => {
+    s.css = s.css.replace('.nav-dropdown.is-open .nav-dropdown-menu { display: block; }', '');
+  } },
+  { name: 'nav dropdown 8px hover bridge removed', mutate: s => {
+    s.css = s.css.replace(/.nav-dropdown-menu::before\s*\{[^}]*\}/, '');
+  } },
+  { name: 'nav dropdown mouseenter open handler removed', mutate: s => {
+    s.appJs = s.appJs.replace("dd.addEventListener('mouseenter', openNow);", '');
+  } },
+  { name: 'nav dropdown mouseleave delayed-close handler removed', mutate: s => {
+    s.appJs = s.appJs.replace("dd.addEventListener('mouseleave', closeLater);", '');
+  } },
+  { name: 'nav dropdown close-delay timer removed', mutate: s => {
+    s.appJs = s.appJs.replace(/window\.setTimeout\(function \(\) \{[\s\S]*?\}, CLOSE_DELAY\);/, '');
+  } },
+  { name: 'nav dropdown cancel-pending-close missing', mutate: s => {
+    s.appJs = s.appJs.replace('window.clearTimeout(timer);', '');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */

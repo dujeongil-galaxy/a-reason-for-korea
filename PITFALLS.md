@@ -681,3 +681,11 @@
 - **规则二（域名活着 ≠ 页面活着：末尾斜杠会翻车）**：friDay 的产品页 `https://video.friday.tw/movie/detail/47238` 返回 200（title「寄生上流 - 電影 線上看 - friDay影音」），但**带尾斜杠的 `/movie/detail/47238/` 返回 404**。同一资源、同一台机器、只差一个 `/`。校验里为此专门加了一条断言（尾斜杠即判红），因为这种错肉眼点一次才会发现。
 - **规则三（产品页上常藏硬事实，要翻出来）**：Hami 的影片页写了「**發音 韓語**」「**下架時間 2033年05月20日**」「評分8.6、HD畫質、輔12級」——**授权到 2033 年**这类信息只在产品页上，聚合页与目录站都没有；MyVideo 的 JSON-LD 里是「直接觀看 / 單次付費租借」，friDay 是「會員方案 / 數位珍藏」。**观看方式与授权期限要照抄平台原文**，别自己概括。
 - **规则四（三家都没有字幕字段，就不宣称有字幕）**：三家公开页都不标字幕语种（Hami 只标「發音 韓語」）→ 卡片写「字幕语种各平台未公开标注（中文字幕以平台实际为准）」，台版公播资料里的「中英文字幕」只能作为旁证，不能当成 OTT 版的字幕承诺。
+
+## 88. 纯 CSS `:hover` 下拉菜单中间那 8px 空隙会让子项点不上
+
+- **现象**：站长截图反馈「站长推荐」下拉菜单四个子项经常点不上，鼠标稍微动一下菜单就收起。
+- **真因**：`.nav-dropdown-menu { top: calc(100% + 8px) }` —— 触发文字底边到菜单顶边之间有 **8px 不属于任何元素**的空隙。鼠标斜着移向子项时必然穿过它，那一刻 `.nav-dropdown:hover` 变成 false，菜单 `display:none`，等鼠标落到子项位置时菜单已经不在了。
+- **规则**：① 用 `.nav-dropdown-menu::before` 造一块透明桥（`top:-12px; height:12px`）把空隙接住，让它也算 hover 在菜单内；② 再加 JS 延迟兜底：`mouseenter` 立刻加 `.is-open`，`mouseleave` 后延时 400ms 才移除，期间回到菜单就 `clearTimeout` 取消关闭；③ CSS 里 `.nav-dropdown.is-open .nav-dropdown-menu { display:block }` 必须存在，否则 JS 加了类也没用。
+- **验收**：不能只看 CSS/JS 代码对不对。要用 CDP 真实 `Input.dispatchMouseEvent` 走完整路径（触发文字 → 空隙 → 子项 → 点击），再单独测「移开 120ms 菜单仍在 / 570ms 已关闭」，确认延迟真的起作用。本次实测 `RESULT=PASS`，截图 `D:/WorkBuddy-Cache/shots/arg-dropdown/dropdown-open.png`。
+- **测试脚本自身的坑**：本机 Windows 下 `path.resolve()` 返回**反斜杠**路径，直接拿它跟正斜杠字面量 `ROOT` 做 `startsWith()` 判断会恒 false，静态服务器一律返回 404、页面空白。ROOT 必须先过一遍 `path.resolve()` 规范化。

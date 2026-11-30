@@ -270,6 +270,45 @@
     });
   })();
 
+  /* ---- 站长推荐下拉菜单：延迟关闭（2026-11-30 站长指令）----
+     鼠标从导航文字移向四个子项时会经过 8px 空隙，纯 :hover 一离开就收起，
+     子项点不上。做法：mouseenter 立刻加 is-open；mouseleave 后等 CLOSE_DELAY
+     毫秒再移除；期间回到菜单（含透明桥）就取消定时器。键盘 focus 同样给延迟。 */
+  (function () {
+    var dd = document.querySelector('.nav-dropdown');
+    if (!dd) return;
+    var CLOSE_DELAY = 400;
+    var timer = null;
+    function cancelClose() {
+      if (timer !== null) { window.clearTimeout(timer); timer = null; }
+    }
+    function openNow() {
+      cancelClose();
+      dd.classList.add('is-open');
+    }
+    function closeNow() {
+      cancelClose();
+      dd.classList.remove('is-open');
+    }
+    function closeLater() {
+      cancelClose();
+      timer = window.setTimeout(function () {
+        dd.classList.remove('is-open');
+        timer = null;
+      }, CLOSE_DELAY);
+    }
+    dd.addEventListener('mouseenter', openNow);
+    dd.addEventListener('mouseleave', closeLater);
+    dd.addEventListener('focusin', openNow);
+    dd.addEventListener('focusout', function (e) {
+      if (!dd.contains(e.relatedTarget)) closeLater();
+    });
+    var links = dd.querySelectorAll('.nav-dropdown-menu a');
+    Array.prototype.forEach.call(links, function (a) {
+      a.addEventListener('click', closeNow);
+    });
+  })();
+
   /* 附页（appendix）在桌面端默认收起（站长 2026-11-25 指令）：
      点击「附页：…」按钮才展开，再点一次收起；手机端不拦，保持原来的直接跳转。 */
   (function () {
