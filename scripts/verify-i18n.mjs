@@ -2682,6 +2682,49 @@ function verify(state) {
     }
   }
   checkOfficialPCGames(state, errors);
+
+  /* 2026-12-01 站长新增：KCM《죽도록 사랑해》音乐卡与 모두의마블 手游卡。
+     QQ 音乐链接必须是去 #webchat_redirect 的基础链接；外文三页主按钮挂 Spotify；
+     모두의마블 中文/英/日仅 QooApp，韩语另挂 Google Play + One Store + QooApp；
+     棕色尘埃2 韩语页补 One Store（实查在架），Galaxy Store 三款均无货一律不挂。 */
+  const KCM_QQ_LINK = 'https://i.y.qq.com/v8/playsong.html?songid=694310&songtype=0';
+  const KCM_SPOTIFY = 'https://open.spotify.com/track/2iV40E4Fu2ti9J0bN9IbgE';
+  const MOMA_QOO = 'https://apps.qoo-app.com/app/247';
+  const MOMA_GPLAY = 'https://play.google.com/store/apps/details?id=com.cjenm.ModooMarbleKakao';
+  const ONESTORE_MOMA = 'https://m.onestore.co.kr/v2/app/0000686461';
+  const ONESTORE_BD2 = 'https://m.onestore.co.kr/v2/app/0001004374';
+  const srcNodes = extractNodes(state.source);
+  if (!state.source.includes('src="assets/kcm-loveyoutodeath-cover.jpg"')) errors.push('zh: kcm cover image not referenced');
+  if (!state.source.includes('src="assets/modoomarble-poster.jpg"')) errors.push('zh: modoomarble poster not referenced');
+  if (!fs.existsSync(path.join(ROOT, 'assets/kcm-loveyoutodeath-cover.jpg'))) errors.push('picks: kcm cover missing from assets/');
+  if (!fs.existsSync(path.join(ROOT, 'assets/modoomarble-poster.jpg'))) errors.push('picks: modoomarble poster missing from assets/');
+  const zhKcmActions = srcNodes['picks.kcm.actions'] || '';
+  if (!zhKcmActions.includes(KCM_QQ_LINK) && !zhKcmActions.includes(KCM_QQ_LINK.replace('&', '&amp;')))
+    errors.push('zh: kcm QQ Music base link missing');
+  if (zhKcmActions.includes('#webchat_redirect')) errors.push('zh: kcm link must drop #webchat_redirect');
+  if (zhKcmActions.includes('youtu') || zhKcmActions.includes('spotify')) errors.push('zh: kcm must only carry QQ Music link');
+  const zhMomaActions = srcNodes['picks.modoomarble.actions'] || '';
+  if (!zhMomaActions.includes(MOMA_QOO)) errors.push('zh: modoomarble QooApp link missing');
+  if (zhMomaActions.includes('play.google.com') || zhMomaActions.includes('onestore') || zhMomaActions.includes('galaxystore'))
+    errors.push('zh: modoomarble must be QooApp only');
+  for (const lang of LANGS) {
+    const page = state.pages[lang] || '';
+    const nodes = extractNodes(page);
+    const kcm = nodes['picks.kcm.actions'] || '';
+    if (!kcm.includes(KCM_SPOTIFY)) errors.push(lang + ': kcm Spotify link missing');
+    if (kcm.includes(KCM_QQ_LINK.split('?')[0])) errors.push(lang + ': kcm QQ Music link forbidden outside mainland');
+    const moma = nodes['picks.modoomarble.actions'] || '';
+    if (!moma.includes(MOMA_QOO)) errors.push(lang + ': modoomarble QooApp link missing');
+    if (/galaxystore|apps\.samsung\.com/.test(moma + (nodes['picks.browndust.actions'] || '') + (nodes['picks.nikke.actions'] || '')))
+      errors.push(lang + ': Galaxy Store has no listings for these games, must never be linked');
+  }
+  const koNodes = extractNodes(state.pages.ko || '');
+  const koMoma = koNodes['picks.modoomarble.actions'] || '';
+  for (const link of [MOMA_GPLAY, ONESTORE_MOMA, MOMA_QOO]) {
+    if (!koMoma.includes(link)) errors.push('ko: modoomarble missing store link -> ' + link);
+  }
+  const koBd2 = koNodes['picks.browndust.actions'] || '';
+  if (!koBd2.includes(ONESTORE_BD2)) errors.push('ko: browndust missing One Store link');
   return errors;
 }
 
@@ -3760,6 +3803,25 @@ const faults = [
   } },
   { name: 'nav dropdown cancel-pending-close missing', mutate: s => {
     s.appJs = s.appJs.replace('window.clearTimeout(timer);', '');
+  } },
+  /* 2026-12-01 新增音乐/手游卡的按区链接断言 */
+  { name: 'kcm QQ link regains #webchat_redirect', mutate: s => {
+    s.source = s.source.replace('songid=694310&amp;songtype=0', 'songid=694310&amp;songtype=0#webchat_redirect');
+  } },
+  { name: 'kcm Spotify link stripped from English page', mutate: s => {
+    s.pages.en = s.pages.en.replace('https://open.spotify.com/track/2iV40E4Fu2ti9J0bN9IbgE', 'https://example.com/song');
+  } },
+  { name: 'modoomarble QooApp link stripped from Chinese page', mutate: s => {
+    s.source = s.source.replace('https://apps.qoo-app.com/app/247', 'https://example.com/app');
+  } },
+  { name: 'modoomarble Google Play link stripped from Korean page', mutate: s => {
+    s.pages.ko = s.pages.ko.replace('https://play.google.com/store/apps/details?id=com.cjenm.ModooMarbleKakao', 'https://example.com/app');
+  } },
+  { name: 'browndust One Store link stripped from Korean page', mutate: s => {
+    s.pages.ko = s.pages.ko.replace('https://m.onestore.co.kr/v2/app/0001004374', 'https://example.com/app');
+  } },
+  { name: 'Galaxy Store link smuggled into Korean page', mutate: s => {
+    s.pages.ko = s.pages.ko.replace('https://apps.qoo-app.com/app/247', 'https://galaxystore.samsung.com/detail/com.cjenm.ModooMarbleKakao');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */

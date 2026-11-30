@@ -689,3 +689,11 @@
 - **规则**：① 用 `.nav-dropdown-menu::before` 造一块透明桥（`top:-12px; height:12px`）把空隙接住，让它也算 hover 在菜单内；② 再加 JS 延迟兜底：`mouseenter` 立刻加 `.is-open`，`mouseleave` 后延时 400ms 才移除，期间回到菜单就 `clearTimeout` 取消关闭；③ CSS 里 `.nav-dropdown.is-open .nav-dropdown-menu { display:block }` 必须存在，否则 JS 加了类也没用。
 - **验收**：不能只看 CSS/JS 代码对不对。要用 CDP 真实 `Input.dispatchMouseEvent` 走完整路径（触发文字 → 空隙 → 子项 → 点击），再单独测「移开 120ms 菜单仍在 / 570ms 已关闭」，确认延迟真的起作用。本次实测 `RESULT=PASS`，截图 `D:/WorkBuddy-Cache/shots/arg-dropdown/dropdown-open.png`。
 - **测试脚本自身的坑**：本机 Windows 下 `path.resolve()` 返回**反斜杠**路径，直接拿它跟正斜杠字面量 `ROOT` 做 `startsWith()` 判断会恒 false，静态服务器一律返回 404、页面空白。ROOT 必须先过一遍 `path.resolve()` 规范化。
+
+## 89. 新增卡片链接带「微信跳转属性」、商店实查与图片格式的三个坑
+
+- **坑一：链接尾巴的属性要去掉**。站长给的 QQ 音乐链接末尾带 `#webchat_redirect`（微信里点开时自动追加的跳转锚点），它不是歌曲页的一部分。去掉后 `https://i.y.qq.com/v8/playsong.html?songid=694310&songtype=0` 仍然 200 且落地到同一首歌。规则：站长给链接时一并检查 `#` 后的锚点与 `?` 后的追踪参数，非必需的剥掉，只留基础链接；校验里加断言禁止 `#webchat_redirect` 回潮。注意站点老卡（如 misskorea）也带这个锚点，本次只按站长指定的新卡处理，不动存量。
+- **坑二：Galaxy Store 搜索页按空格分词，词尾数字会被单独匹配**。用无头浏览器搜「브라운더스트2」返回的全是标题里带「2」的无关游戏（釣魚虎克2、水果忍者2……），搜「브라운더스트」却显示「没有搜索结果」——这是搜索引擎按 token 拆词造成的假象。规则：判定某游戏是否在 Samsung Galaxy Store 上架，别只看搜索页首屏，要用**精确包名**打 `https://galaxystore.samsung.com/detail/<pkg>`：在架的包返回 200（如 `com.mobirix.fishinghook2sgs`），不在架的 404。本次三款手游（棕色尘埃2 / 妮姬 / 모두의마블）按包名全部 404，确认未上架，一律不挂 Galaxy 按钮。One Store 的商品 ID 是**数字串**不是包名（`0001004374` / `0000686461`），要在搜索结果里抓 `m.onestore.co.kr/v2/app/<数字>` 链接。
+- **坑三：Google Play 图片 URL 直接存成 `.jpg` 其实是 PNG**。`play-lh.googleusercontent.com/...=w512` 返回 PNG 字节，存成 `.jpg` 后部分浏览器/校验按内容嗅探能显示、有的会判坏图。规则：下载图片后**先看魔数**（`89504e47`=PNG，`ffd8`=JPEG）再用 PIL 统一转成目标扩展名的真实格式；四语验收脚本要把 `img.loading='eager'` 并等图片 load 完再判断 `naturalWidth>0`，否则 `loading="lazy"` 会让视口外的图误判成坏图。
+- **attr 里的双引号会提前闭合 HTML 属性**：`data-i18n-alt` 的译文写 `KCM "Love you to death" ...`，注入 `alt="..."` 时引号闭合导致 build 报 `attr out of sync`。规则：四语 `attr` 值内部禁用双引号，用单引号或干脆不引。
+- **验收**：本次 `VERIFY OK · 503 nodes · 75 attrs`，`SELF-TEST 309/309`；CDP 四语渲染 `RESULT=PASS`，截图 `D:/WorkBuddy-Cache/shots/arg-newcards/`。
