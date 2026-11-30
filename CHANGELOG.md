@@ -4,6 +4,18 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-11-30 · 站长推荐子菜单加延迟关闭，四项点得上（1133632）
+
+- 站长反馈：鼠标稍微动一下，「看韩剧 / 听K-pop / 玩游戏 / 学韩语」四个子项就点不上。
+- 真因：菜单 `top: calc(100% + 8px)` 与触发文字之间有 8px 空隙，鼠标斜着移过去时 `:hover` 断掉、菜单瞬间 `display:none`。
+- 修法（四语共用一份 CSS/JS，无需重建语言页）：
+  - `assets/styles.css` 加 `.nav-dropdown-menu::before` 透明桥（`top:-12px; height:12px`）接住空隙；新增 `.nav-dropdown.is-open .nav-dropdown-menu { display:block }` 保活规则，原 `:hover` / `:focus-within` 规则不动。
+  - `assets/app.js` 加 `mouseenter` 立即加 `is-open`、`mouseleave` 后 400ms 才移除的定时器；中途回到菜单 `clearTimeout` 取消关闭；`focusin/focusout` 同步处理键盘路径；点击子项立即收起。
+  - `scripts/verify-i18n.mjs` 新增 7 条断言（CSS 保活规则 + 透明桥、JS 定时器/取消/事件监听）与 6 组故障注入，自检从 297 升到 **303/303**。
+- 校验：`VERIFY OK · 491 translated nodes · 73 translated attributes · 4 languages`，`SELF-TEST 303/303 injected faults rejected`。
+- 浏览器实测（CDP 真实鼠标事件）：悬停→空隙→斜移子项→点击全链路 `display:block` 未断；点击后 `#picks-dramas` 跳转且菜单收起；重新悬停后移开 120ms 菜单仍在（`hover:false` 但 `is-open:true`），570ms 已关闭，`RESULT=PASS`。截图 `D:/WorkBuddy-Cache/shots/arg-dropdown/dropdown-open.png`。
+- 踩坑记入 [PITFALLS.md](PITFALLS.md) §88（含 Windows `path.resolve()` 反斜杠导致静态服务器 404 的测试脚本坑）。
+
 ## 2026-11-30 · 《拥抱太阳的月亮》《奇皇后》按台区补挂 Netflix（9682991）
 
 - 站长定口径：**港澳台有 Netflix 就挂，没有不挂；确实找不到正版才考虑其他区带中文字幕的 Netflix**。按此复核，这两部台湾区在架（JustWatch TW 剧集页明确标 Netflix），此前「本片未见 Netflix 条目」的说法不准确。
