@@ -220,7 +220,7 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['universe', 'jangminho', 'hangroove', 'girlcrush', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
+const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
@@ -230,6 +230,7 @@ const KPOP_IMAGE = {
   misskorea: 'assets/mv-misskorea.jpg', study: 'assets/mv-study.jpg',
   jeonwondiary: 'assets/mv-jeonwondiary.jpg', daybyday: 'assets/mv-daybyday.jpg',
   ugogirl: 'assets/mv-ugogirl.jpg', nobody: 'assets/mv-nobody.jpg', bulkot: 'assets/mv-bulkot.jpg',
+  troublemaker: 'assets/mv-troublemaker.jpg',
   universe: 'assets/mv-universe.jpg',
   girlcrush: 'assets/mv-girlcrush.jpg', catallena: 'assets/mv-catallena.jpg',
   fiestar: 'assets/mv-fiestar.jpg', fourminute: 'assets/mv-fourminute.jpg'
@@ -247,6 +248,7 @@ const KPOP_ZH_LINK = {
   jeonwondiary: 'y.qq.com/n/ryqq_v2/mv/p0024ssflc6', daybyday: 'y.qq.com/n/ryqq_v2/mv/S0010RmxY1E',
   ugogirl: 'y.qq.com/n/ryqq_v2/mv/s001851naq8', nobody: 'y.qq.com/n/ryqq_v2/mv/Z0090xOE1Ci', bulkot: 'y.qq.com/n/ryqq_v2/mv/n0011yfnxrg',
   girlcrush: 'i.y.qq.com/v8/playsong.html?songid=413013917',
+  troublemaker: 'music.163.com/mv?id=5234',
   universe: 'y.qq.com/n/ryqq_v2/mv/v0021s06nk5',
   catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'music.163.com/mv?id=10799469',
   fourminute: 'y.qq.com/n/ryqq_v2/mv/w00166jjwyw'
@@ -261,16 +263,17 @@ const KPOP_YT_ID = {
   misskorea: 'iB0FLshLbLk', study: 'rS_k1DhhDy4',
   jeonwondiary: 'CyOK2kjczo0', daybyday: 'brnCe8lL7l4',
   ugogirl: 'v8Y3NL1KeNQ', nobody: 'QZBn1e9pr2Q', bulkot: 'lgRyvKDb9oI',
+  troublemaker: 'jXmVh1taBYM',
   universe: 'UWIGP0JuFAA',
   girlcrush: 'F_06BQXvij0', catallena: 'Ahif51hqeA8', fiestar: '72se2qL33y4', fourminute: 'IooU0Dsckp8'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004' };
-const MUSIC_DATE_TEXT = { universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
@@ -280,6 +283,7 @@ const FORBIDDEN_DPRK = ['북한','北韓','北朝鲜','DPRK','North Korea','조�
 
 const PC_GAME_SLUGS = ['sololeveling', 'stellarblade', 'liesofp', 'blessunleashed', 'eternalreturn', 'pubg'];
 const MOBILE_GAME_SLUGS = ['browndust', 'nikke'];
+const MOMA_SONG_SLUG = 'momasong';
 const GAME_SLUGS = [...PC_GAME_SLUGS, ...MOBILE_GAME_SLUGS];
 const GAME_IMAGE = {
   sololeveling: 'assets/sololeveling-poster.jpg',
@@ -324,17 +328,17 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','nobody','ugogirl','bulkot','milksong'],
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong'],
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004 },
+            catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, troublemaker:2011, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
             'eternalreturn','pubg','bladeandsoul','kart','audition','lineage2','bnb'],
     year: PC_GAME_YEAR,
     date: PC_GAME_DATE },
-  mobile: { grid: 'picks-mobile-games', order: ['browndust','nikke'],
-    year: { browndust:2023, nikke:2022 } }
+  mobile: { grid: 'picks-mobile-games', order: ['browndust','nikke','momasong'],
+    year: { browndust:2023, nikke:2022, momasong:2016 } }
 };
 
 /* 端游主机商店地区规则（站长 2026-11-23 定为长期规则）：
@@ -904,7 +908,9 @@ function verify(state) {
   /* 2026-12-02 永卓《꺾어》西装舞：QQ 只有单曲页、网易云无视频，中文页按同一逻辑特批直挂官方 YouTube。 */
   const YOUNGTAK_CARD_RE = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.youngtak\.label">[\s\S]*?<\/article>/;
   const youngtakCard = (source.match(YOUNGTAK_CARD_RE) || [])[0] || '';
-  let sourceNoExceptions = source.replace(DOKDO_CARD_RE, '').replace(JISOO_CARD_RE, '').replace(YOUNGTAK_CARD_RE, '');
+  /* 2026-12-02 游戏宣传 MV 卡：同 JISOO/YOUNGTAK 按整卡白名单，不稀释全站禁令。 */
+  const MOMASONG_CARD_RE = /<article class="pick-card momasong-card">[\s\S]*?<\/article>/;
+  let sourceNoExceptions = source.replace(DOKDO_CARD_RE, '').replace(JISOO_CARD_RE, '').replace(YOUNGTAK_CARD_RE, '').replace(MOMASONG_CARD_RE, '');
   for (const link of YOUTUBE_DOMAINS) {
     if (sourceNoExceptions.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
@@ -1453,8 +1459,11 @@ function verify(state) {
       prev = -1;
       for (const [href, key] of MOBILE_L3) {
         const art = '<a class="mobile-nav-item mobile-nav-subitem" href="' + href + '" data-i18n="' + key + '">';
-        const btn = '<button class="mobile-nav-item mobile-nav-subitem mobile-nav-parent" type="button" aria-expanded="false" aria-controls="mobile-nav-games">\n          <span data-i18n="' + key + '">';
-        const at = page.includes(art) ? page.indexOf(art) : page.indexOf(btn);
+        /* 玩游戏在三级是展开按钮（四级菜单），不是普通链接；
+           仓库在 Windows 上是 CRLF，换行必须 \r?\n 兼容，否则误判 missing。 */
+        const btnRe = new RegExp('<button class="mobile-nav-item mobile-nav-subitem mobile-nav-parent" type="button" aria-expanded="false" aria-controls="mobile-nav-games">\\s*<span data-i18n="' + key + '">');
+        const btnAt = page.search(btnRe);
+        const at = page.includes(art) ? page.indexOf(art) : btnAt;
         if (at < 0) errors.push(tag + 'mobile level-3 item missing -> ' + href);
         else if (at < prev) errors.push(tag + 'mobile level-3 order broken -> ' + href);
         else prev = at;
@@ -3206,6 +3215,70 @@ function verify(state) {
         errors.push('ko: girlcrush 韩语页须写 19금，不得写 18禁');
     }
   }
+
+  /* README 摘要化（站长 2026-12-02 指令）：README 只留摘要 + 链接，
+     内容边界全文 / 校验脚本明细 / 记账明细归 README-细则.md，防回流。 */
+  if (!state.readme.includes('README-细则.md'))
+    errors.push('README: 内容边界摘要必须链接到 README-细则.md');
+  if (state.readme.split('\n').length > 140)
+    errors.push('README: 总行数超过 140，长段落回流');
+  const boundary = state.readme.split('## 内容边界（重要）')[1] || '';
+  if (boundary.split('## 文件结构')[0].split('\n').length > 14)
+    errors.push('README: 内容边界段落超过 14 行，全文回流（应留摘要 + 链接）');
+  if (!state.readmeDetail.includes('## 内容边界（重要）') ||
+      !state.readmeDetail.includes('5rfpUarUEd') ||
+      !state.readmeDetail.includes('## 校验脚本完整说明') ||
+      !state.readmeDetail.includes('## 记账明细（原文归档）'))
+    errors.push('README-细则.md: 归档的四段全文（内容边界/aff/校验/记账）不完整');
+
+  /* 2026-12-02 站长新增两张视频卡：
+     ① Trouble Maker 中文字幕版 → K-pop 区：QQ MV vid 播放受限，中文页退网易云官方 MV 5234，
+        外文页挂用户给的 YouTube jXmVh1taBYM（去 si）；按 2011-12-01 发行日排序。
+     ② 旅游大亨 × 朴振英 宣传 MV → 游戏区手游栏：两大陆平台均无此视频，
+        四语统一直挂 Netmarble 官方 YouTube 2lTXrUiOhB4（去 si），整卡白名单锁定。 */
+  {
+    const TM_NETEASE = 'https://music.163.com/mv?id=5234';
+    const TM_YT = 'https://youtu.be/jXmVh1taBYM';
+    const MS_YT = 'https://youtu.be/2lTXrUiOhB4';
+    const tmZh = extractNodes(state.source)['picks.troublemaker.actions'] || '';
+    if (!tmZh.includes(TM_NETEASE)) errors.push('zh: troublemaker 中文页缺网易云官方 MV 5234');
+    if (/youtu\.?be|youtube\.com/.test(tmZh)) errors.push('zh: troublemaker 中文页禁挂 YouTube');
+    const tmZhNote = extractNodes(state.source)['picks.troublemaker.note'] || '';
+    if (!/QQ/.test(tmZhNote) || !/网易云/.test(tmZhNote))
+      errors.push('zh: troublemaker note 须说明 QQ 受限退网易云');
+    if (!state.kpopImages.troublemaker || !assetRefs(state.source).includes(KPOP_IMAGE.troublemaker))
+      errors.push('zh: troublemaker 缩略图不在 assets/ 或未被引用');
+    for (const lang of LANGS) {
+      const act = extractNodes(state.pages[lang] || '')['picks.troublemaker.actions'] || '';
+      if (!act.includes(TM_YT)) errors.push(lang + ': troublemaker 缺指定 YouTube 链接');
+      if (/si=|music\.163|y\.qq/.test(act)) errors.push(lang + ': troublemaker 链接带 si 或大陆链接泄漏');
+    }
+    const MS_CARD_RE = /<article class="pick-card momasong-card">[\s\S]*?<\/article>/;
+    const msCard = (state.source.match(MS_CARD_RE) || [])[0] || '';
+    if (!msCard) errors.push('zh: momasong 游戏宣传 MV 卡缺失');
+    if (!state.momaSongImage || !assetRefs(state.source).includes('assets/mv-modoomarble-song.jpg'))
+      errors.push('zh: momasong 缩略图不在 assets/ 或未被引用');
+    const msZhAct = extractNodes(state.source)['picks.momasong.actions'] || '';
+    if (!msZhAct.includes(MS_YT)) errors.push('zh: momasong 缺官方 YouTube 链接');
+    if (/si=/.test(msZhAct)) errors.push('zh: momasong 不得带 si 跟踪');
+    const msZhNote = extractNodes(state.source)['picks.momasong.note'] || '';
+    if (!/QQ 音乐与网易云都没有/.test(msZhNote))
+      errors.push('zh: momasong note 须说明两大陆平台均无此视频');
+    const afterRemove = state.source
+      .replace(DOKDO_CARD_RE, '').replace(JISOO_CARD_RE, '')
+      .replace(YOUNGTAK_CARD_RE, '').replace(MS_CARD_RE, '');
+    for (const link of ['https://youtu.be/', 'youtube.com/watch'])
+      if (afterRemove.includes(link)) errors.push('zh: momasong 白名单外仍出现 YouTube -> ' + link);
+    for (const lang of LANGS) {
+      const nodes = extractNodes(state.pages[lang] || '');
+      if (!nodes['picks.momasong.actions'] || !nodes['picks.momasong.actions'].includes(MS_YT))
+        errors.push(lang + ': momasong 缺官方 YouTube 链接');
+      if (/si=/.test(nodes['picks.momasong.actions'] || ''))
+        errors.push(lang + ': momasong 不得带 si 跟踪');
+      if (!state.pages[lang].includes('data-i18n="picks.momasong.label"'))
+        errors.push(lang + ': momasong 卡缺失');
+    }
+  }
   return errors;
 }
 
@@ -3240,8 +3313,11 @@ const state = {
   accImages: Object.fromEntries(ACC_SLUGS.map(slug => [slug,
     fs.existsSync(path.join(ROOT, ACC_IMAGE[slug]))])),
   gtaArmyImage: fs.existsSync(path.join(ROOT, 'assets/gta-army-thumb.jpg')),
+  momaSongImage: fs.existsSync(path.join(ROOT, 'assets/mv-modoomarble-song.jpg')),
   sitemap: fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '',
-  robots: fs.existsSync(path.join(ROOT, 'robots.txt')) ? fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8') : ''
+  robots: fs.existsSync(path.join(ROOT, 'robots.txt')) ? fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8') : '',
+  readme: fs.existsSync(path.join(ROOT, 'README.md')) ? fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8') : '',
+  readmeDetail: fs.existsSync(path.join(ROOT, 'README-细则.md')) ? fs.readFileSync(path.join(ROOT, 'README-细则.md'), 'utf8') : ''
 };
 for (const lang of LANGS) {
   const file = path.join(ROOT, lang, 'index.html');
@@ -4587,7 +4663,7 @@ const faults = [
     s.css = s.css.replace('#picks-chain-games { margin-top: 20px; }', '#picks-chain-games { margin-top: 0; }');
   } },
   { name: 'appendix collapsed rule reverted to desktop-only', mutate: s => {
-    s.css = s.css.replace('[id="1thek-note"], [id="film-note"] { display: none; }\n[id="1thek-note"].is-open, [id="film-note"].is-open { display: block; }',
+    s.css = s.css.replace(/\[id="1thek-note"\], \[id="film-note"\] \{ display: none; \}\r?\n\[id="1thek-note"\]\.is-open, \[id="film-note"\]\.is-open \{ display: block; \}/,
       '@media (min-width: 721px) { [id="1thek-note"], [id="film-note"] { display: none; } [id="1thek-note"].is-open, [id="film-note"].is-open { display: block; } }');
   } },
   { name: 'mobile games level-4 panel removed', mutate: s => {
@@ -4599,6 +4675,28 @@ const faults = [
   } },
   { name: 'variety anchor moved off the GTA card', mutate: s => {
     s.source = s.source.replace('<article class="pick-card gta-army-card" id="picks-variety">', '<article class="pick-card gta-army-card">');
+  } },
+  { name: 'README detail link removed', mutate: s => {
+    s.readme = s.readme.split('README-细则.md').join('细则文件');
+  } },
+  { name: 'README boundary full text flowed back', mutate: s => {
+    s.readme = s.readme.replace('## 文件结构', '- `https://nfshare.cn/?sid=5rfpUarUEd` 邀请码口径全文回流\n  - 美区 Prime Video 链接全文回流\n  - 日区 YouTube 租买链接全文回流\n  - 韩区 YouTube 链接全文回流\n  - 订阅按钮逐条口径回流\n  - 译文标签逐条口径回流\n  - read4 旧标签逐条口径回流\n  - 专题报道原文回流\n## 文件结构');
+  } },
+  { name: 'README-细则.md archive truncated', mutate: s => {
+    s.readmeDetail = s.readmeDetail.replace('## 记账明细（原文归档）', '## 记账（已删）');
+  } },
+  { name: 'troublemaker Chinese link switched to YouTube', mutate: s => {
+    s.source = s.source.replace('https://music.163.com/mv?id=5234', 'https://youtu.be/jXmVh1taBYM');
+  } },
+  { name: 'troublemaker YouTube si tracking restored', mutate: s => {
+    for (const l of LANGS) s.dict[l].html['picks.troublemaker.actions'] = s.dict[l].html['picks.troublemaker.actions'].replace('https://youtu.be/jXmVh1taBYM', 'https://youtu.be/jXmVh1taBYM?si=abc123');
+  } },
+  { name: 'momasong card demoted to plain article', mutate: s => {
+    s.source = s.source.replace('<article class="pick-card momasong-card">', '<article class="pick-card">');
+  } },
+  { name: 'momasong link swapped to dead video', mutate: s => {
+    s.source = s.source.replace('https://youtu.be/2lTXrUiOhB4', 'https://youtu.be/dQw4w9WgXcQ');
+    for (const l of LANGS) s.dict[l].html['picks.momasong.actions'] = s.dict[l].html['picks.momasong.actions'].replace('https://youtu.be/2lTXrUiOhB4', 'https://youtu.be/dQw4w9WgXcQ');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
