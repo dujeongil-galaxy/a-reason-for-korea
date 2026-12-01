@@ -730,8 +730,17 @@
 
 - 站长要「先做中文版」的歌词块，正确做法是**元素级** `data-zh-only`（`<details class="lyrics-block" data-zh-only>`），不是整卡 `data-zh-only`——`verify-i18n.mjs` 明确禁止 `<article ... data-zh-only>`，整卡会被判红（故障注入里就有这条）。
 - **块内绝对不要出现任何 `data-i18n` 属性**。构建脚本先按 `data-zh-only` 整块摘除、再翻译剩余 `data-i18n` 节点；若块内带键，中文源会多出字典键而外文页被摘除，`sameKeys()` 四语键集断言立刻判红。歌词、样式类名都用纯中文/英文文本，不走字典。
-- **中文页不挂 YouTube 链接**：站点中文按港区，`FORBIDDEN_DEAD_DOMAINS` / `YOUTUBE_DOMAINS` 会拦 `youtube.com/watch`，本次首版在来源说明里挂了链接直接判红 `zh: 中文按港区，购买链接 forbidden -> youtube.com/watch`。规则：中文页只写视频 ID，让用户在 YouTube 自行搜索；外文页才可挂 youtu.be。
+- **中文页不挂 YouTube 链接（此条已被站长于 2026-12-01 更正，见 §94）**：站点中文按港区，`FORBIDDEN_DEAD_DOMAINS` / `YOUTUBE_DOMAINS` 会拦 `youtube.com/watch`，本次首版在来源说明里挂了链接直接判红 `zh: 中文按港区，购买链接 forbidden -> youtube.com/watch`。当时按港区规则只写视频 ID 是误判——政治议题、国内平台未上架的内容必须挂原视频。
 - **歌词译文别照抄站长初稿**：站长给的自译中文有 5 处意思翻反（如「靖国神社的阴影」→「真相依然在」、「伤害并改了名」→「伤痕无法改变它的名字」）。上线前按韩文原文逐句核对，用修正版——把错译放上公开站点会误导读者。
 - **CDP 截图避坑**：① 端口 8899/9333 可能被别的会话占用，截图串到别的站点；换独立端口（本次 18899/19333）并先用 `curl` 确认页面含目标文本。② 站点有滚动逻辑，`scrollIntoView` 后会被弹回顶部；改成 `document.documentElement.style.scrollBehavior='auto'` + `window.scrollTo(0, rect.top + scrollY - 70)` 才停在歌词块。③ Node 22 内置 `WebSocket` 用 `addEventListener`，没有 `.on()`，别照抄 `ws` 包写法。
 - **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 322/322`；CDP 桌面 66 行对照、手机端无横向溢出、英文页歌词块 0 残留。
+
+## 94. 站长说「做音乐卡片」就别自作主张开独立块
+
+- **本次被站长点名**：要求"在音乐区域做歌词展示"，我理解成在 grid 下方单独开 `<details class="lyrics-block" data-zh-only>` 折叠块，站长明确不满："让你做音乐卡片，未经允许就单独开"。**教训：用户说"卡片"就是卡片，别自己换结构**；上一轮消息没附到截图时应该先问，别拿"你看着推"当授权。本次先用选择题确认了「新建一张歌曲卡片」才继续。
+- **中文专属整卡的正确写法**：`<article class="pick-card dokdo-card" data-zh-only>`。`build-i18n.mjs` 对 `<article class="pick-card" data-zh-only>` 有专门剥离规则，带额外 class 时走通用元素正则——article 内无嵌套 article，能正确整卡剥离。但 `verify-i18n.mjs` 默认禁止中文专属卡（§93），所以校验里要把这张卡从禁令里排除，其余卡仍禁止。
+- **YouTube 例外按整卡锁定，不按域名放行**：先把 dokdo 卡从 source 剔除，再跑原来的全局 YouTube 禁令；卡内单独断言唯一外链等于 `https://www.youtube.com/watch?v=AheUe-8-sDY`、封面存在、66 行歌词、外文页不外溢。既放行政治议题内容，又不稀释全站港区规则。
+- **歌词搬迁坑**：从旧块往新卡搬歌词时，正则写成 `<div class="lyrics-stanza">`（精确 class）只抓到 6/12 个分节，66 行丢了 33 行——副歌与 hook 用的是 `lyrics-stanza-chorus` / `lyrics-stanza-hook` 修饰类。要用 `class="lyrics-stanza[^"]*"` 宽松匹配，或直接整块从 git 历史取回。校验里的 66 行断言及时抓到了这次丢失。
+- **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 326/326`；CDP 桌面/手机截图确认卡片封面、按钮、歌词均正常，英文页无卡片无泄漏。
+
 
