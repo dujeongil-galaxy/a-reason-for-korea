@@ -2,6 +2,13 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-02 · d8c4f9e · 永卓《꺾어(GOGO)》西装舞卡
+
+- 音乐区新增永卓（영탁）— 꺾어（GOGO）卡：1theK Originals 的 Suit Dance 表演版，2026-09-15、4K、2 分 52 秒，排在 JISOO（2026-10-29）之后、한그루브（2026-04-08）之前，四语同步。
+- 链接：QQ 音乐只有同名单曲页（`mv=None`），网易云按韩文名 / 艺人名查均无 MV，按「Q 音没有才用别的」四语直挂用户给的官方 YouTube `bKQ-3FzfEAg`（`si=` 已去掉），备注写明原因。
+- 封面 `assets/mv-youngtak-gogo.jpg`（YouTube 官方缩略图，1280×720）。verify 加图片/日期/排序/四语链接断言 + 2 条故障注入；中文页 YouTube 白名单按整卡锁定。
+- `VERIFY OK 591 nodes / 91 attrs`，`SELF-TEST 386/386`；CDP 四语 `RESULT=PASS` + 中文截图肉眼确认。
+
 ## 2026-12-02 · 3706d47 · GTA 국군卡 / 手机端附页折叠 / 玩游戏四级菜单 / JISOO《ADDICTED》卡
 
 - 游戏区底部（加速器之后、学韩语之前）新增「SNL Korea — GTA 국군」卡，不锁单个搬运，只给 YouTube 搜索页 `?search_query=GTA国军`，四语同步；卡片锚点 `#picks-variety` 供「韩综」菜单跳转。

@@ -850,3 +850,11 @@
 - **坑**：中文源新增 `data-i18n-aria-label` 时，若只给外文段加 `aria.xxx` 键，会因为 attr 键集与 zh 不一致判红；zh 字典也必须补同名键。
 - **坑**：CDP 探针把 `JSON.stringify` 的结果当对象直接比较，四项检查会一起误判；`returnByValue` 回来的是字符串时必须 `JSON.parse` 一次，且别把已经是对象的返回再 parse。
 - **验收**：修完 18 条后 `VERIFY OK 585 nodes / 90 attrs`，`SELF-TEST 384/384`；CDP 四语手机视口 `RESULT=PASS`。
+
+## 108. 新增「QQ 无视频、直挂 YouTube」卡的四道必检
+
+- **判定顺序**：QQ 音乐搜到单曲 ≠ 有 MV。`client_search_cp` 结果里 `mv: None` 就是没有 MV；网易云要用韩文原名 + 艺人名分别查 `type=1004`，`mvCount` 为 null 才算真没有。两者都没有才按用户规则直挂 YouTube。
+- **白名单**：中文页整站禁 YouTube，特批卡必须按「整卡」排除（新增 `YOUNGTAK_CARD_RE` 追加到 `sourceNoExceptions`），不能按域名放行，否则禁令被稀释。
+- **同月排序**：同年（2026）三卡必须靠 `MUSIC_DATE` 精确到日比对（11-24 > 10-29 > 09-15 > 04-08），只比年份会把顺序排错。
+- **标题原名**：英文页标题不能用罗马音（曾写 `Kkeot-eo`），必须保留韩文原名 `꺾어`——站点红线「音乐卡保留混排原名」，CDP 探针专门锁了标题含 `꺾어`。
+- **验收**：`VERIFY OK 591 nodes / 91 attrs`，`SELF-TEST 386/386`；CDP 四语 `RESULT=PASS`。
