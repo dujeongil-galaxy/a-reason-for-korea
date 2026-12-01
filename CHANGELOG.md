@@ -4,6 +4,14 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-12-01 · 删除「全部展开」总开关 + 新增四首歌四语卡（537b3dc）
+
+- **删总开关**：站长看了截图说「我不需要这个按钮，别乱改，保持默认不展开就行」。删掉页头 `.expand-all-toggle` 按钮（HTML）、`assets/app.js` 里整个 IIFE、`assets/styles.css` 样式 + 极窄屏规则、i18n 四语 3 键（`aria.expandAll` / `expandAll.expand` / `expandAll.collapse`），共 15 行文案删除。校验断言反转成「四语页 + 中文源 + app.js + css + dict 都不得出现 expandAll / expand-all-toggle」，故障注入同步改写为重新注入按钮/逻辑/i18n 的 4 条反例。
+- **新增四首歌**（按发行日降序插卡）：GIRLCRUSH《오빠 나 믿지?》（2023-02-05，F_06BQXvij0）、Orange Caramel《까탈레나 / Catallena》（2014-03-12，Ahif51hqeA8）、FIESTAR《아무것도 몰라요 / I Don't Know》（2013-11-01，72se2qL33y4）、4MINUTE《이름이 뭐예요? / What's Your Name?》（2013-04-26，IooU0Dsckp8）。顺序：seoeve → girlcrush → minty → catallena → fiestar → music1 → study → jeonwondiary → fourminute → daybyday。
+- **长期规则「简中优先 Q 音，没有才去网易云」**（站长：「问就是 Q 音版权更多」）：四张新卡中文页一律 QQ 音乐通道——girlcrush 用听歌页 `i.y.qq.com/v8/playsong.html?songid=413013917`（该曲 QQ 只有音源无 MV；站长在选项里确认用听歌页）、catallena 用 `h0016qhwgm3`、fiestar 用 `k00132kbb74`、fourminute 用 `w00166jjwyw`；外文页一律 YouTube（无 si 参数）。存量网易云卡本次未动。
+- **年龄提示**：GIRLCRUSH 一首四语 note 都带年龄标注——zh/en/jp 写「18禁 / 18+」，韩语写「19금（19禁）」；校验锁定四语标注且韩语页不得写 18禁。
+- **验收**：`VERIFY OK · 556 nodes / 84 attrs`，`SELF-TEST 350/350`（新增 10 条故障注入：QQ 链接剥离/串 YouTube、年龄标注删除/韩语写错、YouTube 链接串台、发行日漂移、排序错位）。CDP 四语实测标题/按区链接/年龄标注全对、无总开关按钮、中文页歌词默认折叠、排序一致，`RESULT=PASS`。
+
 ## 2026-12-01 · 独岛卡移回初始位置 + 删除 ytnote 提示行（2365670）
 
 - **位置回初版**：带歌词的独岛卡从音乐 grid 内第 3 位（曾按 2025 排序）移回最初位置——音乐 grid 结束后、1theK 卡之前。它不参与年份降序，校验断言从「hangroove 之后 / seoeve 之前」改为「milksong 之后、1theK 之前」。

@@ -775,9 +775,17 @@
 - **CDP 截图前先设视口再滚动**：`Emulation.setDeviceMetricsOverride` 会重置滚动位置，必须先设视口、再 `window.scrollTo`，并断言 `scrollY` 是否等于目标值，否则截到页脚误以为卡片错位。
 - **验收**：`VERIFY OK · 533 nodes / 81 attrs`，`SELF-TEST 340/340`（节点 −1、自检 −1 与删 ytnote 一致）；CDP 桌面/手机确认卡片在 grid 外、1theK 之前、默认折叠、点击展开、yt-note 不存在、英文页零泄漏。
 
+## 99. 站长说「不要这个按钮」就彻底删，不要改写或复刻
 
+- 截图里的「全部展开」是我上一轮主动加的；站长明确「我不需要这个按钮，别乱改，你保持默认不展开就行了，不需要做这种按钮」。正确处理是从 HTML / app.js / styles.css / 四语 i18n / verify 断言 / 故障注入六处**全删**，不是改名、不是隐藏、不是换个位置。
+- 校验断言要反向写死：四语页 + 中文源 + app.js + css + dict 里都不得出现 `expandAll` / `expand-all-toggle`；故障注入改成「把总开关按钮/逻辑/i18n 重新塞回去」，确保有人再加回来时判红。
+- 教训：主动加的「便利功能」若用户没要，用户否定后要彻底回退到用户描述的状态（默认折叠 + 手动点击），不要再自作主张做替代方案。
 
+## 100. QQ 音乐优先是长期规则；alt 文案别用会破坏 HTML/JS 的引号
 
-
-
-
+- 站长定长期规则：「简中优先 Q 音，没有才去网易云，问就是 Q 音版权更多」。新增音乐卡先查 QQ 音乐是否有该曲/MV；有就挂 QQ 通道，没有才退网易云。QQ 音乐有歌曲但没 MV 时（如 GIRLCRUSH《오빠 나 믿지?》songid 413013917）用 `i.y.qq.com/v8/playsong.html?songid=...` 听歌页——站长在选项里确认过；不要去猜 vkey 直链（几小时就失效）。
+- 取证顺序：先用 QQ 搜索 API `c.y.qq.com/soso/fcgi-bin/client_search_cp?w=...&format=json` 拿 songid/songmid/pubtime，再用 `y.qq.com/n/ryqq_v2/mv/<vid>` 确认 MV 归属和发行时间；YouTube 视频的 `upload_date` 只作参考，正式发行日以唱片/QQ 音乐页面为准（FIESTAR 2013-11-01、4MINUTE 2013-04-26、GIRLCRUSH 2023-02-05）。
+- **坑：i18n 的 imageAlt 值里不能出现直双引号或单引号**——双引号会截断 HTML 的 `alt="..."`，单引号会截断 JS 的 `'...'`，两种都会让生成页 attr 与字典不一致（`en: attr out of sync`）。歌名用 〈〉 或 《》 包裹，英文撇号用 `’`（U+2019）。故障现象：build 直接 SyntaxError，或 verify 报 attr 不同步。
+- **坑：故障注入「把卡移到 X 之后」若 X 本来就在该卡后面就是空操作**，自检会报 missed。移动类变异要先确认目标位置确实会发生顺序变化（如 girlcrush 应移到 minty 之后才破升序，移到 seoeve 之后是无效变异）。
+- **坑：本地 `python -m http.server ... &` 在 Bash 工具里会随 shell 退出而死**，CDP 验收改用 `file:///...` 直接加载更稳；Node 22 自带全局 `WebSocket`，无需 `require('ws')`，但事件是 `onopen` / `onmessage`（不是 `.once` / `.on`）。
+- **验收**：`VERIFY OK · 556 nodes / 84 attrs`，`SELF-TEST 350/350`；CDP 四语 `RESULT=PASS`（标题/链接/年龄标注/排序/无总开关/中文页歌词默认折叠）。
