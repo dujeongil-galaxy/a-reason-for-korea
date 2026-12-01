@@ -725,3 +725,13 @@
 - **别自造中文译名**：把 `Day By Day` 译成「逐日」被站长点名要求还原。歌名有通行原名就保留原名，中文只做括注。
 - **校验要按区块分规则**：`SONG_TITLE_PARTS` 断言四语标题各自必须同时含艺人/原名/译名，另加一条锁死中文 `daybyday` 不得含「逐日」。游戏卡的 `MOMA_NAMES` 纯本语言断言保留，两者互不干扰。
 - **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 322/322`；CDP 四语 `RESULT=PASS`。
+
+## 93. 中文专属内容块：用元素级 data-zh-only，且别带 data-i18n 键
+
+- 站长要「先做中文版」的歌词块，正确做法是**元素级** `data-zh-only`（`<details class="lyrics-block" data-zh-only>`），不是整卡 `data-zh-only`——`verify-i18n.mjs` 明确禁止 `<article ... data-zh-only>`，整卡会被判红（故障注入里就有这条）。
+- **块内绝对不要出现任何 `data-i18n` 属性**。构建脚本先按 `data-zh-only` 整块摘除、再翻译剩余 `data-i18n` 节点；若块内带键，中文源会多出字典键而外文页被摘除，`sameKeys()` 四语键集断言立刻判红。歌词、样式类名都用纯中文/英文文本，不走字典。
+- **中文页不挂 YouTube 链接**：站点中文按港区，`FORBIDDEN_DEAD_DOMAINS` / `YOUTUBE_DOMAINS` 会拦 `youtube.com/watch`，本次首版在来源说明里挂了链接直接判红 `zh: 中文按港区，购买链接 forbidden -> youtube.com/watch`。规则：中文页只写视频 ID，让用户在 YouTube 自行搜索；外文页才可挂 youtu.be。
+- **歌词译文别照抄站长初稿**：站长给的自译中文有 5 处意思翻反（如「靖国神社的阴影」→「真相依然在」、「伤害并改了名」→「伤痕无法改变它的名字」）。上线前按韩文原文逐句核对，用修正版——把错译放上公开站点会误导读者。
+- **CDP 截图避坑**：① 端口 8899/9333 可能被别的会话占用，截图串到别的站点；换独立端口（本次 18899/19333）并先用 `curl` 确认页面含目标文本。② 站点有滚动逻辑，`scrollIntoView` 后会被弹回顶部；改成 `document.documentElement.style.scrollBehavior='auto'` + `window.scrollTo(0, rect.top + scrollY - 70)` 才停在歌词块。③ Node 22 内置 `WebSocket` 用 `addEventListener`，没有 `.on()`，别照抄 `ws` 包写法。
+- **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 322/322`；CDP 桌面 66 行对照、手机端无横向溢出、英文页歌词块 0 残留。
+
