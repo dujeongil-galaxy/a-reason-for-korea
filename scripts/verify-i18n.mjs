@@ -226,12 +226,14 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['jangminho', 'hangroove', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'study'];
+const KPOP_SLUGS = ['jangminho', 'hangroove', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'study', 'jeonwondiary', 'daybyday', 'ugogirl', 'bulkot'];
 const KPOP_IMAGE = {
   jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg',
   minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
   sospecial: 'assets/mv-soSpecial.jpg', milksong: 'assets/mv-milksong.jpg', jjarappappa: 'assets/mv-jjarappappa.jpg',
-  misskorea: 'assets/mv-misskorea.jpg', study: 'assets/mv-study.jpg'
+  misskorea: 'assets/mv-misskorea.jpg', study: 'assets/mv-study.jpg',
+  jeonwondiary: 'assets/mv-jeonwondiary.jpg', daybyday: 'assets/mv-daybyday.jpg',
+  ugogirl: 'assets/mv-ugogirl.jpg', bulkot: 'assets/mv-bulkot.jpg'
 };
 const KPOP_ZH_LINK = {
   jangminho: 'music.163.com/#/mv?id=34822862',
@@ -242,21 +244,27 @@ const KPOP_ZH_LINK = {
   sospecial: 'y.qq.com/n/m/detail/mv/index.html?vid=s00256y3tzt',
   milksong: 'y.qq.com/n/m/detail/mv/index.html?vid=g0013sfftjs',
   jjarappappa: 'y.qq.com/n/m/detail/mv/index.html?vid=o00204lrds8',
-  misskorea: 'i.y.qq.com/v8/playsong.html?songid=204137216', study: 'y.qq.com/n/m/detail/mv/index.html?vid=q0012sypyu1'
+  misskorea: 'i.y.qq.com/v8/playsong.html?songid=204137216', study: 'y.qq.com/n/m/detail/mv/index.html?vid=q0012sypyu1',
+  jeonwondiary: 'y.qq.com/n/ryqq_v2/mv/p0024ssflc6', daybyday: 'y.qq.com/n/ryqq_v2/mv/S0010RmxY1E',
+  ugogirl: 'y.qq.com/n/ryqq_v2/mv/s001851naq8', bulkot: 'y.qq.com/n/ryqq_v2/mv/n0011yfnxrg'
 };
 const KPOP_YT_ID = {
   jangminho: 'eSZiBdwbDH4',
   hangroove: 'VWzL61kyuF0',
   minty: '6rzemizJoNQ', seoeve: 'dd9yeNZXWXg', ussoboy: 'CD7J5oCKH2Q',
   sospecial: 'pzP_w8rpxHA', milksong: 'bpGZSJPq3pk', jjarappappa: 'clgGG_qWFww',
-  misskorea: 'iB0FLshLbLk', study: 'rS_k1DhhDy4'
+  misskorea: 'iB0FLshLbLk', study: 'rS_k1DhhDy4',
+  jeonwondiary: 'CyOK2kjczo0', daybyday: 'brnCe8lL7l4',
+  ugogirl: 'v8Y3NL1KeNQ', bulkot: 'lgRyvKDb9oI'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
 const MUSIC_DATE = { jangminho:'2026-11-24', hangroove:'2026-04-08', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', music1:'2013-10-30',
-  study:'2013-07-11', jjarappappa:'2012', milksong:'2004' };
-const MUSIC_DATE_TEXT = { jangminho:'2026-11-24', hangroove:'2026-04-08', misskorea:'2017-09-20', study:'2013-07-11' };
+  study:'2013-07-11', jeonwondiary:'2013-04-29', daybyday:'2012-07-03', jjarappappa:'2012',
+  ugogirl:'2008-07-14', bulkot:'2004-03-26', milksong:'2004' };
+const MUSIC_DATE_TEXT = { jangminho:'2026-11-24', hangroove:'2026-04-08', misskorea:'2017-09-20', study:'2013-07-11',
+  jeonwondiary:'2013-04-29', daybyday:'2012-07-03', ugogirl:'2008-07-14', bulkot:'2004-03-26' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   jp:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
@@ -308,9 +316,9 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','hangroove','seoeve','minty','sospecial','ussoboy','misskorea','music1','study','jjarappappa','milksong'],
+    order: ['jangminho','hangroove','seoeve','minty','sospecial','ussoboy','misskorea','music1','study','jeonwondiary','daybyday','jjarappappa','ugogirl','bulkot','milksong'],
     year: { jangminho:2026, hangroove:2026, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017,
-            music1:2013, study:2013, jjarappappa:2012, milksong:2004 },
+            music1:2013, study:2013, jeonwondiary:2013, daybyday:2012, jjarappappa:2012, ugogirl:2008, bulkot:2004, milksong:2004 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -2744,6 +2752,23 @@ function verify(state) {
     if (lang === 'ko' && /[\u3040-\u30FF\u4E00-\u9FFF]/.test(title + alt))
       errors.push('ko: modoomarble title/alt must not contain Kana/CJK');
   }
+  /* 2026-12-01 新增四首歌：标题只写本语言，中文页不得混入韩文/假名。 */
+  const NEW_SONG_TITLES = {
+    jeonwondiary: { zh:'田园日记', en:'Jeon Won Diary', jp:'田園日記', ko:'전원일기' },
+    daybyday:     { zh:'逐日',     en:'Day By Day',    jp:'デイ・バイ・デイ', ko:'데이 바이 데이' },
+    ugogirl:      { zh:'U-Go-Girl', en:'U-Go-Girl',    jp:'ウゴウゴール', ko:'U-Go-Girl' },
+    bulkot:       { zh:'火花',     en:'Spark',         jp:'火花',          ko:'불꽃' }
+  };
+  for (const slug of Object.keys(NEW_SONG_TITLES)) {
+    for (const lang of ['zh','en','jp','ko']) {
+      const pageHtml = lang === 'zh' ? state.source : (state.pages[lang] || '');
+      const t = extractNodes(pageHtml)['picks.' + slug + '.title'] || '';
+      const expect = NEW_SONG_TITLES[slug][lang];
+      if (t !== expect) errors.push(lang + ': ' + slug + ' title must be "' + expect + '", got "' + t + '"');
+    }
+    if (/[\uAC00-\uD7AF\u3040-\u30FF]/.test(extractNodes(state.source)['picks.' + slug + '.title'] || ''))
+      errors.push('zh: ' + slug + ' title must not contain Hangul/Kana');
+  }
   return errors;
 }
 
@@ -3864,6 +3889,24 @@ const faults = [
   } },
   { name: 'zh modoomarble imageAlt smuggles Hangul', mutate: s => {
     s.source = s.source.replace('alt="旅游大亨官方宣传图"', 'alt="모두의마블（旅游大亨）官方宣传图"');
+  } },
+  /* 2026-12-01 新增四首歌：按区通道 + 排序 + 标题纯本语言 */
+  { name: 'jeonwondiary Chinese MV link swapped to YouTube', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/p0024ssflc6', 'https://youtu.be/CyOK2kjczo0');
+  } },
+  { name: 'daybyday English YouTube link swapped to QQ Music', mutate: s => {
+    mutateCardNote(s, 'en', 'daybyday', 'https://youtu.be/brnCe8lL7l4', 'https://y.qq.com/n/ryqq_v2/mv/S0010RmxY1E');
+  } },
+  { name: 'bulkot Korean YouTube link stripped', mutate: s => {
+    mutateCardNote(s, 'ko', 'bulkot', 'https://youtu.be/lgRyvKDb9oI', 'https://example.com/video');
+  } },
+  { name: 'ugogirl Chinese title smuggles Korean name', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.ugogirl.title">U-Go-Girl<',
+      'data-i18n="picks.ugogirl.title">U-Go-Girl（유고걸）<');
+  } },
+  { name: 'new song label year drifted breaks descending order', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.jeonwondiary.label">韩国音乐 · 2013<',
+      'data-i18n="picks.jeonwondiary.label">韩国音乐 · 2003<');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */

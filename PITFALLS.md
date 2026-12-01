@@ -705,3 +705,11 @@
 - **坑二：循环用 `LANGS` 会漏掉中文**。`scripts/verify-i18n.mjs` 里 `const LANGS = ['en','jp','ko']`（不含 zh，因为中文是源）。新增「四语都要过」的断言时若直接 `for (const lang of LANGS)`，中文永远不会被测到——本次「中文标题混韩文」的故障注入因此没判红（`SELF-TEST 314/315`）。规则：跨四语断言要显式写 `['zh','en','jp','ko']`，中文页取 `state.source`，外文页取 `state.pages[lang]`。
 - **坑三：日文判定别把自身文字当违规**。日文用汉字（`公式` / `画像`）与片假名，正则若 `/[\u4E00-\u9FFF\u3040-\u30FF]/` 会把合法日文误判成混语言。规则：jp 只禁韩文 `\uAC00-\uD7AF`，本语名靠精确等值断言兜底；zh 禁韩文+假名，en 禁韩文+假名+汉字，ko 禁假名+汉字。
 - **验收**：`VERIFY OK · 503 nodes · 75 attrs`，`SELF-TEST 315/315`；CDP 四语实测 `momaTitle` 依次为 旅游大亨 / Get Rich / モゥドゥマーブル / 모두의마블，`RESULT=PASS`。
+## 91. QQ 音乐短链要先展开再剥追踪参数；YouTube 分享链接的 `si=` 要去掉
+
+- **站长给的是短链**：`https://c6.y.qq.com/base/fcgi-bin/u?__=<码>` 是分享短链，`curl -L` 会跳到 `https://y.qq.com/n/ryqq_v2/mv/<vid>?ADTAG=h5_share_mv&redirecttag=...&mnst=...`。站上只存**剥掉所有 `?` 参数的干净落地页** `https://y.qq.com/n/ryqq_v2/mv/<vid>`，实测 200 且落地同一 MV；直接存短链会让读者多一次跳转、且短链可能失效。
+- **YouTube 同理**：站长给的 `https://youtu.be/<ID>?si=xxx` 里 `si=` 是分享跟踪参数，只留 `https://youtu.be/<ID>`。验收脚本里用 `indexOf('si=')` 与 `indexOf('ADTAG')` 断言两种参数都没混进来。
+- **核对短链指向哪首歌**：短链本身看不出歌名，要跳到 MV 页后抓 `og:title` 或 JSON 里的 `name`/`singer`；再用 YouTube oEmbed（`https://www.youtube.com/oembed?url=...&format=json`）反查视频标题，确认两条链接指向同一首歌。本次四首：T-ara N4《田园日记》、T-ara《Day By Day》、李孝利《U-Go-Girl》、高耀太《火花》。
+- **坑：发行年份别信单一来源**。某 WebFetch 把《火花》(불꽃) 误报成 2001 年（混了第3张专辑），实际是 2004-03-26（Koyote 6，百度百科 + Shazam 双源一致）。排序断言依赖年份，模糊时多源交叉核对。
+- **坑：视觉验收截图别用 `captureBeyondViewport` + 文档坐标**。音乐卡在 y≈15000px 处，`loading="lazy"` 图片在视口外不会加载；按 `getBoundingClientRect().y + scrollY` 算出的 clip 坐标配 `captureBeyondViewport` 在 Edge 里截出来是黑色块/窄条。正确做法：`scrollIntoView({block:'center'})` 把卡片滚进视口 → 强制 `img.loading='eager'` 并等 1.5s → 直接 `Page.captureScreenshot` 截视口。
+- **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 320/320`；CDP 四语 `RESULT=PASS`（标题纯本语言、按区链接、顺序、4 图加载、无 si/ADTAG 全对）。
