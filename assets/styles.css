@@ -145,6 +145,25 @@ ol, ul { padding: 0; list-style: none; }
 }
 .nav-dropdown-menu a::after { display: none; }
 .nav-dropdown-menu a:hover { background: var(--surface-2); }
+/* 桌面三级菜单：站长推荐 → 玩游戏 → 端游/手游/加速器/韩综，与手机端四级同步。
+   悬停展开（站长 2026-12-01「要的就是鼠标悬停」），向右弹出，透明桥接住空隙。 */
+.nav-dropdown-games { position: relative; }
+.nav-dropdown-submenu {
+  display: none; position: absolute; left: calc(100% - 6px); top: -8px;
+  min-width: 132px; padding: 8px; z-index: 40;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: 12px; box-shadow: var(--shadow-sm);
+}
+.nav-dropdown-submenu::before {
+  content: ""; position: absolute; left: -12px; right: 0; top: -12px; height: 12px;
+}
+.nav-dropdown-games:hover .nav-dropdown-submenu,
+.nav-dropdown-games:focus-within .nav-dropdown-submenu { display: block; }
+.nav-dropdown-submenu a {
+  display: block; padding: 9px 12px; border-radius: 8px; white-space: nowrap;
+}
+.nav-dropdown-submenu a::after { display: none; }
+.nav-dropdown-submenu a:hover { background: var(--surface-2); }
 /* ---------- language switch ---------- */
 .lang-switch {
   display: inline-flex; align-items: center; gap: 2px; flex: none;

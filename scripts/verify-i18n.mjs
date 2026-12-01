@@ -1350,7 +1350,14 @@ function verify(state) {
     errors.push('css: nav dropdown must auto-open on focus-within');
   }
   if (!/\.nav-dropdown-menu::before/.test(state.css)) {
-    errors.push('css: nav dropdown 8px hover bridge missing');
+    errors.push('css: transparent bridge above dropdown missing');
+  }
+  /* 2026-12-02 桌面三级菜单：必须悬停/聚焦展开（站长「要的就是鼠标悬停」） */
+  if (!/\.nav-dropdown-games:hover \.nav-dropdown-submenu,[\s\S]{0,120}?\.nav-dropdown-games:focus-within \.nav-dropdown-submenu\s*\{[^}]*display:\s*block/.test(state.css)) {
+    errors.push('css: desktop games submenu must open on hover/focus-within');
+  }
+  if (!/\.nav-dropdown-submenu::before/.test(state.css)) {
+    errors.push('css: desktop games submenu transparent bridge missing');
   }
   if (!/\.nav-dropdown\.is-open \.nav-dropdown-menu[^{]*\{[^}]*display:\s*block/.test(state.css)) {
     errors.push('css: nav dropdown .is-open rule missing');
@@ -1700,7 +1707,14 @@ function verify(state) {
     }
     /* 二级菜单：三项、顺序、锚点与标题下分类名必须一一对应；手机端不做下拉 */
     const sub = NAV_SUB[lang];
-    const menu = (page.match(/<div class="nav-dropdown-menu">([\s\S]*?)<\/div>/) || [])[1] || '';
+    /* 2026-12-02 桌面三级菜单：games 项内嵌 submenu，先把整块还原成单个「玩游戏」链接，
+       保证下面「主菜单恰好四项」的严格断言不变；三级子项另行单独校验。 */
+    const menuFull = (page.match(/<div class="nav-dropdown-menu">([\s\S]*?)<\/div>\s*<\/div>\s*<\/nav>/) || [])[1] || '';
+    const gamesBlock = (menuFull.match(/<div class="nav-dropdown-games">[\s\S]*?<\/div>\s*<\/div>/) || [])[0] || '';
+    const gamesHref = (gamesBlock.match(/<a href="([^"]+)" data-i18n="nav\.picks\.game">/) || [])[1] || '#picks-pc-games';
+    const menu = gamesBlock
+      ? menuFull.replace(gamesBlock, '<a href="' + gamesHref + '" data-i18n="nav.picks.game">' + sub.game + '</a>')
+      : menuFull;
     const menuLinks = [...menu.matchAll(/<a href="([^"]+)" data-i18n="[^"]+">([^<]+)<\/a>/g)];
     if (menuLinks.length !== 4) {
       errors.push(lang + ': nav dropdown must carry exactly four items');
@@ -1724,6 +1738,18 @@ function verify(state) {
     /* 2026-11-27：手机端三级菜单沿用同一套文案，整页计数会多一次；
        改为按区块计数——桌面下拉一次、手机面板一次，
        K-pop 文案还要与音乐区小标题一致（原来靠整页计数顺带查的）。 */
+    /* 2026-12-02 站长要求 PC 与手机三级菜单同步：桌面「玩游戏」悬停展开四项 */
+    const gamesPane = (page.match(/<div class="nav-dropdown-submenu">([\s\S]*?)<\/div>/) || [])[1] || '';
+    if (!gamesPane) errors.push(lang + ': desktop games submenu block missing');
+    const DESKTOP_GAMES_L4 = [['#picks-pc-games', 'nav.picks.game.pc'], ['#picks-mobile-games', 'nav.picks.game.mobile'],
+      ['#picks-accelerators', 'nav.picks.game.accelerator'], ['#picks-variety', 'nav.picks.game.variety']];
+    let dgprev = -1;
+    for (const [href, key] of DESKTOP_GAMES_L4) {
+      const at = gamesPane.indexOf('<a href="' + href + '" data-i18n="' + key + '">');
+      if (at < 0) errors.push(lang + ': desktop games submenu item missing -> ' + href);
+      else if (at < dgprev) errors.push(lang + ': desktop games submenu order broken -> ' + href);
+      else dgprev = at;
+    }
     const mobileMenu = (page.match(/<nav class="mobile-nav-pane mobile-nav-pane-sub"[\s\S]*?<\/nav>/) || [])[0] || '';
     if (!mobileMenu) errors.push(lang + ': mobile level-3 menu block not found');
     if ((menu.match(new RegExp(escRe(sub.kpop), 'g')) || []).length !== 1) {
@@ -3633,7 +3659,8 @@ const faults = [
   } },
   /* 游戏区（2026-11-23） */
   { name: 'PC games anchor removed from nav', mutate: s => {
-    s.pages.en = s.pages.en.replace('href="#picks-pc-games"', 'href="#picks-nowhere"');
+    /* 2026-12-02 桌面三级菜单后 #picks-pc-games 在多个位置出现；须精确改主下拉「玩游戏」项 */
+    s.pages.en = s.pages.en.replace('<a href="#picks-pc-games" data-i18n="nav.picks.game">', '<a href="#picks-nowhere" data-i18n="nav.picks.game">');
   } },
   { name: 'mobile games anchor removed from Chinese source', mutate: s => {
     s.source = s.source.replace('id="picks-mobile-games"', '');
@@ -4428,6 +4455,19 @@ const faults = [
   } },
   { name: 'girlcrush English YouTube link swapped', mutate: s => {
     mutateCardNote(s, 'en', 'girlcrush', 'https://youtu.be/F_06BQXvij0', 'https://youtu.be/dQw4w9WgXcR');
+  } },
+  { name: 'desktop games submenu removed', mutate: s => {
+    s.source = s.source.replace(/<div class="nav-dropdown-submenu">[\s\S]*?<\/div>\s*<\/div>\s*<a href="#picks-learn"/,
+      '<a href="#picks-learn"');
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace(/<div class="nav-dropdown-submenu">[\s\S]*?<\/div>\s*<\/div>\s*<a href="#picks-learn"/,
+      '<a href="#picks-learn"');
+  } },
+  { name: 'desktop games submenu variety anchor changed', mutate: s => {
+    s.source = s.source.replace('<a href="#picks-variety" data-i18n="nav.picks.game.variety">', '<a href="#picks-games" data-i18n="nav.picks.game.variety">');
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace('<a href="#picks-variety" data-i18n="nav.picks.game.variety">', '<a href="#picks-games" data-i18n="nav.picks.game.variety">');
+  } },
+  { name: 'desktop games submenu hover removed', mutate: s => {
+    s.css = s.css.replace('.nav-dropdown-games:hover .nav-dropdown-submenu,', '');
   } },
   { name: 'jisoo official YouTube replaced by dead QQ vid', mutate: s => {
     s.source = s.source.replace('https://youtu.be/Pksr9T8m_aA', 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7');
