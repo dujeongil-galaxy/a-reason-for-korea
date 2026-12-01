@@ -192,20 +192,13 @@ const QQ_MV_LINK = 'https://y.qq.com/n/m/detail/mv/index.html?vid=f0015hf64je';
 const YT_MV_LINK_SHORT = 'https://youtu.be/GQ53MTOVS04';
 const YT_MV_LINK_WATCH = 'https://www.youtube.com/watch?v=GQ53MTOVS04';
 /* 注：verify 既有断言「中文页禁 YouTube 域」继续生效——中文页 MV 主按钮只挂 QQ 音乐，
-   YouTube 通道只在外文页出现（ytnote 行），中文页该行由构建时替换为纯文字说明。 */
+   YouTube 通道只在外文页出现（2026-12-01 站长已删 ytnote 提示行，四语字典同步移除）。 */
 const MUSIC_CREDIT = {
   zh: 'MV 官方缩略图：任昌丁、金昌烈《请开门》（NH EMG 官方频道）',
   en: 'Official MV thumbnail: Lim Chang-jung & Kim Chang-ryeol "Open the Door" (문을 여시오, NH EMG official channel)',
   jp: '公式 MV サムネイル：イム・チャンジョン＆キム・チャンリョル「문을 여시오」（NH EMG 公式チャンネル）',
   ko: '공식 MV 썸네일: 임창정 & 김창렬 『문을 여시오』 (NH EMG 공식 채널)'
 };
-/* 外文页 ytnote 行（逐语锁定，防机翻回退） */
-const MUSIC_YTNOTE = {
-  en: 'Viewers outside mainland China: <a href="' + YT_MV_LINK_SHORT + '" target="_blank" rel="noopener noreferrer">watch the "Open the Door" MV on YouTube</a>.',
-  jp: '中国大陸以外からご覧の方は、<a href="' + YT_MV_LINK_SHORT + '" target="_blank" rel="noopener noreferrer">こちらから YouTube で「문을 여시오」の MV をご覧ください</a>。',
-  ko: '중국 본토 외부 시청자는 <a href="' + YT_MV_LINK_SHORT + '" target="_blank" rel="noopener noreferrer">여기를 눌러 YouTube에서 『문을 여시오』 MV를 보세요</a>.'
-};
-
 /* 游戏区（2026-11-23 站长指令）：端游 4 款（Steam 商店页链接）+ 手游 2 款
    （棕色尘埃 / NIKKE，各挂 App Store + Google Play + QooApp）。
    端游/手游拆成两个锚点两个子标题；六张卡全部沿用剧集卡标准两栏结构。 */
@@ -902,14 +895,15 @@ function verify(state) {
     /* 2026-12-01 站长：歌词默认不展开，PC / 手机都要用户主动点击才展开。 */
     if (/<details class="lyrics-block"[^>]*\bopen\b/.test(dokdoCard))
       errors.push('zh: 独岛歌词必须默认折叠（不得带 open）');
-    /* 视频 2025-11-08 发布：按年份降序应排在 hangroove(2026) 之后、seoeve(2024) 之前。 */
+    /* 2026-12-01 站长最终定稿：带歌词的独岛卡回到最初位置——音乐 grid 结束后、
+       1theK 卡之前（初版歌词块所在处），不参与年份降序排列。 */
     if (!dokdoCard.includes('>韩国音乐 · 2025<')) errors.push('zh: 独岛卡年份应为 2025（视频 2025-11-08）');
     const gridAt = source.indexOf('id="picks-kpop"');
-    const hangAt = source.indexOf('data-i18n="picks.hangroove.label"', gridAt);
     const dokAt = source.indexOf('class="pick-card dokdo-card"', gridAt);
-    const seoeveAt = source.indexOf('data-i18n="picks.seoeve.label"', gridAt);
-    if (!(hangAt < dokAt && dokAt < seoeveAt))
-      errors.push('zh: 独岛卡应按 2025 排在 hangroove 之后、seoeve 之前');
+    const milkAt = source.indexOf('data-i18n="picks.milksong.label"', gridAt);
+    const oneThekAt = source.indexOf('data-i18n="picks.1thek.label"', gridAt);
+    if (!(gridAt < milkAt && milkAt < dokAt && dokAt < oneThekAt))
+      errors.push('zh: 独岛卡应在音乐 grid 结束后、1theK 之前（初始位置）');
     const lineCount = (dokdoCard.match(/class="lyrics-line"/g) || []).length;
     if (lineCount !== 66) errors.push('zh: 中韩对照歌词应为 66 行，实际 ' + lineCount);
   }
@@ -1022,8 +1016,8 @@ function verify(state) {
   /* 2026-12-01 站长：中文区歌名也要显示外文原名，不能只写中文译名。 */
   if (!(zhNodes['picks.music1.title'] || '').includes('문을 여시오'))
     errors.push('zh: 请开门中文卡标题须带韩文原名 문을 여시오');
-  for (const marker of ['picks.music1.label', 'picks.music1.title', 'picks.music1.desc', 'picks.music1.actions', 'picks.music1.note', 'picks.music1.ytnote']) {
-    if (!(zhNodes[marker] || '').length && marker !== 'picks.music1.ytnote') {
+  for (const marker of ['picks.music1.label', 'picks.music1.title', 'picks.music1.desc', 'picks.music1.actions', 'picks.music1.note']) {
+    if (!(zhNodes[marker] || '').length) {
       errors.push('zh: music node missing -> ' + marker);
     }
   }
@@ -1693,7 +1687,7 @@ function verify(state) {
     }
 
     /* 音乐区四语（2026-11-22）：外文页 MV 主按钮 = YouTube，附 QQ 音乐注记；
-       ytnote 行逐语锁定；卡结构与剧集卡同款；QQ 链接不得当主按钮。 */
+       卡结构与剧集卡同款；QQ 链接不得当主按钮。ytnote 行已于 2026-12-01 按站长要求删除。 */
     const musicActions = nodes['picks.music1.actions'] || '';
     if (!musicActions.includes(YT_MV_LINK_WATCH)) {
       errors.push(lang + ': YouTube MV link missing as the featured music button');
@@ -1706,9 +1700,6 @@ function verify(state) {
     }
     if (!(nodes['picks.music1.note'] || '').includes(QQ_MV_LINK)) {
       errors.push(lang + ': music note must mention the webmaster QQ Music link');
-    }
-    if ((nodes['picks.music1.ytnote'] || '') !== MUSIC_YTNOTE[lang]) {
-      errors.push(lang + ': music ytnote wording drift');
     }
     if ((nodes['picks.music1.imageCredit'] || '') !== MUSIC_CREDIT[lang]) {
       errors.push(lang + ': music image credit drift');
@@ -3160,10 +3151,6 @@ const faults = [
     s.dict.en.html['picks.music1.actions'] =
       '<a class="pick-link pick-link-featured" href="' + QQ_MV_LINK + '" target="_blank" rel="noopener noreferrer">Watch the MV on QQ Music</a>';
   } },
-  { name: 'English ytnote link stripped (aff-style drift)', mutate: s => {
-    s.dict.en.html['picks.music1.ytnote'] =
-      'Viewers outside mainland China: <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">watch the MV</a>.';
-  } },
   { name: 'Japanese music image credit left in Chinese', mutate: s => {
     s.dict.jp.html['picks.music1.imageCredit'] = MUSIC_CREDIT.zh;
   } },
@@ -3553,7 +3540,7 @@ const faults = [
   } },
   { name: 'music cards not in release-date order', mutate: s => {
     const gi = s.source.indexOf('id="picks-kpop"');
-    const gEnd = s.source.indexOf('picks-yt-note', gi);
+    const gEnd = s.source.indexOf('class="pick-card dokdo-card"', gi);
     const arts = [...s.source.slice(gi, gEnd).matchAll(/        <article class="pick-card">[\s\S]*?        <\/article>/g)].map(m => m[0]);
     if (arts.length >= 2) {
       const rev = arts.slice().reverse();
