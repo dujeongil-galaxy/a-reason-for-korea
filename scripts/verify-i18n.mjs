@@ -12,6 +12,7 @@
    Run: node scripts/verify-i18n.mjs
    ============================================================ */
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -2538,6 +2539,22 @@ function verify(state) {
   if (!appJs.includes("{ box: 'searchMobile', containers: ['picks-mobile-games'] }"))
     errors.push('app.js: searchMobile must scope to picks-mobile-games only');
   if (/searchGame/.test(appJs)) errors.push('app.js: legacy searchGame scope still present');
+  /* 站长 2026-12-01 硬要求：歌词默认折叠，且 app.js 必须在初始化时兜底关闭，
+     防止 bfcache / 浏览器表单状态恢复把 <details> 重新展开。 */
+  if (/<details class="lyrics-block"[^>]*\bopen\b/.test(state.source))
+    errors.push('zh: 歌词块不得带 open 属性（默认必须折叠）');
+  if (!appJs.includes('details.lyrics-block') || !/d\.open\s*=\s*false/.test(appJs))
+    errors.push('app.js: 缺少歌词块初始折叠兜底');
+  /* 图片内容锁：田园日记与 Day By Day 的缩略图曾放反（2026-12-01 站长点名），
+     用 md5 锁死每张图对应正确视频；只换文件名不换内容也会被判红。 */
+  const KPOP_IMAGE_MD5 = {
+    jeonwondiary: 'd4497952aa944a9ef6d33739e0b6e101',
+    daybyday: 'f0a6b122b5d2857d4ae0848e1581279c'
+  };
+  for (const slug of Object.keys(KPOP_IMAGE_MD5)) {
+    if (state.kpopImageMd5[slug] !== KPOP_IMAGE_MD5[slug])
+      errors.push('kpop: ' + slug + ' 封面内容与视频不匹配（md5 锁）');
+  }
   /* 三区降序：按 label 节点出现顺序取 slug，逐年比对 year[prev] > year[cur] */
   function checkDescending(page, grid, rule, tag) {
     const gi = page.indexOf('id="' + grid + '"');
@@ -2848,6 +2865,11 @@ const state = {
   picksImageExists: fs.existsSync(path.join(ROOT, 'assets/oh-my-gran-poster.jpg')),
   musicImageExists: fs.existsSync(path.join(ROOT, MUSIC_IMAGE)),
   kpopImages: Object.fromEntries(KPOP_SLUGS.map(s => [s, fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))])),
+  kpopImageMd5: Object.fromEntries(KPOP_SLUGS.map(s => [s,
+    fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))
+      ? crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, KPOP_IMAGE[s]))).digest('hex')
+      : ''])),
+
   dramaImages: Object.fromEntries(DRAMA_SLUGS.map(slug => [slug,
     fs.existsSync(path.join(ROOT, DRAMA_IMAGE[slug]))])),
   dakterPosterExists: fs.existsSync(path.join(ROOT, 'assets/dakter-poster.jpg')),
@@ -4020,6 +4042,17 @@ const faults = [
     const nm = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.nobody\.label">[\s\S]*?<\/article>\s*/);
     const um = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.ugogirl\.label">[\s\S]*?<\/article>\s*/);
     if (nm && um) s.source = s.source.replace(nm[0], '').replace(um[0], um[0] + nm[0]);
+  } },
+  { name: 'lyrics block reopened by open attribute', mutate: s => {
+    s.source = s.source.replace('<details class="lyrics-block">', '<details class="lyrics-block" open>');
+  } },
+  { name: 'app.js initial-collapse fallback stripped', mutate: s => {
+    s.appJs = s.appJs.replace('details.lyrics-block', 'details.no-such-block');
+  } },
+  { name: 'jeonwondiary and daybyday covers swapped back (wrong)', mutate: s => {
+    const a = s.kpopImageMd5.jeonwondiary;
+    s.kpopImageMd5.jeonwondiary = s.kpopImageMd5.daybyday;
+    s.kpopImageMd5.daybyday = a;
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */

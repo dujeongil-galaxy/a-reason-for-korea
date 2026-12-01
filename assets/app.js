@@ -20,6 +20,13 @@
     return Object.prototype.hasOwnProperty.call(strings, key) ? strings[key] : fallback;
   }
 
+  /* ---- lyrics: always start collapsed (站长 2026-12-01 硬要求) ----
+     HTML 里已去掉 open；这里再兜底关一次，防止浏览器 bfcache / 表单状态
+     恢复把 <details> 重新展开。只在初始化执行一次，之后点击展开不受影响。 */
+  Array.prototype.forEach.call(document.querySelectorAll('details.lyrics-block'), function (d) {
+    d.open = false;
+  });
+
   /* ---- scroll reveal (progressive enhancement, never hides content) ---- */
   var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   var hasObserver = 'IntersectionObserver' in window;
