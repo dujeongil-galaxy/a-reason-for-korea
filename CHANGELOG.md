@@ -4,11 +4,24 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-12-01 · 四首新歌标题恢复混排展示原名（7ffca98）
+
+- 站长纠正：音乐卡不套游戏卡「纯本语言」规则，要按站点存量惯例「艺人 — 原名（译名）」混排，韩文/英文原名一并展示；中文页 `Day By Day` 不得译成「逐日」。
+- 四语标题定稿：
+  | 页面 | 田园日记 | Day By Day | U-Go-Girl | 火花 |
+  |---|---|---|---|---|
+  | 中文 | T-ara N4 — 전원일기（田园日记） | T-ara — Day By Day（데이 바이 데이） | 李孝利（이효리）— U-Go-Girl | 高耀太（고유태）— 불꽃（火花） |
+  | English | T-ara N4 — Jeon Won Diary (전원일기, 2013) | T-ara — Day By Day (데이 바이 데이) | Lee Hyori (이효리) — U-Go-Girl | Koyote (고유태) — Spark (불꽃) |
+  | 日本語 | T-ara N4 — 田園日記（Jeon Won Diary / 전원일기） | T-ara — デイ・バイ・デイ（Day By Day / 데이 바이 데이） | イ・ヒョリ（이효리）— ウゴウゴール（U-Go-Girl） | コヨテ（고유태）— 火花（Spark / 불꽃） |
+  | 한국어 | T-ara N4 — 전원일기 (Jeon Won Diary) | T-ara — 데이 바이 데이 (Day By Day) | 이효리 (Lee Hyori) — U-Go-Girl | 고유태 (Koyote) — 불꽃 (Spark) |
+- 改中文源 `index.html` + `assets/i18n.js` 四语字典 + 重建三语页；`verify-i18n.mjs` 把「纯本语言」断言换成 `SONG_TITLE_PARTS` 混排要素断言（四语各自必须同时含艺人/原名/译名）+ 中文不得含「逐日」断言，故障注入换成 3 组削名反例（自检 320 → **322/322**）。游戏卡的纯本语言规则不动。
+- 校验 `VERIFY OK · 527 nodes · 79 attrs`，CDP 四语渲染 `RESULT=PASS`。踩坑见 [PITFALLS.md](PITFALLS.md) §92。
+
 ## 2026-12-01 · 新增四首歌（田园日记 / 逐日 / U-Go-Girl / 火花）（e500055）
 
 - 站长给 4 条 QQ 音乐短链 + 对应 YouTube 链接，要求按发行时间降序（最新在前）。短链 `c6.y.qq.com/base/fcgi-bin/u?__=<码>` 展开后剥掉 `ADTAG/redirecttag/mnst` 参数，只存干净落地页 `y.qq.com/n/ryqq_v2/mv/<vid>`；YouTube 去掉 `si=` 跟踪参数。
 - 四首经短链落地页 + YouTube oEmbed 双向核对：**田园日记**（T-ara N4，2013-04-29）、**逐日 / Day By Day**（T-ara，2012-07-03）、**U-Go-Girl**（李孝利，2008-07-14）、**火花 / 불꽃**（高耀太，2004-03-26，站长备注「劲舞团推荐歌曲」）。《火花》年份经百度百科 + Shazam 双源确认为 2004，避免单一来源误报 2001。
-- 按降序插入音乐区：study(2013-07) → 田园日记(2013-04) → 逐日(2012-07) → 짜라빠빠(2012) → U-Go-Girl(2008) → 火花(2004) → milksong(2004)。中文挂 QQ 音乐落地页、en/jp/ko 挂 YouTube 基础链接；四语标题按「哪个语言就写哪个语言」（zh 田园日记/逐日/U-Go-Girl/火花 · en Jeon Won Diary/Day By Day/U-Go-Girl/Spark · jp 田園日記/デイ・バイ・デイ/ウゴウゴール/火花 · ko 전원일기/데이 바이 데이/U-Go-Girl/불꽃）。四张 YouTube 官方缩略图存 `assets/mv-*.jpg`。
+- 按降序插入音乐区：study(2013-07) → 田园日记(2013-04) → 逐日(2012-07) → 짜라빠빠(2012) → U-Go-Girl(2008) → 火花(2004) → milksong(2004)。中文挂 QQ 音乐落地页、en/jp/ko 挂 YouTube 基础链接；四语标题初版按「哪个语言就写哪个语言」写（zh 田园日记/逐日/U-Go-Girl/火花 等），**已被 7ffca98 纠正为混排展示原名**（音乐卡不套游戏卡规则），以本节上方 7ffca98 条目为准。四张 YouTube 官方缩略图存 `assets/mv-*.jpg`。
 - `scripts/verify-i18n.mjs` 登记六处常量（KPOP_SLUGS/IMAGE/ZH_LINK/YT_ID/MUSIC_DATE/SORT_RULES）+ MUSIC_DATE_TEXT，新增 12 条四语标题断言与 5 组故障注入（中文换 YouTube、外文换中文链接、YouTube  stripped、中文标题混韩文、年份漂移）。自检 315 → **320/320**；校验 `VERIFY OK · 527 nodes · 79 attrs`。CDP 四语 `RESULT=PASS`（顺序/标题/按区链接/4 图/无 si/ADTAG 全对）。PITFALLS §91。
 
 ## 2026-12-01 · 모두의마블 四语标题/alt 只写本语言（7214270）
