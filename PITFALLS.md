@@ -830,3 +830,11 @@
 - **坑：校验「YouTube 去 si=」如果写成全站正则，会误伤 film 卡里存量的 `?si=`**。断言必须收窄到新卡的 actions 节点，否则误判。
 - **坑：CDP 探针里封面路径写死 `assets/mv-universe.jpg`，但 build-i18n 自动给外文页加 `../` 前缀**，四语会误判。探针正则要接受 `(^|\.\./)`。另外 `loading="lazy"` 图片需先 `scrollIntoView` 再读 `naturalWidth`。
 - **验收**：`VERIFY OK 570 nodes / 86 attrs`，`SELF-TEST 369/369`；CDP 四语 `RESULT=PASS`。
+
+## 106. 点评改弹窗：断言要跟着反转，不能只挪 DOM
+
+- 站长 2026-12-02 选择「《给你宇宙》别点评，只加按钮弹出半屏弹窗」，并明确 Catallena 不写点评。做法：卡片里的 `pick-review` 整段移到页面底部独立弹窗，卡片只留入口按钮；**没有替 Catallena 补任何点评**。
+- 半屏实现要点：`.review-modal` 固定全屏遮罩 + 底部 panel `height: 50vh`，初始 `hidden`；`role="dialog"` / `aria-modal="true"` 必须有；Esc / 关闭按钮 / 遮罩三条关闭路径，打开时锁 body 滚动与焦点转移，关闭后焦点回到按钮。
+- **坑**：上一版 verify 写死了「universe review must use pick-review style」，只搬 DOM 不改断言会直接判红；必须把断言反转为「卡片内禁止 pick-review、弹窗内必须保留原文 token」，旧故障注入也要同步换成「删 opener / 恢复内联 / 去 hidden / 改高度 / 去 Esc」等新注入，否则 self-test 会报 missed。
+- **坑**：CDP 探针同样写死了 `reviewClass.includes('pick-review')`，挪到弹窗后要注意 `data-i18n="picks.universe.review"` 在四语页各出现一次；探针要分别检查按钮文案、`role/aria-modal`、实际高度比例与关闭后焦点，而不能只看文本内容还在不在。
+- **验收**：`VERIFY OK 572 nodes / 87 attrs`，`SELF-TEST 374/374`；CDP 四语 `RESULT=PASS`，中文页截图肉眼确认半屏比例与可读性。

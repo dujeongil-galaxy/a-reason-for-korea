@@ -2,6 +2,13 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-02 · afb9503 · 《给你宇宙》译名点评改为半屏弹窗
+
+- 站长在「给 Catallena 写点评」与「《给你宇宙》别点评、改按钮弹出半屏窗」之间选了后者；Catallena 不加点评，字数少也不擅自补话。
+- 卡片内 `pick-review` 整段移除，只留 `data-review-open="universe-review-modal"` 的「译名说明」按钮；原文一字不改移到页面底部独立弹窗（`role="dialog"` / `aria-modal="true"` / 初始 `hidden` / 宽 760px、高 50vh 的底部半屏）。
+- 交互：仅点击打开；关闭按钮、遮罩、Esc 都能关；打开时锁 body 滚动并把焦点移到关闭按钮，关闭后焦点回到入口按钮。四语标签同步（译名说明 / About the translation / 訳名について / 번역명에 대해）。
+- 校验：原「universe review 必须是 pick-review」断言反转为「卡片内禁止 pick-review、弹窗内必须有原文」，新增 opener / modal / hidden / 50vh / Esc 断言 + 6 条故障注入；`VERIFY OK 572 nodes / 87 attrs`，`SELF-TEST 374/374`。CDP 四语 `RESULT=PASS`（含默认隐藏、点击弹出、关闭按钮、Esc、焦点回归、半屏比例）；中文页截图肉眼确认。
+
 ## 2026-12-01 · 8de99fd · 新增《给你宇宙》音乐卡（四语备注照录站长原话）
 
 - 站长选定：思春期只推一首《给你宇宙》（우주를 줄게），《红色口红》（Red Lipstick / 빨간 립스틱）不单独做卡，留给读者自己去平台找。发行 2016-08-29，排在 misskorea(2017) 与 catallena(2014) 之间。
