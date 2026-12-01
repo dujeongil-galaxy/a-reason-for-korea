@@ -770,6 +770,11 @@
 - **校验断言要反向改，不能只删**：旧的 6 条断言要求 hover 规则 / CLOSE_DELAY / mouseenter 存在，策略反转后必须改成「不得存在」的反向断言，并把故障注入换成「重新注入 hover 自动展开」这种能判红的变异；否则旧断言会直接把新代码判红，或故障注入因目标文本不存在而失效（自检数不变却漏检）。
 - **总开关要四语齐备**：按钮文案用 `data-i18n` + `aria-pressed`，四语字典各补 `aria.expandAll` / `expandAll.expand` / `expandAll.collapse`；中文源段没有 `html` 子对象（源页即中文），只加 `attr` 和 `js` 两处，其他三语加 `html` + `attr` + `js`。漏一处会被节点同步校验判红。
 - **验收**：`VERIFY OK · 534 nodes / 81 attrs`，`SELF-TEST 341/341`；CDP 实测初始全收起、hover 不弹出、点击可切换、开关一键双向控制、四语文案齐备、手机端无溢出。
+- **「放回来」= 最初那个位置，不是「按年份排序」**：站长先问「为什么在末尾」→ 我按发布时间排到第 3 位；后来明确「放回来，最开始那个位置」。回看 `git show 4e036e7:index.html` 确认初版歌词块在音乐 grid 结束后、1theK 之前。教训：用户说「放回来」时要查 git 历史里的原始位置，别按自己的排序逻辑推断。
+- **删节点要连字典键和断言一起清**：删 `picks.music1.ytnote` 只改 HTML 会判红 `html key set != index.html key set`（三语）+ `music ytnote wording drift`。必须四语字典键、常量 `MUSIC_YTNOTE`、逐语断言、故障注入、marker 列表一起删；故障注入里拿 `picks-yt-note` 当 grid 结束锚点的那处也要换锚点（改用 `class="pick-card dokdo-card"`），否则变异失效、自检数虚高。
+- **CDP 截图前先设视口再滚动**：`Emulation.setDeviceMetricsOverride` 会重置滚动位置，必须先设视口、再 `window.scrollTo`，并断言 `scrollY` 是否等于目标值，否则截到页脚误以为卡片错位。
+- **验收**：`VERIFY OK · 533 nodes / 81 attrs`，`SELF-TEST 340/340`（节点 −1、自检 −1 与删 ytnote 一致）；CDP 桌面/手机确认卡片在 grid 外、1theK 之前、默认折叠、点击展开、yt-note 不存在、英文页零泄漏。
+
 
 
 
