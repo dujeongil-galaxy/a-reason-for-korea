@@ -804,3 +804,12 @@
 - **坑：grid 用 `gap` 排卡，落在 grid 外的独立卡不吃 gap**。`.pick-card` 自身没有上下 margin，独岛/1theK/MelOn 三张直接贴合（gap=0）。修复用 `.wrap > .pick-card { margin-top: 20px; }`（`wrap` 下恰好只有这三张独立卡，不误伤 grid 内卡片），并加断言 + 故障注入锁死。
 - **坑：往 verify 里插正则断言时，Python 字符串里的 `\s` 经工具转义可能变成 `//s`**，写出 `/margin-top://s*20px/` 这种语法错误。插入后必须 `node --check scripts/verify-i18n.mjs` 再跑校验。
 - **验收**：`VERIFY OK 563 nodes / 85 attrs`，`SELF-TEST 362/362`；CDP 实测独立卡 margin=20px、贴边处 gap 列表为空、下拉真实点击展开。
+
+## 103. 「别再自动展开」不能一刀切套到所有交互；站长说悬停就是悬停
+
+- 站长 2026-12-01 早上说「以后自动展开都别再自动了，加个开关」，我把它套到了导航下拉上，改成点击展开。晚上站长明确「老子要的就是鼠标悬停」——那条指令的真实范围是**歌词块 / 滚动显现**，导航下拉一直要 hover。
+- 处理：恢复 `1133632` 的原实现（hover 立即展开、8px 透明桥、mouseleave 后 400ms 延迟关闭、focusin/focusout 同样延迟），并在校验里写死"必须有 hover"，故障注入全部反向。改之前先用 `git log -S"CLOSE_DELAY"` 找回历史实现，比凭记忆重写稳。
+- 教训：用户的否定指令要确认作用范围，不要用一条泛化指令覆盖用户此前明确要过的交互。这次多花了两轮返工。
+- **坑**：用工具往 `.mjs` 插正则字符串时 `\s` 会被写成 `/s`（`display:/s*none` 直接 SyntaxError）。插入后必须 `node --check` + 跑校验；修复用 `s.replace(':/s*', ':\\s*')`。
+- **坑**：反转断言后，旧的故障注入会变成空操作并被 self-test 报 missed，必须同步把"禁止 hover"类注入换成"删掉 hover 规则/延迟"类注入。
+- **验收**：`VERIFY OK 563 nodes / 85 attrs`，`SELF-TEST 363/363`；CDP 真实鼠标悬停 `HOVER_ON open:true` / `HOVER_SUBITEM open:true` / `HOVER_OFF open:false`。
