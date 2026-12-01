@@ -697,3 +697,11 @@
 - **坑三：Google Play 图片 URL 直接存成 `.jpg` 其实是 PNG**。`play-lh.googleusercontent.com/...=w512` 返回 PNG 字节，存成 `.jpg` 后部分浏览器/校验按内容嗅探能显示、有的会判坏图。规则：下载图片后**先看魔数**（`89504e47`=PNG，`ffd8`=JPEG）再用 PIL 统一转成目标扩展名的真实格式；四语验收脚本要把 `img.loading='eager'` 并等图片 load 完再判断 `naturalWidth>0`，否则 `loading="lazy"` 会让视口外的图误判成坏图。
 - **attr 里的双引号会提前闭合 HTML 属性**：`data-i18n-alt` 的译文写 `KCM "Love you to death" ...`，注入 `alt="..."` 时引号闭合导致 build 报 `attr out of sync`。规则：四语 `attr` 值内部禁用双引号，用单引号或干脆不引。
 - **验收**：本次 `VERIFY OK · 503 nodes · 75 attrs`，`SELF-TEST 309/309`；CDP 四语渲染 `RESULT=PASS`，截图 `D:/WorkBuddy-Cache/shots/arg-newcards/`。
+
+## 90. 「哪个语言就写哪个语言」：四语标题/alt 不得混语言，改字典还得改中文源节点
+
+- **站长口径**：新增内容的游戏名/曲名，中文页只写中文、英文页只写英文、日文页只写日文、韩文页只写韩文，不要在一处把四语名字全贴上。初版中文标题写成 `旅游大亨（모두의마블 / Everybody's Marble）`、英文 `Get Rich (모두의마블 / ...)`、韩文 `모두의마블 (Everybody's Marble)` 被逐条退回；最终改为 zh「旅游大亨」/ en「Get Rich」/ jp「モゥドゥマーブル」/ ko「모두의마블」。`imageAlt` 同理只带本语名。
+- **坑一：中文源节点和字典 attr 是两处，都要改**。中文页的 `html` 文案在 `index.html` 源节点里（`data-i18n` 节点），`attr` 在 `assets/i18n.js` 的 zh.attr 里。只改字典不改源节点 → `verify` 报 `zh: dictionary attr out of sync`；同理 title 改了源节点、alt 忘了源节点也会漏。规则：改中文任何 `data-i18n` 文案时，同步检查 `index.html` 里的 `data-i18n="..."` 节点**和** `data-i18n-alt="..."` 属性。
+- **坑二：循环用 `LANGS` 会漏掉中文**。`scripts/verify-i18n.mjs` 里 `const LANGS = ['en','jp','ko']`（不含 zh，因为中文是源）。新增「四语都要过」的断言时若直接 `for (const lang of LANGS)`，中文永远不会被测到——本次「中文标题混韩文」的故障注入因此没判红（`SELF-TEST 314/315`）。规则：跨四语断言要显式写 `['zh','en','jp','ko']`，中文页取 `state.source`，外文页取 `state.pages[lang]`。
+- **坑三：日文判定别把自身文字当违规**。日文用汉字（`公式` / `画像`）与片假名，正则若 `/[\u4E00-\u9FFF\u3040-\u30FF]/` 会把合法日文误判成混语言。规则：jp 只禁韩文 `\uAC00-\uD7AF`，本语名靠精确等值断言兜底；zh 禁韩文+假名，en 禁韩文+假名+汉字，ko 禁假名+汉字。
+- **验收**：`VERIFY OK · 503 nodes · 75 attrs`，`SELF-TEST 315/315`；CDP 四语实测 `momaTitle` 依次为 旅游大亨 / Get Rich / モゥドゥマーブル / 모두의마블，`RESULT=PASS`。

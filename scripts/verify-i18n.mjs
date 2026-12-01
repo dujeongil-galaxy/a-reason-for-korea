@@ -2725,12 +2725,25 @@ function verify(state) {
   }
   const koBd2 = koNodes['picks.browndust.actions'] || '';
   if (!koBd2.includes(ONESTORE_BD2)) errors.push('ko: browndust missing One Store link');
-  const jpNodes = extractNodes(state.pages.jp || '');
-  const jpTitle = jpNodes['picks.modoomarble.title'] || '';
-  if (jpTitle !== 'モゥドゥマーブル')
-    errors.push('jp: modoomarble title must be Katakana only (モゥドゥマーブル), no Get Rich / Korean name');
-  const jpAlt = extractAttrs(state.pages.jp || '')['picks.modoomarble.imageAlt'] || '';
-  if (/get rich/i.test(jpAlt)) errors.push('jp: modoomarble imageAlt must not contain Get Rich');
+  /* 站长 2026-12-01 口径：哪个语言页就写哪个语言的游戏名，标题/alt 不得混入其它语言。 */
+  const MOMA_NAMES = { zh: '旅游大亨', en: 'Get Rich', jp: 'モゥドゥマーブル', ko: '모두의마블' };
+  for (const lang of ['zh', 'en', 'jp', 'ko']) {
+    const pageHtml = lang === 'zh' ? state.source : (state.pages[lang] || '');
+    const title = extractNodes(pageHtml)['picks.modoomarble.title'] || '';
+    const alt = extractAttrs(pageHtml)['picks.modoomarble.imageAlt'] || '';
+    if (title !== MOMA_NAMES[lang])
+      errors.push(lang + ': modoomarble title must be native-only "' + MOMA_NAMES[lang] + '", got "' + title + '"');
+    if (!alt.includes(MOMA_NAMES[lang]))
+      errors.push(lang + ': modoomarble imageAlt must carry native name "' + MOMA_NAMES[lang] + '"');
+    if (lang === 'zh' && /[\uAC00-\uD7AF\u3040-\u30FF]/.test(title + alt))
+      errors.push('zh: modoomarble title/alt must not contain Hangul/Kana');
+    if (lang === 'en' && /[\uAC00-\uD7AF\u3040-\u30FF\u4E00-\u9FFF]/.test(title + alt))
+      errors.push('en: modoomarble title/alt must not contain Hangul/Kana/CJK');
+    if (lang === 'jp' && /[\uAC00-\uD7AF]/.test(title + alt))
+      errors.push('jp: modoomarble title/alt must not contain Hangul');
+    if (lang === 'ko' && /[\u3040-\u30FF\u4E00-\u9FFF]/.test(title + alt))
+      errors.push('ko: modoomarble title/alt must not contain Kana/CJK');
+  }
   return errors;
 }
 
@@ -3829,13 +3842,28 @@ const faults = [
   { name: 'Galaxy Store link smuggled into Korean page', mutate: s => {
     s.pages.ko = s.pages.ko.replace('https://apps.qoo-app.com/app/247', 'https://galaxystore.samsung.com/detail/com.cjenm.ModooMarbleKakao');
   } },
+  { name: 'zh modoomarble title smuggles Hangul/CJK', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.modoomarble.title">旅游大亨<',
+      'data-i18n="picks.modoomarble.title">旅游大亨（모두의마블 / Everybody\'s Marble）<');
+  } },
+  { name: 'en modoomarble title smuggles Hangul', mutate: s => {
+    s.pages.en = s.pages.en.replace('data-i18n="picks.modoomarble.title">Get Rich<',
+      'data-i18n="picks.modoomarble.title">Get Rich (모두의마블)<');
+  } },
   { name: 'jp modoomarble title reverted to Get Rich', mutate: s => {
     s.pages.jp = s.pages.jp.replace('data-i18n="picks.modoomarble.title">モゥドゥマーブル<',
       'data-i18n="picks.modoomarble.title">Get Rich（모두의마블 / モゥドゥマーブル）<');
   } },
+  { name: 'ko modoomarble title smuggles English name', mutate: s => {
+    s.pages.ko = s.pages.ko.replace('data-i18n="picks.modoomarble.title">모두의마블<',
+      'data-i18n="picks.modoomarble.title">모두의마블 (Everybody’s Marble)<');
+  } },
   { name: 'jp modoomarble imageAlt reintroduces Get Rich', mutate: s => {
     s.pages.jp = s.pages.jp.replace('alt="モゥドゥマーブル公式プロモーション画像"',
       'alt="モゥドゥマーブル（Get Rich）公式プロモーション画像"');
+  } },
+  { name: 'zh modoomarble imageAlt smuggles Hangul', mutate: s => {
+    s.source = s.source.replace('alt="旅游大亨官方宣传图"', 'alt="모두의마블（旅游大亨）官方宣传图"');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
