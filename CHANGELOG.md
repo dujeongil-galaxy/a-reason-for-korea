@@ -4,6 +4,16 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-12-01 · 移除全部自动展开 + 全站总开关（f4a5e67）
+
+- 按站长指令「以后自动展开都别再自动了，加个开关」，三处自动行为一次性移除：
+  - **歌词块**：删掉 app.js 里初始化强制 `d.open = false` 的兜底，初始态只由 HTML（无 `open`）决定，脚本不再干预。
+  - **站长推荐下拉**：CSS 去掉 `:hover` / `:focus-within` 自动弹出与 8px 透明桥；app.js 去掉 mouseenter/mouseleave + CLOSE_DELAY 延迟关闭，改为点击触发文字切换 `is-open`，点页面别处或 Esc 收起。
+  - **滚动显现**：删掉 reveal 的 IntersectionObserver + pending/is-visible + 2.5s 兜底，内容静态直显；相关 CSS 一并清理。
+- 新增页头「全部展开」总开关（`aria-pressed="false"` 起步）：点击一键展开/收起歌词 `<details>` 与两个附页面板，按钮文案/图标/aria 随状态切换；手动点单个内容时开关状态跟随。四语字典各加 `aria.expandAll` / `expandAll.expand` / `expandAll.collapse`。
+- 校验：`VERIFY OK · 534 nodes / 81 attrs`，`SELF-TEST 341/341`（新增/反向改写共 13 条故障注入：hover 自动展开复活、透明桥复活、点击处理器被删、开关删除、初始态翻转、reveal 复活等）。
+- CDP 实测：中文页初始 `pressed=false` / 歌词 `open=false` / 下拉关闭 / reveal pending=0；hover 不弹出、点击可切换；开关一键展开再一键收起；en/jp/ko 四语文案齐备；手机端无横向溢出。
+
 ## 2026-12-01 · 修正封面错配 + 歌词强制初始折叠（54f2d1b）
 
 - 站长全站检查点名：田园日记卡放了 Day By Day 的图、Day By Day 卡放了田园日记的图。交叉比对 15 张官方 MV 缩略图确认只有这一对互换，已交换 `assets/mv-jeonwondiary.jpg` / `assets/mv-daybyday.jpg` 内容（比对 md5 与对应视频缩略图完全一致）。

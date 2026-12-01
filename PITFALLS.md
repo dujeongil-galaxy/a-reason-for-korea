@@ -763,6 +763,15 @@
 - **`<details>` 去掉 `open` 还不够**：浏览器 bfcache / 表单状态恢复会在刷新时把 `<details>` 重新展开，用户会看到「明明改了还是展开」。必须在 app.js 初始化处加兜底 `d.open = false`（只在加载时执行一次，不影响手动点击）。校验同时断言 HTML 无 `open` 且 app.js 有兜底。
 - **验收**：`VERIFY OK · 533 nodes / 80 attrs`，`SELF-TEST 337/337`；CDP 实测初始折叠 / 点击展开 / 刷新后重新折叠三段状态均正确。
 
+## 98. 全站禁止自动展开：策略反转要连校验一起翻
+
+- **「默认折叠」的兜底本身也是自动行为**：上一轮为防 bfcache 状态恢复，在 app.js 加了 `d.open = false`；站长随即明确「以后自动展开都别再自动了，加个开关」——连这个兜底一起删。教训：站点交互指令要按最新的来，新指令覆盖旧指令，不能因为上一条刚写过就留着。
+- **自动展开不止一处**：查全站共三处——歌词 `<details>` 强制折叠脚本、站长推荐下拉的 hover/focus 自动弹出 + 透明桥 + 延迟关闭、scroll reveal 的 IntersectionObserver + 2.5s 全显兜底。用户说「都别再自动」时必须全站扫一遍（`grep details|open|reveal|hover|is-open`），别只改用户截图里那一处。
+- **校验断言要反向改，不能只删**：旧的 6 条断言要求 hover 规则 / CLOSE_DELAY / mouseenter 存在，策略反转后必须改成「不得存在」的反向断言，并把故障注入换成「重新注入 hover 自动展开」这种能判红的变异；否则旧断言会直接把新代码判红，或故障注入因目标文本不存在而失效（自检数不变却漏检）。
+- **总开关要四语齐备**：按钮文案用 `data-i18n` + `aria-pressed`，四语字典各补 `aria.expandAll` / `expandAll.expand` / `expandAll.collapse`；中文源段没有 `html` 子对象（源页即中文），只加 `attr` 和 `js` 两处，其他三语加 `html` + `attr` + `js`。漏一处会被节点同步校验判红。
+- **验收**：`VERIFY OK · 534 nodes / 81 attrs`，`SELF-TEST 341/341`；CDP 实测初始全收起、hover 不弹出、点击可切换、开关一键双向控制、四语文案齐备、手机端无溢出。
+
+
 
 
 
