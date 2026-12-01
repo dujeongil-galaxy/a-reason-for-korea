@@ -858,3 +858,11 @@
 - **同月排序**：同年（2026）三卡必须靠 `MUSIC_DATE` 精确到日比对（11-24 > 10-29 > 09-15 > 04-08），只比年份会把顺序排错。
 - **标题原名**：英文页标题不能用罗马音（曾写 `Kkeot-eo`），必须保留韩文原名 `꺾어`——站点红线「音乐卡保留混排原名」，CDP 探针专门锁了标题含 `꺾어`。
 - **验收**：`VERIFY OK 591 nodes / 91 attrs`，`SELF-TEST 386/386`；CDP 四语 `RESULT=PASS`。
+
+## 109. 嵌套菜单让「按 div 截断」的断言和故障注入一起失效
+
+- 桌面 games 项内嵌 `<div class="nav-dropdown-submenu">` 后，旧的 `/<div class="nav-dropdown-menu">([\s\S]*?)<\/div>/` 会在**第一个** `</div>`（子菜单闭合）处截断，四项计数误判。修法：先取完整 menu 块，再把 games 整块替换回单个「玩游戏」链接，保留原有严格四项断言不变，三级四项另起断言。
+- **坑**：上一步重建 menu 时若硬编码 `<a href="#picks-pc-games" ...>`，会把故障注入对该 href 的改动覆盖掉，self-test 报 `missed`。必须从原始 games 块里提取 href 再回填。
+- **坑**：同一锚点（如 `#picks-pc-games`）在桌面三级、手机四级同时出现后，`replace('href="#picks-pc-games"', ...)` 只会改第一个（落在子菜单里），不再触发「主下拉锚点被删」的红。故障注入也要精确到完整标签。
+- **坑**：CDP 探针用 `el.focus()` 测 hover 展开无效——`display:none` 菜单内的链接无法聚焦，`activeElement` 仍是 body。必须用 `Input.dispatchMouseEvent` 真实移动鼠标：先移到「站长推荐」展开主下拉，再移到「玩游戏」父项，才能触发 CSS `:hover`。
+- **验收**：`VERIFY OK 591 nodes / 91 attrs`，`SELF-TEST 389/389`；CDP 四语桌面真实鼠标悬停 `RESULT=PASS`，手机端四级复验 PASS。
