@@ -136,15 +136,37 @@
     var toggle = document.querySelector('.nav-toggle');
     var panel = document.getElementById('mobile-nav');
     if (!toggle || !panel) { return; }
-    var parentBtn = panel.querySelector('.mobile-nav-parent');
+    var parentBtn = panel.querySelector('.mobile-nav-pane-main .mobile-nav-parent');
     var subPane = document.getElementById('mobile-nav-picks');
-    var backBtn = panel.querySelector('.mobile-nav-back');
+    var backBtn = subPane ? subPane.querySelector('.mobile-nav-back') : null;
+    var gamesBtn = subPane ? subPane.querySelector('.mobile-nav-parent') : null;
+    var gamesPane = document.getElementById('mobile-nav-games');
+    var gamesBackBtn = gamesPane ? gamesPane.querySelector('.mobile-nav-back') : null;
     var SUB_MS = 300;
 
     function isSubOpen() { return panel.classList.contains('is-sub-open'); }
+    function isGamesOpen() { return panel.classList.contains('is-games-open'); }
+
+    function closeGames() {
+      if (!gamesPane) { return; }
+      panel.classList.remove('is-games-open');
+      if (gamesBtn) { gamesBtn.setAttribute('aria-expanded', 'false'); }
+      window.setTimeout(function () {
+        if (!isGamesOpen()) { gamesPane.hidden = true; }
+      }, SUB_MS);
+    }
+
+    function openGames() {
+      if (!gamesPane) { return; }
+      gamesPane.hidden = false;
+      void gamesPane.offsetWidth;
+      panel.classList.add('is-games-open');
+      if (gamesBtn) { gamesBtn.setAttribute('aria-expanded', 'true'); }
+    }
 
     function closeSub() {
       if (!subPane) { return; }
+      closeGames();
       panel.classList.remove('is-sub-open');
       if (parentBtn) { parentBtn.setAttribute('aria-expanded', 'false'); }
       window.setTimeout(function () {
@@ -177,7 +199,14 @@
       });
     }
 
+    if (gamesBtn) {
+      gamesBtn.addEventListener('click', function () {
+        if (isGamesOpen()) { closeGames(); } else { openGames(); }
+      });
+    }
+
     if (backBtn) { backBtn.addEventListener('click', closeSub); }
+    if (gamesBackBtn) { gamesBackBtn.addEventListener('click', closeGames); }
 
     panel.addEventListener('click', function (e) {
       var target = e.target;
@@ -187,6 +216,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') { return; }
+      if (isGamesOpen()) { closeGames(); return; }
       if (isSubOpen()) { closeSub(); return; }
       if (!panel.hidden) { setPanel(false); toggle.focus(); }
     });
@@ -279,10 +309,9 @@
     });
   })();
 
-  /* 附页（appendix）在桌面端默认收起（站长 2026-11-25 指令）：
-     点击「附页：…」按钮才展开，再点一次收起；手机端不拦，保持原来的直接跳转。 */
+  /* 附页（appendix）默认收起（站长 2026-11-25 指令，2026-12-02 扩展到手机端）：
+     点击「附页：…」按钮才展开，再点一次收起；全视口一致，不再按屏幕宽度放行直接跳转。 */
   (function () {
-    var desktop = window.matchMedia('(min-width: 721px)');
     var APPENDIX_IDS = ['1thek-note', 'film-note'];
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a') : null;
@@ -291,7 +320,7 @@
       if (href.charAt(0) !== '#' || href.length < 2) return;
       var panel = document.getElementById(href.slice(1));
       if (!panel || APPENDIX_IDS.indexOf(panel.id) < 0) return;
-      if (!desktop.matches) return;
+      if (a.closest('#mobile-nav')) return; /* 手机菜单里的链接仍按导航逻辑关闭菜单 */
       e.preventDefault();
       var open = panel.classList.toggle('is-open');
       a.setAttribute('aria-expanded', open ? 'true' : 'false');

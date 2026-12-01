@@ -222,6 +222,7 @@ const AI_NOTE = {
 
 const KPOP_SLUGS = ['universe', 'jangminho', 'hangroove', 'girlcrush', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
 const KPOP_IMAGE = {
+  jisoo: 'assets/mv-jisoo-addicted.jpg',
   jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg',
   minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
   sospecial: 'assets/mv-soSpecial.jpg', milksong: 'assets/mv-milksong.jpg', jjarappappa: 'assets/mv-jjarappappa.jpg',
@@ -250,6 +251,7 @@ const KPOP_ZH_LINK = {
   fourminute: 'y.qq.com/n/ryqq_v2/mv/w00166jjwyw'
 };
 const KPOP_YT_ID = {
+  jisoo: 'Pksr9T8m_aA',
   jangminho: 'eSZiBdwbDH4',
   hangroove: 'VWzL61kyuF0',
   minty: '6rzemizJoNQ', seoeve: 'dd9yeNZXWXg', ussoboy: 'CD7J5oCKH2Q',
@@ -262,11 +264,11 @@ const KPOP_YT_ID = {
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { universe:'2016-08-29', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { universe:'2016-08-29', jisoo:'2026-10-29', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004' };
-const MUSIC_DATE_TEXT = { universe:'2016-08-29', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { universe:'2016-08-29', jisoo:'2026-10-29', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
@@ -320,8 +322,8 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','nobody','ugogirl','bulkot','milksong'],
-    year: { jangminho:2026, hangroove:2026, girlcrush:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
+    order: ['jangminho','jisoo','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','nobody','ugogirl','bulkot','milksong'],
+    year: { jangminho:2026, jisoo:2026, hangroove:2026, girlcrush:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
             catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
@@ -859,11 +861,18 @@ function verify(state) {
   if (!/\.pick-desc a\s*\{[^}]*font-weight:\s*700[^}]*color:\s*#C5221F/.test(state.css)) {
     errors.push('css: inline links in pick-desc must be red and bold');
   }
-  /* 附页折叠（2026-11-25）：桌面端默认隐藏、点击才展开。
+  /* 附页折叠（2026-11-25 桌面，2026-12-02 站长截图要求手机端也不展开）：
+     全视口默认隐藏、点击才展开，不再用 media 查询只管桌面。
      踩坑记录：id 以数字开头时 #1thek-note 是非法选择器，整条规则被浏览器丢弃，
      必须写成属性选择器 [id="1thek-note"]，此处写死防回退。 */
-  if (!/@media \(min-width: 721px\) \{[^}]*\[id="1thek-note"\][^}]*display: none/.test(state.css)) {
-    errors.push('css: appendix must be hidden by default on desktop ([id="1thek-note"])');
+  if (!/\[id="1thek-note"\]\s*,\s*\[id="film-note"\]\s*\{[^}]*display:\s*none/.test(state.css)) {
+    errors.push('css: appendix must be hidden by default on all viewports ([id="1thek-note"])');
+  }
+  if (/@media \(min-width: 721px\)\s*\{[^}]*\[id="1thek-note"\]/.test(state.css)) {
+    errors.push('css: appendix must not be desktop-only (phone must stay collapsed too)');
+  }
+  if (!/APPENDIX_IDS\.indexOf\(panel\.id\)\s*<\s*0\s*\)\s*return;\s*if\s*\(a\.closest\('#mobile-nav'\)\)\s*return;/.test(state.appJs)) {
+    errors.push('app.js: appendix click handler must guard mobile-nav links before toggling');
   }
   if (!/\[id="1thek-note"\]\.is-open[^{]*\{[^}]*display:\s*block/.test(state.css)) {
     errors.push('css: appendix must use the .is-open state to reveal itself');
@@ -886,9 +895,13 @@ function verify(state) {
      例外按「整卡」锁定而非按域名放行，避免整站 YouTube 禁令被稀释。 */
   const DOKDO_CARD_RE = /<article class="pick-card dokdo-card" data-zh-only>[\s\S]*?<\/article>/;
   const dokdoCard = (source.match(DOKDO_CARD_RE) || [])[0] || '';
-  const sourceNoDokdo = source.replace(DOKDO_CARD_RE, '');
+  /* 2026-12-02 站长新增 JISOO《ADDICTED》：QQ vid 播放接口失效、网易云无 MV，
+     中文页按「Q 音没有才用别的」的同一逻辑特批直挂官方 YouTube，整卡白名单锁定。 */
+  const JISOO_CARD_RE = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.jisoo\.label">[\s\S]*?<\/article>/;
+  const jisooCard = (source.match(JISOO_CARD_RE) || [])[0] || '';
+  let sourceNoExceptions = source.replace(DOKDO_CARD_RE, '').replace(JISOO_CARD_RE, '');
   for (const link of YOUTUBE_DOMAINS) {
-    if (sourceNoDokdo.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
+    if (sourceNoExceptions.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
   const LYRICS_YT_URL = 'https://www.youtube.com/watch?v=AheUe-8-sDY';
   if (!dokdoCard) {
@@ -1194,6 +1207,47 @@ function verify(state) {
     if (!body.includes(ACC_CODE[slug])) errors.push('zh: ' + slug + ' accelerator code missing in card body');
   }
 
+  /* 1d-7. 2026-12-02：游戏区底部新增《GTA 국군》卡片。
+     仿照 Dokdo Korea「国内无上架只给 YouTube」与 1theK「平台式说明 + 不锁单个搬运」的逻辑：
+     只给 YouTube 搜索页，四语同步，明确中字搬运版本自选。 */
+  {
+    const GTA_URL = 'https://www.youtube.com/results?search_query=GTA%E5%9B%BD%E5%86%9B';
+    const GTA_IMG = 'assets/gta-army-thumb.jpg';
+    if (!state.gtaArmyImage) errors.push('picks: gtaarmy thumbnail missing from assets/');
+    if (!assetRefs(source).includes(GTA_IMG)) errors.push('zh: gtaarmy thumbnail not referenced');
+    const accAt = source.indexOf('id="picks-accelerators"');
+    const cardAt = source.indexOf('class="pick-card gta-army-card"');
+    const learnAt = source.indexOf('data-i18n="picks.learn.intro"');
+    if (cardAt < 0) errors.push('zh: gtaarmy card missing');
+    else if (!(accAt >= 0 && cardAt > accAt && learnAt > cardAt))
+      errors.push('zh: gtaarmy card must sit after accelerator grid and before 学韩语');
+    const TOKEN = {
+      zh: ['GTA 국군', '搜索页', '中字版本'],
+      en: ['GTA-style parody', 'search page', 'subtitled version'],
+      jp: ['GTA 風のパロディ', '検索結果', '字幕版'],
+      ko: ['GTA풍 패러디', '검색 결과', '자막 버전']
+    };
+    for (const lang of ['zh', ...LANGS]) {
+      const page = lang === 'zh' ? source : (state.pages[lang] || '');
+      const nodes = extractNodes(page);
+      for (const key of ['label', 'imageCredit', 'title', 'desc', 'actions', 'note']) {
+        if (!(nodes['picks.gtaarmy.' + key] || '').length)
+          errors.push(lang + ': gtaarmy node missing -> ' + key);
+      }
+      const act = nodes['picks.gtaarmy.actions'] || '';
+      if (!act.includes(GTA_URL)) errors.push(lang + ': gtaarmy must link to the exact YouTube search URL');
+      if (/youtube\.com\/watch|youtu\.be\//.test(act)) errors.push(lang + ': gtaarmy must not pin a single video');
+      const desc = nodes['picks.gtaarmy.desc'] || '';
+      for (const token of TOKEN[lang])
+        if (!desc.includes(token)) errors.push(lang + ': gtaarmy desc lost token "' + token + '"');
+      const cAt = page.indexOf('class="pick-card gta-army-card"');
+      const aAt = page.indexOf('id="picks-accelerators"');
+      const lAt = page.indexOf('data-i18n="picks.learn.intro"');
+      if (cAt < 0 || !(aAt >= 0 && cAt > aAt && lAt > cAt))
+        errors.push(lang + ': gtaarmy card position drifted');
+    }
+  }
+
   /* 1d-2. 剧集时间线：五部剧按年份倒序，竖版海报 + 四语本地化 + 按区按钮 */
   const sourceLabels = [...source.matchAll(/data-i18n="(picks\.drama[1-5]\.label)"[^>]*>([^<]*)</g)]
     .map(m => ({ key: m[1], text: m[2] }));
@@ -1319,6 +1373,9 @@ function verify(state) {
     errors.push('app.js: 站长推荐悬停展开逻辑被移除');
   if (!/\.wrap\s*>\s*\.pick-card\s*\{[^}]*margin-top:\s*20px/.test(state.css))
     errors.push('css: grid 外独立卡片间距缺失（会与上一张卡贴边）');
+  /* 站长 2026-12-01 截图反馈：P2E 提示与链游网格贴边（gap=0），需 20px 间距 */
+  if (!/#picks-chain-games\s*\{[^}]*margin-top:\s*20px/.test(state.css))
+    errors.push('css: P2E 提示与链游网格间距缺失（文字会与卡片贴边）');
 
   /* 1e. 极窄屏：320px 视口曾被语言切换器撑宽 6px，收紧规则不得回退 */
   if (!state.css.includes('@media (max-width: 360px)')) {
@@ -1383,22 +1440,50 @@ function verify(state) {
       if (!page.includes('id="mobile-nav-picks"')) errors.push(tag + 'mobile level-3 panel missing');
       prev = -1;
       for (const [href, key] of MOBILE_L3) {
-        const at = page.indexOf('<a class="mobile-nav-item mobile-nav-subitem" href="' + href + '" data-i18n="' + key + '">');
+        const art = '<a class="mobile-nav-item mobile-nav-subitem" href="' + href + '" data-i18n="' + key + '">';
+        const btn = '<button class="mobile-nav-item mobile-nav-subitem mobile-nav-parent" type="button" aria-expanded="false" aria-controls="mobile-nav-games">\n          <span data-i18n="' + key + '">';
+        const at = page.includes(art) ? page.indexOf(art) : page.indexOf(btn);
         if (at < 0) errors.push(tag + 'mobile level-3 item missing -> ' + href);
         else if (at < prev) errors.push(tag + 'mobile level-3 order broken -> ' + href);
         else prev = at;
       }
       if (!page.includes('class="mobile-nav-back"')) errors.push(tag + 'mobile level-3 back button missing');
+      /* 2026-12-02 站长截图要求：玩游戏下再展开第四层（端游/手游/加速器/韩综），从左侧滑入 */
+      if (!page.includes('id="mobile-nav-games"')) errors.push(tag + 'mobile level-4 games panel missing');
+      if (!page.includes('aria-controls="mobile-nav-games"')) errors.push(tag + 'games parent button missing');
+      const gamesPane = (page.match(/<nav class="mobile-nav-pane mobile-nav-pane-games"[\s\S]*?<\/nav>/) || [])[0] || '';
+      const GAMES_L4 = [['#picks-pc-games', 'nav.picks.game.pc'], ['#picks-mobile-games', 'nav.picks.game.mobile'],
+        ['#picks-accelerators', 'nav.picks.game.accelerator'], ['#picks-variety', 'nav.picks.game.variety']];
+      let gprev = -1;
+      for (const [href, key] of GAMES_L4) {
+        const at = gamesPane.indexOf('<a class="mobile-nav-item mobile-nav-subitem" href="' + href + '" data-i18n="' + key + '">');
+        if (at < 0) errors.push(tag + 'mobile level-4 games item missing -> ' + href);
+        else if (at < gprev) errors.push(tag + 'mobile level-4 games order broken -> ' + href);
+        else gprev = at;
+      }
+      if (!page.includes('id="picks-variety"')) errors.push(tag + 'variety (韩综) card anchor missing');
     }
     /* 三级必须从左侧展开：起点 translateX(-100%)，展开到 0；不许从右边起步 */
     if (!/\.mobile-nav-pane-sub\s*\{[^}]*translateX\(-100%\)/.test(state.css)) {
       errors.push('css: mobile level-3 panel must start off-screen to the LEFT (translateX(-100%))');
     }
-    if (!/\.mobile-nav\.is-sub-open \.mobile-nav-pane-sub\s*\{[^}]*translateX\(0\)/.test(state.css)) {
+    if (!/\.mobile-nav\.is-sub-open \.mobile-nav-pane-sub,[\s\S]{0,80}?\.mobile-nav\.is-games-open \.mobile-nav-pane-sub\s*\{[^}]*translateX\(0\)/.test(state.css)) {
       errors.push('css: mobile level-3 panel must slide in to 0 when opened');
     }
     if (/\.mobile-nav-pane-sub\s*\{[^}]*translateX\(100%\)/.test(state.css)) {
       errors.push('css: mobile level-3 panel must not expand to the RIGHT');
+    }
+    if (!/\.mobile-nav-pane-games\s*\{[^}]*translateX\(-100%\)/.test(state.css)) {
+      errors.push('css: mobile level-4 games panel must start off-screen to the LEFT');
+    }
+    if (!/\.mobile-nav\.is-games-open \.mobile-nav-pane-games\s*\{[^}]*translateX\(0\)/.test(state.css)) {
+      errors.push('css: mobile level-4 games panel must slide in to 0 when opened');
+    }
+    if (!/function openGames\(\)/.test(state.appJs) || !/function closeGames\(\)/.test(state.appJs)) {
+      errors.push('app.js: games level-4 open/close handlers missing');
+    }
+    if (!/if \(isGamesOpen\(\)\) \{ closeGames\(\); return; \}/.test(state.appJs)) {
+      errors.push('app.js: Escape must close games panel before parent panel');
     }
     /* 菜单键桌面端隐藏、手机端显示 */
     if (!/\.nav-toggle\s*\{[^}]*display:\s*none/.test(state.css)) {
@@ -2767,7 +2852,7 @@ function verify(state) {
     const act = extractNodes(p)['picks.1thek.actions'] || '';
     if (!act.includes('href="#1thek-note"')) errors.push(lang + ': 1theK appendix button missing inside actions');
     const noteAt = p.indexOf('id="1thek-note"');
-    const pcAt = p.indexOf('data-i18n="nav.picks.game.pc"');
+    const pcAt = p.indexOf('class="picks-subhead picks-subhead-platform" data-i18n="nav.picks.game.pc"');
     if (noteAt < 0 || pcAt < 0 || noteAt > pcAt) errors.push(lang + ': 1theK appendix must sit before PC games');
     // film teaser 在四语页面里同样必须在加速器卡片网格之后、影片档案区块之前
     {
@@ -2792,7 +2877,7 @@ function verify(state) {
   };
   const melonAt = source.indexOf('data-i18n="picks.melon.label"');
   const oneThekNoteAt = source.indexOf('id="1thek-note"');
-  const pcSubAt = source.indexOf('data-i18n="nav.picks.game.pc"');
+  const pcSubAt = source.indexOf('class="picks-subhead picks-subhead-platform" data-i18n="nav.picks.game.pc"');
   if (melonAt < 0) errors.push('zh: MelOn 平台卡缺失');
   if (melonAt >= 0 && (melonAt < oneThekNoteAt || melonAt > pcSubAt))
     errors.push('zh: MelOn 卡必须在 1theK 附页之后、端游之前');
@@ -2957,6 +3042,20 @@ function verify(state) {
   {
     const UNI_QQ = 'https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5';
     const UNI_YT = 'https://youtu.be/UWIGP0JuFAA';
+    /* 2026-12-02 新增 JISOO《ADDICTED》：中文页 QQ vid 失效、网易云无 MV，
+       四语统一直挂用户给的官方 YouTube（去 si），发布日 2026-10-29。 */
+    const JISOO_YT = 'https://youtu.be/Pksr9T8m_aA';
+    const zhJisoo = extractNodes(state.source)['picks.jisoo.actions'] || '';
+    if (!zhJisoo.includes(JISOO_YT)) errors.push('zh: jisoo 缺少官方 YouTube 链接');
+    if (/si=|y\.qq\.com|music\.163\.com/.test(zhJisoo)) errors.push('zh: jisoo 中文页不得挂大陆平台或 si 跟踪');
+    for (const lang of LANGS) {
+      const act = extractNodes(state.pages[lang] || '')['picks.jisoo.actions'] || '';
+      if (!act.includes(JISOO_YT)) errors.push(lang + ': jisoo 缺少指定 YouTube 链接');
+      if (/si=|y\.qq\.com|music\.163\.com/.test(act)) errors.push(lang + ': jisoo 链接泄漏或带 si');
+      const page = state.pages[lang] || '';
+      if (!page.includes('data-i18n="picks.jisoo.label"')) errors.push(lang + ': jisoo card missing');
+    }
+    if (!state.source.includes('data-i18n="picks.jisoo.label"')) errors.push('zh: jisoo card missing');
     const UNI_MODAL = 'universe-review-modal';
     const zhAct = extractNodes(state.source)['picks.universe.actions'] || '';
     if (!zhAct.includes(UNI_QQ)) errors.push('zh: universe 缺少 QQ 音乐 MV 链接');
@@ -3094,6 +3193,7 @@ const state = {
     fs.existsSync(path.join(ROOT, CHAIN_IMAGE[slug]))])),
   accImages: Object.fromEntries(ACC_SLUGS.map(slug => [slug,
     fs.existsSync(path.join(ROOT, ACC_IMAGE[slug]))])),
+  gtaArmyImage: fs.existsSync(path.join(ROOT, 'assets/gta-army-thumb.jpg')),
   sitemap: fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '',
   robots: fs.existsSync(path.join(ROOT, 'robots.txt')) ? fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8') : ''
 };
@@ -3654,6 +3754,19 @@ const faults = [
   } },
   { name: 'Korean NFT restriction note reverted to generic', mutate: s => {
     s.dict.ko.html['picks.msu.note'] = '플랫폼만 소개하며 개별 게임은 다루지 않습니다.';
+  } },
+  { name: 'gtaarmy search URL replaced by a single video', mutate: s => {
+    s.source = s.source.replace('https://www.youtube.com/results?search_query=GTA%E5%9B%BD%E5%86%9B', 'https://youtu.be/LJto3ztOL8M');
+  } },
+  { name: 'gtaarmy card moved above accelerator grid', mutate: s => {
+    const m = s.source.match(/      <article class="pick-card gta-army-card"[^>]*>[\s\S]*?<\/article>\r?\n/);
+    if (m) { const c = m[0]; s.source = s.source.replace(c, ''); const at = s.source.indexOf('      <p class="picks-subhead picks-subhead-platform" data-i18n="nav.picks.game.accelerator">'); if (at >= 0) s.source = s.source.slice(0, at) + c + s.source.slice(at); }
+  } },
+  { name: 'gtaarmy English desc stripped of search wording', mutate: s => {
+    s.pages.en = s.pages.en.replace('opens the YouTube search page', 'opens a fixed video');
+  } },
+  { name: 'gtaarmy thumbnail marked missing', mutate: s => {
+    s.gtaArmyImage = false;
   } },
   { name: 'accelerators anchor removed from Chinese source', mutate: s => {
     s.source = s.source.replace('id="picks-accelerators"', '');
@@ -4296,6 +4409,14 @@ const faults = [
   { name: 'girlcrush English YouTube link swapped', mutate: s => {
     mutateCardNote(s, 'en', 'girlcrush', 'https://youtu.be/F_06BQXvij0', 'https://youtu.be/dQw4w9WgXcR');
   } },
+  { name: 'jisoo official YouTube replaced by dead QQ vid', mutate: s => {
+    s.source = s.source.replace('https://youtu.be/Pksr9T8m_aA', 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7');
+    for (const l of LANGS) s.dict[l].html['picks.jisoo.actions'] = s.dict[l].html['picks.jisoo.actions'].replace('https://youtu.be/Pksr9T8m_aA', 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7');
+  } },
+  { name: 'jisoo si tracking restored', mutate: s => {
+    s.source = s.source.replace('https://youtu.be/Pksr9T8m_aA', 'https://youtu.be/Pksr9T8m_aA?si=wZTRMxGNExxMMwYN');
+    for (const l of LANGS) s.dict[l].html['picks.jisoo.actions'] = s.dict[l].html['picks.jisoo.actions'].replace('https://youtu.be/Pksr9T8m_aA', 'https://youtu.be/Pksr9T8m_aA?si=wZTRMxGNExxMMwYN');
+  } },
   { name: 'universe QQ MV link replaced by YouTube', mutate: s => {
     s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5', 'https://youtu.be/UWIGP0JuFAA');
   } },
@@ -4393,6 +4514,23 @@ const faults = [
   } },
   { name: 'standalone card gap removed (cards touch)', mutate: s => {
     s.css = s.css.replace('.wrap > .pick-card { margin-top: 20px; }', '.wrap > .pick-card { margin-top: 0; }');
+  } },
+  { name: 'chain games grid gap removed (P2E note touches cards)', mutate: s => {
+    s.css = s.css.replace('#picks-chain-games { margin-top: 20px; }', '#picks-chain-games { margin-top: 0; }');
+  } },
+  { name: 'appendix collapsed rule reverted to desktop-only', mutate: s => {
+    s.css = s.css.replace('[id="1thek-note"], [id="film-note"] { display: none; }\n[id="1thek-note"].is-open, [id="film-note"].is-open { display: block; }',
+      '@media (min-width: 721px) { [id="1thek-note"], [id="film-note"] { display: none; } [id="1thek-note"].is-open, [id="film-note"].is-open { display: block; } }');
+  } },
+  { name: 'mobile games level-4 panel removed', mutate: s => {
+    for (const k of ['source'].concat(LANGS)) {
+      const key = k === 'source' ? 'source' : 'pages';
+      if (k === 'source') s.source = s.source.replace(/<nav class="mobile-nav-pane mobile-nav-pane-games"[\s\S]*?<\/nav>/, '');
+      else s.pages[k] = s.pages[k].replace(/<nav class="mobile-nav-pane mobile-nav-pane-games"[\s\S]*?<\/nav>/, '');
+    }
+  } },
+  { name: 'variety anchor moved off the GTA card', mutate: s => {
+    s.source = s.source.replace('<article class="pick-card gta-army-card" id="picks-variety">', '<article class="pick-card gta-army-card">');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */

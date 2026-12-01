@@ -88,8 +88,21 @@
         </button>
         <a class="mobile-nav-item mobile-nav-subitem" href="#picks-dramas" data-i18n="nav.picks.drama">韓国ドラマを見る</a>
         <a class="mobile-nav-item mobile-nav-subitem" href="#picks-kpop" data-i18n="nav.picks.kpop">K-popを聴く</a>
-        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-pc-games" data-i18n="nav.picks.game">ゲームを遊ぶ</a>
+        <button class="mobile-nav-item mobile-nav-subitem mobile-nav-parent" type="button" aria-expanded="false" aria-controls="mobile-nav-games">
+          <span data-i18n="nav.picks.game">ゲームを遊ぶ</span>
+          <span class="mobile-nav-caret" aria-hidden="true"></span>
+        </button>
         <a class="mobile-nav-item mobile-nav-subitem" href="#picks-learn" data-i18n="nav.picks.learn">韓国語を学ぶ</a>
+      </nav>
+      <nav class="mobile-nav-pane mobile-nav-pane-games" id="mobile-nav-games" aria-label="ゲームのカテゴリ" data-i18n-aria-label="aria.navGames" hidden>
+        <button class="mobile-nav-back" type="button" data-back="picks">
+          <span class="mobile-nav-back-arrow" aria-hidden="true"></span>
+          <span data-i18n="nav.back">戻る</span>
+        </button>
+        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-pc-games" data-i18n="nav.picks.game.pc">PC ゲーム</a>
+        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-mobile-games" data-i18n="nav.picks.game.mobile">モバイルゲーム</a>
+        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-accelerators" data-i18n="nav.picks.game.accelerator">加速器</a>
+        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-variety" data-i18n="nav.picks.game.variety">韓国バラエティ</a>
       </nav>
     </div>
   </div>
@@ -779,6 +792,21 @@
               <p class="pick-desc" data-i18n="picks.jangminho.desc">韓国歌手 Jang Min Ho（장민호）の「산, 삶」（1theK 公式の英題は Mountain, Life）。1theK チャンネルより 2026-11-24 に公開。</p>
               <div class="pick-actions" data-i18n="picks.jangminho.actions"><a class="pick-link pick-link-featured" href="https://youtu.be/eSZiBdwbDH4" target="_blank" rel="noopener noreferrer">YouTube で MV を見る</a></div>
               <p class="pick-note" data-i18n="picks.jangminho.note">MV は YouTube で公開。2026-11-24 公開。</p>
+            </div>
+          </div>
+        </article>
+        <article class="pick-card">
+          <p class="pick-card-label" data-i18n="picks.jisoo.label">韓国音楽 · 2026</p>
+          <div class="pick-poster-row">
+            <figure class="pick-figure pick-figure-poster">
+              <img class="pick-image pick-image-poster" src="../assets/mv-jisoo-addicted.jpg" width="1280" height="720" loading="lazy" alt="JISOO「ADDICTED」公式 MV サムネイル" data-i18n-alt="picks.jisoo.imageAlt">
+              <figcaption class="pick-image-credit" data-i18n="picks.jisoo.imageCredit">画像：JISOO 公式 YouTube MV サムネイル</figcaption>
+            </figure>
+            <div class="pick-poster-body">
+              <h3 class="pick-title" data-i18n="picks.jisoo.title">JISOO（지수）— ADDICTED</h3>
+              <p class="pick-desc" data-i18n="picks.jisoo.desc">BLACKPINK の JISOO によるソロシングル「ADDICTED」。2026-10-29 に公式チャンネルで公開された MV は 2 分 59 秒です。</p>
+              <div class="pick-actions" data-i18n="picks.jisoo.actions"><a class="pick-link pick-link-featured" href="https://youtu.be/Pksr9T8m_aA" target="_blank" rel="noopener noreferrer">公式 MV を YouTube で見る</a></div>
+              <p class="pick-note" data-i18n="picks.jisoo.note">QQ ミュージックには音源がありますが MV 再生画面は「現在視聴できません」と表示され、網易雲音楽にも該当 MV がありません。そのため公式 YouTube へ直接リンクしています。2026-10-29 公開。</p>
             </div>
           </div>
         </article>
@@ -1544,6 +1572,23 @@
           </div>
         </article>
       </div>
+
+      <article class="pick-card gta-army-card" id="picks-variety">
+        <p class="pick-card-label" data-i18n="picks.gtaarmy.label">韓国バラエティ · 2013</p>
+        <div class="pick-poster-row">
+          <figure class="pick-figure pick-figure-poster">
+            <img class="pick-image pick-image-poster" src="../assets/gta-army-thumb.jpg" width="1280" height="720" loading="lazy" alt="SNL Korea「GTA 국군」中文字幕動画のサムネイル：軍服とヘルメット姿の三人" data-i18n-alt="picks.gtaarmy.imageAlt">
+            <figcaption class="pick-image-credit" data-i18n="picks.gtaarmy.imageCredit">画像：YouTube「SNL GTA 國軍ONLINE」動画サムネイル</figcaption>
+          </figure>
+          <div class="pick-poster-body">
+            <h3 class="pick-title" data-i18n="picks.gtaarmy.title">SNL Korea — GTA 국군（GTA 軍隊）</h3>
+            <p class="pick-desc" data-i18n="picks.gtaarmy.desc">SNL Korea の「SNL Games」から。韓国の軍隊ネタを GTA 風のパロディにしたコントで、ゲーム店でソフトを買うところから始まり、ゲーム内の理不尽な任務へと進みます。特定の動画に縛らず、YouTube の検索結果から字幕版を選べるようにしました。</p>
+            <div class="pick-actions" data-i18n="picks.gtaarmy.actions"><a class="pick-link pick-link-featured" href="https://www.youtube.com/results?search_query=GTA%E5%9B%BD%E5%86%9B" target="_blank" rel="noopener noreferrer">YouTube で GTA国军 を検索</a></div>
+            <p class="pick-note" data-i18n="picks.gtaarmy.note">中国大陸で公式上架は見当たりません。検索結果の多くはファンによる中国語字幕版で、字幕の質はまちまちです。なお「국군」は朝鮮語で「軍隊」の意です。</p>
+          </div>
+        </div>
+      </article>
+
       <p class="picks-subhead picks-subhead-platform" data-i18n="nav.picks.learn">韓国語を学ぶ</p>
       <p class="picks-coming-note" data-i18n="picks.learn.intro">このコーナーは課程表ではありません。ドラマが終わったあと、次の一文をどこで聴き、どこで読むか、その案内です。以下の三つは実際に使っている入口で、外部リンクには地域と制限を必ず書きます。</p>
       <div class="learn-list" id="picks-learn">

@@ -211,8 +211,18 @@ ol, ul { padding: 0; list-style: none; }
   transition: transform .28s cubic-bezier(.2,.7,.3,1), opacity .28s;
 }
 .mobile-nav.is-sub-open .mobile-nav-pane-main { transform: translateX(24px); opacity: .25; }
-.mobile-nav.is-sub-open .mobile-nav-pane-sub { transform: translateX(0); opacity: 1; pointer-events: auto; }
+.mobile-nav.is-sub-open .mobile-nav-pane-sub,
+.mobile-nav.is-games-open .mobile-nav-pane-sub { transform: translateX(0); opacity: 1; pointer-events: auto; }
+/* 第四层「玩游戏」子项：同样从左侧滑入，盖在三级面板之上 */
+.mobile-nav-pane-games {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 2; background: var(--bg);
+  transform: translateX(-100%); opacity: 0; pointer-events: none;
+  transition: transform .28s cubic-bezier(.2,.7,.3,1), opacity .28s;
+}
+.mobile-nav.is-games-open .mobile-nav-pane-games { transform: translateX(0); opacity: 1; pointer-events: auto; }
+.mobile-nav.is-games-open .mobile-nav-pane-sub { transform: translateX(24px); opacity: .25; pointer-events: none; }
 .mobile-nav-subitem { padding-left: 18px; color: var(--ink-soft); }
+.mobile-nav-parent.mobile-nav-subitem { font-weight: 600; color: var(--ink); }
 .mobile-nav-back {
   display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
   margin: 2px 0 8px; padding: 10px 2px; border: 0; background: none;
@@ -556,6 +566,8 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
   color: #C5221F; font-size: 13px; font-weight: 700; line-height: 1.75;
 }
 .picks-chain-risk strong { font-weight: 800; }
+/* 链游备注与下方网格保持 20px 间隔，避免文字与卡片贴边（截图反馈 gap=0） */
+#picks-chain-games { margin-top: 20px; }
 .picks-chain-credit { font-weight: 700; }
 .picks-chain-credit-standalone { display: block; margin: 16px 0 0; font-size: 13px; }
 .picks-chain-legend { margin: 8px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.7; }
@@ -943,14 +955,12 @@ body.review-modal-open { overflow: hidden; }
 .one-thek-links a { font-size: 13px; color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); padding-bottom: 2px; }
 .one-thek-links a:hover { border-bottom-color: var(--accent); }
 
-/* 附页折叠（2026-11-25 站长：PC 端默认隐藏、点击才显示）。
-   只在 >=721px 生效，手机端保持原来的常显 + 锚点跳转。 */
-@media (min-width: 721px) {
-  /* 注意：id 以数字开头，CSS 里不能写 #1thek-note（标识符不得以数字起始，整条规则会被丢弃），
-     必须用属性选择器 [id="..."]。 */
-  [id="1thek-note"], [id="film-note"] { display: none; }
-  [id="1thek-note"].is-open, [id="film-note"].is-open { display: block; }
-}
+/* 附页折叠（2026-11-25 站长：默认隐藏、点击才显示；
+   2026-12-02 站长截图反馈：手机端也不要展开 → 去掉 media 限定，全视口一致）。
+   注意：id 以数字开头，CSS 里不能写 #1thek-note（标识符不得以数字起始，整条规则会被丢弃），
+   必须用属性选择器 [id="..."]。 */
+[id="1thek-note"], [id="film-note"] { display: none; }
+[id="1thek-note"].is-open, [id="film-note"].is-open { display: block; }
 
 /* 后记：站长本人多年前的朋友圈，放在猫的尾句下面，字号退一级，不抢主句 */
 .footer-moment {

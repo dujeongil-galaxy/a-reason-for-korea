@@ -88,8 +88,21 @@
         </button>
         <a class="mobile-nav-item mobile-nav-subitem" href="#picks-dramas" data-i18n="nav.picks.drama">Watch K-dramas</a>
         <a class="mobile-nav-item mobile-nav-subitem" href="#picks-kpop" data-i18n="nav.picks.kpop">Listen to K-pop</a>
-        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-pc-games" data-i18n="nav.picks.game">Play games</a>
+        <button class="mobile-nav-item mobile-nav-subitem mobile-nav-parent" type="button" aria-expanded="false" aria-controls="mobile-nav-games">
+          <span data-i18n="nav.picks.game">Play games</span>
+          <span class="mobile-nav-caret" aria-hidden="true"></span>
+        </button>
         <a class="mobile-nav-item mobile-nav-subitem" href="#picks-learn" data-i18n="nav.picks.learn">Learn Korean</a>
+      </nav>
+      <nav class="mobile-nav-pane mobile-nav-pane-games" id="mobile-nav-games" aria-label="Game categories" data-i18n-aria-label="aria.navGames" hidden>
+        <button class="mobile-nav-back" type="button" data-back="picks">
+          <span class="mobile-nav-back-arrow" aria-hidden="true"></span>
+          <span data-i18n="nav.back">Back</span>
+        </button>
+        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-pc-games" data-i18n="nav.picks.game.pc">PC Games</a>
+        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-mobile-games" data-i18n="nav.picks.game.mobile">Mobile Games</a>
+        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-accelerators" data-i18n="nav.picks.game.accelerator">VPN / Boosters</a>
+        <a class="mobile-nav-item mobile-nav-subitem" href="#picks-variety" data-i18n="nav.picks.game.variety">English variety shows</a>
       </nav>
     </div>
   </div>
@@ -779,6 +792,21 @@
               <p class="pick-desc" data-i18n="picks.jangminho.desc">Korean singer Jang Min Ho’s "산, 삶" (official 1theK title: Mountain, Life), published on the 1theK channel on 2026-11-24 — a brand-new niche track.</p>
               <div class="pick-actions" data-i18n="picks.jangminho.actions"><a class="pick-link pick-link-featured" href="https://youtu.be/eSZiBdwbDH4" target="_blank" rel="noopener noreferrer">Watch the MV on YouTube</a></div>
               <p class="pick-note" data-i18n="picks.jangminho.note">The MV is on YouTube. Released 2026-11-24.</p>
+            </div>
+          </div>
+        </article>
+        <article class="pick-card">
+          <p class="pick-card-label" data-i18n="picks.jisoo.label">Korean music · 2026</p>
+          <div class="pick-poster-row">
+            <figure class="pick-figure pick-figure-poster">
+              <img class="pick-image pick-image-poster" src="../assets/mv-jisoo-addicted.jpg" width="1280" height="720" loading="lazy" alt="Official MV thumbnail for JISOO — ADDICTED" data-i18n-alt="picks.jisoo.imageAlt">
+              <figcaption class="pick-image-credit" data-i18n="picks.jisoo.imageCredit">Image: JISOO official YouTube MV thumbnail</figcaption>
+            </figure>
+            <div class="pick-poster-body">
+              <h3 class="pick-title" data-i18n="picks.jisoo.title">JISOO (지수) — ADDICTED</h3>
+              <p class="pick-desc" data-i18n="picks.jisoo.desc">BLACKPINK member JISOO's solo single ADDICTED, released by her official channel on 2026-10-29; the MV runs 2 minutes 59 seconds.</p>
+              <div class="pick-actions" data-i18n="picks.jisoo.actions"><a class="pick-link pick-link-featured" href="https://youtu.be/Pksr9T8m_aA" target="_blank" rel="noopener noreferrer">Watch the official MV on YouTube</a></div>
+              <p class="pick-note" data-i18n="picks.jisoo.note">QQ Music carries the track but its MV player reports "currently unavailable," and NetEase Cloud Music has no matching MV, so this card links straight to the official YouTube. Released 2026-10-29.</p>
             </div>
           </div>
         </article>
@@ -1544,6 +1572,23 @@
           </div>
         </article>
       </div>
+
+      <article class="pick-card gta-army-card" id="picks-variety">
+        <p class="pick-card-label" data-i18n="picks.gtaarmy.label">Korean sketch · 2013</p>
+        <div class="pick-poster-row">
+          <figure class="pick-figure pick-figure-poster">
+            <img class="pick-image pick-image-poster" src="../assets/gta-army-thumb.jpg" width="1280" height="720" loading="lazy" alt="Thumbnail of a Chinese-subtitled SNL Korea GTA 국군 clip: three performers in military uniforms and helmets" data-i18n-alt="picks.gtaarmy.imageAlt">
+            <figcaption class="pick-image-credit" data-i18n="picks.gtaarmy.imageCredit">Image: YouTube video thumbnail for SNL GTA 國軍ONLINE</figcaption>
+          </figure>
+          <div class="pick-poster-body">
+            <h3 class="pick-title" data-i18n="picks.gtaarmy.title">SNL Korea — GTA 국군 (GTA: The Army)</h3>
+            <p class="pick-desc" data-i18n="picks.gtaarmy.desc">A segment from the SNL Korea SNL Games corner that folds Korean military life into a GTA-style parody, from buying the game in a shop to the absurd missions inside it. This card does not pin one fan upload; it opens the YouTube search page so you can pick a subtitled version.</p>
+            <div class="pick-actions" data-i18n="picks.gtaarmy.actions"><a class="pick-link pick-link-featured" href="https://www.youtube.com/results?search_query=GTA%E5%9B%BD%E5%86%9B" target="_blank" rel="noopener noreferrer">Search GTA国军 on YouTube</a></div>
+            <p class="pick-note" data-i18n="picks.gtaarmy.note">No official mainland China release found; most results are fan uploads with Chinese subtitles, and subtitle quality varies. 국군 simply means the armed forces in Korean.</p>
+          </div>
+        </div>
+      </article>
+
       <p class="picks-subhead picks-subhead-platform" data-i18n="nav.picks.learn">Learn Korean</p>
       <p class="picks-coming-note" data-i18n="picks.learn.intro">This column is not a syllabus. It answers one question: after the episode ends, where do you go next to hear it and to read it? The three entries below are the ones we actually use, and every external link states its region and limits.</p>
       <div class="learn-list" id="picks-learn">
