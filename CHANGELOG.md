@@ -2,6 +2,14 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-01 · 8de99fd · 新增《给你宇宙》音乐卡（四语备注照录站长原话）
+
+- 站长选定：思春期只推一首《给你宇宙》（우주를 줄게），《红色口红》（Red Lipstick / 빨간 립스틱）不单独做卡，留给读者自己去平台找。发行 2016-08-29，排在 misskorea(2017) 与 catallena(2014) 之间。
+- 链接按长期规则：简中优先 QQ 音乐——从 QQ 歌单页取到韩语原版 MV vid `v0021s06nk5`，`vv.video.qq.com/getinfo` 实测可播；外文页用站长给的 YouTube `UWIGP0JuFAA`（已去 `si=` 跟踪参数）。
+- 备注参考《来自星星的你》的 `pick-review` 样式，四语照录站长关于「思春 / 思春期」译名联想坑的原话；中文页一字不改，en/jp/ko 忠实翻译。
+- 封面 `assets/mv-universe.jpg`：网易云官方 MV 封面 1920×1079 缩到 1280×720（`p1.music.126.net/...18716986439721636.jpg`）。
+- 校验新增 `universe` slug / QQ+YT 链接 / 四语备注关键词 / 排序 / 标题混排断言 + 4 条故障注入；`VERIFY OK 570 nodes / 86 attrs`，`SELF-TEST 369/369`。CDP 四语 `RESULT=PASS`（链接/标题/备注/封面/排序/无 si=）。
+
 ## 2026-12-01 · fe9a240 · MelOn 卡加官方宣传语（四语）
 
 - 站长要求「加个官方宣传语，别太像广告」。用 MelOn 官方原句「음악이 필요한 순간, 멜론」（英文官方版 Music in every moment, MelOn），小字引用 + 来源标注（`picks.melon.slogan`），四语写出，不做营销腔。

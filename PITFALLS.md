@@ -821,3 +821,12 @@
 - 网易云搜 MV 用 `music.163.com/api/search/get?s=<关键词>&type=1004&offset=0&limit=30`（type=1004 是 MV，type=1 是歌曲），带 `Referer: https://music.163.com/`。
 - 长期规则「简中优先 QQ，没有才去网易云」中「没有」包括**vid 失效/视频下架**，不只「压根没收录」。改链接时四语 note 一起改，并在校验里加 note 断言 + 故障注入，防止口头说法和实际链接打架（本次一条「note 回退 QQ 说法」注入一开始 missed，补断言后才 365/365）。
 - **验收**：`VERIFY OK 563 nodes / 85 attrs`，`SELF-TEST 365/365`；CDP 四语 `RESULT=PASS`。
+
+## 105. 备注原文照录时「只写用户说过的」与「四语翻译」的平衡
+
+- 站长给了一大段中文原话（思春译名联想坑），要求「备注就是我给你的那段话」，同时选择四语都写。做法：中文页 `pick-review` 节点一字不改照录原文（含用户原话里的直双引号、破折号、韩文原名），en/jp/ko 只做忠实翻译，不替他加解释、不加缓和语。
+- **坑：往 i18n.js 插 JS 字符串时键名忘了加单引号**（写成 `picks.universe.imageAlt: '...'`）会直接 SyntaxError。插入脚本里必须生成 `'key': 'value'`，写完立刻 `node --check assets/i18n.js`。
+- **坑：用 Python 的 `str.replace("girl's", ...)` 修译文时会把 `a girl's private thoughts` 里的所有片段都替掉**，产出 `a the private thoughts of a girl private thoughts`。写译文时避开 ASCII 撇号，或用整句精确替换。
+- **坑：校验「YouTube 去 si=」如果写成全站正则，会误伤 film 卡里存量的 `?si=`**。断言必须收窄到新卡的 actions 节点，否则误判。
+- **坑：CDP 探针里封面路径写死 `assets/mv-universe.jpg`，但 build-i18n 自动给外文页加 `../` 前缀**，四语会误判。探针正则要接受 `(^|\.\./)`。另外 `loading="lazy"` 图片需先 `scrollIntoView` 再读 `naturalWidth`。
+- **验收**：`VERIFY OK 570 nodes / 86 attrs`，`SELF-TEST 369/369`；CDP 四语 `RESULT=PASS`。
