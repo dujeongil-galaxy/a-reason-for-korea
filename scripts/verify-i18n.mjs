@@ -223,6 +223,7 @@ const AI_NOTE = {
 const KPOP_SLUGS = ['universe', 'jangminho', 'hangroove', 'girlcrush', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
+  youngtak: 'assets/mv-youngtak-gogo.jpg',
   jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg',
   minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
   sospecial: 'assets/mv-soSpecial.jpg', milksong: 'assets/mv-milksong.jpg', jjarappappa: 'assets/mv-jjarappappa.jpg',
@@ -252,6 +253,7 @@ const KPOP_ZH_LINK = {
 };
 const KPOP_YT_ID = {
   jisoo: 'Pksr9T8m_aA',
+  youngtak: 'bKQ-3FzfEAg',
   jangminho: 'eSZiBdwbDH4',
   hangroove: 'VWzL61kyuF0',
   minty: '6rzemizJoNQ', seoeve: 'dd9yeNZXWXg', ussoboy: 'CD7J5oCKH2Q',
@@ -264,11 +266,11 @@ const KPOP_YT_ID = {
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { universe:'2016-08-29', jisoo:'2026-10-29', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004' };
-const MUSIC_DATE_TEXT = { universe:'2016-08-29', jisoo:'2026-10-29', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
@@ -322,8 +324,8 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','nobody','ugogirl','bulkot','milksong'],
-    year: { jangminho:2026, jisoo:2026, hangroove:2026, girlcrush:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','nobody','ugogirl','bulkot','milksong'],
+    year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
             catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
@@ -899,7 +901,10 @@ function verify(state) {
      中文页按「Q 音没有才用别的」的同一逻辑特批直挂官方 YouTube，整卡白名单锁定。 */
   const JISOO_CARD_RE = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.jisoo\.label">[\s\S]*?<\/article>/;
   const jisooCard = (source.match(JISOO_CARD_RE) || [])[0] || '';
-  let sourceNoExceptions = source.replace(DOKDO_CARD_RE, '').replace(JISOO_CARD_RE, '');
+  /* 2026-12-02 永卓《꺾어》西装舞：QQ 只有单曲页、网易云无视频，中文页按同一逻辑特批直挂官方 YouTube。 */
+  const YOUNGTAK_CARD_RE = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.youngtak\.label">[\s\S]*?<\/article>/;
+  const youngtakCard = (source.match(YOUNGTAK_CARD_RE) || [])[0] || '';
+  let sourceNoExceptions = source.replace(DOKDO_CARD_RE, '').replace(JISOO_CARD_RE, '').replace(YOUNGTAK_CARD_RE, '');
   for (const link of YOUTUBE_DOMAINS) {
     if (sourceNoExceptions.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
@@ -3056,6 +3061,21 @@ function verify(state) {
       if (!page.includes('data-i18n="picks.jisoo.label"')) errors.push(lang + ': jisoo card missing');
     }
     if (!state.source.includes('data-i18n="picks.jisoo.label"')) errors.push('zh: jisoo card missing');
+    /* 2026-12-02 永卓《꺾어》西装舞：四语直挂用户给的官方 YouTube（去 si），发布日 2026-09-15。 */
+    const YOUNGTAK_YT = 'https://youtu.be/bKQ-3FzfEAg';
+    const zhYoungtak = extractNodes(state.source)['picks.youngtak.actions'] || '';
+    if (!zhYoungtak.includes(YOUNGTAK_YT)) errors.push('zh: youngtak 缺少指定 YouTube 链接');
+    if (/si=|y\.qq\.com|music\.163\.com/.test(zhYoungtak)) errors.push('zh: youngtak 中文页不得挂大陆平台或 si 跟踪');
+    if (!state.kpopImages.youngtak || !assetRefs(state.source).includes(KPOP_IMAGE.youngtak))
+      errors.push('zh: youngtak 西装舞缩略图不在 assets/ 或未被引用');
+    for (const lang of LANGS) {
+      const act = extractNodes(state.pages[lang] || '')['picks.youngtak.actions'] || '';
+      if (!act.includes(YOUNGTAK_YT)) errors.push(lang + ': youngtak 缺少指定 YouTube 链接');
+      if (/si=|y\.qq\.com|music\.163\.com/.test(act)) errors.push(lang + ': youngtak 链接泄漏或带 si');
+      const page = state.pages[lang] || '';
+      if (!page.includes('data-i18n="picks.youngtak.label"')) errors.push(lang + ': youngtak card missing');
+    }
+    if (!state.source.includes('data-i18n="picks.youngtak.label"')) errors.push('zh: youngtak card missing');
     const UNI_MODAL = 'universe-review-modal';
     const zhAct = extractNodes(state.source)['picks.universe.actions'] || '';
     if (!zhAct.includes(UNI_QQ)) errors.push('zh: universe 缺少 QQ 音乐 MV 链接');
@@ -3175,7 +3195,7 @@ const state = {
   assetExists: fs.existsSync(path.join(ROOT, 'assets/clipping-hkcd.jpg')),
   picksImageExists: fs.existsSync(path.join(ROOT, 'assets/oh-my-gran-poster.jpg')),
   musicImageExists: fs.existsSync(path.join(ROOT, MUSIC_IMAGE)),
-  kpopImages: Object.fromEntries(KPOP_SLUGS.map(s => [s, fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))])),
+  kpopImages: Object.fromEntries([...KPOP_SLUGS, 'youngtak'].map(s => [s, fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))])),
   kpopImageMd5: Object.fromEntries(KPOP_SLUGS.map(s => [s,
     fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))
       ? crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, KPOP_IMAGE[s]))).digest('hex')
@@ -4416,6 +4436,14 @@ const faults = [
   { name: 'jisoo si tracking restored', mutate: s => {
     s.source = s.source.replace('https://youtu.be/Pksr9T8m_aA', 'https://youtu.be/Pksr9T8m_aA?si=wZTRMxGNExxMMwYN');
     for (const l of LANGS) s.dict[l].html['picks.jisoo.actions'] = s.dict[l].html['picks.jisoo.actions'].replace('https://youtu.be/Pksr9T8m_aA', 'https://youtu.be/Pksr9T8m_aA?si=wZTRMxGNExxMMwYN');
+  } },
+  { name: 'youngtak official YouTube replaced by dead QQ vid', mutate: s => {
+    s.source = s.source.replace('https://youtu.be/bKQ-3FzfEAg', 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7');
+    for (const l of LANGS) s.dict[l].html['picks.youngtak.actions'] = s.dict[l].html['picks.youngtak.actions'].replace('https://youtu.be/bKQ-3FzfEAg', 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7');
+  } },
+  { name: 'youngtak si tracking restored', mutate: s => {
+    s.source = s.source.replace('https://youtu.be/bKQ-3FzfEAg', 'https://youtu.be/bKQ-3FzfEAg?si=y4wB4ifn4SG6mH1H');
+    for (const l of LANGS) s.dict[l].html['picks.youngtak.actions'] = s.dict[l].html['picks.youngtak.actions'].replace('https://youtu.be/bKQ-3FzfEAg', 'https://youtu.be/bKQ-3FzfEAg?si=y4wB4ifn4SG6mH1H');
   } },
   { name: 'universe QQ MV link replaced by YouTube', mutate: s => {
     s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5', 'https://youtu.be/UWIGP0JuFAA');
