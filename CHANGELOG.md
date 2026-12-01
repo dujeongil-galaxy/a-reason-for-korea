@@ -15,6 +15,13 @@
 - 备注按站长口径分配：MelOn 卡备注只写「与 1theK 同属 Kakao，MelOn 管听 / 1theK 管看」；**网易云独家合作（2025-06-24 起）只写在 1theK 卡备注**，四语都写。
 - 校验：新增 6 条断言（位置/外链锁定/封面/四语字典/网易云备注归属）+ 6 条故障注入；`VERIFY OK 562 nodes / 85 attrs`，`SELF-TEST 356/356`。CDP 四语 `RESULT=PASS`。
 
+## 2026-12-01 · 3e6f286 · grid 外独立卡片补间距（截图反馈贴边）
+
+- 站长截图指出独岛 / 1theK / MelOn 三张卡紧贴、看不出边界。实测确认：grid 内卡片 gap=20px，但这三张在 `.wrap` 下、grid 之外，`.pick-card` 自身 margin=0，彼此 gap=0。
+- 修复：`assets/styles.css` 加 `.wrap > .pick-card { margin-top: 20px; }`，与 grid 的 gap 对齐；实测 gap 0 → 20px。
+- 顺带核实「站长推荐下拉是否被移除」：**没有**。HTML/CSS/JS 都在，实测真实鼠标点击后 `is-open=true`、菜单 `display=block`，四个子项齐全；只是按 2026-12-01 早前指令从 hover 自动弹出改为点击展开。
+- 校验新增 4 断言（下拉存在/子项/点击逻辑/独立卡间距）+ 4 故障注入；`VERIFY OK 563 nodes / 85 attrs`，`SELF-TEST 362/362`。CDP 真实鼠标点击 + 间距复验通过。
+
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
 ## 2026-12-01 · 删除「全部展开」总开关 + 新增四首歌四语卡（537b3dc）

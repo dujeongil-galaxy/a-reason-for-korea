@@ -796,3 +796,11 @@
 - **坑：批量往 i18n.js 插多语文案块时，用 `s.find(needle)` 定位会把三语全塞进第一个匹配的语言段**。必须按语言段落边界定位（或逐段用唯一锚点），并在插入后用 `grep -n` 核对每个键的行号落在正确段内。本次因此返工两次：先三语全挤进 en，再修时又把 en 块删掉且把韩语块塞进 en。
 - **坑：CDP 探针用 `compareDocumentPosition` 判断 DOM 顺序时方向容易写反**——若 A 在 B 之前，应写 `A.compareDocumentPosition(B) & 4`（FOLLOWING），反过来写恒为 false。另 `loading="lazy"` 的图片在视口外 `naturalWidth=0`，验收前需滚到该区域或临时设 `loading='eager'`，否则误判封面未加载。
 - **验收**：`VERIFY OK 562 nodes / 85 attrs`，`SELF-TEST 356/356`；CDP 四语 `RESULT=PASS`（标题/官网链接/Kakao 备注/无 NetEase 泄漏/网易云归属/卡片位置/封面加载）。
+
+## 102. 「是不是把 X 移除了」先用真实鼠标点击验证，别只翻代码就下结论
+
+- 站长质问「站长推荐下拉是不是也移除了」。翻代码可见 HTML/CSS/JS 全在，只是 hover 自动弹出改成了点击展开（站长自己早前要求的）；再用 CDP `Input.dispatchMouseEvent` 发真实点击，确认 `is-open=true`、`display=block`、四个子项齐全——不是删除，是交互方式变更。
+- 注意 CDP 探针里若先用 `Runtime.evaluate` 的 `trig.click()` 展开、后面又跑一次同样的探针，会 toggle 收起，看到 `isOpenAfterClick:false` 别误判成 bug。
+- **坑：grid 用 `gap` 排卡，落在 grid 外的独立卡不吃 gap**。`.pick-card` 自身没有上下 margin，独岛/1theK/MelOn 三张直接贴合（gap=0）。修复用 `.wrap > .pick-card { margin-top: 20px; }`（`wrap` 下恰好只有这三张独立卡，不误伤 grid 内卡片），并加断言 + 故障注入锁死。
+- **坑：往 verify 里插正则断言时，Python 字符串里的 `\s` 经工具转义可能变成 `//s`**，写出 `/margin-top://s*20px/` 这种语法错误。插入后必须 `node --check scripts/verify-i18n.mjs` 再跑校验。
+- **验收**：`VERIFY OK 563 nodes / 85 attrs`，`SELF-TEST 362/362`；CDP 实测独立卡 margin=20px、贴边处 gap 列表为空、下拉真实点击展开。
