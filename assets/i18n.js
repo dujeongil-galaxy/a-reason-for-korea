@@ -22,6 +22,7 @@ window.SITE_I18N = {
       'aria.nav': '页面导航',      'aria.navMobile': '页面导航',
       'aria.navPicks': '站长推荐',
       'aria.navToggle': '菜单',
+      'aria.expandAll': '展开或收起全部折叠内容',
 
       'aria.langSwitch': '语言切换',
       'aria.heroArt': '插画：一只猫坐在屋檐下，旁边放着一只水碗',
@@ -94,6 +95,8 @@ window.SITE_I18N = {
       'picks.eternalreturn.imageAlt': '永恒轮回 Eternal Return 游戏海报'
     },
     js: {
+      'expandAll.expand': '全部展开',
+      'expandAll.collapse': '全部收起',
       'lamp.on': '再留一盏灯',
       'card.fallback': '我喜欢这里，因为它让善意有落脚的地方。',
       'copy.ok': '已复制，可以贴给朋友了。',
@@ -130,6 +133,7 @@ window.SITE_I18N = {
       'nav.picks.kpop': 'Listen to K-pop',
       'nav.picks.game': 'Play games',
       'nav.picks.learn': 'Learn Korean',      'nav.toggle': 'Menu',
+      'expandAll.expand': 'Expand all',
       'nav.back': 'Back',
 
       'nav.picks.game.pc': 'PC Games',
@@ -649,6 +653,7 @@ window.SITE_I18N = {
       'aria.nav': 'Page navigation',      'aria.navMobile': 'Page navigation',
       'aria.navPicks': 'Picks from the webmaster',
       'aria.navToggle': 'Open the navigation menu',
+      'aria.expandAll': 'Expand or collapse all sections',
 
       'aria.langSwitch': 'Language',
       'aria.heroArt': 'Illustration: a cat sitting under the eaves, with a bowl of water',
@@ -721,6 +726,8 @@ window.SITE_I18N = {
       'picks.eternalreturn.imageAlt': 'Eternal Return game poster'
     },
     js: {
+      'expandAll.expand': 'Expand all',
+      'expandAll.collapse': 'Collapse all',
       'lamp.on': 'Leave one more light',
       'card.fallback': 'I like it here because kindness has somewhere to land.',
       'copy.ok': 'Copied. You can send it to a friend.',
@@ -757,6 +764,7 @@ window.SITE_I18N = {
       'nav.picks.kpop': 'K-popを聴く',
       'nav.picks.game': 'ゲームを遊ぶ',
       'nav.picks.learn': '韓国語を学ぶ',      'nav.toggle': 'メニュー',
+      'expandAll.expand': 'すべて展開',
       'nav.back': '戻る',
 
       'nav.picks.game.pc': 'PC ゲーム',
@@ -1276,6 +1284,7 @@ window.SITE_I18N = {
       'aria.nav': 'ページ内ナビゲーション',      'aria.navMobile': 'ページ内ナビゲーション',
       'aria.navPicks': '運営のおすすめ',
       'aria.navToggle': 'ナビゲーションメニューを開く',
+      'aria.expandAll': 'すべての折りたたみを展開または閉じる',
 
       'aria.langSwitch': '言語',
       'aria.heroArt': 'イラスト：軒先に座る猫と、水の入った器',
@@ -1348,6 +1357,8 @@ window.SITE_I18N = {
       'picks.geili.imageAlt': '给梨加速器 公式ロゴ',
     },
     js: {
+      'expandAll.expand': 'すべて展開',
+      'expandAll.collapse': 'すべて閉じる',
       'lamp.on': 'もう一度ともす',
       'card.fallback': '善意が居場所を持っているから、この場所が好きです。',
       'copy.ok': 'コピーしました。友だちに送れます。',
@@ -1384,6 +1395,7 @@ window.SITE_I18N = {
       'nav.picks.kpop': 'K-pop 듣기',
       'nav.picks.game': '게임 하기',
       'nav.picks.learn': '한국어 배우기',      'nav.toggle': '메뉴',
+      'expandAll.expand': '모두 펼치기',
       'nav.back': '뒤로',
 
       'nav.picks.game.pc': 'PC 게임',
@@ -1903,6 +1915,7 @@ window.SITE_I18N = {
       'aria.nav': '페이지 내 탐색',      'aria.navMobile': '페이지 내 탐색',
       'aria.navPicks': '운영자 추천',
       'aria.navToggle': '내비게이션 메뉴 열기',
+      'aria.expandAll': '모든 접힌 내용 펼치기 또는 접기',
 
       'aria.langSwitch': '언어',
       'aria.heroArt': '삽화: 처마 아래 앉은 고양이와 물그릇',
@@ -1975,6 +1988,8 @@ window.SITE_I18N = {
       'picks.geili.imageAlt': '급리 가속기 공식 로고',
     },
     js: {
+      'expandAll.expand': '모두 펼치기',
+      'expandAll.collapse': '모두 접기',
       'lamp.on': '한 번 더 켜기',
       'card.fallback': '선의가 머물 자리가 있는 곳이라서, 나는 이곳을 좋아한다.',
       'copy.ok': '복사했습니다. 친구에게 보낼 수 있어요.',

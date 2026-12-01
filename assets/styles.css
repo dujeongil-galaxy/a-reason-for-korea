@@ -132,12 +132,8 @@ ol, ul { padding: 0; list-style: none; }
   background: var(--surface); border: 1px solid var(--line-strong);
   border-radius: 12px; box-shadow: var(--shadow-sm);
 }
-/* 透明桥：接住「站长推荐」与菜单之间 8px 空隙，鼠标斜着移过去也不会先收起 */
-.nav-dropdown-menu::before {
-  content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px;
-}
-.nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu,
+/* 站长推荐：只认点击，不再 hover / focus 自动弹出（2026-12-01 站长指令）。
+   透明桥与 :hover/:focus-within 触发已移除，唯一的展开态是 .is-open。 */
 .nav-dropdown.is-open .nav-dropdown-menu { display: block; }
 .nav-dropdown-menu a {
   display: block; padding: 9px 12px; border-radius: 8px; white-space: nowrap;
@@ -175,6 +171,22 @@ ol, ul { padding: 0; list-style: none; }
    一级 = 头部菜单键（在语言切换 CN 左边）；二级 = 导航项；
    三级 = 站长推荐子项，从**左侧**展开（translateX(-100%) 起步），不是从右边。
    桌面端整块隐藏（.nav-toggle / .mobile-nav 默认 display:none）。 */
+/* 全站展开/收起总开关（2026-12-01 站长指令）：
+   手动控制，页面加载时一律收起，不做任何自动展开。 */
+.expand-all-toggle {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  color: var(--ink-soft); font-size: 12px; line-height: 1.4; white-space: nowrap;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.expand-all-toggle:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.expand-all-toggle[aria-pressed="true"] {
+  color: var(--accent); border-color: var(--accent); background: var(--accent-soft);
+}
+.expand-all-icon { font-size: 11px; line-height: 1; transition: transform .18s ease; }
+.expand-all-toggle[aria-pressed="true"] .expand-all-icon { transform: rotate(90deg); }
+
 .nav-toggle {
   display: none; align-items: center; gap: 6px; flex: none;
   padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px;
@@ -338,12 +350,8 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
   line-height: 1.4; letter-spacing: -.01em; font-weight: 700;
 }
 
-/* Content is visible by default. JS only hides items that are truly below
-   the fold, and has a timed fallback — so a stalled observer can never
-   leave a whole section blank. */
-.js .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
-.js .reveal.pending { opacity: 0; transform: translateY(22px); }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+/* 显现动画已移除（2026-12-01 站长指令）：内容一律静态直显，
+   不做滚动触发、不做延时兜底。.reveal 仅保留为无害的历史 class。 */
 
 /* ---------- origin ---------- */
 .origin { background: var(--bg-soft); }
@@ -862,15 +870,16 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
   .header-inner { gap: 8px; }
   .brand { font-size: 12px; }
   .lang-switch a { min-width: 30px; padding: 4px 7px; }
-  /* 320px 视口：菜单键只留图标，避免和语言切换一起把头部撑宽 */
+  /* 320px 视口：菜单键与总开关只留图标，避免和语言切换一起把头部撑宽 */
   .nav-toggle { padding: 4px 6px; }
   .nav-toggle-text { display: none; }
+  .expand-all-toggle { padding: 4px 7px; }
+  .expand-all-text { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .js .reveal, .js .reveal.pending { opacity: 1; transform: none; }
 }
 .picks-sub-unavailable {
   margin: 0.6rem 0 1.4rem;

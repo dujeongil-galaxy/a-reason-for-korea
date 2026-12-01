@@ -1273,32 +1273,29 @@ function verify(state) {
   if (/\.pick-poster-row-feature|pick-figure-still|pick-card-feature/.test(state.css)) {
     errors.push('zh: special film-card layout CSS must be removed (no stacked/feature/still rules)');
   }
+  /* 2026-12-01 站长指令：全站不做任何自动展开。
+     站长推荐下拉由 hover 自动弹出改为点击切换；CSS 的 :hover/:focus-within
+     触发与透明桥必须彻底消失，app.js 不得再出现 mouseenter/CLOSE_DELAY 延迟逻辑。 */
   if (!/\.nav-dropdown-menu\s*\{[^}]*display:\s*none/.test(state.css)) {
     errors.push('css: nav dropdown must be closed by default');
   }
-  if (!/\.nav-dropdown:hover \.nav-dropdown-menu[\s\S]*?display:\s*block/.test(state.css)) {
-    errors.push('css: nav dropdown hover/focus open rule missing');
+  if (/\.nav-dropdown:hover\s+\.nav-dropdown-menu/.test(state.css)) {
+    errors.push('css: nav dropdown must NOT auto-open on hover');
   }
-  /* 2026-11-30 站长指令：鼠标从导航文字移向四个子项会经过 8px 空隙，
-     菜单不能一离开 :hover 就秒收。CSS 侧要有 .is-open 保活 + 透明桥，
-     app.js 侧要有 mouseenter/mouseleave 延迟关闭（含取消待关闭定时器）。 */
+  if (/\.nav-dropdown:focus-within\s+\.nav-dropdown-menu/.test(state.css)) {
+    errors.push('css: nav dropdown must NOT auto-open on focus-within');
+  }
+  if (/\.nav-dropdown-menu::before/.test(state.css)) {
+    errors.push('css: nav dropdown 8px hover bridge must be removed');
+  }
   if (!/\.nav-dropdown\.is-open \.nav-dropdown-menu[^{]*\{[^}]*display:\s*block/.test(state.css)) {
-    errors.push('css: nav dropdown .is-open keep-open rule missing (delay close)');
-  }
-  if (!/\.nav-dropdown-menu::before\s*\{[^}]*top:\s*-12px[^}]*height:\s*12px/.test(state.css)) {
-    errors.push('css: nav dropdown 8px hover bridge missing');
+    errors.push('css: nav dropdown .is-open click-open rule missing');
   }
   const dropdownJs = state.appJs || '';
-  if (!/dd\.addEventListener\('mouseenter', openNow\)/.test(dropdownJs))
-    errors.push('app.js: dropdown mouseenter open handler missing');
-  if (!/dd\.addEventListener\('mouseleave', closeLater\)/.test(dropdownJs))
-    errors.push('app.js: dropdown mouseleave delayed-close handler missing');
-  if (!/var CLOSE_DELAY = \d+/.test(dropdownJs))
-    errors.push('app.js: dropdown CLOSE_DELAY missing');
-  if (!/window\.setTimeout\(function \(\) \{[\s\S]*?dd\.classList\.remove\('is-open'\)[\s\S]*?\}, CLOSE_DELAY\)/.test(dropdownJs))
-    errors.push('app.js: dropdown delayed close timer missing');
-  if (!/window\.clearTimeout\(timer\)/.test(dropdownJs))
-    errors.push('app.js: dropdown cancel-pending-close missing');
+  if (!/trigger\.addEventListener\('click'/.test(dropdownJs))
+    errors.push('app.js: dropdown click-to-toggle handler missing');
+  if (/dd\.addEventListener\('mouseenter'|dd\.addEventListener\('mouseleave'|CLOSE_DELAY|closeLater|openNow/.test(dropdownJs))
+    errors.push('app.js: dropdown must NOT auto-open/auto-close on hover/focus');
 
   /* 1e. 极窄屏：320px 视口曾被语言切换器撑宽 6px，收紧规则不得回退 */
   if (!state.css.includes('@media (max-width: 360px)')) {
@@ -2539,12 +2536,37 @@ function verify(state) {
   if (!appJs.includes("{ box: 'searchMobile', containers: ['picks-mobile-games'] }"))
     errors.push('app.js: searchMobile must scope to picks-mobile-games only');
   if (/searchGame/.test(appJs)) errors.push('app.js: legacy searchGame scope still present');
-  /* 站长 2026-12-01 硬要求：歌词默认折叠，且 app.js 必须在初始化时兜底关闭，
-     防止 bfcache / 浏览器表单状态恢复把 <details> 重新展开。 */
+  /* 站长 2026-12-01 硬要求：全站不做自动展开。
+     歌词初始态只由 HTML 决定（无 open = 收起），脚本不得强制改；
+     展开/收起一律走页头总开关。 */
   if (/<details class="lyrics-block"[^>]*\bopen\b/.test(state.source))
     errors.push('zh: 歌词块不得带 open 属性（默认必须折叠）');
-  if (!appJs.includes('details.lyrics-block') || !/d\.open\s*=\s*false/.test(appJs))
-    errors.push('app.js: 缺少歌词块初始折叠兜底');
+  if (/d\.open\s*=\s*false/.test(appJs))
+    errors.push('app.js: 不得用脚本强制折叠歌词（自动行为须移除）');
+
+  /* 全站展开/收起总开关（2026-12-01 站长指令）：四语页都要有，
+     按钮文案四语齐备，app.js 必须实现点击切换且加载时不自动展开。 */
+  if (!/class="expand-all-toggle"[^>]*aria-pressed="false"/.test(state.source))
+    errors.push('zh: 总开关按钮缺失或初始态不是收起');
+  if (!/data-i18n="expandAll\.expand"/.test(state.source))
+    errors.push('zh: 总开关文案未接 i18n');
+  if (!/aria\.expandAll/.test(JSON.stringify(state.dict.zh.attr || {})))
+    errors.push('zh: aria.expandAll 文案缺失');
+  if (!/querySelector\('\.expand-all-toggle'\)/.test(appJs))
+    errors.push('app.js: 总开关逻辑缺失');
+  if (!/setOpen\(node, next\)/.test(appJs))
+    errors.push('app.js: 总开关未做一键展开/收起');
+  if (/\.reveal\.pending|\.is-visible|IntersectionObserver|2500/.test(appJs))
+    errors.push('app.js: 滚动显现自动动画须移除');
+  if (/\.js \.reveal\.pending|\.js \.reveal\.is-visible/.test(state.css))
+    errors.push('css: 滚动显现自动动画须移除');
+  for (const lang of LANGS) {
+    const p = pages[lang] || '';
+    if (!/class="expand-all-toggle"/.test(p)) errors.push(lang + ': 总开关按钮缺失');
+    if (!/data-i18n="expandAll\.expand"/.test(p)) errors.push(lang + ': 总开关 i18n 键缺失');
+    if (!(state.dict[lang].html || {})['expandAll.expand']) errors.push(lang + ': expandAll.expand 文案缺失');
+    if (!(state.dict[lang].js || {})['expandAll.collapse']) errors.push(lang + ': expandAll.collapse 文案缺失');
+  }
   /* 图片内容锁：田园日记与 Day By Day 的缩略图曾放反（2026-12-01 站长点名），
      用 md5 锁死每张图对应正确视频；只换文件名不换内容也会被判红。 */
   const KPOP_IMAGE_MD5 = {
@@ -3914,24 +3936,35 @@ const faults = [
   { name: 'Mr. Queen foreign BGM row pointed at the 22-track compilation video', mutate: s => {
     s.pages.en = s.pages.en.replace('https://youtu.be/8FS2pOOixSo', 'https://youtu.be/bho7F4Vm8Qg');
   } },
-  /* 2026-11-30 站长新增：站长推荐下拉菜单必须延迟关闭（8px 空隙曾让四个子项点不上） */
-  { name: 'nav dropdown .is-open keep-open rule removed', mutate: s => {
+  /* 2026-12-01 站长新增：全站禁止自动展开，下拉改点击、加总开关 */
+  { name: 'nav dropdown .is-open click-open rule removed', mutate: s => {
     s.css = s.css.replace('.nav-dropdown.is-open .nav-dropdown-menu { display: block; }', '');
   } },
-  { name: 'nav dropdown 8px hover bridge removed', mutate: s => {
-    s.css = s.css.replace(/.nav-dropdown-menu::before\s*\{[^}]*\}/, '');
+  { name: 'nav dropdown hover auto-open reintroduced', mutate: s => {
+    s.css = s.css.replace('.nav-dropdown.is-open .nav-dropdown-menu { display: block; }',
+      '.nav-dropdown:hover .nav-dropdown-menu { display: block; }');
   } },
-  { name: 'nav dropdown mouseenter open handler removed', mutate: s => {
-    s.appJs = s.appJs.replace("dd.addEventListener('mouseenter', openNow);", '');
+  { name: 'nav dropdown 8px hover bridge reintroduced', mutate: s => {
+    s.css = s.css.replace('.nav-dropdown.is-open .nav-dropdown-menu { display: block; }',
+      '.nav-dropdown-menu::before { content: ""; top: -12px; height: 12px; }');
   } },
-  { name: 'nav dropdown mouseleave delayed-close handler removed', mutate: s => {
-    s.appJs = s.appJs.replace("dd.addEventListener('mouseleave', closeLater);", '');
+  { name: 'nav dropdown click-to-toggle handler removed', mutate: s => {
+    s.appJs = s.appJs.replace("trigger.addEventListener('click'", "trigger.addEventListener('blur'");
   } },
-  { name: 'nav dropdown close-delay timer removed', mutate: s => {
-    s.appJs = s.appJs.replace(/window\.setTimeout\(function \(\) \{[\s\S]*?\}, CLOSE_DELAY\);/, '');
+  { name: 'nav dropdown mouseenter auto-open reintroduced', mutate: s => {
+    s.appJs = s.appJs.replace("trigger.addEventListener('click'", "dd.addEventListener('mouseenter'");
   } },
-  { name: 'nav dropdown cancel-pending-close missing', mutate: s => {
-    s.appJs = s.appJs.replace('window.clearTimeout(timer);', '');
+  { name: 'expand-all toggle button removed', mutate: s => {
+    s.source = s.source.replace(/<button class="expand-all-toggle"[\s\S]*?<\/button>\s*/, '');
+  } },
+  { name: 'expand-all toggle logic removed', mutate: s => {
+    s.appJs = s.appJs.replace("querySelector('.expand-all-toggle')", "querySelector('.no-such-toggle')");
+  } },
+  { name: 'expand-all i18n key stripped from English page', mutate: s => {
+    s.pages.en = s.pages.en.replace('data-i18n="expandAll.expand"', 'data-i18n="expandAll.gone"');
+  } },
+  { name: 'reveal observer reintroduced', mutate: s => {
+    s.appJs = s.appJs.replace('/* 2026-12-01', 'var observer = new IntersectionObserver(function () {}); /* 2026-12-01');
   } },
   /* 2026-12-01 新增音乐/手游卡的按区链接断言 */
   { name: 'kcm QQ link regains #webchat_redirect', mutate: s => {
@@ -4046,8 +4079,12 @@ const faults = [
   { name: 'lyrics block reopened by open attribute', mutate: s => {
     s.source = s.source.replace('<details class="lyrics-block">', '<details class="lyrics-block" open>');
   } },
-  { name: 'app.js initial-collapse fallback stripped', mutate: s => {
-    s.appJs = s.appJs.replace('details.lyrics-block', 'details.no-such-block');
+  { name: 'app.js forced initial-collapse reintroduced', mutate: s => {
+    s.appJs = s.appJs.replace('/* 2026-12-01', "Array.prototype.forEach.call(document.querySelectorAll('details.lyrics-block'), function (d) { d.open = false; }); /* 2026-12-01");
+  } },
+  { name: 'expand-all initial state flipped to expanded', mutate: s => {
+    s.source = s.source.replace('class="expand-all-toggle" type="button" aria-pressed="false"',
+      'class="expand-all-toggle" type="button" aria-pressed="true"');
   } },
   { name: 'jeonwondiary and daybyday covers swapped back (wrong)', mutate: s => {
     const a = s.kpopImageMd5.jeonwondiary;

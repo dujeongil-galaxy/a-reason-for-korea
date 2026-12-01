@@ -20,47 +20,10 @@
     return Object.prototype.hasOwnProperty.call(strings, key) ? strings[key] : fallback;
   }
 
-  /* ---- lyrics: always start collapsed (站长 2026-12-01 硬要求) ----
-     HTML 里已去掉 open；这里再兜底关一次，防止浏览器 bfcache / 表单状态
-     恢复把 <details> 重新展开。只在初始化执行一次，之后点击展开不受影响。 */
-  Array.prototype.forEach.call(document.querySelectorAll('details.lyrics-block'), function (d) {
-    d.open = false;
-  });
-
-  /* ---- scroll reveal (progressive enhancement, never hides content) ---- */
-  var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var hasObserver = 'IntersectionObserver' in window;
-  var observer = null;
-
-  if (hasObserver) {
-    observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove('pending');
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  }
-
-  revealItems.forEach(function (el) {
-    var belowFold = el.getBoundingClientRect().top > window.innerHeight * 0.92;
-    if (hasObserver && belowFold) {
-      el.classList.add('pending');
-      observer.observe(el);
-    } else {
-      el.classList.add('is-visible');
-    }
-  });
-
-  /* Fail-safe: if the observer never fires, show everything after 2.5s. */
-  window.setTimeout(function () {
-    revealItems.forEach(function (el) {
-      el.classList.remove('pending');
-      el.classList.add('is-visible');
-    });
-  }, 2500);
+  /* 2026-12-01 站长指令：全站不做任何自动展开 / 自动显现。
+     - 歌词 <details> 的初始态由 HTML 决定（无 open = 收起），脚本不再干预；
+     - 滚动显现（reveal）整段移除，内容静态直显；
+     - 折叠内容统一由页头「全部展开」开关手动控制。 */
 
   /* ---- a small lamp, stored only in this browser ---- */
   var STORE_KEY = 'a-reason-lamp-count';
@@ -277,43 +240,84 @@
     });
   })();
 
-  /* ---- 站长推荐下拉菜单：延迟关闭（2026-11-30 站长指令）----
-     鼠标从导航文字移向四个子项时会经过 8px 空隙，纯 :hover 一离开就收起，
-     子项点不上。做法：mouseenter 立刻加 is-open；mouseleave 后等 CLOSE_DELAY
-     毫秒再移除；期间回到菜单（含透明桥）就取消定时器。键盘 focus 同样给延迟。 */
+  /* ---- 站长推荐下拉菜单：改为点击展开（2026-12-01 站长指令）----
+     不再 hover / focus 自动弹出。点触发文字切换 is-open；点页面别处或 Esc 收起；
+     点子项立即收起。CSS 的透明桥与 :hover/:focus-within 触发已一并移除。 */
   (function () {
     var dd = document.querySelector('.nav-dropdown');
     if (!dd) return;
-    var CLOSE_DELAY = 400;
-    var timer = null;
-    function cancelClose() {
-      if (timer !== null) { window.clearTimeout(timer); timer = null; }
+    var trigger = dd.querySelector('a');
+    function closeNow() { dd.classList.remove('is-open'); }
+    if (trigger) {
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault(); /* 触发键不再跳 #picks，只负责展开/收起 */
+        dd.classList.toggle('is-open');
+      });
     }
-    function openNow() {
-      cancelClose();
-      dd.classList.add('is-open');
-    }
-    function closeNow() {
-      cancelClose();
-      dd.classList.remove('is-open');
-    }
-    function closeLater() {
-      cancelClose();
-      timer = window.setTimeout(function () {
-        dd.classList.remove('is-open');
-        timer = null;
-      }, CLOSE_DELAY);
-    }
-    dd.addEventListener('mouseenter', openNow);
-    dd.addEventListener('mouseleave', closeLater);
-    dd.addEventListener('focusin', openNow);
-    dd.addEventListener('focusout', function (e) {
-      if (!dd.contains(e.relatedTarget)) closeLater();
+    document.addEventListener('click', function (e) {
+      if (dd.contains(e.target)) return;
+      closeNow();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNow();
     });
     var links = dd.querySelectorAll('.nav-dropdown-menu a');
     Array.prototype.forEach.call(links, function (a) {
       a.addEventListener('click', closeNow);
     });
+  })();
+
+  /* ---- 全站展开/收起总开关（2026-12-01 站长指令）----
+     手动控制两类折叠内容：歌词 <details> 与桌面端附页（.is-open）。
+     页面加载时不自动展开任何内容；开关状态只由点击驱动。 */
+  (function () {
+    var btn = document.querySelector('.expand-all-toggle');
+    if (!btn) return;
+    var label = btn.querySelector('.expand-all-text');
+    var icon = btn.querySelector('.expand-all-icon');
+    var targets = [].slice.call(document.querySelectorAll('details.lyrics-block'))
+      .concat([].slice.call(document.querySelectorAll('[id="1thek-note"], [id="film-note"]')));
+    if (!targets.length) { btn.hidden = true; return; }
+
+    function isOpen(node) {
+      return node.tagName === 'DETAILS' ? node.open : node.classList.contains('is-open');
+    }
+    function setOpen(node, open) {
+      if (node.tagName === 'DETAILS') {
+        node.open = open;
+      } else {
+        node.classList.toggle('is-open', open);
+        /* 附页链接的 aria-expanded 同步 */
+        var link = document.querySelector('a[href="#' + node.id + '"]');
+        if (link) link.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+    }
+    function render() {
+      var allOpen = targets.every(isOpen);
+      btn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+      if (label) label.textContent = t(allOpen ? 'expandAll.collapse' : 'expandAll.expand',
+        allOpen ? '\u5168\u90e8\u6536\u8d77' : '\u5168\u90e8\u5c55\u5f00');
+      if (icon) icon.textContent = allOpen ? '\u25be' : '\u25b8';
+    }
+    btn.addEventListener('click', function () {
+      var next = !targets.every(isOpen);
+      targets.forEach(function (node) { setOpen(node, next); });
+      render();
+    });
+    /* 用户手动点开/收起单个内容时，开关显示跟随实际状态 */
+    targets.forEach(function (node) {
+      if (node.tagName === 'DETAILS') {
+        node.addEventListener('toggle', render);
+      }
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      if (a.getAttribute('href') === '#1thek-note' || a.getAttribute('href') === '#film-note') {
+        window.setTimeout(render, 0);
+      }
+    });
+    render();
   })();
 
   /* 附页（appendix）在桌面端默认收起（站长 2026-11-25 指令）：
