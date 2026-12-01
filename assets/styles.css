@@ -671,6 +671,7 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 .lyrics-block[open] .lyrics-summary-hint::after { content: ' ▴'; }
 .lyrics-inner { padding: 20px 22px 26px; }
 .lyrics-source { font-size: 12px; color: var(--ink-faint); line-height: 1.7; margin: 0 0 20px; }
+.lyrics-source a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .lyrics-stanza { margin: 0 0 22px; padding-left: 16px; border-left: 2px solid var(--line-strong); }
 .lyrics-stanza:last-child { margin-bottom: 0; }
 .lyrics-stanza-chorus { border-left-color: var(--accent); }

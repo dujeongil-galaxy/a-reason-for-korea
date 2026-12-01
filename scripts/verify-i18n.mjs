@@ -877,8 +877,28 @@ function verify(state) {
     if (!state.css.includes(cssCls)) errors.push('css: missing health badge style ' + cssCls);
   }
   if (!state.css.includes('.picks-chain-legend')) errors.push('css: chain legend style missing');
+  /* 2026-12-01 站长特批：中韩对照歌词块涉及政治议题、国内平台未上架，
+     允许且仅允许块内挂原视频 YouTube 链接；其余中文内容仍按港区禁 YouTube。
+     例外按「块」锁定而非按域名放行，避免整站 YouTube 禁令被稀释。 */
+  const LYRICS_BLOCK_RE = /<details class="lyrics-block"[\s\S]*?<\/details>/;
+  const lyricsBlock = (source.match(LYRICS_BLOCK_RE) || [])[0] || '';
+  const sourceNoLyrics = source.replace(LYRICS_BLOCK_RE, '');
   for (const link of YOUTUBE_DOMAINS) {
-    if (source.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
+    if (sourceNoLyrics.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
+  }
+  const LYRICS_YT_URL = 'https://www.youtube.com/watch?v=AheUe-8-sDY';
+  if (!lyricsBlock) {
+    errors.push('zh: 中韩对照歌词块缺失');
+  } else {
+    const lyricsHrefs = [...lyricsBlock.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    if (lyricsHrefs.length !== 1) errors.push('zh: 歌词块应只有 1 个外链，实际 ' + lyricsHrefs.length);
+    for (const href of lyricsHrefs) {
+      if (href !== LYRICS_YT_URL) errors.push('zh: 歌词块外链必须锁定原视频 -> ' + href);
+    }
+  }
+  for (const lang of LANGS) {
+    if ((pages[lang] || '').includes(LYRICS_YT_URL))
+      errors.push(lang + ': 歌词块 YouTube 链接不得外溢到外文页');
   }
   /* 2026-11-24 中文按港区：允许 Netflix title 条目深链，仍禁首页/搜索页泛链。 */
   for (const m of source.matchAll(/https:\/\/www\.netflix\.com\/[^\s"'<>]*/g)) {
@@ -3922,6 +3942,12 @@ const faults = [
   { name: 'new song label year drifted breaks descending order', mutate: s => {
     s.source = s.source.replace('data-i18n="picks.jeonwondiary.label">韩国音乐 · 2013<',
       'data-i18n="picks.jeonwondiary.label">韩国音乐 · 2003<');
+  } },
+  { name: 'lyrics block YouTube link stripped', mutate: s => {
+    s.source = s.source.replace('href="https://www.youtube.com/watch?v=AheUe-8-sDY"', 'href="#"');
+  } },
+  { name: 'lyrics block YouTube link swapped to another video', mutate: s => {
+    s.source = s.source.replace('watch?v=AheUe-8-sDY', 'watch?v=dQw4w9WgXcQ');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
