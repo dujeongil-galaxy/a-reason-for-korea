@@ -244,7 +244,7 @@ const KPOP_ZH_LINK = {
   jeonwondiary: 'y.qq.com/n/ryqq_v2/mv/p0024ssflc6', daybyday: 'y.qq.com/n/ryqq_v2/mv/S0010RmxY1E',
   ugogirl: 'y.qq.com/n/ryqq_v2/mv/s001851naq8', nobody: 'y.qq.com/n/ryqq_v2/mv/Z0090xOE1Ci', bulkot: 'y.qq.com/n/ryqq_v2/mv/n0011yfnxrg',
   girlcrush: 'i.y.qq.com/v8/playsong.html?songid=413013917',
-  catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'y.qq.com/n/ryqq_v2/mv/k00132kbb74',
+  catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'music.163.com/mv?id=10799469',
   fourminute: 'y.qq.com/n/ryqq_v2/mv/w00166jjwyw'
 };
 const KPOP_YT_ID = {
@@ -2944,7 +2944,9 @@ function verify(state) {
     }
   }
   /* 2026-12-01 站长新增四首歌：GIRLCRUSH / Orange Caramel / FIESTAR / 4MINUTE。
-     长期规则「简中优先 Q 音乐，没有才去网易云」——四张卡中文页一律 QQ 音乐通道，
+     长期规则「简中优先 Q 音乐，没有才去网易云」。FIESTAR 的 QQ vid k00132kbb74
+     已失效（视频接口报「视频被外星人劫走」），按站长 2026-12-01 指令改挂网易云
+     MV id=10799469，是「Q 音没有」的合规例外，其余三首仍走 QQ 音乐。
      外文页一律 YouTube；四语都按发行时间降序（精确到日）。
      GIRLCRUSH 一首四语必须写 18禁，韩语页写 19금（19禁）。 */
   {
@@ -2964,6 +2966,13 @@ function verify(state) {
           errors.push(lang + ': ' + slug + ' 大陆链接泄漏');
       }
     }
+    /* FIESTAR 大陆通道已退网易云：中文页 note 必须写明网易云，不得再声称 QQ 音乐可看 */
+    const fiestarZhNote = extractNodes(state.source)['picks.fiestar.note'] || '';
+    if (!/网易云音乐/.test(fiestarZhNote))
+      errors.push('zh: fiestar note 须写明网易云音乐（QQ 视频已下架）');
+    if (/在 QQ 音乐看|QQ 音乐看 MV/.test(fiestarZhNote))
+      errors.push('zh: fiestar note 不得再声称 QQ 音乐可看');
+
     for (const lang of ['zh', ...LANGS]) {
       const note = extractNodes(pageOf(lang))['picks.girlcrush.note'] || '';
       if (!note.includes(AGE_MARK[lang]))
@@ -4212,6 +4221,13 @@ const faults = [
   } },
   { name: 'fiestar English page leaked QQ Music link', mutate: s => {
     mutateCardNote(s, 'en', 'fiestar', 'https://youtu.be/72se2qL33y4', 'https://y.qq.com/n/ryqq_v2/mv/k00132kbb74');
+  } },
+  { name: 'fiestar zh link reverted to dead QQ vid', mutate: s => {
+    s.source = s.source.replace('https://music.163.com/mv?id=10799469', 'https://y.qq.com/n/ryqq_v2/mv/k00132kbb74');
+  } },
+  { name: 'fiestar zh note reverted to QQ Music claim', mutate: s => {
+    const n = extractNodes(s.source)['picks.fiestar.note'] || '';
+    if (n) s.source = s.source.replace(n, '中文页在 QQ 音乐看 MV；其他地区请用 YouTube。');
   } },
   { name: 'fourminute Japanese video link swapped', mutate: s => {
     mutateCardNote(s, 'jp', 'fourminute', 'https://youtu.be/IooU0Dsckp8', 'https://youtu.be/dQw4w9WgXcQ');
