@@ -29,6 +29,12 @@
 - 校验断言反转：CSS 必须有 `:hover` / `:focus-within` / `::before` 透明桥；app.js 必须有 `mouseenter/openNow`、`mouseleave/closeLater`、`CLOSE_DELAY = 400`，且不得有 `trigger.addEventListener('click')`。故障注入同步换成 7 条反向验证。
 - `VERIFY OK 563 nodes / 85 attrs`，`SELF-TEST 363/363`。CDP 真实鼠标悬停实测：移上去 `open:true`、移到子项 `open:true`（8px 空隙不收起）、移开后 `open:false`。
 
+## 2026-12-01 · 118495f · FIESTAR 中文页 MV 改挂网易云（QQ vid 失效）
+
+- 站长指出 QQ MV `k00132kbb74` 不对。实测：页面标题是「什么都不知道 (Let's Dance)」，视频接口 `vv.video.qq.com/getinfo` 返回 `code 62.6`「这个视频被外星人劫走，暂时看不了了」——vid 已失效。
+- 按长期规则「简中优先 QQ 音乐，没有才去网易云」的例外条款改挂网易云 MV `id=10799469`（FIESTAR《아무것도 몰라요 (I Don't Know)》，发布 2013-10-31，页面与封面核对无误）。中文页按钮文案改「在网易云音乐看 MV」，四语 note 同步写明大陆走网易云、QQ 视频已下架；外文页仍 YouTube `72se2qL33y4`，未动。
+- 校验：`KPOP_ZH_LINK.fiestar` 改网易云，新增 note 断言（必须写网易云、不得再声称 QQ 可看）+ 2 条故障注入（链接回退到失效 vid、note 回退到 QQ 说法）；`VERIFY OK 563 nodes / 85 attrs`，`SELF-TEST 365/365`。CDP 四语 `RESULT=PASS`。
+
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
 ## 2026-12-01 · 删除「全部展开」总开关 + 新增四首歌四语卡（537b3dc）

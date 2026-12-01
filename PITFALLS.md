@@ -813,3 +813,11 @@
 - **坑**：用工具往 `.mjs` 插正则字符串时 `\s` 会被写成 `/s`（`display:/s*none` 直接 SyntaxError）。插入后必须 `node --check` + 跑校验；修复用 `s.replace(':/s*', ':\\s*')`。
 - **坑**：反转断言后，旧的故障注入会变成空操作并被 self-test 报 missed，必须同步把"禁止 hover"类注入换成"删掉 hover 规则/延迟"类注入。
 - **验收**：`VERIFY OK 563 nodes / 85 attrs`，`SELF-TEST 363/363`；CDP 真实鼠标悬停 `HOVER_ON open:true` / `HOVER_SUBITEM open:true` / `HOVER_OFF open:false`。
+
+## 104. 外链「页面标题对」不等于「视频能看」；失效要查视频接口
+
+- QQ 音乐 MV `k00132kbb74` 的网页标题、简介都写着 FIESTAR《什么都不知道》，看着没毛病，但视频接口 `https://vv.video.qq.com/getinfo?vid=...&otype=json&platform=10901` 返回 `code 62.6`「这个视频被外星人劫走，暂时看不了了」——**vid 已失效**。
+- 教训：核验外链不能只看页面 HTML 的 title/og，要打到真实播放接口（QQ 音乐用 `vv.video.qq.com/getinfo`，网易云用 `music.163.com/api/mv/detail?id=...&type=mtv` 可拿到 name/artistName/publishTime/cover/播放地址）。
+- 网易云搜 MV 用 `music.163.com/api/search/get?s=<关键词>&type=1004&offset=0&limit=30`（type=1004 是 MV，type=1 是歌曲），带 `Referer: https://music.163.com/`。
+- 长期规则「简中优先 QQ，没有才去网易云」中「没有」包括**vid 失效/视频下架**，不只「压根没收录」。改链接时四语 note 一起改，并在校验里加 note 断言 + 故障注入，防止口头说法和实际链接打架（本次一条「note 回退 QQ 说法」注入一开始 missed，补断言后才 365/365）。
+- **验收**：`VERIFY OK 563 nodes / 85 attrs`，`SELF-TEST 365/365`；CDP 四语 `RESULT=PASS`。
