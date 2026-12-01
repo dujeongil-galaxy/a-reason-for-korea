@@ -1298,6 +1298,18 @@ function verify(state) {
   if (/dd\.addEventListener\('mouseenter'|dd\.addEventListener\('mouseleave'|CLOSE_DELAY|closeLater|openNow/.test(dropdownJs))
     errors.push('app.js: dropdown must NOT auto-open/auto-close on hover/focus');
 
+  /* 站长 2026-12-01 实测追问：下拉菜单不能被误删，且布局上「站长推荐」仍在导航里；
+     grid 外单独摆放的三张卡（独岛 / 1theK / MelOn）必须与 grid 一样有 20px 间隔，
+     不得与上一张卡贴边（此前 gap=0，截图反馈）。 */
+  if (!/class="nav-dropdown"/.test(state.source))
+    errors.push('zh: 站长推荐下拉菜单被移除');
+  if (!/data-i18n="nav\.picks\.drama"/.test(state.source))
+    errors.push('zh: 站长推荐子项被移除');
+  if (!/dd\.classList\.toggle\('is-open'\)/.test(dropdownJs))
+    errors.push('app.js: 站长推荐点击展开逻辑被移除');
+  if (!/\.wrap\s*>\s*\.pick-card\s*\{[^}]*margin-top:\s*20px/.test(state.css))
+    errors.push('css: grid 外独立卡片间距缺失（会与上一张卡贴边）');
+
   /* 1e. 极窄屏：320px 视口曾被语言切换器撑宽 6px，收紧规则不得回退 */
   if (!state.css.includes('@media (max-width: 360px)')) {
     errors.push('zh: narrow-viewport guard missing');
@@ -4236,6 +4248,18 @@ const faults = [
   } },
   { name: 'MelOn slogan source label removed', mutate: s => {
     s.dict.jp.html['picks.melon.slogan'] = s.dict.jp.html['picks.melon.slogan'].replace('MelOn 公式スローガン', '');
+  } },
+  { name: 'nav dropdown removed from zh source', mutate: s => {
+    s.source = s.source.replace(/<div class="nav-dropdown">[\s\S]*?<\/div>\s*<\/nav>/, '</nav>');
+  } },
+  { name: 'nav dropdown submenu links removed', mutate: s => {
+    s.source = s.source.replace('data-i18n="nav.picks.drama"', 'data-i18n="nav.gone.drama"');
+  } },
+  { name: 'nav dropdown click toggle replaced with auto-open', mutate: s => {
+    s.appJs = s.appJs.replace("dd.classList.toggle('is-open')", "dd.classList.add('is-open')");
+  } },
+  { name: 'standalone card gap removed (cards touch)', mutate: s => {
+    s.css = s.css.replace('.wrap > .pick-card { margin-top: 20px; }', '.wrap > .pick-card { margin-top: 0; }');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */

@@ -570,6 +570,9 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
   border-radius: var(--radius); padding: clamp(22px, 3vw, 34px);
   box-shadow: var(--shadow-sm);
 }
+/* grid 之外单独摆放的卡片（独岛 / 1theK / MelOn）：与 grid 的 gap 对齐，
+   避免与上一张卡紧贴到看不出边界（站长 2026-12-01 指出） */
+.wrap > .pick-card { margin-top: 20px; }
 .pick-card-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; color: var(--accent); }
 .pick-figure { margin: 14px 0 18px; }
 .pick-image {
