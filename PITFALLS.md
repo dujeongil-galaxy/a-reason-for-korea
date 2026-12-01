@@ -743,4 +743,12 @@
 - **歌词搬迁坑**：从旧块往新卡搬歌词时，正则写成 `<div class="lyrics-stanza">`（精确 class）只抓到 6/12 个分节，66 行丢了 33 行——副歌与 hook 用的是 `lyrics-stanza-chorus` / `lyrics-stanza-hook` 修饰类。要用 `class="lyrics-stanza[^"]*"` 宽松匹配，或直接整块从 git 历史取回。校验里的 66 行断言及时抓到了这次丢失。
 - **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 326/326`；CDP 桌面/手机截图确认卡片封面、按钮、歌词均正常，英文页无卡片无泄漏。
 
+## 95. 发布时间要查、卡片按年排、歌词默认折叠
+
+- **别拿「专题」当年份偷懒**：独岛视频 `yt-dlp --dump-single-json` 明确给出 `upload_date: 20251108`，卡片应排在 2026 两首之后、2024 之前。之前直接放 grid 末尾，被站长点名「你在 YouTube 查询不到发布时间吗？」。**以后新增音乐卡先查发布时间再定位置**，别默认往末尾塞。
+- **歌词默认折叠**：`<details>` 上别写 `open`，PC 和手机都保持折叠，让用户主动点击才展开。校验断言 `/<details class="lyrics-block"[^>]*\bopen\b/` 判红，故障注入验证过。
+- **中文卡也要显示外文原名**：`picks.music1.title` 中文源原来只有《请开门》，而 en/jp/ko 都有 `문을 여시오`。中文应按站点音乐卡惯例带原名与艺人，改为 `任昌丁、金昌烈 — 문을 여시오（请开门）`；校验断言中文标题必须含 `문을 여시오`。
+- **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 330/330`；CDP 桌面/手机实测卡片 index=2/17、`detailOpenBefore=false`、点击后 `openAfterClick=true`，英文页无卡片无泄漏。
+
+
 
