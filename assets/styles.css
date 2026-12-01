@@ -608,6 +608,53 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
   border-left: 3px solid var(--accent);
   font-size: 14.5px; line-height: 1.85; color: var(--ink);
 }
+/* 2026-12-02：《给你宇宙》译名说明从卡片内联点评改为半屏弹窗入口 */
+.review-open {
+  align-self: flex-start; margin-top: 12px;
+  padding: 8px 14px; border: 1px dashed var(--line-strong); border-radius: 999px;
+  background: transparent; color: var(--ink-soft); font: 500 12.5px/1.5 var(--sans);
+  cursor: pointer;
+}
+.review-open:hover, .review-open:focus-visible {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
+}
+.review-modal {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.review-modal[hidden] { display: none; }
+body.review-modal-open { overflow: hidden; }
+.review-modal-backdrop { position: absolute; inset: 0; background: rgba(25, 20, 15, .5); }
+.review-modal-panel {
+  position: relative; width: min(760px, 100%); height: 50vh; max-height: 560px;
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 18px 18px 0 0; box-shadow: var(--shadow);
+}
+.review-modal-head {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 18px 24px 12px; border-bottom: 1px solid var(--line);
+}
+.review-modal-title { margin: 0; font: 600 17px/1.5 var(--serif); color: var(--ink); }
+.review-modal-close {
+  flex: 0 0 auto; width: 34px; height: 34px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  background: var(--surface-2); color: var(--ink-soft);
+  font: 400 20px/1 var(--sans); cursor: pointer;
+}
+.review-modal-close:hover, .review-modal-close:focus-visible {
+  border-color: var(--accent); color: var(--accent);
+}
+.review-modal-body {
+  flex: 1 1 auto; min-height: 0; overflow: auto;
+  margin: 0; padding: 18px 24px 26px;
+  font-size: 14.5px; line-height: 1.85; color: var(--ink);
+}
+@media (max-width: 720px) {
+  .review-modal-panel { width: 100%; border-radius: 16px 16px 0 0; }
+  .review-modal-head { padding: 14px 18px 10px; }
+  .review-modal-body { padding: 14px 18px 22px; }
+}
 /* 站长 2026-11-23：正文内联超链接改红色加粗（目前仅加速器两卡的正文含内联链接） */
 .pick-desc a { font-weight: 700; color: #C5221F; }
 .pick-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }

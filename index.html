@@ -897,8 +897,8 @@
             <div class="pick-poster-body">
               <h3 class="pick-title" data-i18n="picks.universe.title">脸红的思春期（볼빨간 사춘기）— 우주를 줄게（给你宇宙）</h3>
               <p class="pick-desc" data-i18n="picks.universe.desc">脸红的思春期 2016-08-29 发行的首张正规专辑《Full Album RED PLANET》主打曲，安智煐与禹智润二人组合的代表作。</p>
-              <p class="pick-review" data-i18n="picks.universe.review">中文里"思春"单拎出来，确实容易让人往那个方向联想——尤其配上"脸红"两个字，画面感直接就跑偏了。但你理性上一看歌名意境就明白了：少女心事、心动、青涩的悸动，整个调性都是清新挂的，和"叫春"那种粗粝的野性完全是两回事。<br><br>问题出在这词本身在中文语境里就有点暧昧。"思春"字面是春天引发的情思，古代诗词里挺常见的雅致表达，但现代汉语里用得少，反倒是在描述动物发情时偶尔能听到"猫叫春"这类说法。再加上韩语原名（볼빨간 사춘기，直译"脸红的思春期"）里的"사춘기"就是青春期的意思，特别中性，一点不正经的成分都没有。翻译过来用"思春期"这个有点文气的词，本意是对应青春期的懵懂，结果反而给中文母语者挖了个联想坑。</p>
               <div class="pick-actions" data-i18n="picks.universe.actions"><a class="pick-link pick-link-featured" href="https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5" target="_blank" rel="noopener noreferrer">在 QQ 音乐看 MV（大陆通道）</a></div>
+              <button type="button" class="review-open" data-i18n="picks.universe.reviewButton" data-review-open="universe-review-modal" aria-haspopup="dialog" aria-controls="universe-review-modal">译名说明</button>
               <p class="pick-note" data-i18n="picks.universe.note">中文页在 QQ 音乐看 MV；其他地区请用 YouTube。发行日期 2016-08-29。</p>
             </div>
           </div>
@@ -1861,5 +1861,18 @@
   <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500">成都地铁16年</a> <span style="color:#94a3b8">—— 成都地铁 16 年线网生长可视化</span></li>
   <li style="margin:8px 0"><a href="https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500">投资理财五个公式笔记</a></li>
 </ul>
+
+<!-- 《给你宇宙》译名说明：半屏弹窗，点击按钮才打开 -->
+<div class="review-modal" id="universe-review-modal" hidden>
+  <div class="review-modal-backdrop" data-review-close></div>
+  <section class="review-modal-panel" role="dialog" aria-modal="true" aria-labelledby="universe-review-title" aria-describedby="universe-review-body">
+    <header class="review-modal-head">
+      <h2 id="universe-review-title" class="review-modal-title" data-i18n="picks.universe.reviewTitle">译名说明</h2>
+      <button type="button" class="review-modal-close" data-review-close data-i18n-aria-label="picks.universe.reviewCloseAria" aria-label="关闭弹窗">×</button>
+    </header>
+    <p id="universe-review-body" class="review-modal-body" data-i18n="picks.universe.review">中文里"思春"单拎出来，确实容易让人往那个方向联想——尤其配上"脸红"两个字，画面感直接就跑偏了。但你理性上一看歌名意境就明白了：少女心事、心动、青涩的悸动，整个调性都是清新挂的，和"叫春"那种粗粝的野性完全是两回事。<br><br>问题出在这词本身在中文语境里就有点暧昧。"思春"字面是春天引发的情思，古代诗词里挺常见的雅致表达，但现代汉语里用得少，反倒是在描述动物发情时偶尔能听到"猫叫春"这类说法。再加上韩语原名（볼빨간 사춘기，直译"脸红的思春期"）里的"사춘기"就是青春期的意思，特别中性，一点不正经的成分都没有。翻译过来用"思春期"这个有点文气的词，本意是对应青春期的懵懂，结果反而给中文母语者挖了个联想坑。</p>
+  </section>
+</div>
+
 </body>
 </html>

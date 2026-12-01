@@ -2950,12 +2950,14 @@ function verify(state) {
       if (/y\.qq\.com|music\.163\.com/.test(act)) errors.push(lang + ': nobody 大陆链接泄漏');
     }
   }
-  /* 2026-12-01 站长新增《给你宇宙》：参考《来自星星的你》的 pick-review 样式，
-     备注四语照录站长对「思春 / 思春期」译名联想坑的原话。中文页 QQ 音乐 MV
-     （vid v0021s06nk5，播放接口已核验），外文页站长指定 YouTube UWIGP0JuFAA（去 si）。 */
+  /* 2026-12-02 站长改版：《给你宇宙》原内联点评移入半屏弹窗。
+     卡片只保留一个「译名说明」按钮，点击才弹出；点评原文四语不变，
+     仍照录站长对「思春 / 思春期」译名联想坑的原话。中文页 QQ 音乐 MV
+     （vid v0021s06nk5），外文页站长指定 YouTube UWIGP0JuFAA（去 si）。 */
   {
     const UNI_QQ = 'https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5';
     const UNI_YT = 'https://youtu.be/UWIGP0JuFAA';
+    const UNI_MODAL = 'universe-review-modal';
     const zhAct = extractNodes(state.source)['picks.universe.actions'] || '';
     if (!zhAct.includes(UNI_QQ)) errors.push('zh: universe 缺少 QQ 音乐 MV 链接');
     if (/youtu\.?be|youtube\.com/.test(zhAct)) errors.push('zh: universe 中文页禁挂 YouTube');
@@ -2973,18 +2975,53 @@ function verify(state) {
     };
     for (const lang of ['zh', ...LANGS]) {
       const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
-      const review = extractNodes(page)['picks.universe.review'] || '';
+      const nodes = extractNodes(page);
+      const review = nodes['picks.universe.review'] || '';
       for (const token of REVIEW_TOKEN[lang])
         if (!review.includes(token)) errors.push(lang + ': universe review lost token "' + token + '"');
-      if (lang === 'zh' && !/class="pick-review"/.test(page))
-        errors.push('zh: universe review must use pick-review style like drama3');
-    }
-    for (const lang of ['zh', ...LANGS]) {
-      const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
-      const uAct = extractNodes(page)['picks.universe.actions'] || '';
+      const cardMatch = page.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.universe\.label">[\s\S]*?<\/article>/);
+      if (!cardMatch) {
+        errors.push(lang + ': universe card missing');
+      } else {
+        if (/class="pick-review"/.test(cardMatch[0]))
+          errors.push(lang + ': universe review must not stay inline in the card');
+        if (!cardMatch[0].includes('data-review-open="' + UNI_MODAL + '"'))
+          errors.push(lang + ': universe card missing modal opener');
+      }
+      if (!page.includes('data-i18n="picks.universe.reviewButton"'))
+        errors.push(lang + ': universe modal opener label key missing');
+      if (!page.includes('data-i18n="picks.universe.reviewTitle"'))
+        errors.push(lang + ': universe modal title key missing');
+      if (!page.includes('data-i18n-aria-label="picks.universe.reviewCloseAria"'))
+        errors.push(lang + ': universe modal close aria key missing');
+      const modalStart = page.indexOf('<div class="review-modal" id="' + UNI_MODAL + '"');
+      if (modalStart < 0) {
+        errors.push(lang + ': universe review modal missing');
+      } else {
+        const modal = page.slice(modalStart);
+        if (!/^<div class="review-modal"[^>]*\bhidden>/.test(modal))
+          errors.push(lang + ': universe modal must start hidden');
+        if (!modal.includes('role="dialog"') || !modal.includes('aria-modal="true"'))
+          errors.push(lang + ': universe modal missing dialog semantics');
+        if (!modal.includes('class="review-modal-panel"'))
+          errors.push(lang + ': universe modal panel missing');
+        if (!modal.includes('class="review-modal-body" data-i18n="picks.universe.review"'))
+          errors.push(lang + ': universe modal body missing');
+        if (!modal.includes('data-review-close'))
+          errors.push(lang + ': universe modal close control missing');
+      }
+      const uAct = nodes['picks.universe.actions'] || '';
       if (/si=[A-Za-z0-9_-]+/.test(uAct))
         errors.push(lang + ': universe YouTube si= tracking parameter must be stripped');
     }
+    if (!/\.review-modal-panel\s*\{[^}]*height:\s*50vh/.test(state.css))
+      errors.push('css: universe review modal must be half-screen (50vh)');
+    if (!/\.review-modal\[hidden\]\s*\{\s*display:\s*none/.test(state.css))
+      errors.push('css: universe review modal hidden rule missing');
+    if (!state.appJs.includes('data-review-open') ||
+        !state.appJs.includes('data-review-close') ||
+        !state.appJs.includes("e.key === 'Escape'"))
+      errors.push('js: universe review modal open/close/Escape hooks missing');
   }
   /* 2026-12-01 站长新增四首歌：GIRLCRUSH / Orange Caramel / FIESTAR / 4MINUTE。
      长期规则「简中优先 Q 音乐，没有才去网易云」。FIESTAR 的 QQ vid k00132kbb74
@@ -4262,9 +4299,24 @@ const faults = [
   { name: 'universe QQ MV link replaced by YouTube', mutate: s => {
     s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5', 'https://youtu.be/UWIGP0JuFAA');
   } },
-  { name: 'universe review stripped in zh', mutate: s => {
-    const n = s.source.match(/<p class="pick-review" data-i18n="picks\.universe\.review">[\s\S]*?<\/p>/);
-    if (n) s.source = s.source.replace(n[0], '');
+  { name: 'universe modal opener removed from card', mutate: s => {
+    s.source = s.source.replace(/<button[^>]*data-review-open="universe-review-modal"[^>]*>[\s\S]*?<\/button>/, '');
+  } },
+  { name: 'universe review moved back inline', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.universe.reviewButton"', 'data-i18n="picks.universe.review"');
+  } },
+  { name: 'universe modal hidden attribute removed', mutate: s => {
+    s.source = s.source.replace('<div class="review-modal" id="universe-review-modal" hidden>',
+      '<div class="review-modal" id="universe-review-modal">');
+  } },
+  { name: 'universe modal body token stripped in en', mutate: s => {
+    s.pages.en = s.pages.en.replace('association trap', 'plain wording');
+  } },
+  { name: 'universe modal height changed away from half screen', mutate: s => {
+    s.css = s.css.replace('height: 50vh; max-height: 560px;', 'height: 90vh; max-height: 560px;');
+  } },
+  { name: 'universe modal Escape handler removed', mutate: s => {
+    s.appJs = s.appJs.replace("if (e.key === 'Escape') {", "if (false) {");
   } },
   { name: 'universe YouTube si tracking restored', mutate: s => {
     s.dict.en.html['picks.universe.actions'] = s.dict.en.html['picks.universe.actions'].replace('UWIGP0JuFAA', 'UWIGP0JuFAA?si=46S7hQblRm6XUasf');

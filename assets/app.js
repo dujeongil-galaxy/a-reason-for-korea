@@ -298,4 +298,62 @@
       if (open) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   })();
+
+  /* 2026-12-02：《给你宇宙》译名说明半屏弹窗。
+     只在点击入口按钮时打开；Esc、关闭按钮、遮罩均可关闭；关闭后焦点回到原按钮。 */
+  (function () {
+    var modal = null;
+    var lastTrigger = null;
+
+    function closeReviewModal() {
+      if (!modal) return;
+      modal.hidden = true;
+      modal = null;
+      document.body.classList.remove('review-modal-open');
+      if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+      lastTrigger = null;
+    }
+
+    function openReviewModal(id, trigger) {
+      var next = document.getElementById(id);
+      if (!next || !next.classList.contains('review-modal')) return;
+      modal = next;
+      lastTrigger = trigger;
+      modal.hidden = false;
+      document.body.classList.add('review-modal-open');
+      var close = modal.querySelector('.review-modal-close');
+      if (close) close.focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target : null;
+      if (!el) return;
+      var opener = el.closest('[data-review-open]');
+      if (opener) {
+        openReviewModal(opener.getAttribute('data-review-open'), opener);
+        return;
+      }
+      if (el.closest('[data-review-close]')) closeReviewModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!modal) return;
+      if (e.key === 'Escape') {
+        closeReviewModal();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      var items = modal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  })();
 })();

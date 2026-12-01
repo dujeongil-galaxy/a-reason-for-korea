@@ -898,8 +898,8 @@
             <div class="pick-poster-body">
               <h3 class="pick-title" data-i18n="picks.universe.title">볼빨간 사춘기 (Bolbbalgan4) — 우주를 줄게 (Give You the Universe)</h3>
               <p class="pick-desc" data-i18n="picks.universe.desc">볼빨간 사춘기가 2016-08-29 발매한 첫 정규 앨범 《Full Album RED PLANET》의 타이틀곡. 안지영과 우지윤 듀오의 대표곡입니다.</p>
-              <p class="pick-review" data-i18n="picks.universe.review">중국어로 「思春」을 따로 떼어 놓으면 자연스레 그쪽 방향으로 연상이 흘러갑니다. 특히 「얼굴이 붉어진다」와 붙으면 이미지가 완전히 다른 데로 튀어갑니다. 하지만 곡의 분위기를 냉정히 보면 알 수 있습니다. 소녀의 마음, 설렘, 풋풋한 두근거림, 전체 톤은 맑고 산뜻하며 「발정」 같은 거친 야성과는 전혀 다른 이야기입니다. 문제는 이 단어 자체가 중국어 문맥에서 조금 애매하다는 점입니다. 「思春」은 글자 그대로 봄이 일으키는 정사로, 고전 시에도 나오는 우아한 표현이지만 현대 중국어에서는 잘 쓰지 않습니다. 오히려 동물의 발정을 말할 때 「고양이가 울다」 같은 말로 더 자주 들립니다. 여기에 한국어 원제 볼빨간 사춘기(직역 「얼굴 붉힌 사춘기」)가 더해지는데, 여기서 사춘기는 단순히 사춘기라는 뜻이라 중립적이고 조금도 불건전한 구석이 없습니다. 「思春期」라는 약간 문어체인 역어를 쓴 것은 사춘기의 풋풋함에 대응시키려 했기 때문인데, 결과적으로 중국어 원어민에게 연상의 함정을 파 놓은 셈입니다.</p>
               <div class="pick-actions" data-i18n="picks.universe.actions"><a class="pick-link pick-link-featured" href="https://youtu.be/UWIGP0JuFAA" target="_blank" rel="noopener noreferrer">YouTube에서 MV 보기</a></div>
+              <button type="button" class="review-open" data-i18n="picks.universe.reviewButton" data-review-open="universe-review-modal" aria-haspopup="dialog" aria-controls="universe-review-modal">번역명에 대해</button>
               <p class="pick-note" data-i18n="picks.universe.note">중국 본토에서는 QQ 뮤직에서 MV를 보고, 그 외 지역은 YouTube를 이용하세요. 발매일 2016-08-29.</p>
             </div>
           </div>
@@ -1686,5 +1686,18 @@
   <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500">成都地铁16年</a> <span style="color:#94a3b8">—— 成都地铁 16 年线网生长可视化</span></li>
   <li style="margin:8px 0"><a href="https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500">投资理财五个公式笔记</a></li>
 </ul>
+
+<!-- 《给你宇宙》译名说明：半屏弹窗，点击按钮才打开 -->
+<div class="review-modal" id="universe-review-modal" hidden>
+  <div class="review-modal-backdrop" data-review-close></div>
+  <section class="review-modal-panel" role="dialog" aria-modal="true" aria-labelledby="universe-review-title" aria-describedby="universe-review-body">
+    <header class="review-modal-head">
+      <h2 id="universe-review-title" class="review-modal-title" data-i18n="picks.universe.reviewTitle">번역명에 대해</h2>
+      <button type="button" class="review-modal-close" data-review-close data-i18n-aria-label="picks.universe.reviewCloseAria" aria-label="팝업 닫기">×</button>
+    </header>
+    <p id="universe-review-body" class="review-modal-body" data-i18n="picks.universe.review">중국어로 「思春」을 따로 떼어 놓으면 자연스레 그쪽 방향으로 연상이 흘러갑니다. 특히 「얼굴이 붉어진다」와 붙으면 이미지가 완전히 다른 데로 튀어갑니다. 하지만 곡의 분위기를 냉정히 보면 알 수 있습니다. 소녀의 마음, 설렘, 풋풋한 두근거림, 전체 톤은 맑고 산뜻하며 「발정」 같은 거친 야성과는 전혀 다른 이야기입니다. 문제는 이 단어 자체가 중국어 문맥에서 조금 애매하다는 점입니다. 「思春」은 글자 그대로 봄이 일으키는 정사로, 고전 시에도 나오는 우아한 표현이지만 현대 중국어에서는 잘 쓰지 않습니다. 오히려 동물의 발정을 말할 때 「고양이가 울다」 같은 말로 더 자주 들립니다. 여기에 한국어 원제 볼빨간 사춘기(직역 「얼굴 붉힌 사춘기」)가 더해지는데, 여기서 사춘기는 단순히 사춘기라는 뜻이라 중립적이고 조금도 불건전한 구석이 없습니다. 「思春期」라는 약간 문어체인 역어를 쓴 것은 사춘기의 풋풋함에 대응시키려 했기 때문인데, 결과적으로 중국어 원어민에게 연상의 함정을 파 놓은 셈입니다.</p>
+  </section>
+</div>
+
 </body>
 </html>
