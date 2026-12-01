@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近三笔：`de82c72`、`ae20406`、`dbd680e`（均 2026-11-25）的完整说明见 [README-细则.md](./README-细则.md#记账明细原文归档)；全量逐条记录见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：`d933e54`（2026-12-02）README 摘要化 + 游戏区朴振英宣传 MV 卡 + K-pop 区 Trouble Maker 卡（中文网易云、外文 YouTube），完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。

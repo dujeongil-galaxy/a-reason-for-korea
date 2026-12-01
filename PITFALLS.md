@@ -866,3 +866,23 @@
 - **坑**：同一锚点（如 `#picks-pc-games`）在桌面三级、手机四级同时出现后，`replace('href="#picks-pc-games"', ...)` 只会改第一个（落在子菜单里），不再触发「主下拉锚点被删」的红。故障注入也要精确到完整标签。
 - **坑**：CDP 探针用 `el.focus()` 测 hover 展开无效——`display:none` 菜单内的链接无法聚焦，`activeElement` 仍是 body。必须用 `Input.dispatchMouseEvent` 真实移动鼠标：先移到「站长推荐」展开主下拉，再移到「玩游戏」父项，才能触发 CSS `:hover`。
 - **验收**：`VERIFY OK 591 nodes / 91 attrs`，`SELF-TEST 389/389`；CDP 四语桌面真实鼠标悬停 `RESULT=PASS`，手机端四级复验 PASS。
+
+## 110. README 长段落清理要「摘要 + 归档 + 机器强制」三件套
+
+- **现象**：站长截图 README「内容边界（重要）」整屏长段落，质问「搞什么飞机，不清理 README 吗？」——原文 25 行塞满 aff 邀请码、各区商品链接、订阅按钮逐条口径。
+- **规则**：README 只留摘要 + 链接；全文原样搬进 `README-细则.md`，不删规则、不擅自改写口径。同时把校验脚本说明、记账明细也归档，README 总行数卡 ≤140、边界段 ≤14 行。
+- **机器强制**：verify 新增 4 条断言 + 3 组故障注入（删细则链接 / 全文回流 / 归档截断），否则下次还会堆回去。
+- **坑**：归档时用 `sed -n '48,72p'` 截段落，最后一行（译文口径那条）漏了；必须核对归档文件尾部与原文最后一句逐字一致。
+
+## 111. CRLF 工作副本让「字符串含 \n」的断言与故障注入一起失灵
+
+- **现象**：合并远端后 `VERIFY FAILED` 报四语 `mobile level-3 item missing -> #picks-pc-games`，但页面里按钮明明在；自检又报 `appendix collapsed rule reverted to desktop-only` missed。
+- **原因**：仓库文件在工作副本是 CRLF，断言/注入里写死了 `'...\n...'` 单行换行，永远匹配不上。
+- **修法**：断言用 `\s*` 正则（`<button...>\s*<span...>`），故障注入用 `/\r?\n/`；以后凡是跨行字符串匹配，一律正则兼容两种换行。
+
+## 112. i18n 批量插入必须按「语言段 + attr/html 段」双重定位
+
+- **现象**：脚本用 `findIndex(l => l.startsWith("'picks.nobody.note':"))` 全局找第一个匹配，en/jp/ko 三段全插进了 en 段，语法直接崩；另一个脚本把多语言块插到 attr 段里，`Unexpected string`。
+- **规则**：先扫出 `zh/en/jp/ko` 四个顶层段的起止行号，再在每段内部定位 attr / html 子段；从最后一段往前插，避免索引漂移。插完必须 `node --check assets/i18n.js`，别只看 `grep -c` 计数。
+- **收尾**：最后一个 key 行尾逗号极易漏（每语段各一处），语法报错定位到「下一条 key 前一行」就是这个坑。
+

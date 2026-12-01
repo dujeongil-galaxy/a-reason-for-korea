@@ -2,6 +2,14 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-02 · d933e54 · README 摘要化 + 两张视频卡
+
+- **README 清理**（站长截图质问「不清理 README 吗？」）：「内容边界（重要）」原文 25 行 + 校验脚本 1 行 + 记账 3 行全部搬进新建 `README-细则.md`；README 只留 4 条摘要 + 链接，行数 142 → 124、体积 21 KB → 9.8 KB。verify 新增 4 条断言（必须有细则链接 / 总行数 ≤140 / 边界段 ≤14 行 / 归档四段齐全）+ 3 组故障注入。
+- **游戏区**：新增「旅游大亨 × 朴振英」宣传 MV 卡（`momasong`），Netmarble 官方 2016-10-18 视频 `2lTXrUiOhB4`（去 si）；QQ / 网易云均无此游戏宣传片，四语直挂官方 YouTube，按整卡白名单锁定（不稀释全站中文源禁 YouTube 红线）。本地缩略图 `assets/mv-modoomarble-song.jpg`（1280×720）。
+- **K-pop 区**：新增 Trouble Maker《Trouble Maker》中文字幕版卡（`troublemaker`，2011-12-01 发行，按日排序插在 2012 与 2008 之间）。QQ 音乐三 vid 实测 `em:93` 播放受限，中文页退网易云官方 MV `id=5234`，外文页挂用户给的 YouTube `jXmVh1taBYM`（去 si）。本地缩略图 `assets/mv-troublemaker.jpg`（1280×720）。
+- **顺手修**：远端合并后原有两条 `\n` 硬编码在 CRLF 工作副本上失效——手机四级按钮断言误报 `level-3 item missing`、附页折叠故障注入 self-test `missed`；改为正则 `\s*` / `\r?\n` 兼容。
+- **验收**：`VERIFY OK 603 nodes / 93 attrs`、`SELF-TEST 396/396`（新增 5 组故障注入）；CDP 四语桌面真渲染 PASS（两卡可见、图片 1280px 已加载、链接正确、无横向溢出）。
+
 ## 2026-12-02 · 02aeab1 · 桌面三级菜单与手机同步
 
 - 桌面「站长推荐」下拉的「玩游戏」改为可悬停父项，右侧弹出三级菜单：端游 / 手游 / 加速器 / 韩综，与手机端第四层一致；`:hover` / `:focus-within` 展开、8px 透明桥接住空隙。
