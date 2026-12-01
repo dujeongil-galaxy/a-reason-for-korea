@@ -750,5 +750,13 @@
 - **中文卡也要显示外文原名**：`picks.music1.title` 中文源原来只有《请开门》，而 en/jp/ko 都有 `문을 여시오`。中文应按站点音乐卡惯例带原名与艺人，改为 `任昌丁、金昌烈 — 문을 여시오（请开门）`；校验断言中文标题必须含 `문을 여시오`。
 - **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 330/330`；CDP 桌面/手机实测卡片 index=2/17、`detailOpenBefore=false`、点击后 `openAfterClick=true`，英文页无卡片无泄漏。
 
+## 96. 新增音乐卡的链接取证与排序
+
+- **QQ 音乐 MV vid 要从歌单页拿**：`c.y.qq.com/soso/fcgi-bin/client_search_cp` 返回 500，搜索页 WebFetch 只有框架；改为抓 QQ 歌单页（如 `y.qq.com/n/ryqq/playlist/7259062792`）的嵌入 JSON，从曲目的 `vid` 字段取到 `Z0090xOE1Ci`，再验证 MV 页 `<title>` 含 Wonder Girls-Nobody。
+- **YouTube 缩略图别只试 maxresdefault**：`i.ytimg.com/vi/<id>/maxresdefault.jpg` 对部分老视频返回 404 且只有 120×90 占位图；`hqdefault`(480×360) / `sddefault`(640×480) 可用，本站卡用 sddefault 640×480。
+- **排序规则要跟着日期一起改**：新增歌曲除 `MUSIC_DATE` / `MUSIC_DATE_TEXT` 外，`SORT_RULES.music.order` 也要插到正确位置。首版把 nobody 写在 ugogirl 之后，而 2008-09-22 晚于 07-14 应排前面，四语 `order drift` 全部判红——校验及时抓到。
+- **验收**：`VERIFY OK · 533 nodes / 80 attrs`，`SELF-TEST 334/334`；CDP 四语实测中文 QQ 链接、外文 YouTube 链接、封面加载与手机端排版均正常。
+
+
 
 

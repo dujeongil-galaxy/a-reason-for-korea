@@ -4,6 +4,14 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-12-01 · 新增 Wonder Girls《Nobody》音乐卡（5bd3efd）
+
+- 音乐区新增 Wonder Girls《Nobody》标准两栏卡：中文页挂 QQ 音乐 MV（`https://y.qq.com/n/ryqq_v2/mv/Z0090xOE1Ci`，从 QQ 歌单页拿到 vid），en/jp/ko 挂官方频道韩语版 MV（`https://youtu.be/QZBn1e9pr2Q`）。两条通道锁定，中文源禁 YouTube、外文页禁大陆链接。
+- 发行日期核实为 **2008-09-22**（维基百科 + 结合 MV 上线时间），按降序排在 U-Go-Girl（2008-07-14）之前；四语标题按音乐卡混排惯例保留艺人名与原名（Wonder Girls / 원더걸스 / Nobody）。
+- 封面 `assets/mv-nobody.jpg`（640×480，官方 YouTube 缩略图；maxresdefault 为 404 占位图，改用 sddefault）。
+- 校验新增：`nobody` 进 KPOP_SLUGS/图片/QQ/YouTube/日期/排序规则与标题混排断言，双通道专项断言；故障注入 330 → 334（新增 4 条）。
+- 验收：`VERIFY OK · 533 nodes / 80 attrs`，`SELF-TEST 334/334`；CDP 四语渲染确认卡片位置、封面、按钮链接正确，手机端无溢出。
+
 ## 2026-12-01 · 独岛卡按 2025 排序、歌词默认折叠、请开门补韩文（c793a78）
 
 - 站长质问「为什么是末尾？你在 YouTube 查询不到发布时间吗？」——用 `yt-dlp --dump-single-json` 查到 `upload_date: 20251108`。此前直接放末尾是没查就偷懒。卡片已移到 jangminho / hangroove（2026）之后、seoeve（2024）之前，label 由「专题」改为「韩国音乐 · 2025」。
