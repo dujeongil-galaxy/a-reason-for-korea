@@ -4,6 +4,13 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-12-01 · 新增四首歌（田园日记 / 逐日 / U-Go-Girl / 火花）（e500055）
+
+- 站长给 4 条 QQ 音乐短链 + 对应 YouTube 链接，要求按发行时间降序（最新在前）。短链 `c6.y.qq.com/base/fcgi-bin/u?__=<码>` 展开后剥掉 `ADTAG/redirecttag/mnst` 参数，只存干净落地页 `y.qq.com/n/ryqq_v2/mv/<vid>`；YouTube 去掉 `si=` 跟踪参数。
+- 四首经短链落地页 + YouTube oEmbed 双向核对：**田园日记**（T-ara N4，2013-04-29）、**逐日 / Day By Day**（T-ara，2012-07-03）、**U-Go-Girl**（李孝利，2008-07-14）、**火花 / 불꽃**（高耀太，2004-03-26，站长备注「劲舞团推荐歌曲」）。《火花》年份经百度百科 + Shazam 双源确认为 2004，避免单一来源误报 2001。
+- 按降序插入音乐区：study(2013-07) → 田园日记(2013-04) → 逐日(2012-07) → 짜라빠빠(2012) → U-Go-Girl(2008) → 火花(2004) → milksong(2004)。中文挂 QQ 音乐落地页、en/jp/ko 挂 YouTube 基础链接；四语标题按「哪个语言就写哪个语言」（zh 田园日记/逐日/U-Go-Girl/火花 · en Jeon Won Diary/Day By Day/U-Go-Girl/Spark · jp 田園日記/デイ・バイ・デイ/ウゴウゴール/火花 · ko 전원일기/데이 바이 데이/U-Go-Girl/불꽃）。四张 YouTube 官方缩略图存 `assets/mv-*.jpg`。
+- `scripts/verify-i18n.mjs` 登记六处常量（KPOP_SLUGS/IMAGE/ZH_LINK/YT_ID/MUSIC_DATE/SORT_RULES）+ MUSIC_DATE_TEXT，新增 12 条四语标题断言与 5 组故障注入（中文换 YouTube、外文换中文链接、YouTube  stripped、中文标题混韩文、年份漂移）。自检 315 → **320/320**；校验 `VERIFY OK · 527 nodes · 79 attrs`。CDP 四语 `RESULT=PASS`（顺序/标题/按区链接/4 图/无 si/ADTAG 全对）。PITFALLS §91。
+
 ## 2026-12-01 · 모두의마블 四语标题/alt 只写本语言（7214270）
 
 - 站长二次指正：「哪个语言就写哪个语言」，中文页不该把韩文、英文全贴上。四语标题定稿为 zh「旅游大亨」/ en「Get Rich」/ jp「モゥドゥマーブル」/ ko「모두의마블」；`imageAlt` 同步只带本语名（中文「旅游大亨官方宣传图」、英文「Get Rich official promo art」、日文「モゥドゥマーブル公式プロモーション画像」、韩文「모두의마블 공식 프로모션 이미지」）。中文源 `index.html` 的 `title` 节点与 `alt` 属性、四语字典、三语生成页全部同步。
