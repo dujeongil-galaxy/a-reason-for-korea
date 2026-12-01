@@ -1274,29 +1274,36 @@ function verify(state) {
   if (/\.pick-poster-row-feature|pick-figure-still|pick-card-feature/.test(state.css)) {
     errors.push('zh: special film-card layout CSS must be removed (no stacked/feature/still rules)');
   }
-  /* 2026-12-01 站长指令：全站不做任何自动展开。
-     站长推荐下拉由 hover 自动弹出改为点击切换；CSS 的 :hover/:focus-within
-     触发与透明桥必须彻底消失，app.js 不得再出现 mouseenter/CLOSE_DELAY 延迟逻辑。 */
+  /* 2026-12-01 站长最终明确：「老子要的就是鼠标悬停」。
+     站长推荐下拉必须是 hover / focus 自动展开 + 8px 透明桥 + 400ms 延迟关闭，
+     不能退回点击切换版。注意：这条只针对导航下拉；歌词块默认折叠、总开关按钮移除、
+     滚动显现移除三条仍按站长同日指令保持。 */
   if (!/\.nav-dropdown-menu\s*\{[^}]*display:\s*none/.test(state.css)) {
     errors.push('css: nav dropdown must be closed by default');
   }
-  if (/\.nav-dropdown:hover\s+\.nav-dropdown-menu/.test(state.css)) {
-    errors.push('css: nav dropdown must NOT auto-open on hover');
+  if (!/\.nav-dropdown:hover\s+\.nav-dropdown-menu/.test(state.css)) {
+    errors.push('css: nav dropdown must auto-open on hover');
   }
-  if (/\.nav-dropdown:focus-within\s+\.nav-dropdown-menu/.test(state.css)) {
-    errors.push('css: nav dropdown must NOT auto-open on focus-within');
+  if (!/\.nav-dropdown:focus-within\s+\.nav-dropdown-menu/.test(state.css)) {
+    errors.push('css: nav dropdown must auto-open on focus-within');
   }
-  if (/\.nav-dropdown-menu::before/.test(state.css)) {
-    errors.push('css: nav dropdown 8px hover bridge must be removed');
+  if (!/\.nav-dropdown-menu::before/.test(state.css)) {
+    errors.push('css: nav dropdown 8px hover bridge missing');
   }
   if (!/\.nav-dropdown\.is-open \.nav-dropdown-menu[^{]*\{[^}]*display:\s*block/.test(state.css)) {
-    errors.push('css: nav dropdown .is-open click-open rule missing');
+    errors.push('css: nav dropdown .is-open rule missing');
   }
   const dropdownJs = state.appJs || '';
-  if (!/trigger\.addEventListener\('click'/.test(dropdownJs))
-    errors.push('app.js: dropdown click-to-toggle handler missing');
-  if (/dd\.addEventListener\('mouseenter'|dd\.addEventListener\('mouseleave'|CLOSE_DELAY|closeLater|openNow/.test(dropdownJs))
-    errors.push('app.js: dropdown must NOT auto-open/auto-close on hover/focus');
+  if (!/dd\.addEventListener\('mouseenter',\s*openNow\)/.test(dropdownJs))
+    errors.push('app.js: dropdown mouseenter open handler missing');
+  if (!/dd\.addEventListener\('mouseleave',\s*closeLater\)/.test(dropdownJs))
+    errors.push('app.js: dropdown mouseleave delayed-close handler missing');
+  if (!/CLOSE_DELAY\s*=\s*400/.test(dropdownJs))
+    errors.push('app.js: dropdown 400ms close delay missing');
+  if (!/function\s+closeLater\s*\(\)/.test(dropdownJs))
+    errors.push('app.js: dropdown closeLater (timer cancel) missing');
+  if (/trigger\.addEventListener\('click'/.test(dropdownJs))
+    errors.push('app.js: dropdown must be hover-driven, not click-to-toggle');
 
   /* 站长 2026-12-01 实测追问：下拉菜单不能被误删，且布局上「站长推荐」仍在导航里；
      grid 外单独摆放的三张卡（独岛 / 1theK / MelOn）必须与 grid 一样有 20px 间隔，
@@ -1305,8 +1312,8 @@ function verify(state) {
     errors.push('zh: 站长推荐下拉菜单被移除');
   if (!/data-i18n="nav\.picks\.drama"/.test(state.source))
     errors.push('zh: 站长推荐子项被移除');
-  if (!/dd\.classList\.toggle\('is-open'\)/.test(dropdownJs))
-    errors.push('app.js: 站长推荐点击展开逻辑被移除');
+  if (!/dd\.classList\.add\('is-open'\)/.test(dropdownJs))
+    errors.push('app.js: 站长推荐悬停展开逻辑被移除');
   if (!/\.wrap\s*>\s*\.pick-card\s*\{[^}]*margin-top:\s*20px/.test(state.css))
     errors.push('css: grid 外独立卡片间距缺失（会与上一张卡贴边）');
 
@@ -4026,23 +4033,24 @@ const faults = [
   { name: 'Mr. Queen foreign BGM row pointed at the 22-track compilation video', mutate: s => {
     s.pages.en = s.pages.en.replace('https://youtu.be/8FS2pOOixSo', 'https://youtu.be/bho7F4Vm8Qg');
   } },
-  /* 2026-12-01 站长新增：全站禁止自动展开，下拉改点击、加总开关 */
-  { name: 'nav dropdown .is-open click-open rule removed', mutate: s => {
-    s.css = s.css.replace('.nav-dropdown.is-open .nav-dropdown-menu { display: block; }', '');
+  /* 2026-12-01 站长最终口径：下拉必须 hover 展开 + 延迟关闭；以下故障注入验证断言会判红 */
+  { name: 'nav dropdown hover auto-open removed', mutate: s => {
+    s.css = s.css.replace('.nav-dropdown:hover .nav-dropdown-menu,', '');
   } },
-  { name: 'nav dropdown hover auto-open reintroduced', mutate: s => {
-    s.css = s.css.replace('.nav-dropdown.is-open .nav-dropdown-menu { display: block; }',
-      '.nav-dropdown:hover .nav-dropdown-menu { display: block; }');
+  { name: 'nav dropdown focus-within auto-open removed', mutate: s => {
+    s.css = s.css.replace('.nav-dropdown:focus-within .nav-dropdown-menu,', '');
   } },
-  { name: 'nav dropdown 8px hover bridge reintroduced', mutate: s => {
-    s.css = s.css.replace('.nav-dropdown.is-open .nav-dropdown-menu { display: block; }',
-      '.nav-dropdown-menu::before { content: ""; top: -12px; height: 12px; }');
+  { name: 'nav dropdown 8px hover bridge removed', mutate: s => {
+    s.css = s.css.replace('.nav-dropdown-menu::before {', '.nav-dropdown-menu-none {');
   } },
-  { name: 'nav dropdown click-to-toggle handler removed', mutate: s => {
-    s.appJs = s.appJs.replace("trigger.addEventListener('click'", "trigger.addEventListener('blur'");
+  { name: 'nav dropdown mouseenter handler removed', mutate: s => {
+    s.appJs = s.appJs.replace("dd.addEventListener('mouseenter', openNow);", '');
   } },
-  { name: 'nav dropdown mouseenter auto-open reintroduced', mutate: s => {
-    s.appJs = s.appJs.replace("trigger.addEventListener('click'", "dd.addEventListener('mouseenter'");
+  { name: 'nav dropdown mouseleave delayed close removed', mutate: s => {
+    s.appJs = s.appJs.replace("dd.addEventListener('mouseleave', closeLater);", '');
+  } },
+  { name: 'nav dropdown close delay changed from 400', mutate: s => {
+    s.appJs = s.appJs.replace('CLOSE_DELAY = 400', 'CLOSE_DELAY = 50');
   } },
   { name: 'expand-all toggle button reintroduced to zh', mutate: s => {
     s.source = s.source.replace('<header class="site-header">',
@@ -4255,8 +4263,8 @@ const faults = [
   { name: 'nav dropdown submenu links removed', mutate: s => {
     s.source = s.source.replace('data-i18n="nav.picks.drama"', 'data-i18n="nav.gone.drama"');
   } },
-  { name: 'nav dropdown click toggle replaced with auto-open', mutate: s => {
-    s.appJs = s.appJs.replace("dd.classList.toggle('is-open')", "dd.classList.add('is-open')");
+  { name: 'nav dropdown reverted to click-to-toggle', mutate: s => {
+    s.appJs = s.appJs.replace("dd.addEventListener('mouseenter', openNow);", "trigger.addEventListener('click', function () { dd.classList.toggle('is-open'); });");
   } },
   { name: 'standalone card gap removed (cards touch)', mutate: s => {
     s.css = s.css.replace('.wrap > .pick-card { margin-top: 20px; }', '.wrap > .pick-card { margin-top: 0; }');

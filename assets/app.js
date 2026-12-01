@@ -240,26 +240,38 @@
     });
   })();
 
-  /* ---- 站长推荐下拉菜单：改为点击展开（2026-12-01 站长指令）----
-     不再 hover / focus 自动弹出。点触发文字切换 is-open；点页面别处或 Esc 收起；
-     点子项立即收起。CSS 的透明桥与 :hover/:focus-within 触发已一并移除。 */
+  /* ---- 站长推荐下拉菜单：鼠标悬停展开（2026-12-01 站长明确「要的就是鼠标悬停」）----
+     鼠标从导航文字移向四个子项会经过 8px 空隙，纯 :hover 一离开就收起、子项点不上。
+     做法：mouseenter 立刻加 is-open；mouseleave 后等 CLOSE_DELAY 毫秒再移除；
+     期间回到菜单（含透明桥）就取消定时器。键盘 focus 同样给延迟。 */
   (function () {
     var dd = document.querySelector('.nav-dropdown');
     if (!dd) return;
-    var trigger = dd.querySelector('a');
-    function closeNow() { dd.classList.remove('is-open'); }
-    if (trigger) {
-      trigger.addEventListener('click', function (e) {
-        e.preventDefault(); /* 触发键不再跳 #picks，只负责展开/收起 */
-        dd.classList.toggle('is-open');
-      });
+    var CLOSE_DELAY = 400;
+    var timer = null;
+    function cancelClose() {
+      if (timer !== null) { window.clearTimeout(timer); timer = null; }
     }
-    document.addEventListener('click', function (e) {
-      if (dd.contains(e.target)) return;
-      closeNow();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeNow();
+    function openNow() {
+      cancelClose();
+      dd.classList.add('is-open');
+    }
+    function closeNow() {
+      cancelClose();
+      dd.classList.remove('is-open');
+    }
+    function closeLater() {
+      cancelClose();
+      timer = window.setTimeout(function () {
+        dd.classList.remove('is-open');
+        timer = null;
+      }, CLOSE_DELAY);
+    }
+    dd.addEventListener('mouseenter', openNow);
+    dd.addEventListener('mouseleave', closeLater);
+    dd.addEventListener('focusin', openNow);
+    dd.addEventListener('focusout', function (e) {
+      if (!dd.contains(e.relatedTarget)) closeLater();
     });
     var links = dd.querySelectorAll('.nav-dropdown-menu a');
     Array.prototype.forEach.call(links, function (a) {

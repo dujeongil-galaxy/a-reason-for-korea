@@ -132,8 +132,13 @@ ol, ul { padding: 0; list-style: none; }
   background: var(--surface); border: 1px solid var(--line-strong);
   border-radius: 12px; box-shadow: var(--shadow-sm);
 }
-/* 站长推荐：只认点击，不再 hover / focus 自动弹出（2026-12-01 站长指令）。
-   透明桥与 :hover/:focus-within 触发已移除，唯一的展开态是 .is-open。 */
+/* 站长推荐：鼠标悬停展开（2026-12-01 站长明确「要的就是鼠标悬停」，覆盖此前点击版）。
+   透明桥接住 8px 空隙，鼠标斜着移向子项也不会先收起；延迟关闭由 app.js 的 400ms 负责。 */
+.nav-dropdown-menu::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px;
+}
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu,
 .nav-dropdown.is-open .nav-dropdown-menu { display: block; }
 .nav-dropdown-menu a {
   display: block; padding: 9px 12px; border-radius: 8px; white-space: nowrap;
