@@ -789,3 +789,10 @@
 - **坑：故障注入「把卡移到 X 之后」若 X 本来就在该卡后面就是空操作**，自检会报 missed。移动类变异要先确认目标位置确实会发生顺序变化（如 girlcrush 应移到 minty 之后才破升序，移到 seoeve 之后是无效变异）。
 - **坑：本地 `python -m http.server ... &` 在 Bash 工具里会随 shell 退出而死**，CDP 验收改用 `file:///...` 直接加载更稳；Node 22 自带全局 `WebSocket`，无需 `require('ws')`，但事件是 `onopen` / `onmessage`（不是 `.once` / `.on`）。
 - **验收**：`VERIFY OK · 556 nodes / 84 attrs`，`SELF-TEST 350/350`；CDP 四语 `RESULT=PASS`（标题/链接/年龄标注/排序/无总开关/中文页歌词默认折叠）。
+
+## 101. 备注归属要按「事实主体」放，不要顺着新增卡的惯性乱塞
+
+- 站长纠正：网易云独家合作是 **1theK** 的事实（2025-06-24 起 Kakao 与网易云战略合作），不能因为新加了 MelOn 卡就写进 MelOn 备注。正确做法：MelOn 卡备注写 Kakao 同门关系，网易云合作留在 1theK 卡备注；四语一致。
+- **坑：批量往 i18n.js 插多语文案块时，用 `s.find(needle)` 定位会把三语全塞进第一个匹配的语言段**。必须按语言段落边界定位（或逐段用唯一锚点），并在插入后用 `grep -n` 核对每个键的行号落在正确段内。本次因此返工两次：先三语全挤进 en，再修时又把 en 块删掉且把韩语块塞进 en。
+- **坑：CDP 探针用 `compareDocumentPosition` 判断 DOM 顺序时方向容易写反**——若 A 在 B 之前，应写 `A.compareDocumentPosition(B) & 4`（FOLLOWING），反过来写恒为 false。另 `loading="lazy"` 的图片在视口外 `naturalWidth=0`，验收前需滚到该区域或临时设 `loading='eager'`，否则误判封面未加载。
+- **验收**：`VERIFY OK 562 nodes / 85 attrs`，`SELF-TEST 356/356`；CDP 四语 `RESULT=PASS`（标题/官网链接/Kakao 备注/无 NetEase 泄漏/网易云归属/卡片位置/封面加载）。
