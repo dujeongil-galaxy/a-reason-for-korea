@@ -877,28 +877,34 @@ function verify(state) {
     if (!state.css.includes(cssCls)) errors.push('css: missing health badge style ' + cssCls);
   }
   if (!state.css.includes('.picks-chain-legend')) errors.push('css: chain legend style missing');
-  /* 2026-12-01 站长特批：中韩对照歌词块涉及政治议题、国内平台未上架，
-     允许且仅允许块内挂原视频 YouTube 链接；其余中文内容仍按港区禁 YouTube。
-     例外按「块」锁定而非按域名放行，避免整站 YouTube 禁令被稀释。 */
-  const LYRICS_BLOCK_RE = /<details class="lyrics-block"[\s\S]*?<\/details>/;
-  const lyricsBlock = (source.match(LYRICS_BLOCK_RE) || [])[0] || '';
-  const sourceNoLyrics = source.replace(LYRICS_BLOCK_RE, '');
+  /* 2026-12-01 站长特批：独岛专题音乐卡涉及政治议题、国内平台未上架，
+     允许且仅允许这张中文专属卡挂原视频 YouTube 链接；其余中文内容仍按港区禁 YouTube。
+     例外按「整卡」锁定而非按域名放行，避免整站 YouTube 禁令被稀释。 */
+  const DOKDO_CARD_RE = /<article class="pick-card dokdo-card" data-zh-only>[\s\S]*?<\/article>/;
+  const dokdoCard = (source.match(DOKDO_CARD_RE) || [])[0] || '';
+  const sourceNoDokdo = source.replace(DOKDO_CARD_RE, '');
   for (const link of YOUTUBE_DOMAINS) {
-    if (sourceNoLyrics.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
+    if (sourceNoDokdo.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
   const LYRICS_YT_URL = 'https://www.youtube.com/watch?v=AheUe-8-sDY';
-  if (!lyricsBlock) {
-    errors.push('zh: 中韩对照歌词块缺失');
+  if (!dokdoCard) {
+    errors.push('zh: 独岛专题音乐卡缺失');
   } else {
-    const lyricsHrefs = [...lyricsBlock.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
-    if (lyricsHrefs.length !== 1) errors.push('zh: 歌词块应只有 1 个外链，实际 ' + lyricsHrefs.length);
-    for (const href of lyricsHrefs) {
-      if (href !== LYRICS_YT_URL) errors.push('zh: 歌词块外链必须锁定原视频 -> ' + href);
+    const hrefs = [...dokdoCard.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    if (hrefs.length !== 1) errors.push('zh: 独岛专题卡应只有 1 个外链，实际 ' + hrefs.length);
+    for (const href of hrefs) {
+      if (href !== LYRICS_YT_URL) errors.push('zh: 独岛专题卡外链必须锁定原视频 -> ' + href);
     }
+    if (!dokdoCard.includes('src="assets/dokdo-spirit-cover.jpg"')) errors.push('zh: 独岛专题卡缺封面');
+    if (!fs.existsSync(path.join(ROOT, 'assets/dokdo-spirit-cover.jpg'))) errors.push('zh: 独岛专题封面文件缺失');
+    if (!dokdoCard.includes('class="lyrics-block"')) errors.push('zh: 独岛专题卡缺歌词块');
+    const lineCount = (dokdoCard.match(/class="lyrics-line"/g) || []).length;
+    if (lineCount !== 66) errors.push('zh: 中韩对照歌词应为 66 行，实际 ' + lineCount);
   }
   for (const lang of LANGS) {
-    if ((pages[lang] || '').includes(LYRICS_YT_URL))
-      errors.push(lang + ': 歌词块 YouTube 链接不得外溢到外文页');
+    const page = pages[lang] || '';
+    if (page.includes(LYRICS_YT_URL)) errors.push(lang + ': 独岛专题卡 YouTube 链接不得外溢到外文页');
+    if (page.includes('dokdo-spirit-cover.jpg')) errors.push(lang + ': 独岛专题卡封面不得外溢到外文页');
   }
   /* 2026-11-24 中文按港区：允许 Netflix title 条目深链，仍禁首页/搜索页泛链。 */
   for (const m of source.matchAll(/https:\/\/www\.netflix\.com\/[^\s"'<>]*/g)) {
@@ -2316,7 +2322,8 @@ function verify(state) {
     parasite: 'parasite-poster.jpg' };
   /* 2026-11-28：BGM 推荐行暂只挂中文区，源页允许出现**元素级** data-zh-only；
      但整卡仍必须四语齐全，卡片上不得出现 data-zh-only。 */
-  if (/<article[^>]*\bdata-zh-only\b/.test(state.source)) errors.push('zh: 源页仍有 data-zh-only 卡片');
+  if (/<article[^>]*\bdata-zh-only\b/.test(state.source.replace(DOKDO_CARD_RE, '')))
+    errors.push('zh: 源页仍有 data-zh-only 卡片');
   for (const slug of FIXED_SLUGS) {
     if (!state.source.includes('data-i18n="picks.' + slug + '.label"'))
       errors.push('zh: 补齐卡缺 label 节点 -> ' + slug);
@@ -3943,11 +3950,17 @@ const faults = [
     s.source = s.source.replace('data-i18n="picks.jeonwondiary.label">韩国音乐 · 2013<',
       'data-i18n="picks.jeonwondiary.label">韩国音乐 · 2003<');
   } },
-  { name: 'lyrics block YouTube link stripped', mutate: s => {
+  { name: 'Dokdo card YouTube link stripped', mutate: s => {
     s.source = s.source.replace('href="https://www.youtube.com/watch?v=AheUe-8-sDY"', 'href="#"');
   } },
-  { name: 'lyrics block YouTube link swapped to another video', mutate: s => {
+  { name: 'Dokdo card YouTube link swapped to another video', mutate: s => {
     s.source = s.source.replace('watch?v=AheUe-8-sDY', 'watch?v=dQw4w9WgXcQ');
+  } },
+  { name: 'Dokdo music card removed', mutate: s => {
+    s.source = s.source.replace(/<article class="pick-card dokdo-card" data-zh-only>[\s\S]*?<\/article>\s*/, '');
+  } },
+  { name: 'Dokdo card lyrics truncated', mutate: s => {
+    s.source = s.source.replace(/<p class="lyrics-line">[\s\S]*?<\/p>\s*/, '');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
