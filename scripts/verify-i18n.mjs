@@ -2725,6 +2725,12 @@ function verify(state) {
   }
   const koBd2 = koNodes['picks.browndust.actions'] || '';
   if (!koBd2.includes(ONESTORE_BD2)) errors.push('ko: browndust missing One Store link');
+  const jpNodes = extractNodes(state.pages.jp || '');
+  const jpTitle = jpNodes['picks.modoomarble.title'] || '';
+  if (jpTitle !== 'モゥドゥマーブル')
+    errors.push('jp: modoomarble title must be Katakana only (モゥドゥマーブル), no Get Rich / Korean name');
+  const jpAlt = extractAttrs(state.pages.jp || '')['picks.modoomarble.imageAlt'] || '';
+  if (/get rich/i.test(jpAlt)) errors.push('jp: modoomarble imageAlt must not contain Get Rich');
   return errors;
 }
 
@@ -3822,6 +3828,14 @@ const faults = [
   } },
   { name: 'Galaxy Store link smuggled into Korean page', mutate: s => {
     s.pages.ko = s.pages.ko.replace('https://apps.qoo-app.com/app/247', 'https://galaxystore.samsung.com/detail/com.cjenm.ModooMarbleKakao');
+  } },
+  { name: 'jp modoomarble title reverted to Get Rich', mutate: s => {
+    s.pages.jp = s.pages.jp.replace('data-i18n="picks.modoomarble.title">モゥドゥマーブル<',
+      'data-i18n="picks.modoomarble.title">Get Rich（모두의마블 / モゥドゥマーブル）<');
+  } },
+  { name: 'jp modoomarble imageAlt reintroduces Get Rich', mutate: s => {
+    s.pages.jp = s.pages.jp.replace('alt="モゥドゥマーブル公式プロモーション画像"',
+      'alt="モゥドゥマーブル（Get Rich）公式プロモーション画像"');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
