@@ -2760,6 +2760,55 @@ function verify(state) {
   }
   checkOfficialPCGames(state, errors);
 
+  /* 2026-12-01 站长：1theK 下方新增 MelOn 平台卡（Kakao 系，MelOn 管听 / 1theK 管看）。
+     MelOn 卡在 1theK 附页之后、端游之前；官网链接锁定 melon.com；封面用官方 logo。
+     网易云合作只写在 1theK 卡备注，不得写到 MelOn 卡（站长 2026-12-01 明确）。 */
+  const MELON_SITE = 'https://www.melon.com/';
+  const MELON_COVER = 'assets/melon-logo.jpg';
+  const MELON_NETEASE = {
+    zh: '网易云音乐', en: 'NetEase Cloud Music', jp: '網易雲音楽', ko: 'NetEase Cloud Music'
+  };
+  const melonAt = source.indexOf('data-i18n="picks.melon.label"');
+  const oneThekNoteAt = source.indexOf('id="1thek-note"');
+  const pcSubAt = source.indexOf('data-i18n="nav.picks.game.pc"');
+  if (melonAt < 0) errors.push('zh: MelOn 平台卡缺失');
+  if (melonAt >= 0 && (melonAt < oneThekNoteAt || melonAt > pcSubAt))
+    errors.push('zh: MelOn 卡必须在 1theK 附页之后、端游之前');
+  if (!source.includes('src="' + MELON_COVER + '"')) errors.push('zh: MelOn 卡缺官方 logo 封面');
+  if (!fs.existsSync(path.join(ROOT, MELON_COVER))) errors.push('picks: MelOn logo 文件缺失');
+  const melonCardRe = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.melon\.label">[\s\S]*?<\/article>/;
+  const melonCard = (source.match(melonCardRe) || [])[0] || '';
+  if (!melonCard) {
+    errors.push('zh: MelOn 卡结构缺失');
+  } else {
+    const melonHrefs = [...melonCard.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    if (melonHrefs.length !== 1 || melonHrefs[0] !== MELON_SITE)
+      errors.push('zh: MelOn 卡外链必须锁定官网 https://www.melon.com/');
+    if (/class="pick-poster-row"/.test(melonCard) === false)
+      errors.push('zh: MelOn 卡必须复用标准两栏结构');
+  }
+  for (const lang of LANGS.concat(['zh'])) {
+    const p = lang === 'zh' ? source : (state.pages[lang] || '');
+    const labelKey = 'picks.melon.label';
+    const d = state.dict[lang];
+    const nodes = extractNodes(p);
+    if (!nodes[labelKey]) errors.push(lang + ': MelOn 卡文案缺失');
+    if (lang !== 'zh') {
+      for (const suffix of ['.label', '.title', '.desc', '.actions', '.note', '.imageCredit']) {
+        if (!(d.html || {})['picks.melon' + suffix]) errors.push(lang + ': MelOn 字典键缺失 -> ' + suffix);
+      }
+      if (!(d.attr || {})['picks.melon.imageAlt']) errors.push(lang + ': MelOn imageAlt 缺失');
+    }
+    /* 网易云合作只能出现在 1theK 卡备注里，MelOn 卡备注不得提及 */
+    const noteKey = 'picks.1thek.note';
+    const oneThekNote = lang === 'zh' ? nodes[noteKey] : (d.html || {})[noteKey];
+    if (!oneThekNote || !oneThekNote.includes(MELON_NETEASE[lang]))
+      errors.push(lang + ': 1theK 备注缺少网易云合作说明');
+    const melonNote = lang === 'zh' ? nodes['picks.melon.note'] : (d.html || {})['picks.melon.note'];
+    if (melonNote && /网易云|NetEase|網易/.test(melonNote))
+      errors.push(lang + ': 网易云合作不得写在 MelOn 卡备注');
+  }
+
   /* 2026-12-01 站长新增：KCM《죽도록 사랑해》音乐卡与 모두의마블 手游卡。
      QQ 音乐链接必须是去 #webchat_redirect 的基础链接；外文三页主按钮挂 Spotify；
      모두의마블 中文/英/日仅 QooApp，韩语另挂 Google Play + One Store + QooApp；
@@ -4149,6 +4198,32 @@ const faults = [
     const gm = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.girlcrush\.label">[\s\S]*?<\/article>\s*/);
     const mm = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.minty\.label">[\s\S]*?<\/article>\s*/);
     if (gm && mm) s.source = s.source.replace(gm[0], '').replace(mm[0], mm[0] + gm[0]);
+  } },
+  { name: 'MelOn card removed from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.melon\.label">[\s\S]*?<\/article>\s*/, '');
+  } },
+  { name: 'MelOn card moved before 1theK appendix', mutate: s => {
+    const mc = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.melon\.label">[\s\S]*?<\/article>\s*/);
+    if (mc) {
+      s.source = s.source.replace(mc[0], '').replace('<section class="one-thek-note" id="1thek-note">',
+        mc[0] + '<section class="one-thek-note" id="1thek-note">');
+    }
+  } },
+  { name: 'MelOn official site link swapped to a search page', mutate: s => {
+    s.source = s.source.replace('href="https://www.melon.com/"', 'href="https://www.melon.com/search/"');
+  } },
+  { name: 'NetEase cooperation note removed from 1theK (zh)', mutate: s => {
+    const nodes = extractNodes(s.source);
+    const old = nodes['picks.1thek.note'];
+    if (old) s.source = s.source.replace(old, old.split('1theK 内容自')[0]);
+  } },
+  { name: 'NetEase cooperation note moved onto MelOn card', mutate: s => {
+    const nodes = extractNodes(s.source);
+    const mel = nodes['picks.melon.note'];
+    if (mel) s.source = s.source.replace(mel, mel + ' 网易云音乐有合作。');
+  } },
+  { name: 'NetEase cooperation note stripped from English 1theK', mutate: s => {
+    s.dict.en.html['picks.1thek.note'] = s.dict.en.html['picks.1thek.note'].split(' 1theK content has been')[0];
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
