@@ -2807,6 +2807,12 @@ function verify(state) {
     const melonNote = lang === 'zh' ? nodes['picks.melon.note'] : (d.html || {})['picks.melon.note'];
     if (melonNote && /网易云|NetEase|網易/.test(melonNote))
       errors.push(lang + ': 网易云合作不得写在 MelOn 卡备注');
+    /* 官方宣传语：必须是韩文原句 + 来源标注，四语都要有，不许写成营销口号 */
+    const melonSlogan = lang === 'zh' ? nodes['picks.melon.slogan'] : (d.html || {})['picks.melon.slogan'];
+    if (!melonSlogan || !melonSlogan.includes('음악이 필요한 순간, 멜론'))
+      errors.push(lang + ': MelOn 官方宣传语缺韩文原句');
+    if (melonSlogan && !/官方宣传语|official tagline|公式スローガン|공식 슬로건/.test(melonSlogan))
+      errors.push(lang + ': MelOn 宣传语缺来源标注（不得写成广告词）');
   }
 
   /* 2026-12-01 站长新增：KCM《죽도록 사랑해》音乐卡与 모두의마블 手游卡。
@@ -4224,6 +4230,12 @@ const faults = [
   } },
   { name: 'NetEase cooperation note stripped from English 1theK', mutate: s => {
     s.dict.en.html['picks.1thek.note'] = s.dict.en.html['picks.1thek.note'].split(' 1theK content has been')[0];
+  } },
+  { name: 'MelOn official slogan replaced by marketing copy', mutate: s => {
+    s.dict.en.html['picks.melon.slogan'] = 'The best music platform you will ever love!';
+  } },
+  { name: 'MelOn slogan source label removed', mutate: s => {
+    s.dict.jp.html['picks.melon.slogan'] = s.dict.jp.html['picks.melon.slogan'].replace('MelOn 公式スローガン', '');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
