@@ -267,59 +267,6 @@
     });
   })();
 
-  /* ---- 全站展开/收起总开关（2026-12-01 站长指令）----
-     手动控制两类折叠内容：歌词 <details> 与桌面端附页（.is-open）。
-     页面加载时不自动展开任何内容；开关状态只由点击驱动。 */
-  (function () {
-    var btn = document.querySelector('.expand-all-toggle');
-    if (!btn) return;
-    var label = btn.querySelector('.expand-all-text');
-    var icon = btn.querySelector('.expand-all-icon');
-    var targets = [].slice.call(document.querySelectorAll('details.lyrics-block'))
-      .concat([].slice.call(document.querySelectorAll('[id="1thek-note"], [id="film-note"]')));
-    if (!targets.length) { btn.hidden = true; return; }
-
-    function isOpen(node) {
-      return node.tagName === 'DETAILS' ? node.open : node.classList.contains('is-open');
-    }
-    function setOpen(node, open) {
-      if (node.tagName === 'DETAILS') {
-        node.open = open;
-      } else {
-        node.classList.toggle('is-open', open);
-        /* 附页链接的 aria-expanded 同步 */
-        var link = document.querySelector('a[href="#' + node.id + '"]');
-        if (link) link.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-    }
-    function render() {
-      var allOpen = targets.every(isOpen);
-      btn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
-      if (label) label.textContent = t(allOpen ? 'expandAll.collapse' : 'expandAll.expand',
-        allOpen ? '\u5168\u90e8\u6536\u8d77' : '\u5168\u90e8\u5c55\u5f00');
-      if (icon) icon.textContent = allOpen ? '\u25be' : '\u25b8';
-    }
-    btn.addEventListener('click', function () {
-      var next = !targets.every(isOpen);
-      targets.forEach(function (node) { setOpen(node, next); });
-      render();
-    });
-    /* 用户手动点开/收起单个内容时，开关显示跟随实际状态 */
-    targets.forEach(function (node) {
-      if (node.tagName === 'DETAILS') {
-        node.addEventListener('toggle', render);
-      }
-    });
-    document.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-      if (!a) return;
-      if (a.getAttribute('href') === '#1thek-note' || a.getAttribute('href') === '#film-note') {
-        window.setTimeout(render, 0);
-      }
-    });
-    render();
-  })();
-
   /* 附页（appendix）在桌面端默认收起（站长 2026-11-25 指令）：
      点击「附页：…」按钮才展开，再点一次收起；手机端不拦，保持原来的直接跳转。 */
   (function () {

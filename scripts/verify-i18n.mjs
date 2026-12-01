@@ -220,14 +220,16 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['jangminho', 'hangroove', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'study', 'jeonwondiary', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
+const KPOP_SLUGS = ['jangminho', 'hangroove', 'girlcrush', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
 const KPOP_IMAGE = {
   jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg',
   minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
   sospecial: 'assets/mv-soSpecial.jpg', milksong: 'assets/mv-milksong.jpg', jjarappappa: 'assets/mv-jjarappappa.jpg',
   misskorea: 'assets/mv-misskorea.jpg', study: 'assets/mv-study.jpg',
   jeonwondiary: 'assets/mv-jeonwondiary.jpg', daybyday: 'assets/mv-daybyday.jpg',
-  ugogirl: 'assets/mv-ugogirl.jpg', nobody: 'assets/mv-nobody.jpg', bulkot: 'assets/mv-bulkot.jpg'
+  ugogirl: 'assets/mv-ugogirl.jpg', nobody: 'assets/mv-nobody.jpg', bulkot: 'assets/mv-bulkot.jpg',
+  girlcrush: 'assets/mv-girlcrush.jpg', catallena: 'assets/mv-catallena.jpg',
+  fiestar: 'assets/mv-fiestar.jpg', fourminute: 'assets/mv-fourminute.jpg'
 };
 const KPOP_ZH_LINK = {
   jangminho: 'music.163.com/#/mv?id=34822862',
@@ -240,7 +242,10 @@ const KPOP_ZH_LINK = {
   jjarappappa: 'y.qq.com/n/m/detail/mv/index.html?vid=o00204lrds8',
   misskorea: 'i.y.qq.com/v8/playsong.html?songid=204137216', study: 'y.qq.com/n/m/detail/mv/index.html?vid=q0012sypyu1',
   jeonwondiary: 'y.qq.com/n/ryqq_v2/mv/p0024ssflc6', daybyday: 'y.qq.com/n/ryqq_v2/mv/S0010RmxY1E',
-  ugogirl: 'y.qq.com/n/ryqq_v2/mv/s001851naq8', nobody: 'y.qq.com/n/ryqq_v2/mv/Z0090xOE1Ci', bulkot: 'y.qq.com/n/ryqq_v2/mv/n0011yfnxrg'
+  ugogirl: 'y.qq.com/n/ryqq_v2/mv/s001851naq8', nobody: 'y.qq.com/n/ryqq_v2/mv/Z0090xOE1Ci', bulkot: 'y.qq.com/n/ryqq_v2/mv/n0011yfnxrg',
+  girlcrush: 'i.y.qq.com/v8/playsong.html?songid=413013917',
+  catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'y.qq.com/n/ryqq_v2/mv/k00132kbb74',
+  fourminute: 'y.qq.com/n/ryqq_v2/mv/w00166jjwyw'
 };
 const KPOP_YT_ID = {
   jangminho: 'eSZiBdwbDH4',
@@ -249,16 +254,18 @@ const KPOP_YT_ID = {
   sospecial: 'pzP_w8rpxHA', milksong: 'bpGZSJPq3pk', jjarappappa: 'clgGG_qWFww',
   misskorea: 'iB0FLshLbLk', study: 'rS_k1DhhDy4',
   jeonwondiary: 'CyOK2kjczo0', daybyday: 'brnCe8lL7l4',
-  ugogirl: 'v8Y3NL1KeNQ', nobody: 'QZBn1e9pr2Q', bulkot: 'lgRyvKDb9oI'
+  ugogirl: 'v8Y3NL1KeNQ', nobody: 'QZBn1e9pr2Q', bulkot: 'lgRyvKDb9oI',
+  girlcrush: 'F_06BQXvij0', catallena: 'Ahif51hqeA8', fiestar: '72se2qL33y4', fourminute: 'IooU0Dsckp8'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { jangminho:'2026-11-24', hangroove:'2026-04-08', seoeve:'2024', minty:'2019', sospecial:'2018',
-  ussoboy:'2017-11-16', misskorea:'2017-09-20', music1:'2013-10-30',
-  study:'2013-07-11', jeonwondiary:'2013-04-29', daybyday:'2012-07-03', jjarappappa:'2012',
+const MUSIC_DATE = { jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
+  ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
+  study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004' };
-const MUSIC_DATE_TEXT = { jangminho:'2026-11-24', hangroove:'2026-04-08', misskorea:'2017-09-20', study:'2013-07-11',
-  jeonwondiary:'2013-04-29', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26' };
+const MUSIC_DATE_TEXT = { jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
+  catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
+  daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   jp:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
@@ -310,9 +317,9 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','hangroove','seoeve','minty','sospecial','ussoboy','misskorea','music1','study','jeonwondiary','daybyday','jjarappappa','nobody','ugogirl','bulkot','milksong'],
-    year: { jangminho:2026, hangroove:2026, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017,
-            music1:2013, study:2013, jeonwondiary:2013, daybyday:2012, jjarappappa:2012, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004 },
+    order: ['jangminho','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','nobody','ugogirl','bulkot','milksong'],
+    year: { jangminho:2026, hangroove:2026, girlcrush:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017,
+            catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -2527,36 +2534,27 @@ function verify(state) {
   if (!appJs.includes("{ box: 'searchMobile', containers: ['picks-mobile-games'] }"))
     errors.push('app.js: searchMobile must scope to picks-mobile-games only');
   if (/searchGame/.test(appJs)) errors.push('app.js: legacy searchGame scope still present');
-  /* 站长 2026-12-01 硬要求：全站不做自动展开。
+  /* 站长 2026-12-01 硬要求：全站不做自动展开，且不做任何「全部展开」总开关按钮。
      歌词初始态只由 HTML 决定（无 open = 收起），脚本不得强制改；
-     展开/收起一律走页头总开关。 */
+     展开/收起一律由用户手动点击单个折叠项。 */
   if (/<details class="lyrics-block"[^>]*\bopen\b/.test(state.source))
     errors.push('zh: 歌词块不得带 open 属性（默认必须折叠）');
   if (/d\.open\s*=\s*false/.test(appJs))
     errors.push('app.js: 不得用脚本强制折叠歌词（自动行为须移除）');
 
-  /* 全站展开/收起总开关（2026-12-01 站长指令）：四语页都要有，
-     按钮文案四语齐备，app.js 必须实现点击切换且加载时不自动展开。 */
-  if (!/class="expand-all-toggle"[^>]*aria-pressed="false"/.test(state.source))
-    errors.push('zh: 总开关按钮缺失或初始态不是收起');
-  if (!/data-i18n="expandAll\.expand"/.test(state.source))
-    errors.push('zh: 总开关文案未接 i18n');
-  if (!/aria\.expandAll/.test(JSON.stringify(state.dict.zh.attr || {})))
-    errors.push('zh: aria.expandAll 文案缺失');
-  if (!/querySelector\('\.expand-all-toggle'\)/.test(appJs))
-    errors.push('app.js: 总开关逻辑缺失');
-  if (!/setOpen\(node, next\)/.test(appJs))
-    errors.push('app.js: 总开关未做一键展开/收起');
+  /* 站长 2026-12-01 再明确：不要「全部展开」这类按钮，保持默认不展开即可。
+     总开关按钮/逻辑/i18n 文案一律不得出现（四语页 + 中文源 + app.js + css）。 */
+  if (/expand-all-toggle/.test(state.source)) errors.push('zh: 不得存在「全部展开」总开关按钮');
+  if (/expandAll|expand-all-toggle/.test(appJs)) errors.push('app.js: 不得存在总开关逻辑');
+  if (/expand-all-toggle|expandAll/.test(state.css)) errors.push('css: 不得存在总开关样式');
+  if (/expandAll/.test(JSON.stringify(state.dict))) errors.push('i18n: 不得存在总开关文案');
   if (/\.reveal\.pending|\.is-visible|IntersectionObserver|2500/.test(appJs))
     errors.push('app.js: 滚动显现自动动画须移除');
   if (/\.js \.reveal\.pending|\.js \.reveal\.is-visible/.test(state.css))
     errors.push('css: 滚动显现自动动画须移除');
   for (const lang of LANGS) {
     const p = pages[lang] || '';
-    if (!/class="expand-all-toggle"/.test(p)) errors.push(lang + ': 总开关按钮缺失');
-    if (!/data-i18n="expandAll\.expand"/.test(p)) errors.push(lang + ': 总开关 i18n 键缺失');
-    if (!(state.dict[lang].html || {})['expandAll.expand']) errors.push(lang + ': expandAll.expand 文案缺失');
-    if (!(state.dict[lang].js || {})['expandAll.collapse']) errors.push(lang + ': expandAll.collapse 文案缺失');
+    if (/expand-all-toggle|expandAll/.test(p)) errors.push(lang + ': 外文页不得残留总开关按钮或文案');
   }
   /* 图片内容锁：田园日记与 Day By Day 的缩略图曾放反（2026-12-01 站长点名），
      用 md5 锁死每张图对应正确视频；只换文件名不换内容也会被判红。 */
@@ -2835,7 +2833,16 @@ function verify(state) {
     bulkot:       { zh:['高耀太','고유태','불꽃','火花'], en:['Koyote','고유태','Spark','불꽃'],
                     jp:['コヨテ','고유태','火花','Spark','불꽃'], ko:['고유태','Koyote','불꽃','Spark'] },
     nobody:       { zh:['Wonder Girls','원더걸스','Nobody'], en:['Wonder Girls','Nobody','원더걸스'],
-                    jp:['Wonder Girls','원더걸스','Nobody'], ko:['원더걸스','Wonder Girls','Nobody'] }
+                    jp:['Wonder Girls','원더걸스','Nobody'], ko:['원더걸스','Wonder Girls','Nobody'] },
+    girlcrush:    { zh:['GIRLCRUSH','오빠 나 믿지?','Oppa, Do You Trust Me?'],
+                    en:['GIRL CRUSH','오빠 나 믿지?','Oppa, Do You Trust Me?'],
+                    jp:['GIRLCRUSH','오빠 나 믿지?','私を信じて'], ko:['걸크러쉬','오빠 나 믿지?','Oppa, Do You Trust Me?'] },
+    catallena:    { zh:['Orange Caramel','까탈레나','Catallena'], en:['Orange Caramel','까탈레나','Catallena'],
+                    jp:['オレンジキャラメル','까탈레나','カタレナ'], ko:['오렌지캬라멜','까탈레나','Catallena'] },
+    fiestar:      { zh:['FIESTAR','아무것도 몰라요','I Don’t Know'], en:['FIESTAR','아무것도 몰라요',"I Don't Know"],
+                    jp:['フィエスタ','아무것도 몰라요','何も知らない'], ko:['피에스타','아무것도 몰라요',"I Don't Know"] },
+    fourminute:   { zh:['4MINUTE','이름이 뭐예요?','What’s Your Name?'], en:['4MINUTE','이름이 뭐예요?',"What's Your Name?"],
+                    jp:['4MINUTE','이름이 뭐예요?','名前は何'], ko:['포미닛','이름이 뭐예요?',"What's Your Name?"] }
   };
   for (const slug of Object.keys(SONG_TITLE_PARTS)) {
     for (const lang of ['zh','en','jp','ko']) {
@@ -2860,6 +2867,35 @@ function verify(state) {
       const act = extractNodes(state.pages[lang] || '')['picks.nobody.actions'] || '';
       if (!act.includes(NOBODY_YT)) errors.push(lang + ': nobody 缺少 YouTube 官方 MV 链接');
       if (/y\.qq\.com|music\.163\.com/.test(act)) errors.push(lang + ': nobody 大陆链接泄漏');
+    }
+  }
+  /* 2026-12-01 站长新增四首歌：GIRLCRUSH / Orange Caramel / FIESTAR / 4MINUTE。
+     长期规则「简中优先 Q 音乐，没有才去网易云」——四张卡中文页一律 QQ 音乐通道，
+     外文页一律 YouTube；四语都按发行时间降序（精确到日）。
+     GIRLCRUSH 一首四语必须写 18禁，韩语页写 19금（19禁）。 */
+  {
+    const AGE_MARK = { zh:'18禁', en:'18+', jp:'18禁', ko:'19금' };
+    const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
+    for (const slug of ['girlcrush','catallena','fiestar','fourminute']) {
+      const zhAct = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
+      if (!zhAct.includes(KPOP_ZH_LINK[slug]))
+        errors.push('zh: ' + slug + ' 中文页缺 QQ 音乐大陆通道');
+      if (/youtu\.?be|youtube\.com/.test(zhAct))
+        errors.push('zh: ' + slug + ' 中文页禁挂 YouTube');
+      for (const lang of LANGS) {
+        const act = extractNodes(state.pages[lang] || '')['picks.' + slug + '.actions'] || '';
+        if (!act.includes('https://youtu.be/' + KPOP_YT_ID[slug]))
+          errors.push(lang + ': ' + slug + ' 缺 YouTube 链接');
+        if (/y\.qq\.com|music\.163\.com/.test(act))
+          errors.push(lang + ': ' + slug + ' 大陆链接泄漏');
+      }
+    }
+    for (const lang of ['zh', ...LANGS]) {
+      const note = extractNodes(pageOf(lang))['picks.girlcrush.note'] || '';
+      if (!note.includes(AGE_MARK[lang]))
+        errors.push(lang + ': girlcrush 缺 ' + AGE_MARK[lang] + ' 年龄提示');
+      if (lang === 'ko' && /18禁|18\+/.test(note))
+        errors.push('ko: girlcrush 韩语页须写 19금，不得写 18禁');
     }
   }
   return errors;
@@ -3941,14 +3977,15 @@ const faults = [
   { name: 'nav dropdown mouseenter auto-open reintroduced', mutate: s => {
     s.appJs = s.appJs.replace("trigger.addEventListener('click'", "dd.addEventListener('mouseenter'");
   } },
-  { name: 'expand-all toggle button removed', mutate: s => {
-    s.source = s.source.replace(/<button class="expand-all-toggle"[\s\S]*?<\/button>\s*/, '');
+  { name: 'expand-all toggle button reintroduced to zh', mutate: s => {
+    s.source = s.source.replace('<header class="site-header">',
+      '<button class="expand-all-toggle" type="button" aria-pressed="false" data-i18n="expandAll.expand">全部展开</button>\n<header class="site-header">');
   } },
-  { name: 'expand-all toggle logic removed', mutate: s => {
-    s.appJs = s.appJs.replace("querySelector('.expand-all-toggle')", "querySelector('.no-such-toggle')");
+  { name: 'expand-all toggle logic reintroduced to app.js', mutate: s => {
+    s.appJs = s.appJs.replace('/* 2026-12-01', "var btn = document.querySelector('.expand-all-toggle'); /* 2026-12-01");
   } },
-  { name: 'expand-all i18n key stripped from English page', mutate: s => {
-    s.pages.en = s.pages.en.replace('data-i18n="expandAll.expand"', 'data-i18n="expandAll.gone"');
+  { name: 'expand-all i18n key injected into English page', mutate: s => {
+    s.pages.en = s.pages.en.replace('<header class="site-header">', '<button class="expand-all-toggle" data-i18n="expandAll.expand">Expand all</button>\n<header class="site-header">');
   } },
   { name: 'reveal observer reintroduced', mutate: s => {
     s.appJs = s.appJs.replace('/* 2026-12-01', 'var observer = new IntersectionObserver(function () {}); /* 2026-12-01');
@@ -4069,14 +4106,49 @@ const faults = [
   { name: 'app.js forced initial-collapse reintroduced', mutate: s => {
     s.appJs = s.appJs.replace('/* 2026-12-01', "Array.prototype.forEach.call(document.querySelectorAll('details.lyrics-block'), function (d) { d.open = false; }); /* 2026-12-01");
   } },
-  { name: 'expand-all initial state flipped to expanded', mutate: s => {
-    s.source = s.source.replace('class="expand-all-toggle" type="button" aria-pressed="false"',
-      'class="expand-all-toggle" type="button" aria-pressed="true"');
+  { name: 'expand-all toggle reintroduced by alternate markup', mutate: s => {
+    s.source = s.source.replace('<header class="site-header">',
+      '<button class="expand-all-toggle" aria-pressed="false">全部展开</button>\n<header class="site-header">');
   } },
   { name: 'jeonwondiary and daybyday covers swapped back (wrong)', mutate: s => {
     const a = s.kpopImageMd5.jeonwondiary;
     s.kpopImageMd5.jeonwondiary = s.kpopImageMd5.daybyday;
     s.kpopImageMd5.daybyday = a;
+  } },
+  /* 2026-12-01 新增四歌全面故障注入 */
+  { name: 'girlcrush QQ song link stripped from Chinese page', mutate: s => {
+    mutateCardNote(s, 'zh', 'girlcrush', 'https://i.y.qq.com/v8/playsong.html?songid=413013917', 'https://example.com/song');
+  } },
+  { name: 'girlcrush Chinese page swapped to YouTube', mutate: s => {
+    mutateCardNote(s, 'zh', 'girlcrush', 'https://i.y.qq.com/v8/playsong.html?songid=413013917', 'https://youtu.be/F_06BQXvij0');
+  } },
+  { name: 'girlcrush age marker 18禁 removed from Chinese note', mutate: s => {
+    s.source = s.source.replace('18禁：歌词含成人向暗示，未成年人请勿观看。', '歌词含成人向暗示。');
+  } },
+  { name: 'girlcrush Korean page 19금 replaced with 18禁', mutate: s => {
+    s.dict.ko.html['picks.girlcrush.note'] = s.dict.ko.html['picks.girlcrush.note'].replace('19금(19禁)', '18禁');
+    s.pages.ko = s.pages.ko.replace('19금(19禁)', '18禁');
+  } },
+  { name: 'girlcrush English YouTube link swapped', mutate: s => {
+    mutateCardNote(s, 'en', 'girlcrush', 'https://youtu.be/F_06BQXvij0', 'https://youtu.be/dQw4w9WgXcR');
+  } },
+  { name: 'catallena QQ MV link stripped', mutate: s => {
+    mutateCardNote(s, 'zh', 'catallena', 'https://y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', 'https://example.com/mv');
+  } },
+  { name: 'fiestar English page leaked QQ Music link', mutate: s => {
+    mutateCardNote(s, 'en', 'fiestar', 'https://youtu.be/72se2qL33y4', 'https://y.qq.com/n/ryqq_v2/mv/k00132kbb74');
+  } },
+  { name: 'fourminute Japanese video link swapped', mutate: s => {
+    mutateCardNote(s, 'jp', 'fourminute', 'https://youtu.be/IooU0Dsckp8', 'https://youtu.be/dQw4w9WgXcQ');
+  } },
+  { name: 'fourminute release date drifted breaks order', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.fourminute.label">韩国音乐 · 2013<',
+      'data-i18n="picks.fourminute.label">韩国音乐 · 2012<');
+  } },
+  { name: 'girlcrush moved after minty breaks date order', mutate: s => {
+    const gm = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.girlcrush\.label">[\s\S]*?<\/article>\s*/);
+    const mm = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.minty\.label">[\s\S]*?<\/article>\s*/);
+    if (gm && mm) s.source = s.source.replace(gm[0], '').replace(mm[0], mm[0] + gm[0]);
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
