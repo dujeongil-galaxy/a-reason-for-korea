@@ -4,10 +4,15 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-12-01 · 日文 모두의마블 名称改为纯片假名（20b7a6d）
+
+- 站长指正：日文页手游标题只写 **モゥドゥマーブル**，不要写 Get Rich。`assets/i18n.js` 的 jp 字典 `picks.modoomarble.title` 由 `Get Rich（모두의마블 / モゥドゥマーブル）` 改为 `モゥドゥマーブル`；`picks.modoomarble.imageAlt` 同步去掉 `（Get Rich）`。重建 `jp/index.html`。
+- 校验 `scripts/verify-i18n.mjs` 新增 2 条断言（jp 标题必须等于纯片假名、alt 不得含 Get Rich）与 2 组故障注入，自检 309 → **311/311**。其余三语名称不变。
+
 ## 2026-12-01 · 新增 KCM 情歌与 모두의마블手游，韩语补 One Store（3129c99）
 
 - **音乐**：新增 KCM & Soul Dive《죽도록 사랑해（爱你至死不渝）》（《面包王金卓求》OST Part.2，2010）。站长给的 QQ 音乐链接尾带 `#webchat_redirect`（微信跳转锚点），**剥掉后只保留基础链接** `https://i.y.qq.com/v8/playsong.html?songid=694310&songtype=0`，实测 200 且落地同一首歌。中文页挂 QQ 音乐；en/jp/ko 挂实查到的 Spotify 曲目 `open.spotify.com/track/2iV40E4Fu2ti9J0bN9IbgE`（经 Spotify oEmbed 核对标题/时长）。封面 `assets/kcm-loveyoutodeath-cover.jpg`（Spotify 官方 640×640），四语 alt + 来源说明齐全。
-- **手游**：新增 Netmarble《모두의마블（旅游大亨 / Get Rich / モゥドゥマーブル）》，QooApp 247（`apps.qoo-app.com/app/247`）。各语名按 QooApp 各语页面取：中「旅游大亨」、英「Get Rich」、日「Get Rich」（QooApp 日文页未本地化，附片假名音译），韩「모두의마블」。**中文 / en / jp 只挂 QooApp；韩语挂 Google Play（站长指定包名 `com.cjenm.ModooMarbleKakao`）+ One Store + QooApp。** 海报 `assets/modoomarble-poster.jpg`（Google Play 官方素材，512×512）。
+- **手游**：新增 Netmarble《모두의마블（旅游大亨 / Get Rich / モゥドゥマーブル）》，QooApp 247（`apps.qoo-app.com/app/247`）。各语名按 QooApp 各语页面取：中「旅游大亨」、英「Get Rich」、日「モゥドゥマーブル」（站长 2026-12-01 更正，见上条）、韩「모두의마블」。**中文 / en / jp 只挂 QooApp；韩语挂 Google Play（站长指定包名 `com.cjenm.ModooMarbleKakao`）+ One Store + QooApp。** 海报 `assets/modoomarble-poster.jpg`（Google Play 官方素材，512×512）。
 - **韩语商店实查**：棕色尘埃2 在 One Store 在架（商品 ID `0001004374`，标题/包名核对一致）→ 韩语卡补挂 One Store。妮姬在 One Store、Galaxy Store 均无条目；三款手游按精确包名打 `galaxystore.samsung.com/detail/<pkg>` 全部 404 → 按站长口径**不出现三星应用商店按钮**。站长已确认「挂 One，不要出现三星应用商店按钮」。
 - `scripts/verify-i18n.mjs` 新增 8 组校验与 6 组故障注入（QQ 链接去属性、外文 Spotify、QooApp 按区、韩语 Google Play + One Store、禁 Galaxy 链接、两张图片存在性），自检 303 → **309/309**。
 - 校验：`VERIFY OK · 503 translated nodes · 75 translated attributes · 4 languages`，`SELF-TEST 309/309 injected faults rejected`。CDP 四语渲染 `RESULT=PASS`，截图 `D:/WorkBuddy-Cache/shots/arg-newcards/`，韩语手游区三卡按钮排版正常。
