@@ -838,3 +838,15 @@
 - **坑**：上一版 verify 写死了「universe review must use pick-review style」，只搬 DOM 不改断言会直接判红；必须把断言反转为「卡片内禁止 pick-review、弹窗内必须保留原文 token」，旧故障注入也要同步换成「删 opener / 恢复内联 / 去 hidden / 改高度 / 去 Esc」等新注入，否则 self-test 会报 missed。
 - **坑**：CDP 探针同样写死了 `reviewClass.includes('pick-review')`，挪到弹窗后要注意 `data-i18n="picks.universe.review"` 在四语页各出现一次；探针要分别检查按钮文案、`role/aria-modal`、实际高度比例与关闭后焦点，而不能只看文本内容还在不在。
 - **验收**：`VERIFY OK 572 nodes / 87 attrs`，`SELF-TEST 374/374`；CDP 四语 `RESULT=PASS`，中文页截图肉眼确认半屏比例与可读性。
+
+## 107. 同一批改动里，旧断言会因「新增同名键 / 加 id」批量失效
+
+- 本轮同时改了导航、附页、游戏卡、音乐卡，全量校验一次报 18 条红，其中大部分不是功能错，而是**旧断言写死了结构**：
+  - 手机第四层菜单新增 `data-i18n="nav.picks.game.pc"` 后，旧断言 `p.indexOf('data-i18n="nav.picks.game.pc"')` 撞到页首菜单里的同名键，误判「1theK 附页在端游之后」。改锚点时必须用完整选择器 `class="picks-subhead picks-subhead-platform" data-i18n="..."`，不能只按 i18n 键定位。
+  - 给 GTA 卡加 `id="picks-variety"` 后，写死的 `<article class="pick-card gta-army-card">` 全部失配；断言和故障注入都要放宽到 `class="pick-card gta-army-card"[^>]*>`，否则 self-test 报 `missed`。
+  - 附页折叠从桌面限定改为全视口后，旧断言要求 `@media (min-width: 721px)` 存在，直接反转为「必须全局隐藏 + 不得再有 media 限定」。
+- **坑**：批量插入 i18n 时用「全局是否已有该键」判断是否插入，第二个语言段会被跳过。语言段判断必须按段内判断（`seg` 而非整个 `s`）。
+- **坑**：`imageAlt` 属于 `attr` 段、`label/title/...` 属于 `html` 段。整卡文案按 `xxx.note` 锚点插到 `html` 段时，`imageAlt` 会落错段，构建报 `MISSING KEYS`。插入前先确认目标段。
+- **坑**：中文源新增 `data-i18n-aria-label` 时，若只给外文段加 `aria.xxx` 键，会因为 attr 键集与 zh 不一致判红；zh 字典也必须补同名键。
+- **坑**：CDP 探针把 `JSON.stringify` 的结果当对象直接比较，四项检查会一起误判；`returnByValue` 回来的是字符串时必须 `JSON.parse` 一次，且别把已经是对象的返回再 parse。
+- **验收**：修完 18 条后 `VERIFY OK 585 nodes / 90 attrs`，`SELF-TEST 384/384`；CDP 四语手机视口 `RESULT=PASS`。
