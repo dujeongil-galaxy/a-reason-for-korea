@@ -4,6 +4,13 @@
 
 > **2026-11-26 历史重写**：本文件里 2026-11-25 16:52 之后的哈希是重写前的旧值，对照见 [HASH-MAP.md](HASH-MAP.md)。
 
+## 2026-12-01 · 修正封面错配 + 歌词强制初始折叠（54f2d1b）
+
+- 站长全站检查点名：田园日记卡放了 Day By Day 的图、Day By Day 卡放了田园日记的图。交叉比对 15 张官方 MV 缩略图确认只有这一对互换，已交换 `assets/mv-jeonwondiary.jpg` / `assets/mv-daybyday.jpg` 内容（比对 md5 与对应视频缩略图完全一致）。
+- 歌词区在浏览器里仍会自动展开：HTML 虽已无 `open`，但 bfcache / 表单状态恢复会重新展开。在 `assets/app.js` 初始化处加兜底 `details.lyrics-block → open=false`，用户手动点击展开不受影响；刷新后重新折叠。
+- 校验新增：歌词块不得带 `open`、app.js 必须有折叠兜底、两张封面 md5 锁死；故障注入 334 → 337（新增 3 条）。
+- 验收：`VERIFY OK · 533 nodes / 80 attrs`，`SELF-TEST 337/337`；CDP 实测初始折叠、点击展开、刷新后重新折叠均正确。
+
 ## 2026-12-01 · 新增 Wonder Girls《Nobody》音乐卡（5bd3efd）
 
 - 音乐区新增 Wonder Girls《Nobody》标准两栏卡：中文页挂 QQ 音乐 MV（`https://y.qq.com/n/ryqq_v2/mv/Z0090xOE1Ci`，从 QQ 歌单页拿到 vid），en/jp/ko 挂官方频道韩语版 MV（`https://youtu.be/QZBn1e9pr2Q`）。两条通道锁定，中文源禁 YouTube、外文页禁大陆链接。

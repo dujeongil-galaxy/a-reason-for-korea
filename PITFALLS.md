@@ -757,6 +757,13 @@
 - **排序规则要跟着日期一起改**：新增歌曲除 `MUSIC_DATE` / `MUSIC_DATE_TEXT` 外，`SORT_RULES.music.order` 也要插到正确位置。首版把 nobody 写在 ugogirl 之后，而 2008-09-22 晚于 07-14 应排前面，四语 `order drift` 全部判红——校验及时抓到。
 - **验收**：`VERIFY OK · 533 nodes / 80 attrs`，`SELF-TEST 334/334`；CDP 四语实测中文 QQ 链接、外文 YouTube 链接、封面加载与手机端排版均正常。
 
+## 97. 封面错配与「默认折叠」的浏览器状态恢复
+
+- **封面必须交叉比对缩略图，别只看文件名**：田园日记卡用了 Day By Day 的金发女子图，Day By Day 卡用了田园日记的街景图，站长全站检查一眼看出。做法：按 `KPOP_YT_ID` 批量下载 15 张官方 `hqdefault.jpg`，对本地图与全部缩略图做感知哈希交叉比对，找出「最匹配项 ≠ 自己」的卡。修完用 md5 锁死这两张图，防止再次互换。
+- **`<details>` 去掉 `open` 还不够**：浏览器 bfcache / 表单状态恢复会在刷新时把 `<details>` 重新展开，用户会看到「明明改了还是展开」。必须在 app.js 初始化处加兜底 `d.open = false`（只在加载时执行一次，不影响手动点击）。校验同时断言 HTML 无 `open` 且 app.js 有兜底。
+- **验收**：`VERIFY OK · 533 nodes / 80 attrs`，`SELF-TEST 337/337`；CDP 实测初始折叠 / 点击展开 / 刷新后重新折叠三段状态均正确。
+
+
 
 
 
