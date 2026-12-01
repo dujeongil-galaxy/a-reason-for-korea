@@ -713,3 +713,15 @@
 - **坑：发行年份别信单一来源**。某 WebFetch 把《火花》(불꽃) 误报成 2001 年（混了第3张专辑），实际是 2004-03-26（Koyote 6，百度百科 + Shazam 双源一致）。排序断言依赖年份，模糊时多源交叉核对。
 - **坑：视觉验收截图别用 `captureBeyondViewport` + 文档坐标**。音乐卡在 y≈15000px 处，`loading="lazy"` 图片在视口外不会加载；按 `getBoundingClientRect().y + scrollY` 算出的 clip 坐标配 `captureBeyondViewport` 在 Edge 里截出来是黑色块/窄条。正确做法：`scrollIntoView({block:'center'})` 把卡片滚进视口 → 强制 `img.loading='eager'` 并等 1.5s → 直接 `Page.captureScreenshot` 截视口。
 - **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 320/320`；CDP 四语 `RESULT=PASS`（标题纯本语言、按区链接、顺序、4 图加载、无 si/ADTAG 全对）。
+
+## 92. 音乐卡的命名规则与游戏卡不同：音乐要混排展示原名，别套"纯本语言"
+
+- **站长口径要按区块区分**：游戏卡（모두의마블）的"哪个语言页就写哪个语言"是**游戏卡专用**，不要套到音乐卡上。站长 2026-12-01 明确纠正："音乐别这么搞，还原 day by day……如果有韩语或英语也要一并展示。"
+- **音乐卡沿用站点存量惯例**：标题是「艺人名 — 原名（译名）」混排，例如存量 `Stellar（스텔라）— 공부하세요（学习吧）`、`KCM & Soul Dive — 죽도록 사랑해（爱你至死不渝）`、`Love you to death (죽도록 사랑해, 2010)`。四语页都保留韩文原名与英文原名：
+  - zh `T-ara N4 — 전원일기（田园日记）`、`T-ara — Day By Day（데이 바이 데이）`
+  - en `T-ara N4 — Jeon Won Diary (전원일기, 2013)`
+  - jp `T-ara N4 — 田園日記（Jeon Won Diary / 전원일기）` —— 日文页也要带英文+韩文，别只写片假名
+  - ko `T-ara N4 — 전원일기 (Jeon Won Diary)`
+- **别自造中文译名**：把 `Day By Day` 译成「逐日」被站长点名要求还原。歌名有通行原名就保留原名，中文只做括注。
+- **校验要按区块分规则**：`SONG_TITLE_PARTS` 断言四语标题各自必须同时含艺人/原名/译名，另加一条锁死中文 `daybyday` 不得含「逐日」。游戏卡的 `MOMA_NAMES` 纯本语言断言保留，两者互不干扰。
+- **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 322/322`；CDP 四语 `RESULT=PASS`。

@@ -2752,23 +2752,29 @@ function verify(state) {
     if (lang === 'ko' && /[\u3040-\u30FF\u4E00-\u9FFF]/.test(title + alt))
       errors.push('ko: modoomarble title/alt must not contain Kana/CJK');
   }
-  /* 2026-12-01 新增四首歌：标题只写本语言，中文页不得混入韩文/假名。 */
-  const NEW_SONG_TITLES = {
-    jeonwondiary: { zh:'田园日记', en:'Jeon Won Diary', jp:'田園日記', ko:'전원일기' },
-    daybyday:     { zh:'逐日',     en:'Day By Day',    jp:'デイ・バイ・デイ', ko:'데이 바이 데이' },
-    ugogirl:      { zh:'U-Go-Girl', en:'U-Go-Girl',    jp:'ウゴウゴール', ko:'U-Go-Girl' },
-    bulkot:       { zh:'火花',     en:'Spark',         jp:'火花',          ko:'불꽃' }
+  /* 2026-12-01 新增四首歌：音乐卡按站点混排惯例——艺人 + 原名 + 本语译名一并展示。
+     （游戏卡的「纯本语言」规则只适用于 modoomarble，不适用于音乐卡。） */
+  const SONG_TITLE_PARTS = {
+    jeonwondiary: { zh:['T-ara N4','전원일기','田园日记'], en:['T-ara N4','Jeon Won Diary','전원일기'],
+                    jp:['T-ara N4','田園日記','Jeon Won Diary','전원일기'], ko:['T-ara N4','전원일기','Jeon Won Diary'] },
+    daybyday:     { zh:['T-ara','Day By Day','데이 바이 데이'], en:['T-ara','Day By Day','데이 바이 데이'],
+                    jp:['T-ara','デイ・バイ・デイ','Day By Day','데이 바이 데이'], ko:['T-ara','데이 바이 데이','Day By Day'] },
+    ugogirl:      { zh:['李孝利','이효리','U-Go-Girl'], en:['Lee Hyori','이효리','U-Go-Girl'],
+                    jp:['イ・ヒョリ','이효리','U-Go-Girl'],    ko:['이효리','Lee Hyori','U-Go-Girl'] },
+    bulkot:       { zh:['高耀太','고유태','불꽃','火花'], en:['Koyote','고유태','Spark','불꽃'],
+                    jp:['コヨテ','고유태','火花','Spark','불꽃'], ko:['고유태','Koyote','불꽃','Spark'] }
   };
-  for (const slug of Object.keys(NEW_SONG_TITLES)) {
+  for (const slug of Object.keys(SONG_TITLE_PARTS)) {
     for (const lang of ['zh','en','jp','ko']) {
       const pageHtml = lang === 'zh' ? state.source : (state.pages[lang] || '');
       const t = extractNodes(pageHtml)['picks.' + slug + '.title'] || '';
-      const expect = NEW_SONG_TITLES[slug][lang];
-      if (t !== expect) errors.push(lang + ': ' + slug + ' title must be "' + expect + '", got "' + t + '"');
+      for (const part of SONG_TITLE_PARTS[slug][lang])
+        if (!t.includes(part)) errors.push(lang + ': ' + slug + ' title must show "' + part + '", got "' + t + '"');
     }
-    if (/[\uAC00-\uD7AF\u3040-\u30FF]/.test(extractNodes(state.source)['picks.' + slug + '.title'] || ''))
-      errors.push('zh: ' + slug + ' title must not contain Hangul/Kana');
   }
+  /* 站长明确：Day By Day 不得译成「逐日」，中文页须保留原名 Day By Day */
+  const zhDbd = extractNodes(state.source)['picks.daybyday.title'] || '';
+  if (zhDbd.includes('逐日')) errors.push('zh: daybyday title must keep "Day By Day", not 逐日');
   return errors;
 }
 
@@ -3900,9 +3906,18 @@ const faults = [
   { name: 'bulkot Korean YouTube link stripped', mutate: s => {
     mutateCardNote(s, 'ko', 'bulkot', 'https://youtu.be/lgRyvKDb9oI', 'https://example.com/video');
   } },
-  { name: 'ugogirl Chinese title smuggles Korean name', mutate: s => {
-    s.source = s.source.replace('data-i18n="picks.ugogirl.title">U-Go-Girl<',
-      'data-i18n="picks.ugogirl.title">U-Go-Girl（유고걸）<');
+  { name: 'daybyday Chinese title reverted to 逐日', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.daybyday.title">T-ara — Day By Day（데이 바이 데이）<',
+      'data-i18n="picks.daybyday.title">逐日<');
+  } },
+  { name: 'jeonwondiary Chinese title stripped of Korean original name', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.jeonwondiary.title">T-ara N4 — 전원일기（田园日记）<',
+      'data-i18n="picks.jeonwondiary.title">田园日记<');
+  } },
+  { name: 'ugogirl English title stripped of artist and Korean name', mutate: s => {
+    s.dict.en.html['picks.ugogirl.title'] = 'U-Go-Girl';
+    s.pages.en = s.pages.en.replace('data-i18n="picks.ugogirl.title">Lee Hyori (이효리) — U-Go-Girl<',
+      'data-i18n="picks.ugogirl.title">U-Go-Girl<');
   } },
   { name: 'new song label year drifted breaks descending order', mutate: s => {
     s.source = s.source.replace('data-i18n="picks.jeonwondiary.label">韩国音乐 · 2013<',
