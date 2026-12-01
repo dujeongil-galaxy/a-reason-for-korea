@@ -220,7 +220,7 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['jangminho', 'hangroove', 'girlcrush', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
+const KPOP_SLUGS = ['universe', 'jangminho', 'hangroove', 'girlcrush', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
 const KPOP_IMAGE = {
   jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg',
   minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
@@ -228,6 +228,7 @@ const KPOP_IMAGE = {
   misskorea: 'assets/mv-misskorea.jpg', study: 'assets/mv-study.jpg',
   jeonwondiary: 'assets/mv-jeonwondiary.jpg', daybyday: 'assets/mv-daybyday.jpg',
   ugogirl: 'assets/mv-ugogirl.jpg', nobody: 'assets/mv-nobody.jpg', bulkot: 'assets/mv-bulkot.jpg',
+  universe: 'assets/mv-universe.jpg',
   girlcrush: 'assets/mv-girlcrush.jpg', catallena: 'assets/mv-catallena.jpg',
   fiestar: 'assets/mv-fiestar.jpg', fourminute: 'assets/mv-fourminute.jpg'
 };
@@ -244,6 +245,7 @@ const KPOP_ZH_LINK = {
   jeonwondiary: 'y.qq.com/n/ryqq_v2/mv/p0024ssflc6', daybyday: 'y.qq.com/n/ryqq_v2/mv/S0010RmxY1E',
   ugogirl: 'y.qq.com/n/ryqq_v2/mv/s001851naq8', nobody: 'y.qq.com/n/ryqq_v2/mv/Z0090xOE1Ci', bulkot: 'y.qq.com/n/ryqq_v2/mv/n0011yfnxrg',
   girlcrush: 'i.y.qq.com/v8/playsong.html?songid=413013917',
+  universe: 'y.qq.com/n/ryqq_v2/mv/v0021s06nk5',
   catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'music.163.com/mv?id=10799469',
   fourminute: 'y.qq.com/n/ryqq_v2/mv/w00166jjwyw'
 };
@@ -255,15 +257,16 @@ const KPOP_YT_ID = {
   misskorea: 'iB0FLshLbLk', study: 'rS_k1DhhDy4',
   jeonwondiary: 'CyOK2kjczo0', daybyday: 'brnCe8lL7l4',
   ugogirl: 'v8Y3NL1KeNQ', nobody: 'QZBn1e9pr2Q', bulkot: 'lgRyvKDb9oI',
+  universe: 'UWIGP0JuFAA',
   girlcrush: 'F_06BQXvij0', catallena: 'Ahif51hqeA8', fiestar: '72se2qL33y4', fourminute: 'IooU0Dsckp8'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { universe:'2016-08-29', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004' };
-const MUSIC_DATE_TEXT = { jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { universe:'2016-08-29', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
@@ -317,8 +320,8 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','nobody','ugogirl','bulkot','milksong'],
-    year: { jangminho:2026, hangroove:2026, girlcrush:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017,
+    order: ['jangminho','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','nobody','ugogirl','bulkot','milksong'],
+    year: { jangminho:2026, hangroove:2026, girlcrush:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
             catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
@@ -2898,6 +2901,10 @@ function verify(state) {
   /* 2026-12-01 新增四首歌：音乐卡按站点混排惯例——艺人 + 原名 + 本语译名一并展示。
      （游戏卡的「纯本语言」规则只适用于 modoomarble，不适用于音乐卡。） */
   const SONG_TITLE_PARTS = {
+    universe:      { zh:['脸红的思春期','볼빨간 사춘기','우주를 줄게','给你宇宙'],
+                     en:['Bolbbalgan4','볼빨간 사춘기','우주를 줄게','Give You the Universe'],
+                     jp:['ボルッバルガンサチュンギ','볼빨간 사춘기','우주를 줄게','宇宙をあげる'],
+                     ko:['볼빨간 사춘기','Bolbbalgan4','우주를 줄게','Give You the Universe'] },
     jeonwondiary: { zh:['T-ara N4','전원일기','田园日记'], en:['T-ara N4','Jeon Won Diary','전원일기'],
                     jp:['T-ara N4','田園日記','Jeon Won Diary','전원일기'], ko:['T-ara N4','전원일기','Jeon Won Diary'] },
     daybyday:     { zh:['T-ara','Day By Day','데이 바이 데이'], en:['T-ara','Day By Day','데이 바이 데이'],
@@ -2941,6 +2948,42 @@ function verify(state) {
       const act = extractNodes(state.pages[lang] || '')['picks.nobody.actions'] || '';
       if (!act.includes(NOBODY_YT)) errors.push(lang + ': nobody 缺少 YouTube 官方 MV 链接');
       if (/y\.qq\.com|music\.163\.com/.test(act)) errors.push(lang + ': nobody 大陆链接泄漏');
+    }
+  }
+  /* 2026-12-01 站长新增《给你宇宙》：参考《来自星星的你》的 pick-review 样式，
+     备注四语照录站长对「思春 / 思春期」译名联想坑的原话。中文页 QQ 音乐 MV
+     （vid v0021s06nk5，播放接口已核验），外文页站长指定 YouTube UWIGP0JuFAA（去 si）。 */
+  {
+    const UNI_QQ = 'https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5';
+    const UNI_YT = 'https://youtu.be/UWIGP0JuFAA';
+    const zhAct = extractNodes(state.source)['picks.universe.actions'] || '';
+    if (!zhAct.includes(UNI_QQ)) errors.push('zh: universe 缺少 QQ 音乐 MV 链接');
+    if (/youtu\.?be|youtube\.com/.test(zhAct)) errors.push('zh: universe 中文页禁挂 YouTube');
+    for (const lang of LANGS) {
+      const nodes = extractNodes(state.pages[lang] || '');
+      const act = nodes['picks.universe.actions'] || '';
+      if (!act.includes(UNI_YT)) errors.push(lang + ': universe 缺少指定 YouTube 链接');
+      if (/y\.qq\.com|music\.163\.com/.test(act)) errors.push(lang + ': universe 大陆链接泄漏');
+    }
+    const REVIEW_TOKEN = {
+      zh: ['联想坑', '猫叫春', '사춘기', '少女心事'],
+      en: ['association trap', 'animals in heat', 'puberty'],
+      jp: ['連想の落とし穴', '発情', '思春期'],
+      ko: ['연상의 함정', '발정', '사춘기']
+    };
+    for (const lang of ['zh', ...LANGS]) {
+      const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
+      const review = extractNodes(page)['picks.universe.review'] || '';
+      for (const token of REVIEW_TOKEN[lang])
+        if (!review.includes(token)) errors.push(lang + ': universe review lost token "' + token + '"');
+      if (lang === 'zh' && !/class="pick-review"/.test(page))
+        errors.push('zh: universe review must use pick-review style like drama3');
+    }
+    for (const lang of ['zh', ...LANGS]) {
+      const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
+      const uAct = extractNodes(page)['picks.universe.actions'] || '';
+      if (/si=[A-Za-z0-9_-]+/.test(uAct))
+        errors.push(lang + ': universe YouTube si= tracking parameter must be stripped');
     }
   }
   /* 2026-12-01 站长新增四首歌：GIRLCRUSH / Orange Caramel / FIESTAR / 4MINUTE。
@@ -4215,6 +4258,20 @@ const faults = [
   } },
   { name: 'girlcrush English YouTube link swapped', mutate: s => {
     mutateCardNote(s, 'en', 'girlcrush', 'https://youtu.be/F_06BQXvij0', 'https://youtu.be/dQw4w9WgXcR');
+  } },
+  { name: 'universe QQ MV link replaced by YouTube', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5', 'https://youtu.be/UWIGP0JuFAA');
+  } },
+  { name: 'universe review stripped in zh', mutate: s => {
+    const n = s.source.match(/<p class="pick-review" data-i18n="picks\.universe\.review">[\s\S]*?<\/p>/);
+    if (n) s.source = s.source.replace(n[0], '');
+  } },
+  { name: 'universe YouTube si tracking restored', mutate: s => {
+    s.dict.en.html['picks.universe.actions'] = s.dict.en.html['picks.universe.actions'].replace('UWIGP0JuFAA', 'UWIGP0JuFAA?si=46S7hQblRm6XUasf');
+  } },
+  { name: 'universe card moved after catallena', mutate: s => {
+    const m = s.source.match(/        <article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.universe\.label">[\s\S]*?<\/article>\r?\n/);
+    if (m) { const c = m[0]; s.source = s.source.replace(c, ''); const a = s.source.indexOf('        <article class="pick-card">\n          <p class="pick-card-label" data-i18n="picks.milksong.label">'); if (a >= 0) s.source = s.source.slice(0, a) + c + s.source.slice(a); }
   } },
   { name: 'catallena QQ MV link stripped', mutate: s => {
     mutateCardNote(s, 'zh', 'catallena', 'https://y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', 'https://example.com/mv');
