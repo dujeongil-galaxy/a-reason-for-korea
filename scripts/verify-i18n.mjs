@@ -898,6 +898,17 @@ function verify(state) {
     if (!dokdoCard.includes('src="assets/dokdo-spirit-cover.jpg"')) errors.push('zh: 独岛专题卡缺封面');
     if (!fs.existsSync(path.join(ROOT, 'assets/dokdo-spirit-cover.jpg'))) errors.push('zh: 独岛专题封面文件缺失');
     if (!dokdoCard.includes('class="lyrics-block"')) errors.push('zh: 独岛专题卡缺歌词块');
+    /* 2026-12-01 站长：歌词默认不展开，PC / 手机都要用户主动点击才展开。 */
+    if (/<details class="lyrics-block"[^>]*\bopen\b/.test(dokdoCard))
+      errors.push('zh: 独岛歌词必须默认折叠（不得带 open）');
+    /* 视频 2025-11-08 发布：按年份降序应排在 hangroove(2026) 之后、seoeve(2024) 之前。 */
+    if (!dokdoCard.includes('>韩国音乐 · 2025<')) errors.push('zh: 独岛卡年份应为 2025（视频 2025-11-08）');
+    const gridAt = source.indexOf('id="picks-kpop"');
+    const hangAt = source.indexOf('data-i18n="picks.hangroove.label"', gridAt);
+    const dokAt = source.indexOf('class="pick-card dokdo-card"', gridAt);
+    const seoeveAt = source.indexOf('data-i18n="picks.seoeve.label"', gridAt);
+    if (!(hangAt < dokAt && dokAt < seoeveAt))
+      errors.push('zh: 独岛卡应按 2025 排在 hangroove 之后、seoeve 之前');
     const lineCount = (dokdoCard.match(/class="lyrics-line"/g) || []).length;
     if (lineCount !== 66) errors.push('zh: 中韩对照歌词应为 66 行，实际 ' + lineCount);
   }
@@ -1007,6 +1018,9 @@ function verify(state) {
   if (!zhMusicActions.includes('pick-link-featured')) errors.push('zh: QQ Music MV button must be the featured link');
   if (zhMusicActions.includes('youtu')) errors.push('zh: YouTube link forbidden on the Chinese page (mainland uses QQ Music)');
   if ((zhNodes['picks.music1.title'] || '').length < 2) errors.push('zh: music title missing');
+  /* 2026-12-01 站长：中文区歌名也要显示外文原名，不能只写中文译名。 */
+  if (!(zhNodes['picks.music1.title'] || '').includes('문을 여시오'))
+    errors.push('zh: 请开门中文卡标题须带韩文原名 문을 여시오');
   for (const marker of ['picks.music1.label', 'picks.music1.title', 'picks.music1.desc', 'picks.music1.actions', 'picks.music1.note', 'picks.music1.ytnote']) {
     if (!(zhNodes[marker] || '').length && marker !== 'picks.music1.ytnote') {
       errors.push('zh: music node missing -> ' + marker);
@@ -3961,6 +3975,21 @@ const faults = [
   } },
   { name: 'Dokdo card lyrics truncated', mutate: s => {
     s.source = s.source.replace(/<p class="lyrics-line">[\s\S]*?<\/p>\s*/, '');
+  } },
+  { name: 'Dokdo lyrics default expanded', mutate: s => {
+    s.source = s.source.replace('<details class="lyrics-block">', '<details class="lyrics-block" open>');
+  } },
+  { name: 'Dokdo card year drifted from 2025', mutate: s => {
+    s.source = s.source.replace('>韩国音乐 · 2025<', '>韩国音乐 · 2024<');
+  } },
+  { name: 'Dokdo card moved after seoeve breaks year order', mutate: s => {
+    const dm = s.source.match(/<article class="pick-card dokdo-card" data-zh-only>[\s\S]*?<\/article>\s*/);
+    const sm = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.seoeve\.label">[\s\S]*?<\/article>\s*/);
+    if (dm && sm) s.source = s.source.replace(dm[0], '').replace(sm[0], sm[0] + dm[0]);
+  } },
+  { name: 'music1 Chinese title stripped of Korean name', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.music1.title">任昌丁、金昌烈 — 문을 여시오（请开门）<',
+      'data-i18n="picks.music1.title">《请开门》<');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
