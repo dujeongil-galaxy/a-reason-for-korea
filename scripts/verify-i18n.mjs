@@ -1339,6 +1339,14 @@ function verify(state) {
   if (!/\.pick-poster-body \.pick-actions\s*\{[^}]*margin-top:\s*auto/.test(state.css)) {
     errors.push('zh: card actions must stick to the bottom of the stretched card');
   }
+  /* 2026-12-02 站长：《来自星星的你》卡「站长备注」与「在 Netflix 观看」间隙一眼看不到。
+     margin-top:auto 在无剩余空间时算成 0（实测 gap 0px）；带弹窗入口的卡必须有明确下间隙。 */
+  const reviewGap = state.css.match(/\.pick-poster-body \.review-open \+ \.pick-actions\s*\{[^}]*margin-top:\s*(\d+)px/);
+  if (!reviewGap) {
+    errors.push('zh: review-open followed by pick-actions needs an explicit margin-top (auto collapses to 0)');
+  } else if (Number(reviewGap[1]) < 28) {
+    errors.push('zh: review-open / pick-actions gap must be >= 28px so it reads as two separate areas');
+  }
   if (!state.css.includes('@media (max-width: 420px)')) {
     errors.push('zh: poster row narrow-viewport guard missing');
   }
@@ -3965,6 +3973,13 @@ const faults = [
   } },
   { name: 'card actions no longer stick to the bottom', mutate: s => {
     s.css = s.css.replace('.pick-poster-body .pick-actions { margin-top: auto; }', '');
+  } },
+  { name: 'review-open / pick-actions gap rule removed', mutate: s => {
+    s.css = s.css.replace('.pick-poster-body .review-open + .pick-actions { margin-top: 32px; }', '');
+  } },
+  { name: 'review-open / pick-actions gap shrunk to 8px', mutate: s => {
+    s.css = s.css.replace('.pick-poster-body .review-open + .pick-actions { margin-top: 32px; }',
+      '.pick-poster-body .review-open + .pick-actions { margin-top: 8px; }');
   } },
   /* 游戏区（2026-11-23） */
   { name: 'PC games anchor removed from nav', mutate: s => {

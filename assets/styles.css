@@ -649,6 +649,10 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 .pick-figure-poster .pick-image-credit { flex: 0 0 auto; }
 .pick-poster-body { display: flex; flex-direction: column; min-width: 0; }
 .pick-poster-body .pick-actions { margin-top: auto; }
+/* 站长 2026-12-02：《来自星星的你》卡「站长备注」与「在 Netflix 观看（订阅）」贴在一起
+   （实测 gap 0px）——上面那条 margin-top:auto 在无剩余空间时算成 0。给带弹窗入口的卡
+   一个明确下间隙，一眼看出是两个独立区域；只命中这种相邻结构，其他卡片仍是 auto 贴底。 */
+.pick-poster-body .review-open + .pick-actions { margin-top: 32px; }
 .pick-poster-body .pick-title { margin-top: 0; }
 @media (max-width: 420px) {
   /* 手机端不再给 figure 设 150px 上限：早期两列时代的遗留，靠 :has() 覆盖，
