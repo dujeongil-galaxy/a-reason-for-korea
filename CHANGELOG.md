@@ -2,6 +2,12 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-03 · 8e4d19d · 玩游戏三级菜单补 400ms 延迟关闭
+
+- 站长反馈「玩游戏的下一级菜单也做个延迟，不然鼠标根本就放不上去」。原三级菜单（玩游戏 → 端游/手游/加速器/韩综）只有 CSS `:hover` 展开，鼠标一离开 `.nav-dropdown-games` 就瞬间收起；二级菜单早有 400ms 延迟，三级漏了。按二级同款做法补齐：`mouseenter` 立刻加 `is-open`，`mouseleave` 后等 400ms 再关，期间回到菜单/透明桥取消定时器；键盘 `focusin`/`focusout` 同样处理。CSS 加 `.nav-dropdown-games.is-open .nav-dropdown-submenu { display: block; }`，原有 19px 空隙的透明桥保留。
+- 验收：`VERIFY OK 625 nodes / 97 attrs`、`SELF-TEST 461/461`（新增 3 组故障注入：删 is-open 规则／删三级 mouseleave 延迟／三级延迟改 50ms，全判红）；CDP 用真实 `Input.dispatchMouseEvent` 四语 × 桌面 PASS：悬停展开、穿过 19px 空隙不收起、移到子项保持、移出后 400ms 内仍在、560ms 后收起。
+- 顺带修好一个旧断言漏洞：二级 `CLOSE_DELAY = 400` 原来扫整个 app.js，两级都有同款常量后，改坏二级会被三级蒙混（self-test 实测 `nav dropdown close delay changed from 400` 漏判）。现按 `var games = ...` 切点把 app.js 分成 primaryJs / gamesJs 两段各自断言。
+
 ## 2026-12-03 · eb70af5 · 手机端日文短标签 JP 改 JA
 
 - 站长给了官网 `sena.netmarble.com/ja`、`/ko` 两条正确路径，要求「我们站也改一下，手机端 jp 改 ja，GitHub 仓库同步」。确认站内唯一可见的 `JP` 是手机端语言切换器的短徽标（桌面显示全名「日本語」），按指令把短标签改成 `JA`；韩文 `KR` 未点名，保持原样。

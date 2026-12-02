@@ -1028,3 +1028,10 @@
 - **三层拆开**：视觉徽标 `JA` ／ 路径与内部标识 `jp` ／ W3C 语言代码 `ja`。短标签只改 `index.html` 里那一处，`en/jp/ko` 由 `build-i18n.mjs` 重建；韩文 `KR` 没被点名就不动，不要自己顺手改成 `KO`。
 - **机器强制**：`verify-i18n.mjs` 的 `SHORT_LABELS.jp` 同步改 `JA`，故障注入加一条「JA 回退成 JP」+ 保留「JA 换成汉字」，确认断言真能判红；CDP 四语 × 桌面/手机复核短标签值、全名、当前高亮、`href`/`lang` 和无溢出。
 - **CDP 断言坑**：`.lang-switch a` 是 `inline-flex`，其子元素 `.lang-short` 会被 blockify，`getComputedStyle(...).display` 在窄屏得到 `block` 而不是 CSS 里写的 `inline`。别断言 display 字符串，改量 `getBoundingClientRect().width`：窄屏短标签 >0 且全名 1px，桌面反之。
+
+## 132. 多级悬停菜单：每一级都要单独做延迟；同款常量别用整文件断言
+
+- **坑**：二级「站长推荐」菜单早在 2026-12-01 就做了 400ms 延迟，但三级「玩游戏 → 端游/手游/加速器/韩综」漏了，只有 CSS `:hover`，鼠标一离开就收起——站长说「鼠标根本就放不上去」。透明桥只接住斜向路径，接不住鼠标在空隙上方犹豫/快速划过。每一级菜单都要各自绑 `mouseenter` 立即开 + `mouseleave` 400ms 后关 + `focusin/focusout`，CSS 各自加 `.is-open` 状态，不能以为父级有延迟子级就自动继承（`:hover` 一断，display 立刻 none）。
+- **断言漏洞（self-test 抓到）**：二级和三级都写 `var CLOSE_DELAY = 400`，verify 原来用 `/CLOSE_DELAY\s*=\s*400/.test(dropdownJs)` 扫整个 app.js。故障注入把二级改成 50 后，三级那处仍匹配，断言居然通过——`SELF-TEST 460/461 injected faults rejected` 直接点名漏判。**同款常量出现多次时，断言必须按代码段切分**（这里用 `var games = document.querySelector(...)` 作切点，拆 primaryJs / gamesJs 各自验），不能图省事扫全文件。
+- **CDP 取坐标的坑**：三级菜单嵌在默认 `display:none` 的二级菜单里，页面刚加载就去量 `.nav-dropdown-games > a` / `.nav-dropdown-submenu a` 的 rect，全是 0，鼠标事件打在 (0,0) 上，看起来像「菜单没打开」。正确顺序：先 move 到「站长推荐」→ 等二级展开 → 再量「玩游戏」→ move 过去 → 等三级展开 → 再量子项。实测两级之间空隙 19px（不是 CSS 里的 10px，含 padding/边框）。
+- **机器强制**：CSS 须同时有 hover / focus-within / `.is-open` 三条展开规则；app.js 三级段须有 mouseenter、mouseleave、is-open、400ms 四件；3 组故障注入全判红；CDP 用真实 `Input.dispatchMouseEvent`（不是直接调 classList）逐段采样 opened / inGap / onItem / justAfterLeave / afterDelay 五个状态。
