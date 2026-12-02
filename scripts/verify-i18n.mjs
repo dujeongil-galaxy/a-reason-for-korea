@@ -3246,6 +3246,8 @@ function verify(state) {
     const tmZhNote = extractNodes(state.source)['picks.troublemaker.note'] || '';
     if (!/QQ/.test(tmZhNote) || !/网易云/.test(tmZhNote))
       errors.push('zh: troublemaker note 须说明 QQ 受限退网易云');
+    if (/vid|id=\d|按「|实测|内部/.test(tmZhNote))
+      errors.push('zh: troublemaker note 出现内部用语（vid / id= / 规则引用），访客不可见口径被破坏');
     if (!state.kpopImages.troublemaker || !assetRefs(state.source).includes(KPOP_IMAGE.troublemaker))
       errors.push('zh: troublemaker 缩略图不在 assets/ 或未被引用');
     for (const lang of LANGS) {
@@ -4700,6 +4702,9 @@ const faults = [
   } },
   { name: 'troublemaker YouTube si tracking restored', mutate: s => {
     for (const l of LANGS) s.dict[l].html['picks.troublemaker.actions'] = s.dict[l].html['picks.troublemaker.actions'].replace('https://youtu.be/jXmVh1taBYM', 'https://youtu.be/jXmVh1taBYM?si=abc123');
+  } },
+  { name: 'troublemaker note rewritten back to internal jargon', mutate: s => {
+    s.source = s.source.replace('中文页在网易云看 MV（QQ 音乐的 MV 已无法播放）', 'QQ 音乐搜到的 MV vid 实测播放受限，按「QQ 没有才退网易云」改用网易云官方 MV（id=5234）');
   } },
   { name: 'momasong card demoted to plain article', mutate: s => {
     s.source = s.source.replace('<article class="pick-card momasong-card">', '<article class="pick-card">');
