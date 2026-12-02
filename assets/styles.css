@@ -620,7 +620,9 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 }
 .pick-image-credit { font-size: 11px; color: var(--ink-faint); margin-top: 8px; line-height: 1.6; }
 /* 剧集卡片：竖版海报 + 文字并排（海报 2:3 / 3:4，不能被 16:9 裁掉） */
-.pick-poster-row { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 18px; flex: 1; }
+/* 所有卡片（横版 MV / 竖版海报 / 游戏头图）现均为图片在上的单列布局，
+   默认就走单列，不依赖 :has()——旧手机浏览器不支持 :has() 时也能正常显示。 */
+.pick-poster-row { display: grid; grid-template-columns: 1fr; gap: 18px; flex: 1; }
 .pick-figure-poster { margin: 0; display: flex; flex-direction: column; }
 .pick-image-poster { width: 100%; height: 100%; flex: 1; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: top center; }
 /* 竖版海报（2:3 / 3:4）：完整显示，不裁掉海报上的剧名大字。
@@ -649,11 +651,10 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 .pick-poster-body .pick-actions { margin-top: auto; }
 .pick-poster-body .pick-title { margin-top: 0; }
 @media (max-width: 420px) {
+  /* 手机端不再给 figure 设 150px 上限：早期两列时代的遗留，靠 :has() 覆盖，
+     但旧手机浏览器不支持 :has() 时会把横版 MV 图压成 150px 小条（站长 2026-12-02 反馈）。
+     基础 .pick-poster-row 已是单列 1fr、.pick-figure-poster 无上限，无需 :has() 兜底。 */
   .pick-poster-row { grid-template-columns: 1fr; }
-  .pick-figure-poster { max-width: 150px; }
-  /* 剧集卡片海报通栏带在手机端同样生效，不能被 150px 限制挤回窄条 */
-  .pick-poster-row:has(.pick-image-poster.poster-tall) { grid-template-columns: 1fr; }
-  .pick-figure-poster:has(.pick-image-poster.poster-tall) { max-width: none; }
 }
 .pick-title {
   font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.8rem);

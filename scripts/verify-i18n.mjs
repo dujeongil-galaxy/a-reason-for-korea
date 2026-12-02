@@ -3249,16 +3249,19 @@ function verify(state) {
      须通栏按自然比例完整显示；②弹窗加底部「收起」按钮，手机上滚到底就能关；
      ③剧集板块参考 K-pop 改成图片在上：竖版海报通栏居中、限高 300px。 */
   {
-    // 剧集卡片：竖版海报同样改成图片在上（单列 + 通栏带限高 + 居中）
-    if (!/\.pick-poster-row:has\(\.pick-image-poster\.poster-tall\)\s*\{[^}]*grid-template-columns:\s*1fr\s*[;}]/.test(state.css))
-      errors.push('css: 剧集卡片须单列图片在上，不许 210px 窄列左图右文');
+    /* 核心布局不依赖 :has()：基础 .pick-poster-row 就是单列 1fr。
+       旧手机浏览器不支持 :has() 时，若仍靠 :has 改单列 + 靠 150px 限宽，
+       横版 MV 图会被压成 150px 小条（站长 2026-12-02 反馈「手机端不显示图片」）。 */
+    if (!/^\.pick-poster-row\s*\{[^}]*grid-template-columns:\s*1fr\s*[;}]/m.test(state.css))
+      errors.push('css: 基础 pick-poster-row 必须单列 1fr，不依赖 :has()');
+    const mobileBlock = (state.css.match(/@media\s*\(max-width:\s*420px\)\s*\{[\s\S]*?\n\}/) || [''])[0];
+    if (/\.pick-figure-poster\s*\{[^}]*max-width:\s*150px/.test(mobileBlock))
+      errors.push('css: 手机端 figure 不许 150px 上限（旧浏览器无 :has 时会把横版图压成小条）');
+    // 剧集卡片：竖版海报限高 + 居中（桌面规则，与 :has 无关）
     if (!/\.pick-image-poster\.poster-tall\s*\{[^}]*height:\s*300px/.test(state.css))
       errors.push('css: 竖版海报图带须限高 300px，防卡片过长');
     if (!/\.pick-image-poster\.poster-tall\s*\{[^}]*object-position:\s*center[;}]/.test(state.css))
       errors.push('css: 竖版海报须在通栏带里居中显示');
-    const mobileBlock = (state.css.match(/@media\s*\(max-width:\s*420px\)\s*\{[\s\S]*?\n\}/) || [''])[0];
-    if (!/\.pick-figure-poster:has\(\.pick-image-poster\.poster-tall\)\s*\{\s*max-width:\s*none/.test(mobileBlock))
-      errors.push('css: 手机端竖版海报须通栏，不能被 150px 限制挤回窄条');
     // 横版缩略图：非 poster-tall 的 pick-image-poster 必须完整显示
     if (!/\.pick-poster-row:has\(\.pick-image-poster:not\(\.poster-tall\)\)\s*\{[^}]*grid-template-columns:\s*1fr/.test(state.css))
       errors.push('css: 横版缩略图卡必须通栏（grid-template-columns: 1fr），不许留 210px 窄列');
@@ -4859,22 +4862,22 @@ const faults = [
   { name: 'tall posters cropped again', mutate: s => {
     s.css = s.css.replace(/\.pick-image-poster\.poster-tall\s*\{[^}]*object-fit:\s*contain/, m => m.replace(/object-fit:\s*contain/, 'object-fit: cover'));
   } },
-  { name: 'drama poster row back to two columns', mutate: s => {
-    // 桌面 + 手机两处都要改：只改一处会被整页搜索的断言用另一处蒙混过去
-    s.css = s.css.replace(/\.pick-poster-row:has\(\.pick-image-poster\.poster-tall\)\s*\{[^}]*grid-template-columns:\s*1fr\s*[;}]/g,
-      m => m.replace('grid-template-columns: 1fr', 'grid-template-columns: minmax(0, 210px) minmax(0, 1fr)'));
-  } },
   { name: 'drama poster height unbounded again', mutate: s => {
     s.css = s.css.replace(/\.pick-image-poster\.poster-tall\s*\{[^}]*height:\s*300px/, m => m.replace('height: 300px', 'height: auto'));
   } },
   { name: 'drama poster pushed to top edge', mutate: s => {
     s.css = s.css.replace(/\.pick-image-poster\.poster-tall\s*\{[^}]*object-position:\s*center/, m => m.replace('object-position: center', 'object-position: center top'));
   } },
-  { name: 'mobile drama poster narrowed again', mutate: s => {
-    s.css = s.css.replace(/(@media\s*\(max-width:\s*420px\)\s*\{[\s\S]*?\.pick-figure-poster:has\(\.pick-image-poster\.poster-tall\)\s*\{\s*max-width:\s*)none/, '$1150px');
-  } },
   { name: 'dokdo cover restored to full width', mutate: s => {
     s.css = s.css.replace(/\.dokdo-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/, m => m.replace('width: min(360px, 100%)', 'width: 100%'));
+  } },
+  { name: 'base poster row back to two-column', mutate: s => {
+    // 行首锚定，避免先匹配到 .pick-poster-row:has(...) 那两条
+    s.css = s.css.replace(/^\.pick-poster-row\s*\{[^}]*grid-template-columns:\s*1fr\s*[;}]/m,
+      m => m.replace('grid-template-columns: 1fr', 'grid-template-columns: minmax(0, 210px) minmax(0, 1fr)'));
+  } },
+  { name: 'mobile figure 150px cap restored', mutate: s => {
+    s.css = s.css.replace(/(@media\s*\(max-width:\s*420px\)\s*\{\s*)([\s\S]*?)(\n\})/, (m, a, body, z) => a + body + '  .pick-figure-poster { max-width: 150px; }\n' + z);
   } },
   { name: 'drama3 modal body restored inline prefix', mutate: s => {
     for (const l of LANGS) s.dict[l].html['picks.drama3.review'] = '站长备注：' + s.dict[l].html['picks.drama3.review'];
