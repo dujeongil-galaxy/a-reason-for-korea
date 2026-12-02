@@ -3119,15 +3119,19 @@ function verify(state) {
       if (!page.includes('data-i18n="picks.jisoo.label"')) errors.push(lang + ': jisoo card missing');
     }
     if (!state.source.includes('data-i18n="picks.jisoo.label"')) errors.push('zh: jisoo card missing');
-    /* 2026-12-02 站长指令「没有 mv 的挂 QQ音乐或网易云」：永卓《꺾어》大陆平台只有单曲页
-       （QQ songid=725478457，vid 0037wYtB36PhSy 实测 em:61），没有这支西装舞视频，
-       中文页挂 QQ 音乐听歌页；西装舞表演版 YouTube 只留给外文页。 */
+    /* 2026-12-03 站长纠正：网易云有永卓《꺾어》官方 MV（id=34797175，1theK 独家授权），
+       此前写成「网易云没有 MV、只有单曲页」是事实错误。现在中文页挂网易云 MV、
+       其他三语挂 YouTube 西装舞版——不再要求两边是同一支视频（站长明确：不必执着一致性）。 */
     const YOUNGTAK_YT = 'https://youtu.be/bKQ-3FzfEAg';
-    const YOUNGTAK_QQ = 'songid=725478457';
+    const YOUNGTAK_NETEASE = 'https://music.163.com/mv?id=34797175';
     const zhYoungtak = extractNodes(state.source)['picks.youngtak.actions'] || '';
-    if (!zhYoungtak.includes('i.y.qq.com/v8/playsong.html') || !zhYoungtak.includes(YOUNGTAK_QQ))
-      errors.push('zh: youngtak 没有 MV 时须挂 QQ 音乐单曲页 ' + YOUNGTAK_QQ);
-    if (/si=|youtu\.?be|youtube\.com/.test(zhYoungtak)) errors.push('zh: youngtak 中文页禁挂 YouTube / si 跟踪');
+    if (!zhYoungtak.includes(YOUNGTAK_NETEASE))
+      errors.push('zh: youngtak 中文页须挂网易云官方 MV ' + YOUNGTAK_NETEASE);
+    if (/uct2=|songid=|i\.y\.qq\.com|si=|youtu\.?be|youtube\.com/.test(zhYoungtak))
+      errors.push('zh: youngtak 中文页禁带 uct2 / QQ 单曲页 / YouTube / si 跟踪');
+    const zhYoungtakNote = extractNodes(state.source)['picks.youngtak.note'] || '';
+    if (/没有这支西装舞视频|网易云.*单曲页|QQ 音乐与网易云/.test(zhYoungtakNote))
+      errors.push('zh: youngtak note 不得再说网易云没有 MV');
     if (!state.kpopImages.youngtak || !assetRefs(state.source).includes(KPOP_IMAGE.youngtak))
       errors.push('zh: youngtak 西装舞缩略图不在 assets/ 或未被引用');
     for (const lang of LANGS) {
@@ -3457,10 +3461,11 @@ function verify(state) {
       if (!act.includes(TM_YT)) errors.push(lang + ': troublemaker 缺指定 YouTube 链接');
       if (/si=|music\.163|y\.qq/.test(act)) errors.push(lang + ': troublemaker 链接带 si 或大陆链接泄漏');
     }
-    /* 站长 2026-12-02 指令「没有 mv 的挂 QQ音乐或网易云」：JISOO / 永卓两张卡大陆平台只有单曲页、
-       没有可挂的 MV，中文页统一挂 QQ 音乐听歌页（与 hangroove / girlcrush / misskorea 同款），
-       YouTube 只留给外文页。momasong 本身有官方宣传 MV，站长同日要求「不准改，换回 YouTube」。 */
-    const NO_MV_QQ = { jisoo: 'songid=736901203', youngtak: 'songid=725478457' };
+    /* 站长 2026-12-02 指令「没有 mv 的挂 QQ音乐或网易云」：JISOO 大陆平台只有单曲页、
+       中文页挂 QQ 音乐听歌页（与 hangroove / girlcrush / misskorea 同款），YouTube 只留给外文页。
+       永卓已于 2026-12-03 移出本名单——网易云有官方 MV，中文改挂网易云。
+       momasong 本身有官方宣传 MV，站长要求「不准改，换回 YouTube」。 */
+    const NO_MV_QQ = { jisoo: 'songid=736901203' };
     for (const [slug, songid] of Object.entries(NO_MV_QQ)) {
       const act = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
       if (!act.includes('i.y.qq.com/v8/playsong.html') || !act.includes(songid))
@@ -4952,7 +4957,16 @@ const faults = [
     s.source = s.source.replace('https://i.y.qq.com/v8/playsong.html?songid=736901203&amp;songtype=0', 'https://youtu.be/Pksr9T8m_aA');
   } },
   { name: 'youngtak Chinese page reverted to YouTube', mutate: s => {
-    s.source = s.source.replace('https://i.y.qq.com/v8/playsong.html?songid=725478457&amp;songtype=0', 'https://youtu.be/bKQ-3FzfEAg');
+    s.source = s.source.replace('https://music.163.com/mv?id=34797175', 'https://youtu.be/bKQ-3FzfEAg');
+  } },
+  { name: 'youngtak Chinese page reverted to QQ song page', mutate: s => {
+    s.source = s.source.replace('https://music.163.com/mv?id=34797175', 'https://i.y.qq.com/v8/playsong.html?songid=725478457&amp;songtype=0');
+  } },
+  { name: 'youngtak NetEase link carries stale uct2 token', mutate: s => {
+    s.source = s.source.replace('https://music.163.com/mv?id=34797175', 'https://music.163.com/mv?id=34797175&uct2=U2FsdGVkX18HJvJBcNUA4zN');
+  } },
+  { name: 'youngtak note claims NetEase has no MV again', mutate: s => {
+    s.source = s.source.replace('中文页在网易云音乐看 MV；其他地区用 YouTube 看 1theK Originals 的西装舞表演版。', 'QQ 音乐与网易云收录的是单曲页，没有这支西装舞视频；中文页给 QQ 音乐听歌。');
   } },
   { name: 'momasong Chinese page demoted to QQ song page', mutate: s => {
     s.source = s.source.replace('https://youtu.be/2lTXrUiOhB4" target="_blank" rel="noopener noreferrer">在 YouTube 看官方宣传 MV', 'https://i.y.qq.com/v8/playsong.html?songid=230514158&amp;songtype=0" target="_blank" rel="noopener noreferrer">在 QQ 音乐听歌');
