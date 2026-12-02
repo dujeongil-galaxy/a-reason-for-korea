@@ -623,11 +623,21 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 .pick-poster-row { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 18px; flex: 1; }
 .pick-figure-poster { margin: 0; display: flex; flex-direction: column; }
 .pick-image-poster { width: 100%; height: 100%; flex: 1; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: top center; }
-/* 竖版海报（2:3 / 3:4）：完整显示，不裁掉海报上的剧名大字；用浅底衬边代替纯黑信箱 */
-.pick-image-poster.poster-tall { object-fit: contain; object-position: center top; background: var(--surface-2); }
+/* 竖版海报（2:3 / 3:4）：完整显示，不裁掉海报上的剧名大字。
+   站长 2026-12-02 要求参考 K-pop 卡片「图片在上面」：剧集卡改单列，
+   海报放在上方通栏浅底带里居中显示、限高 300px
+   （若按 2:3 自然比例铺满会高达 750px，卡片过长反而难看）。 */
+.pick-image-poster.poster-tall {
+  object-fit: contain; object-position: center;
+  height: 300px; flex: none;
+  background: var(--surface-2); border-radius: 10px;
+}
+.pick-poster-row:has(.pick-image-poster.poster-tall) { grid-template-columns: 1fr; }
+.pick-figure-poster:has(.pick-image-poster.poster-tall) { max-width: none; align-items: center; }
+.pick-figure-poster:has(.pick-image-poster.poster-tall) .pick-image-credit { text-align: center; }
 /* 横版缩略图（MV 封面 16:9 / 游戏头图 2.14:1 / 4:3 / 方形单曲封面）：
    改通栏按图片自然比例完整显示，不再在 210px 窄列里被 cover 裁成竖条
-   （站长 2026-12-02 要求）。竖版海报 poster-tall 仍走两列并排，不受影响。 */
+   （站长 2026-12-02 要求）。竖版海报同样改成图片在上，见上面一条。 */
 .pick-poster-row:has(.pick-image-poster:not(.poster-tall)) { grid-template-columns: 1fr; }
 .pick-figure-poster:has(.pick-image-poster:not(.poster-tall)) { max-width: none; }
 .pick-image-poster:not(.poster-tall) { height: auto; flex: none; object-fit: contain; }
@@ -638,6 +648,9 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 @media (max-width: 420px) {
   .pick-poster-row { grid-template-columns: 1fr; }
   .pick-figure-poster { max-width: 150px; }
+  /* 剧集卡片海报通栏带在手机端同样生效，不能被 150px 限制挤回窄条 */
+  .pick-poster-row:has(.pick-image-poster.poster-tall) { grid-template-columns: 1fr; }
+  .pick-figure-poster:has(.pick-image-poster.poster-tall) { max-width: none; }
 }
 .pick-title {
   font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.8rem);

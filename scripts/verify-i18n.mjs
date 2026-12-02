@@ -3242,9 +3242,19 @@ function verify(state) {
     }
   }
   /* 2026-12-02 站长追加：①横版缩略图不许在 210px 窄列里被 cover 裁成竖条，
-     须通栏按自然比例完整显示（poster-tall 竖版海报仍两列）；②弹窗加底部
-     「收起」按钮，手机上滚到底就能关，不必够右上角 ×。 */
+     须通栏按自然比例完整显示；②弹窗加底部「收起」按钮，手机上滚到底就能关；
+     ③剧集板块参考 K-pop 改成图片在上：竖版海报通栏居中、限高 300px。 */
   {
+    // 剧集卡片：竖版海报同样改成图片在上（单列 + 通栏带限高 + 居中）
+    if (!/\.pick-poster-row:has\(\.pick-image-poster\.poster-tall\)\s*\{[^}]*grid-template-columns:\s*1fr\s*[;}]/.test(state.css))
+      errors.push('css: 剧集卡片须单列图片在上，不许 210px 窄列左图右文');
+    if (!/\.pick-image-poster\.poster-tall\s*\{[^}]*height:\s*300px/.test(state.css))
+      errors.push('css: 竖版海报图带须限高 300px，防卡片过长');
+    if (!/\.pick-image-poster\.poster-tall\s*\{[^}]*object-position:\s*center[;}]/.test(state.css))
+      errors.push('css: 竖版海报须在通栏带里居中显示');
+    const mobileBlock = (state.css.match(/@media\s*\(max-width:\s*420px\)\s*\{[\s\S]*?\n\}/) || [''])[0];
+    if (!/\.pick-figure-poster:has\(\.pick-image-poster\.poster-tall\)\s*\{\s*max-width:\s*none/.test(mobileBlock))
+      errors.push('css: 手机端竖版海报须通栏，不能被 150px 限制挤回窄条');
     // 横版缩略图：非 poster-tall 的 pick-image-poster 必须完整显示
     if (!/\.pick-poster-row:has\(\.pick-image-poster:not\(\.poster-tall\)\)\s*\{[^}]*grid-template-columns:\s*1fr/.test(state.css))
       errors.push('css: 横版缩略图卡必须通栏（grid-template-columns: 1fr），不许留 210px 窄列');
@@ -3252,7 +3262,7 @@ function verify(state) {
       errors.push('css: 横版缩略图必须 object-fit: contain 完整显示，不许 cover 裁切');
     if (!/\.pick-image-poster:not\(\.poster-tall\)\s*\{[^}]*height:\s*auto/.test(state.css))
       errors.push('css: 横版缩略图必须 height: auto 按自然比例，不许撑满卡片高度');
-    // 不能误伤竖版海报：poster-tall 仍须 contain + 两列结构断言仍在上方
+    // 横竖两类都不许退回 cover 裁切
     if (/\.pick-image-poster:not\(\.poster-tall\)\s*\{[^}]*object-fit:\s*cover/.test(state.css))
       errors.push('css: 横版缩略图退回 object-fit: cover');
 
@@ -4843,7 +4853,21 @@ const faults = [
     s.css = s.css.replace(/\.review-modal\s*\{[^}]*align-items:\s*center/, m => m.replace(/align-items:\s*center/, 'align-items: flex-end'));
   } },
   { name: 'tall posters cropped again', mutate: s => {
-    s.css = s.css.replace('.pick-image-poster.poster-tall { object-fit: contain; object-position: center top; background: var(--surface-2); }', '.pick-image-poster.poster-tall { object-fit: cover; object-position: top center; }');
+    s.css = s.css.replace(/\.pick-image-poster\.poster-tall\s*\{[^}]*object-fit:\s*contain/, m => m.replace(/object-fit:\s*contain/, 'object-fit: cover'));
+  } },
+  { name: 'drama poster row back to two columns', mutate: s => {
+    // 桌面 + 手机两处都要改：只改一处会被整页搜索的断言用另一处蒙混过去
+    s.css = s.css.replace(/\.pick-poster-row:has\(\.pick-image-poster\.poster-tall\)\s*\{[^}]*grid-template-columns:\s*1fr\s*[;}]/g,
+      m => m.replace('grid-template-columns: 1fr', 'grid-template-columns: minmax(0, 210px) minmax(0, 1fr)'));
+  } },
+  { name: 'drama poster height unbounded again', mutate: s => {
+    s.css = s.css.replace(/\.pick-image-poster\.poster-tall\s*\{[^}]*height:\s*300px/, m => m.replace('height: 300px', 'height: auto'));
+  } },
+  { name: 'drama poster pushed to top edge', mutate: s => {
+    s.css = s.css.replace(/\.pick-image-poster\.poster-tall\s*\{[^}]*object-position:\s*center/, m => m.replace('object-position: center', 'object-position: center top'));
+  } },
+  { name: 'mobile drama poster narrowed again', mutate: s => {
+    s.css = s.css.replace(/(@media\s*\(max-width:\s*420px\)\s*\{[\s\S]*?\.pick-figure-poster:has\(\.pick-image-poster\.poster-tall\)\s*\{\s*max-width:\s*)none/, '$1150px');
   } },
   { name: 'drama3 modal body restored inline prefix', mutate: s => {
     for (const l of LANGS) s.dict[l].html['picks.drama3.review'] = '站长备注：' + s.dict[l].html['picks.drama3.review'];
