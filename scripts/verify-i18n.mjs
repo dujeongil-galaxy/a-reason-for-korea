@@ -41,7 +41,7 @@ const ARCHIVE_LINKS = [
 const FORBIDDEN_DEAD_DOMAINS = ['gd.people.com.cn', 'news.sxrb.com'];
 /* Mobile switcher labels: every one is a two-letter uppercase Latin code.
    No CJK glyph anywhere, including Chinese — the whole set must be one system. */
-const SHORT_LABELS = { zh: 'CN', en: 'EN', jp: 'JP', ko: 'KR' };
+const SHORT_LABELS = { zh: 'CN', en: 'EN', jp: 'JA', ko: 'KR' };
 const SHORT_LABEL_PATTERN = /^[A-Z]{2}$/;
 /* Two archives are dead, one is alive; the check date must stay visible. */
 const STATUS_COUNTS = { dead: 2, live: 1 };
@@ -3707,8 +3707,11 @@ const faults = [
   { name: 'Chinese short label is not uppercase Latin', mutate: s => {
     s.pages.en = s.pages.en.replace('aria-hidden="true">CN<', 'aria-hidden="true">cn<');
   } },
-  { name: 'Japanese short label is not JP', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('aria-hidden="true">JP<', 'aria-hidden="true">日<');
+  { name: 'Japanese short label reverted to JP', mutate: s => {
+    s.pages.jp = s.pages.jp.replace('aria-hidden="true">JA<', 'aria-hidden="true">JP<');
+  } },
+  { name: 'Japanese short label is not JA', mutate: s => {
+    s.pages.jp = s.pages.jp.replace('aria-hidden="true">JA<', 'aria-hidden="true">日<');
   } },
   { name: 'short label missing from generated page', mutate: s => {
     s.pages.ko = s.pages.ko.replace(/<span class="lang-short"[^>]*>EN<\/span>/, '');

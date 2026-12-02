@@ -85,9 +85,9 @@ function translateAttrs(html, dict) {
 }
 
 /* --- 3. language switch links + current state --- */
-/* 路径/文件夹/内部标识层 = jp（2026-11-13 站长指令：文件夹与网址从 ja 统一为 jp，
-   与语言切换器的 JP 徽标一致）；W3C 语言代码层仍按 ISO 639-1：日语页的
-   <html lang> / hreflang / <a lang> 保持 "ja"（jp 不是合法语言代码），
+/* 路径/文件夹/内部标识层 = jp（2026-11-13 站长指令：文件夹与网址从 ja 统一为 jp）；
+   手机端短徽标按 2026-12-03 站长指令改为 JA，与 W3C 语言代码层的 ISO 639-1 "ja" 一致：
+   日语页的 <html lang> / hreflang / <a lang> 仍为 "ja"（jp 不是合法语言代码），
    styles.css 的 html[lang="ja"] 字体栈选择器也依赖这一点。 */
 const LANG_ATTR = { jp: 'ja' };
 
