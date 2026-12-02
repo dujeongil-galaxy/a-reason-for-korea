@@ -956,6 +956,14 @@ function verify(state) {
       if (dokdoCard.includes(stale)) errors.push('zh: 独岛歌词仍有旧字幕版残留 -> ' + stale);
     }
     if (!dokdoCard.includes('韩文由 Gemini 整理')) errors.push('zh: 独岛歌词来源说明未标注 Gemini');
+    /* 2026-12-03 站长：歌词末尾额外挂一段给豆包的差评——自己写、不抄站长原话，
+       必须点名豆包、翻译被拒、拿政治/领土争议当借口，且红框样式存在。 */
+    if (!dokdoCard.includes('lyrics-stanza-rant')) errors.push('zh: 独岛歌词缺给豆包的差评块');
+    for (const rant of ['给豆包的差评', '政治议题', '领土争议', '无法翻译', '翻译工具']) {
+      if (!dokdoCard.includes(rant)) errors.push('zh: 豆包差评缺关键内容 -> ' + rant);
+    }
+    if (!/\.lyrics-stanza-rant\s*\{[^}]*border-left-color:\s*#B4442F/.test(state.css))
+      errors.push('css: 豆包差评块须有醒目红框样式');
     /* 2026-12-02 站长：独岛是 grid 之外的独立卡，封面铺满整卡约 700px 太抢眼，
        要缩成 360px 小图。这条断言锁住「不回退成通栏大图」。 */
     if (!/\.dokdo-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/.test(state.css))
@@ -4777,6 +4785,15 @@ const faults = [
   } },
   { name: 'Dokdo lyrics line-count label drifted back to 66', mutate: s => {
     s.source = s.source.replace('中韩对照歌词（37 行）', '中韩对照歌词（66 行）');
+  } },
+  { name: 'Doubao rant block removed', mutate: s => {
+    s.source = s.source.replace(/<div class="lyrics-stanza lyrics-stanza-rant">[\s\S]*?<\/div>\s*/, '');
+  } },
+  { name: 'Doubao rant stripped of refusal keywords', mutate: s => {
+    s.source = s.source.replace('张口"政治议题"、闭口"领土争议"', '张口"这个"、闭口"那个"');
+  } },
+  { name: 'Doubao rant red style removed', mutate: s => {
+    s.css = s.css.replace(/\.lyrics-stanza-rant\s*\{[^}]*\}/, '');
   } },
   { name: 'Dokdo lyrics default expanded', mutate: s => {
     s.source = s.source.replace('<details class="lyrics-block">', '<details class="lyrics-block" open>');
