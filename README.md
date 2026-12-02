@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`dee93eb`（2026-12-02）《来自星星的你》卡备注与观看区间距 0px→32px；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`385fa92`（2026-12-03）永卓《꺾어》中文改挂网易云官方 MV（纠正「网易云无 MV」的错误说法）；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
