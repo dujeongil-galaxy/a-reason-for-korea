@@ -2,6 +2,15 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-02 · a04546c · 四张游戏卡史实与链接更正
+
+- **站长反馈**：「神佑释放一直都是免费的啊，什么叫已转为免费游玩？只不过之前是 Neowiz，现在给了 valofe；永恒轮回，前身为黑色幸存者；劲舞团有台服 au.mangot5.com，中文版不动，英文版 Steam 上就有，你看一下日韩，没有的话就推台服了；모두의마블 不准改，换回 YouTube。」
+- **神佑释放**：note 由「已转为免费游玩」改为「上线起即为免费游玩，并非后来才转免费」；desc 改为 Neowiz 开发、2022 年起 VALOFE 接手运营。外网核实：2021-08-06 上线即 free-to-play，2022-01-26 运营权由 Neowiz 转 VALOFE。
+- **永恒轮回**：desc 补「前身为 2D 游戏《黑色幸存者》(Black Survival)」。外网核实：Nimble Neuron 本作是 2015 年《黑色幸存者》的 3D 平行世界作。
+- **劲舞团四服**：中文版国服 au.9you.com 不动；英文版改挂 Steam 官方英文版 app 349720（T3 开发 / Redbana 发行）；日文版推台服 au.mangot5.com（日服 X-BEAT 2016-03-31 停运，无本地服）；韩文版保留 audition.hanbiton.com（实测 200 仍运营）。串区断言同步收紧：en/jp 不再共用台服，去掉旧豁免。
+- **momasong**：撤销上一轮「没 MV 挂 QQ 音乐」的误改——这张卡本身有官方 YouTube 宣传 MV（2lTXrUiOhB4），中文页换回 YouTube，四语 note 恢复原口径；中文源 YouTube 白名单恢复该卡（独岛 + momasong 两处整卡例外）。
+- 验收：`VERIFY OK 607 nodes / 94 attrs`、`SELF-TEST 426/426`（新增 5 组故障注入），CDP 四语桌面各 5 项共 20 项全 PASS。
+
 ## 2026-12-02 · 1fe79fb · 修复手机端 K-pop 图片被压小
 
 - **站长反馈**：「手机端 kpop 不显示图片。」

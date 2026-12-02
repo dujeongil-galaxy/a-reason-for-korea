@@ -950,3 +950,11 @@
 - **定位法**：CDP 用 `Runtime.evaluate` 遍历 `document.styleSheets.cssRules`，删除所有 `selectorText` 含 `:has` 的规则（含 media 内递归），模拟不支持 `:has()` 的浏览器，再量图片几何——这是唯一能复现用户真机问题的方法，常规视口测不出来。
 - **修法**：核心布局不依赖 `:has()`。基础 `.pick-poster-row` 直接 `grid-template-columns:1fr`（所有卡片都已是图片在上的单列），删掉手机 media 里的 `max-width:150px` 和 `:has` 兜底。`:has` 只留作渐进增强（竖版海报居中），不支持也不影响可用性。
 - **机器强制**：verify 锁基础 `.pick-poster-row` 单列（行首锚定 `^\.pick-poster-row`，否则被 `:has` 规则蒙混）+ 手机块禁 `max-width:150px` + 2 组故障注入；CDP 常规四语桌面/手机 + 模拟无 `:has` 浏览器（K-pop 308×174）+ 剧卡/独岛卡复验。
+
+## 121. 通用规则套到例外卡；事实类文案不能凭印象写
+
+- **坑一**：上一轮按站长「没有 MV 的挂 QQ 音乐或网易云」规则，把 momasong（朴振英《모두의마블 Song》）中文页也改成了 QQ 音乐单曲页——但这张卡**本身有官方 YouTube 宣传 MV**（2lTXrUiOhB4），不属于「没 MV」那一类。站长当场纠正「모두의마블 不准改，换回 YouTube」。教训：套通用规则前先确认这张卡是否真命中前提（有没有 MV），别看见「大陆无音源」就一律降级。
+- **坑二**：神佑释放 note 写「已转为免费游玩」——错。外网核实：2021-08-06 上线即 free-to-play，2022-01-26 只是运营权从 Neowiz 转给 VALOFE，从未「转免费」。永恒轮回 desc 漏了前身《黑色幸存者》。事实类文案（免费/收费、开发商、前身、服务器现状）必须查权威来源再写，不能凭游戏名或印象编。
+- **定位法**：链接是否失效用 `curl -o /dev/null -w "%{http_code}"` 实测（韩服 hanbiton 站外 curl 首探返回 000，换 `http://` 再探才 200 并跳转到 https，别一次失败就判死）；Steam/运营权沿革用商店页 + 官方公告交叉核对。
+- **修法**：momasong 撤销降级、中文页换回 YouTube，四语 note 恢复原口径，中文源 YouTube 白名单恢复该卡（与独岛卡并列两个整卡例外）；神佑释放/永恒轮回文案按核实事实改写；劲舞团按 zh 国服 / en Steam / jp 台服 / ko 韩服分配，串区断言去掉 en/jp 共用台服的旧豁免。
+- **机器强制**：verify 锁神佑释放 note 口径（禁「已转为免费」）、desc 含 Neowiz/VALOFE、永恒轮回 desc 含 Black Survival、劲舞团四语各自链接、momasong 中文页 YouTube 且禁 songid；5 组故障注入；CDP 四语桌面 20 项渲染核对。
