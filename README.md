@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`a9f3510`（2026-12-02）没有 MV 的三张音乐卡（JISOO / 永卓 / 旅游大亨）中文页改挂 QQ 音乐听歌页，外文页保持 YouTube；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`d6f971b`（2026-12-02）Trouble Maker 卡 note 改成访客口径（删 vid / id=5234 / 内部规则引用），并加断言防止内部用语回流；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
