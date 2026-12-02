@@ -160,8 +160,10 @@ ol, ul { padding: 0; list-style: none; }
   /* 透明桥接覆盖三级菜单与「玩游戏」项之间的空隙，保证鼠标能移过去 */
   content: ""; position: absolute; left: -22px; right: 0; top: -12px; height: 12px;
 }
+/* 2026-12-03：三级菜单也走 400ms 延迟关闭（与二级一致），鼠标斜着移向子项不再瞬间收起 */
 .nav-dropdown-games:hover .nav-dropdown-submenu,
-.nav-dropdown-games:focus-within .nav-dropdown-submenu { display: block; }
+.nav-dropdown-games:focus-within .nav-dropdown-submenu,
+.nav-dropdown-games.is-open .nav-dropdown-submenu { display: block; }
 .nav-dropdown-submenu a {
   display: block; padding: 9px 12px; border-radius: 8px; white-space: nowrap;
 }

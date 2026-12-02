@@ -1405,8 +1405,8 @@ function verify(state) {
     errors.push('css: transparent bridge above dropdown missing');
   }
   /* 2026-12-02 桌面三级菜单：必须悬停/聚焦展开（站长「要的就是鼠标悬停」） */
-  if (!/\.nav-dropdown-games:hover \.nav-dropdown-submenu,[\s\S]{0,120}?\.nav-dropdown-games:focus-within \.nav-dropdown-submenu\s*\{[^}]*display:\s*block/.test(state.css)) {
-    errors.push('css: desktop games submenu must open on hover/focus-within');
+  if (!/\.nav-dropdown-games:hover \.nav-dropdown-submenu,[\s\S]{0,200}?\.nav-dropdown-games:focus-within \.nav-dropdown-submenu,[\s\S]{0,200}?\.nav-dropdown-games\.is-open \.nav-dropdown-submenu\s*\{[^}]*display:\s*block/.test(state.css)) {
+    errors.push('css: desktop games submenu must open on hover/focus-within/is-open');
   }
   if (!/\.nav-dropdown-submenu::before/.test(state.css)) {
     errors.push('css: desktop games submenu transparent bridge missing');
@@ -1425,16 +1425,34 @@ function verify(state) {
     errors.push('css: nav dropdown .is-open rule missing');
   }
   const dropdownJs = state.appJs || '';
+  /* 2026-12-03：二级/三级各有一段 CLOSE_DELAY = 400，断言必须分段检查，
+     否则改坏其中一段会被另一段蒙混过去（self-test 实测漏判过一次）。 */
+  const gamesAt = dropdownJs.indexOf("var games = document.querySelector('.nav-dropdown-games')");
+  const primaryJs = gamesAt < 0 ? dropdownJs : dropdownJs.slice(0, gamesAt);
+  const gamesJs = gamesAt < 0 ? '' : dropdownJs.slice(gamesAt);
   if (!/dd\.addEventListener\('mouseenter',\s*openNow\)/.test(dropdownJs))
     errors.push('app.js: dropdown mouseenter open handler missing');
   if (!/dd\.addEventListener\('mouseleave',\s*closeLater\)/.test(dropdownJs))
     errors.push('app.js: dropdown mouseleave delayed-close handler missing');
-  if (!/CLOSE_DELAY\s*=\s*400/.test(dropdownJs))
+  if (!/CLOSE_DELAY\s*=\s*400/.test(primaryJs))
     errors.push('app.js: dropdown 400ms close delay missing');
   if (!/function\s+closeLater\s*\(\)/.test(dropdownJs))
     errors.push('app.js: dropdown closeLater (timer cancel) missing');
   if (/trigger\.addEventListener\('click'/.test(dropdownJs))
     errors.push('app.js: dropdown must be hover-driven, not click-to-toggle');
+
+  /* 2026-12-03 站长：玩游戏的下一级菜单也要延迟，否则鼠标放不上去。
+     三级菜单复用二级那套 is-open + 400ms 延迟，四条断言缺一不可。 */
+  if (!gamesJs)
+    errors.push('app.js: games submenu hover-delay logic missing');
+  if (!/games\.addEventListener\('mouseenter',\s*openNow\)/.test(gamesJs))
+    errors.push('app.js: games submenu mouseenter open handler missing');
+  if (!/games\.addEventListener\('mouseleave',\s*closeLater\)/.test(gamesJs))
+    errors.push('app.js: games submenu mouseleave delayed-close handler missing');
+  if (!/games\.classList\.add\('is-open'\)/.test(gamesJs))
+    errors.push('app.js: games submenu is-open toggle missing');
+  if (!/CLOSE_DELAY\s*=\s*400/.test(gamesJs))
+    errors.push('app.js: games submenu 400ms close delay missing');
 
   /* 站长 2026-12-01 实测追问：下拉菜单不能被误删，且布局上「站长推荐」仍在导航里；
      grid 外单独摆放的三张卡（独岛 / 1theK / MelOn）必须与 grid 一样有 20px 间隔，
@@ -4906,6 +4924,16 @@ const faults = [
   } },
   { name: 'desktop games submenu hover removed', mutate: s => {
     s.css = s.css.replace('.nav-dropdown-games:hover .nav-dropdown-submenu,', '');
+  } },
+  { name: 'games submenu is-open CSS rule removed', mutate: s => {
+    s.css = s.css.replace(/,[\r\n]*\.nav-dropdown-games\.is-open \.nav-dropdown-submenu/, '');
+  } },
+  { name: 'games submenu mouseleave delayed close removed', mutate: s => {
+    s.appJs = s.appJs.replace("games.addEventListener('mouseleave', closeLater);", '');
+  } },
+  { name: 'games submenu close delay changed from 400', mutate: s => {
+    const i = s.appJs.indexOf("var games = document.querySelector('.nav-dropdown-games')");
+    if (i >= 0) s.appJs = s.appJs.slice(0, i) + s.appJs.slice(i).replace('CLOSE_DELAY = 400', 'CLOSE_DELAY = 50');
   } },
   { name: 'jisoo foreign page YouTube replaced by QQ MV (leak)', mutate: s => {
     s.source = s.source.replace('https://youtu.be/Pksr9T8m_aA', 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7');

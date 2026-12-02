@@ -309,6 +309,45 @@
     });
   })();
 
+  /* ---- 三级菜单「玩游戏 → 端游/手游/加速器/韩综」同样给延迟关闭 ----
+     2026-12-03 站长：鼠标根本放不上去。原三级只靠 CSS :hover，一离开就收起；
+     这里复用二级菜单的做法：mouseenter 立刻开，mouseleave 后等 400ms 再关，
+     期间回到菜单（含透明桥）就取消定时器。键盘 focus 同样给延迟。 */
+  (function () {
+    var games = document.querySelector('.nav-dropdown-games');
+    if (!games) return;
+    var CLOSE_DELAY = 400;
+    var timer = null;
+    function cancelClose() {
+      if (timer !== null) { window.clearTimeout(timer); timer = null; }
+    }
+    function openNow() {
+      cancelClose();
+      games.classList.add('is-open');
+    }
+    function closeNow() {
+      cancelClose();
+      games.classList.remove('is-open');
+    }
+    function closeLater() {
+      cancelClose();
+      timer = window.setTimeout(function () {
+        games.classList.remove('is-open');
+        timer = null;
+      }, CLOSE_DELAY);
+    }
+    games.addEventListener('mouseenter', openNow);
+    games.addEventListener('mouseleave', closeLater);
+    games.addEventListener('focusin', openNow);
+    games.addEventListener('focusout', function (e) {
+      if (!games.contains(e.relatedTarget)) closeLater();
+    });
+    var links = games.querySelectorAll('.nav-dropdown-submenu a');
+    Array.prototype.forEach.call(links, function (a) {
+      a.addEventListener('click', closeNow);
+    });
+  })();
+
   /* 附页（appendix）默认收起（站长 2026-11-25 指令，2026-12-02 扩展到手机端）：
      点击「附页：…」按钮才展开，再点一次收起；全视口一致，不再按屏幕宽度放行直接跳转。 */
   (function () {
