@@ -2,6 +2,13 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-03 · ce7080b · 缩 1theK/MelOn 平台卡封面 + 新增 Wax《지하철을 타고》单卡
+
+- 站长贴图指出「1theK、MelOn 还是那么大」——上次只缩了 Dokdo 卡，这两张平台卡横图仍铺满约 700px。给两张卡的 img 加 `platform-cover` class，CSS 锁 `min(360px, 100%)`；不动 article 结构，避开 verify 里对 `<article class="pick-card">` 的精确正则。
+- 新增 Wax（왁스）《지하철을 타고（乘地铁）》单卡：第三张专辑主打曲，发行日 2002-07-04（网易云专辑 1025798400000 + YouTube「3집 Official MV」交叉核对）。中文挂用户给的 QQ 短链展开后的官方 MV `y.qq.com/n/ryqq_v2/mv/x0033x7iadr`（meta 证实 Wax《지하철을 타고》MV在线看，`getinfo` em:0 可播）；三语挂 YouTube 官方 MV `4WvJBIyG-zk`。排在 milksong（2004）之后、Dokdo 独立卡之前。
+- 四语 i18n 各 7 键（label/title/desc/actions/note/imageCredit/imageAlt）同步；KPOP_SLUGS / 图片 / 中文链接 / YouTube ID / 日期 / 排序表全部更新。
+- 验收：`VERIFY OK 619 nodes / 96 attrs`、`SELF-TEST 446/446`（新增 6 组故障注入：平台缩图规则删、1theK/MelOn class 去掉、Wax 退回 YouTube、年份改错，均判红）；CDP 桌面/手机实测两张封面 360px / 308px、无横向溢出，Wax 中文 QQ 链接 + 三语 YouTube 全 PASS，两张截图肉眼确认。
+
 ## 2026-12-03 · 4c60161 · JISOO《ADDICTED》中文改挂 QQ 音乐官方 MV
 
 - 站长甩出 `y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7` 质问「这就是你妈说的没有 MV」。核实：页面 meta 写明「JISOO《ADDICTED》MV在线看」「ADDICTED,JISOO,...官方mv」，是 QQ 音乐官方 MV 页面。此前我拿 `vv.video.qq.com/getinfo` 返回 `em:61 该内容暂不可观看` 当成「没有 MV」——播放接口限制不等于 MV 页面不存在，与永卓那次是同一个错。

@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`4c60161`（2026-12-03）JISOO《ADDICTED》中文改挂 QQ 音乐官方 MV（纠正「播放接口受限=没有 MV」的错误）；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`ce7080b`（2026-12-03）1theK/MelOn 平台卡封面缩到 360px + 新增 Wax《지하철을 타고》单卡；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。

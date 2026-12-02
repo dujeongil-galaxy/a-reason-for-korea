@@ -992,3 +992,10 @@
 - **坑（重复犯）**：永卓那次把「画面不是同一支」当成没 MV，这次 JISOO 又拿播放接口 `em:61「该内容暂不可观看」` 写成「QQ 音乐只有单曲页、MV 暂不可观看、没有 MV」，还在校验故障注入里把真 MV 链接命名成 "dead QQ vid"。站长甩出 `y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7` 质问「这就是你妈说的没有 MV」。
 - **核实方法**：`y.qq.com/n/ryqq_v2/mv/<vid>` 加浏览器 UA 抓页面，`<meta name="keywords"/"description">` 会写明歌名 + 「MV在线看／官方mv」——这是 MV 页面存在的证据；`getinfo` 的 `em:61` 只是播放接口在当前 IP/平台的地区或授权限制。判断「有没有 MV」看页面存在与否，不看播放接口能不能取到流。
 - **机器强制**：verify 锁中文页精确 QQ MV URL、禁 songid/YouTube/si，note 既禁旧说法（「暂不可观看」「单曲页」）又必须有正向说法（「QQ 音乐看官方 MV」）——**只写禁词断言会被「删掉肯定句」绕过，故障注入当场抓到这一点**（第一次 440/441，补正向断言后 441/441）。永卓 note 同样补了正向断言。
+
+## 127. 站长说「还是那么大」= 上次只缩了一处，同类卡要一起扫；只给短链时先展开再核实
+
+- **坑（漏改同类）**：上次缩图只做了 Dokdo 独立卡，站长看到 1theK / MelOn 两张平台卡横图仍铺满整卡，说「还是那么大」。收到这类反馈要按同类全扫一遍（平台卡 / grid 外独立卡 / 普通音乐卡），不要只改被点名的那一张。
+- **做法**：给两张平台卡 img 加 `platform-cover` class，另起 `.pick-image-poster.platform-cover { width: min(360px, 100%) }`；**不动 article 的 class**——verify 里 MelOn 卡用 `<article class="pick-card">` 精确正则匹配，改 class 会误伤。
+- **短链处理**：站长只扔了 `c6.y.qq.com/base/fcgi-bin/u?__=I64Fyx3LzkTC`，先 `curl -sL -w '%{url_effective}'` 展开成 `y.qq.com/n/ryqq_v2/mv/x0033x7iadr`，再抓页面 meta 确认是 Wax《지하철을 타고》官方 MV + `getinfo` em:0 可播。**没说用途时先问，不要自作主张加卡**；站长明确「单独加卡」后再动手。
+- **机器强制**：verify 锁两张平台卡都有 platform-cover class + CSS 360px 上限，Wax 进 KPOP 全套映射（中文 QQ MV / 三语 YouTube ID / 2002-07-04 / 第三张专辑 / 排序在 milksong 后）；6 组故障注入全判红；CDP 桌面手机实测宽度 + 四语链接核对。
