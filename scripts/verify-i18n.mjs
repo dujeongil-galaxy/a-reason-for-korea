@@ -220,7 +220,7 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
+const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
@@ -232,7 +232,7 @@ const KPOP_IMAGE = {
   ugogirl: 'assets/mv-ugogirl.jpg', nobody: 'assets/mv-nobody.jpg', bulkot: 'assets/mv-bulkot.jpg',
   troublemaker: 'assets/mv-troublemaker.jpg',
   universe: 'assets/mv-universe.jpg',
-  girlcrush: 'assets/mv-girlcrush.jpg', catallena: 'assets/mv-catallena.jpg',
+  girlcrush: 'assets/mv-girlcrush.jpg', minnie: 'assets/mv-minnie.jpg', catallena: 'assets/mv-catallena.jpg',
   fiestar: 'assets/mv-fiestar.jpg', fourminute: 'assets/mv-fourminute.jpg'
 };
 const KPOP_ZH_LINK = {
@@ -248,6 +248,7 @@ const KPOP_ZH_LINK = {
   jeonwondiary: 'y.qq.com/n/ryqq_v2/mv/p0024ssflc6', daybyday: 'y.qq.com/n/ryqq_v2/mv/S0010RmxY1E',
   ugogirl: 'y.qq.com/n/ryqq_v2/mv/s001851naq8', nobody: 'y.qq.com/n/ryqq_v2/mv/Z0090xOE1Ci', bulkot: 'y.qq.com/n/ryqq_v2/mv/n0011yfnxrg',
   girlcrush: 'i.y.qq.com/v8/playsong.html?songid=413013917',
+  minnie: 'music.163.com/mv?id=14600887',
   troublemaker: 'music.163.com/mv?id=5234',
   universe: 'y.qq.com/n/ryqq_v2/mv/v0021s06nk5',
   catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'music.163.com/mv?id=10799469',
@@ -265,15 +266,15 @@ const KPOP_YT_ID = {
   ugogirl: 'v8Y3NL1KeNQ', nobody: 'QZBn1e9pr2Q', bulkot: 'lgRyvKDb9oI',
   troublemaker: 'jXmVh1taBYM',
   universe: 'UWIGP0JuFAA',
-  girlcrush: 'F_06BQXvij0', catallena: 'Ahif51hqeA8', fiestar: '72se2qL33y4', fourminute: 'IooU0Dsckp8'
+  girlcrush: 'F_06BQXvij0', minnie: 'pPLX4Y37dD0', catallena: 'Ahif51hqeA8', fiestar: '72se2qL33y4', fourminute: 'IooU0Dsckp8'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', seoeve:'2024', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004' };
-const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
@@ -328,8 +329,8 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong'],
-    year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong'],
+    year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
             catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, troublemaker:2011, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
@@ -3277,7 +3278,7 @@ function verify(state) {
       errors.push('css: 横版缩略图退回 object-fit: cover');
 
     const DONE_TEXT = { zh: '收起', en: 'Close', jp: '閉じる', ko: '닫기' };
-    for (const slug of ['universe', 'drama3']) {
+    for (const slug of ['universe', 'drama3', 'daybyday']) {
       const key = 'picks.' + slug + '.reviewDone';
       for (const lang of ['zh', ...LANGS]) {
         const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
@@ -3295,6 +3296,81 @@ function verify(state) {
     }
     if (!/\.review-modal-done\s*\{[^}]*min-height:\s*44px/.test(state.css))
       errors.push('css: 收起按钮须 min-height: 44px 给手机足够触控面积');
+
+    /* 2026-12-02 站长批准推送 T-ara 退团事件弹窗：口径保持中立（用户明确选「保持中立」），
+       只陈列可核实时间线，不写「霸凌属实」也不写「纯属误会」。四语都必须是弹窗，
+       不得退回卡片内联，正文关键词与中立收尾句都必须保留。 */
+    {
+      const TARA_MODAL = 'tara-review-modal';
+      const TARA_TOKEN = {
+        zh: ['刘花英', '2017 年', '认定结论', '不对当事人是非作判断'],
+        en: ['Hwayoung', '2017', 'No police or court', 'does not judge'],
+        jp: ['ファヨン', '2017年', '警察や裁判所', '判断しません'],
+        ko: ['화영', '2017년', '경찰이나 법원', '판단하지 않습니다']
+      };
+      for (const lang of ['zh', ...LANGS]) {
+        const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
+        const nodes = extractNodes(page);
+        const review = nodes['picks.daybyday.review'] || '';
+        for (const token of TARA_TOKEN[lang])
+          if (!review.includes(token)) errors.push(lang + ': tara 弹窗正文丢失中立口径关键词 "' + token + '"');
+        const cardMatch = page.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.daybyday\.label">[\s\S]*?<\/article>/);
+        if (!cardMatch) {
+          errors.push(lang + ': daybyday 卡缺失（tara 弹窗入口无处挂载）');
+        } else {
+          if (/class="pick-review"/.test(cardMatch[0]))
+            errors.push(lang + ': tara 事件正文不得内联在卡里，必须是弹窗');
+          if (!cardMatch[0].includes('data-review-open="' + TARA_MODAL + '"'))
+            errors.push(lang + ': daybyday 卡缺 tara 弹窗入口按钮');
+        }
+        for (const key of ['reviewButton', 'reviewTitle', 'review', 'reviewDone'])
+          if (!page.includes('data-i18n="picks.daybyday.' + key + '"'))
+            errors.push(lang + ': tara 弹窗缺 data-i18n 键 ' + key);
+        if (!page.includes('data-i18n-aria-label="picks.daybyday.reviewCloseAria"'))
+          errors.push(lang + ': tara 弹窗关闭按钮缺 aria 键');
+        const modalStart = page.indexOf('<div class="review-modal" id="' + TARA_MODAL + '"');
+        if (modalStart < 0) {
+          errors.push(lang + ': tara 弹窗缺失');
+        } else {
+          const modal = page.slice(modalStart);
+          if (!/^<div class="review-modal"[^>]*\bhidden>/.test(modal))
+            errors.push(lang + ': tara 弹窗必须默认 hidden');
+          if (!modal.includes('role="dialog"') || !modal.includes('aria-modal="true"'))
+            errors.push(lang + ': tara 弹窗缺 dialog 语义');
+          if (!modal.includes('class="review-modal-body" data-i18n="picks.daybyday.review"'))
+            errors.push(lang + ': tara 弹窗正文节点缺失');
+          if (!modal.includes('data-review-close'))
+            errors.push(lang + ': tara 弹窗关闭控件缺失');
+        }
+      }
+    }
+
+    /* 2026-12-02 站长指定新增 MINNIE《In The Novel》：中文页挂网易云 MV 14600887
+       （明确「这次用网易云，不用 QQ 音乐」），四语外文页挂 YouTube pPLX4Y37dD0（去 si）。
+       发行日期 2023-01-26，排在 girlcrush(2023-02-05) 之后、minty(2019) 之前。 */
+    {
+      const MZ_LINK = 'music.163.com/mv?id=14600887';
+      const MY_ID = 'pPLX4Y37dD0';
+      const mZhAct = extractNodes(state.source)['picks.minnie.actions'] || '';
+      if (!mZhAct.includes(MZ_LINK)) errors.push('zh: minnie 中文页须挂网易云 MV 14600887');
+      if (/y\.qq\.com/.test(mZhAct)) errors.push('zh: minnie 中文页不得挂 QQ 音乐');
+      if (/youtu\.?be|youtube\.com/.test(mZhAct)) errors.push('zh: minnie 中文页禁挂 YouTube');
+      if (!assetRefs(state.source).includes(KPOP_IMAGE.minnie))
+        errors.push('zh: minnie 缩略图 assets/mv-minnie.jpg 未被引用');
+      for (const lang of LANGS) {
+        const nodes = extractNodes(state.pages[lang] || '');
+        const act = nodes['picks.minnie.actions'] || '';
+        if (!act.includes('https://youtu.be/' + MY_ID))
+          errors.push(lang + ': minnie 缺指定 YouTube pPLX4Y37dD0');
+        if (/si=[A-Za-z0-9_-]+/.test(act)) errors.push(lang + ': minnie YouTube 不得带 si 跟踪');
+        if (/y\.qq\.com|music\.163\.com/.test(act))
+          errors.push(lang + ': minnie 外文页不得泄漏大陆链接');
+        if (!nodes['picks.minnie.note'] || !nodes['picks.minnie.note'].includes('2023-01-26'))
+          errors.push(lang + ': minnie 缺发行日期 2023-01-26');
+        if (!nodes['picks.minnie.desc'] || !/G\)I-DLE|\(G\)I-DLE/.test(nodes['picks.minnie.desc']))
+          errors.push(lang + ': minnie desc 须写明 (G)I-DLE 成员身份');
+      }
+    }
 
     /* 站长 2026-12-02：4MINUTE《이름이 뭐예요?》此前挂的 w00166jjwyw 是
        「K-Poppin' Dancing Queen 版」且播放接口 em:62 审核中；换成官方 MV
@@ -4937,6 +5013,34 @@ const faults = [
   { name: 'review done label wrong language', mutate: s => {
     s.dict.jp.html['picks.universe.reviewDone'] = 'Close';
     s.pages.jp = s.pages.jp.replace('data-i18n="picks.universe.reviewDone">閉じる', 'data-i18n="picks.universe.reviewDone">Close');
+  } },
+  { name: 'tara modal opener removed', mutate: s => {
+    for (const l of ['zh', ...LANGS]) {
+      const p = l === 'zh' ? 'source' : 'pages';
+      if (l === 'zh') s.source = s.source.replace(/<button[^>]*data-review-open="tara-review-modal"[^>]*>事件始末<\/button>/, '');
+      else s.pages[l] = s.pages[l].replace(/<button[^>]*data-review-open="tara-review-modal"[^>]*>[^<]*<\/button>/, '');
+    }
+  } },
+  { name: 'tara modal body back to inline card', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.daybyday.review">2012 年', 'data-i18n="picks.daybyday.review">站长备注：2012 年');
+    for (const l of LANGS) s.dict[l].html['picks.daybyday.review'] = '站长备注：' + s.dict[l].html['picks.daybyday.review'];
+  } },
+  { name: 'tara modal no longer hidden', mutate: s => {
+    s.source = s.source.replace('<div class="review-modal" id="tara-review-modal" hidden>', '<div class="review-modal" id="tara-review-modal">');
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace('<div class="review-modal" id="tara-review-modal" hidden>', '<div class="review-modal" id="tara-review-modal">');
+  } },
+  { name: 'tara neutrality lost (claims bullying proven)', mutate: s => {
+    s.source = s.source.replace('这里仅陈列可核实的时间线，不对当事人是非作判断。', '由此可知集体霸凌属实。');
+    for (const l of LANGS) s.dict[l].html['picks.daybyday.review'] = s.dict[l].html['picks.daybyday.review'].replace(/[\s\S]{0,60}$/, '霸凌属实。');
+  } },
+  { name: 'minnie zh link reverted to QQ', mutate: s => {
+    s.source = s.source.replace('https://music.163.com/mv?id=14600887', 'https://y.qq.com/n/ryqq_v2/mv/a0015v5ss8u');
+  } },
+  { name: 'minnie foreign page YouTube ID swapped', mutate: s => {
+    mutateCardNote(s, 'en', 'minnie', 'https://youtu.be/pPLX4Y37dD0', 'https://youtu.be/IooU0Dsckp8');
+  } },
+  { name: 'minnie release date changed', mutate: s => {
+    for (const l of LANGS) s.dict[l].html['picks.minnie.note'] = s.dict[l].html['picks.minnie.note'].replace('2023-01-26', '2023-02-05');
   } },
   { name: 'games submenu overlaps level-2 again', mutate: s => {
     s.css = s.css.replace('left: calc(100% + 10px); top: -8px;', 'left: calc(100% - 6px); top: -8px;');
