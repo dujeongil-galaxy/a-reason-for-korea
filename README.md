@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`020883a`（2026-12-02）PC 三级菜单不再覆盖二级菜单 + 修正 4MINUTE 官方 MV 链接；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`42887ec`（2026-12-02）韩剧板块参考 K-pop 改成图片在上（竖版海报通栏居中完整显示）；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
