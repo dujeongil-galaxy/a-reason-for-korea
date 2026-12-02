@@ -2,6 +2,12 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-02 · dee93eb · 《来自星星的你》卡备注与观看区间距修复
+
+- 站长贴图：「这个间隙还是不够明显，不能明显让人一眼看到间隙吗，站长备注和在奈飞观看时间的上下间隙」。实测 `.review-open` 与 `.pick-actions` 的 gap 是 **0px**——`.pick-poster-body .pick-actions { margin-top: auto }` 在 flex 容器没有剩余空间时算成 0，把通用 22px 覆盖掉了。
+- 新增 `.pick-poster-body .review-open + .pick-actions { margin-top: 32px }`，只命中「弹窗入口按钮紧跟操作区」的结构（目前只有《来自星星的你》卡）；其他卡片保持 auto 贴底逻辑不变。另一端《给你宇宙》的按钮后面是 `pick-note`，本来就有 16px，未动。
+- 验收：`VERIFY OK 613 nodes / 95 attrs`、`SELF-TEST 436/436`（新增「间距规则被删」「间距缩到 8px」两组故障注入，均判红）；CDP 桌面 1440 + 手机 390 真渲染实测 gap 均为 32px、无横向溢出，两张截图肉眼确认间隙一眼可见。
+
 ## 2026-12-02 · 16aeb0c · T-ara 事件始末改专题页（参考 minty），弹窗撤除
 
 - 站长贴图纠正：「专题页啊，你在做什么？看看 minty 是怎么设计的，好吗？」——上一版把 T-ara 事件做成半屏弹窗是做错了形态；minty 的做法是卡片留一条 `pick-report-link`，正文另开 `report/` 专题页。已照此改：T-ara《Day By Day》卡去掉「事件始末」按钮，改挂「专题报道：事件始末」，指向新建 `report/tara/`。

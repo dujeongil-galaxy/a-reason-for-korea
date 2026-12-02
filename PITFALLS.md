@@ -972,3 +972,10 @@
 - **坑（形态）**：上一版把 T-ara 事件做成半屏弹窗，站长贴图质问「专题页啊，你在做什么？看看 minty 是怎么设计的，好吗？」。站点里 minty 的做法是：卡片上一条 `pick-report-link`「专题报道：…」→ 独立 `report/minty/index.html`。**用户说「事件始末」指的是内容，不是交互控件；形态要照站内同类先例，不要自己发明弹窗。**
 - **坑（缓存误判）**：站长贴图说「不是说改吗，怎么还没刷新？」——截图里 1theK 描述还是旧的「中文、英文、日文、韩文」，线上已是「中文、日文、英文、韩文」，MelOn 卡和网易云备注也都已部署。比对线上 HTML 原文即可判定是浏览器缓存，不要因此重复改动或再推一遍。
 - **机器强制**：verify 锁 `report/tara/index.html` 存在、八节骨架、时间线表、中立口径关键词、禁止出现「霸凌属实」、回卡片链接与 minty 互链、sitemap 条目；四语卡必须 `href="report/tara/"` + `pick-report-link`，且不得再出现弹窗 id 或弹窗 i18n 键。5 组故障注入（删专题页／改成霸凌属实／删卡上链接／弹窗复活／sitemap 缺条目）全部判红；CDP 四语×桌面手机 80 项。
+
+## 124. `margin-top: auto` 在 flex 里没有剩余空间时等于 0：想让间隙「一眼可见」必须用固定值
+
+- **坑**：《来自星星的你》卡「站长备注」与「在 Netflix 观看（订阅）」贴在一起。通用 `.pick-actions { margin-top: 22px }` 被 `.pick-poster-body .pick-actions { margin-top: auto }` 覆盖；卡片内容撑满高度时没有剩余空间，auto 算成 0，实测 gap 0px。站长贴图「不能明显让人一眼看到间隙吗」。
+- **修法**：不要改那条 auto（它有「把操作区推到卡片底部对齐」的用途，verify 也锁着），另加更具体的相邻兄弟选择器 `.pick-poster-body .review-open + .pick-actions { margin-top: 32px }` 覆盖它。只影响这种相邻结构，其他卡片不动。
+- **量化口径**：视觉分组间隙不能只靠「有 margin 就行」——站内操作区内部 gap 是 12px、pick-note 是 16px，分组间隙要明显大于它们，取 32px；verify 设下限 28px，防以后被改小到看不出来。
+- **机器强制**：verify 断言 CSS 存在该规则且 `margin-top >= 28px`；2 组故障注入（删规则／改成 8px）均判红；CDP 桌面手机两视口实测 gap=32px + 无横向溢出 + 两张截图肉眼确认。
