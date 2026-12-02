@@ -631,12 +631,14 @@ const SUB_UNAVAILABLE = {
 };
 /* 已确认失效的订阅平台：Viki 三条剧集页实测打不开，四语一律禁挂。 */
 const DEAD_SUB_PLATFORMS = ['www.viki.com/tv/12699c-heirs', 'www.viki.com/tv/20503c-my-love-from-the-star'];
-/* 劲舞团服务器入口（2026-11-24 站长指定 + 外网核实）：
-   zh=大陆国服；en/jp=台服（日服 X-BEAT 2016 关服）；ko=韩服 audition.hanbiton.com（仍在更新）。 */
+/* 劲舞团服务器入口（2026-12-02 站长指定 + 外网核实）：
+   zh=大陆国服（不动）；en=Steam 官方英文版 app 349720（T3 开发 / Redbana 发行）；
+   jp=台服 au.mangot5.com（日服 X-BEAT 2016-03-31 关服，无本地服）；
+   ko=韩服 audition.hanbiton.com（实测仍运营）。 */
 const AUDITION_SERVER = {
   zh: 'https://au.9you.com/',
-  en: 'https://landing.mangot5.com/',
-  jp: 'https://landing.mangot5.com/',
+  en: 'https://store.steampowered.com/app/349720/',
+  jp: 'https://au.mangot5.com/',
   ko: 'https://audition.hanbiton.com/'
 };
 const AUDITION_FOREIGN = ['en', 'jp', 'ko'];
@@ -901,9 +903,12 @@ function verify(state) {
      例外按「整卡」锁定而非按域名放行，避免整站 YouTube 禁令被稀释。 */
   const DOKDO_CARD_RE = /<article class="pick-card dokdo-card" data-zh-only>[\s\S]*?<\/article>/;
   const dokdoCard = (source.match(DOKDO_CARD_RE) || [])[0] || '';
-  /* 2026-12-02 站长指令「没有 mv 的挂 QQ音乐或网易云」：JISOO / 永卓 / 旅游大亨三张卡
-     中文页已改挂 QQ 音乐单曲页，原整卡特批白名单全部撤掉；中文源现在只剩独岛卡一个例外。 */
-  const sourceNoExceptions = source.replace(DOKDO_CARD_RE, '');
+  /* 2026-12-02 站长指令「没有 mv 的挂 QQ音乐或网易云」：JISOO / 永卓两张卡中文页挂 QQ 音乐单曲页。
+     旅游大亨（momasong）本身有官方 YouTube 宣传 MV，站长同日要求「不准改，换回 YouTube」，
+     故恢复该卡特批。中文源例外：独岛政治议题卡 + momasong 官方宣传 MV 卡，按整卡锁定。 */
+  const DOKDO_CARD_RE_2 = DOKDO_CARD_RE;
+  const MOMA_SONG_CARD_RE_TOP = /<article class="pick-card momasong-card">[\s\S]*?<\/article>/;
+  const sourceNoExceptions = source.replace(DOKDO_CARD_RE_2, '').replace(MOMA_SONG_CARD_RE_TOP, '');
   for (const link of YOUTUBE_DOMAINS) {
     if (sourceNoExceptions.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
@@ -2225,7 +2230,7 @@ function verify(state) {
       if (p.includes(dead)) errors.push(lang + ': dead Viki title page still linked -> ' + dead);
     }
   }
-  /* 劲舞团四语服务器：zh 国服 / en+jp 台服 / ko 韩服，串区判红。 */
+  /* 劲舞团四语服务器：zh 国服 / en Steam / jp 台服 / ko 韩服，串区判红。 */
   {
     const zhAct = extractNodes(state.source)['picks.audition.actions'] || '';
     if (!zhAct.includes(AUDITION_SERVER.zh)) errors.push('zh: audition CN server link missing');
@@ -2235,8 +2240,6 @@ function verify(state) {
       if (!act.includes(AUDITION_SERVER[lang])) errors.push(lang + ': audition server link drift -> ' + AUDITION_SERVER[lang]);
       for (const other of ['zh','en','jp','ko']) {
         if (other === lang) continue;
-        if (other === 'jp' && lang === 'en') continue;
-        if (other === 'en' && lang === 'jp') continue;
         if (AUDITION_SERVER[other] !== AUDITION_SERVER[lang] && act.includes(AUDITION_SERVER[other])) {
           errors.push(lang + ': audition server leaked from ' + other);
         }
@@ -3381,10 +3384,10 @@ function verify(state) {
       if (!act.includes(TM_YT)) errors.push(lang + ': troublemaker 缺指定 YouTube 链接');
       if (/si=|music\.163|y\.qq/.test(act)) errors.push(lang + ': troublemaker 链接带 si 或大陆链接泄漏');
     }
-    /* 站长 2026-12-02 指令「没有 mv 的挂 QQ音乐或网易云」：这三张卡大陆平台只有单曲页、
+    /* 站长 2026-12-02 指令「没有 mv 的挂 QQ音乐或网易云」：JISOO / 永卓两张卡大陆平台只有单曲页、
        没有可挂的 MV，中文页统一挂 QQ 音乐听歌页（与 hangroove / girlcrush / misskorea 同款），
-       YouTube 只留给外文页。momasong 的 2016 合作曲大陆无音源，挂的是 2013 游戏主题曲单曲页。 */
-    const NO_MV_QQ = { jisoo: 'songid=736901203', youngtak: 'songid=725478457', momasong: 'songid=230514158' };
+       YouTube 只留给外文页。momasong 本身有官方宣传 MV，站长同日要求「不准改，换回 YouTube」。 */
+    const NO_MV_QQ = { jisoo: 'songid=736901203', youngtak: 'songid=725478457' };
     for (const [slug, songid] of Object.entries(NO_MV_QQ)) {
       const act = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
       if (!act.includes('i.y.qq.com/v8/playsong.html') || !act.includes(songid))
@@ -3400,13 +3403,16 @@ function verify(state) {
     if (!msCard) errors.push('zh: momasong 游戏宣传 MV 卡缺失');
     if (!state.momaSongImage || !assetRefs(state.source).includes('assets/mv-modoomarble-song.jpg'))
       errors.push('zh: momasong 缩略图不在 assets/ 或未被引用');
+    const msZhAct = extractNodes(state.source)['picks.momasong.actions'] || '';
+    if (!msZhAct.includes(MS_YT)) errors.push('zh: momasong 中文页须挂官方 YouTube ' + MS_YT);
+    if (/i\.y\.qq\.com|songid=/.test(msZhAct)) errors.push('zh: momasong 中文页禁挂 QQ 音乐单曲页');
     const msZhNote = extractNodes(state.source)['picks.momasong.note'] || '';
-    if (!/2016 年朴振英合作宣传曲.*没有上架音源/.test(msZhNote) || !/2013/.test(msZhNote))
-      errors.push('zh: momasong note 须说明 2016 合作曲大陆无音源、挂的是 2013 游戏主题曲');
-    /* 中文源禁 YouTube：三张卡改挂大陆单曲页后不再需要整卡特批，只剩独岛政治议题卡例外。 */
-    const afterRemove = state.source.replace(DOKDO_CARD_RE, '');
+    if (!/QQ 音乐与网易云都没有这条视频/.test(msZhNote) || !/四语都直挂 Netmarble 官方 YouTube/.test(msZhNote))
+      errors.push('zh: momasong note 须说明大陆无此视频、四语直挂官方 YouTube');
+    /* 中文源禁 YouTube：独岛政治议题卡 + momasong 官方宣传 MV 卡两个整卡白名单外一律禁挂。 */
+    const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MS_CARD_RE, '');
     for (const link of ['https://youtu.be/', 'youtube.com/watch'])
-      if (afterRemove.includes(link)) errors.push('zh: 独岛卡白名单外仍出现 YouTube -> ' + link);
+      if (afterRemove.includes(link)) errors.push('zh: 白名单外仍出现 YouTube -> ' + link);
     for (const lang of LANGS) {
       const nodes = extractNodes(state.pages[lang] || '');
       if (!nodes['picks.momasong.actions'] || !nodes['picks.momasong.actions'].includes(MS_YT))
@@ -3415,6 +3421,29 @@ function verify(state) {
         errors.push(lang + ': momasong 不得带 si 跟踪');
       if (!state.pages[lang].includes('data-i18n="picks.momasong.label"'))
         errors.push(lang + ': momasong 卡缺失');
+    }
+  }
+  /* 2026-12-02 站长纠正三处史实：神佑释放上线即免费（不是"已转为免费"），
+     2022 运营权由 Neowiz 转 VALOFE；永恒轮回前身为《黑色幸存者》。 */
+  {
+    const zhBlessNote = extractNodes(state.source)['picks.blessunleashed.note'] || '';
+    if (!/上线起即为免费游玩/.test(zhBlessNote) || !/并非后来才转免费/.test(zhBlessNote))
+      errors.push('zh: 神佑释放 note 须说明上线即免费、非后来转免费');
+    if (/已转为免费/.test(zhBlessNote)) errors.push('zh: 神佑释放 note 残留"已转为免费"错误口径');
+    const zhBlessDesc = extractNodes(state.source)['picks.blessunleashed.desc'] || '';
+    if (!/Neowiz 开发/.test(zhBlessDesc) || !/VALOFE 接手运营/.test(zhBlessDesc))
+      errors.push('zh: 神佑释放 desc 须写 Neowiz 开发、2022 VALOFE 接手');
+    const zhEternalDesc = extractNodes(state.source)['picks.eternalreturn.desc'] || '';
+    if (!/前身为 2D 游戏《黑色幸存者》/.test(zhEternalDesc))
+      errors.push('zh: 永恒轮回 desc 须补前身为《黑色幸存者》');
+    for (const lang of LANGS) {
+      const nodes = extractNodes(state.pages[lang] || '');
+      if (/Now free-to-play|現在は基本無料|현재 무료 게임으로 전환/.test(nodes['picks.blessunleashed.note'] || ''))
+        errors.push(lang + ': 神佑释放 note 残留"转为免费"错误口径');
+      if (!/Neowiz/.test(nodes['picks.blessunleashed.desc'] || ''))
+        errors.push(lang + ': 神佑释放 desc 须写 Neowiz 开发');
+      if (!/Black Survival|黑色幸存者|블랙 서바이벌/.test(nodes['picks.eternalreturn.desc'] || ''))
+        errors.push(lang + ': 永恒轮回 desc 须补前身 Black Survival');
     }
   }
   return errors;
@@ -4844,11 +4873,11 @@ const faults = [
   { name: 'youngtak Chinese page reverted to YouTube', mutate: s => {
     s.source = s.source.replace('https://i.y.qq.com/v8/playsong.html?songid=725478457&amp;songtype=0', 'https://youtu.be/bKQ-3FzfEAg');
   } },
-  { name: 'momasong Chinese page reverted to YouTube', mutate: s => {
-    s.source = s.source.replace('https://i.y.qq.com/v8/playsong.html?songid=230514158&amp;songtype=0', 'https://youtu.be/2lTXrUiOhB4');
+  { name: 'momasong Chinese page demoted to QQ song page', mutate: s => {
+    s.source = s.source.replace('https://youtu.be/2lTXrUiOhB4" target="_blank" rel="noopener noreferrer">在 YouTube 看官方宣传 MV', 'https://i.y.qq.com/v8/playsong.html?songid=230514158&amp;songtype=0" target="_blank" rel="noopener noreferrer">在 QQ 音乐听歌');
   } },
-  { name: 'momasong Chinese song id swapped', mutate: s => {
-    s.source = s.source.replace('songid=230514158', 'songid=999999999');
+  { name: 'momasong Chinese note reverted to QQ single', mutate: s => {
+    s.source = s.source.replace('QQ 音乐与网易云都没有这条视频；四语都直挂 Netmarble 官方 YouTube', 'QQ 音乐与网易云都没有上架音源，中文页给 QQ 音乐收录的游戏主题曲单曲页');
   } },
   { name: 'jisoo Chinese note dropped the song-page explanation', mutate: s => {
     s.source = s.source.replace('QQ 音乐收录的是单曲页，MV 播放接口提示「该内容暂不可观看」，网易云也没有对应 MV；中文页给 QQ 音乐听歌，官方 MV 只在 YouTube。发布于 2026-10-29。', 'QQ 音乐与网易云都没有这条 MV，中文页直接挂官方 YouTube。发布于 2026-10-29。');
@@ -4920,6 +4949,23 @@ const faults = [
   } },
   { name: 'fourminute note restored wrong version', mutate: s => {
     s.source = s.source.replace('中文页在 QQ 音乐看 MV；其他地区请用 YouTube（繁中字幕版）', '中文页在 QQ 音乐看 MV（K-Poppin’ Dancing Queen 版）；其他地区请用 YouTube（繁中字幕版）');
+  } },
+  { name: 'bless note back to switched-to-free', mutate: s => {
+    s.source = s.source.replace('上线起即为免费游玩，并非后来才转免费；支持 Steam 平台。', '已转为免费游玩，支持 Steam 平台。');
+  } },
+  { name: 'bless desc drops Neowiz origin', mutate: s => {
+    s.source = s.source.replace('由 Neowiz 开发的多人在线开放世界动作游戏，2022 年起由 VALOFE 接手运营。', '由 VALOFE 推出的多人在线开放世界动作游戏。');
+  } },
+  { name: 'eternal return desc drops Black Survival', mutate: s => {
+    s.source = s.source.replace('前身为 2D 游戏《黑色幸存者》（Black Survival）。', '');
+  } },
+  { name: 'audition en back to Taiwan server', mutate: s => {
+    s.dict.en.html['picks.audition.actions'] = '<a class="pick-link pick-link-featured" href="https://landing.mangot5.com/" target="_blank" rel="noopener noreferrer">Official Taiwan server</a>';
+    s.pages.en = s.pages.en.replace('https://store.steampowered.com/app/349720/', 'https://landing.mangot5.com/');
+  } },
+  { name: 'audition jp back to landing domain', mutate: s => {
+    s.dict.jp.html['picks.audition.actions'] = '<a class="pick-link pick-link-featured" href="https://landing.mangot5.com/" target="_blank" rel="noopener noreferrer">台湾公式サイト</a>';
+    s.pages.jp = s.pages.jp.replace('https://au.mangot5.com/', 'https://landing.mangot5.com/');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
