@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`ce7080b`（2026-12-03）1theK/MelOn 平台卡封面缩到 360px + 新增 Wax《지하철을 타고》单卡；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`211fb7f`（2026-12-03）独岛歌词换成 Gemini 版 37 行并逐行重译，旧 66 行视频字幕版全部移除；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。

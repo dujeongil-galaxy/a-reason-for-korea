@@ -999,3 +999,11 @@
 - **做法**：给两张平台卡 img 加 `platform-cover` class，另起 `.pick-image-poster.platform-cover { width: min(360px, 100%) }`；**不动 article 的 class**——verify 里 MelOn 卡用 `<article class="pick-card">` 精确正则匹配，改 class 会误伤。
 - **短链处理**：站长只扔了 `c6.y.qq.com/base/fcgi-bin/u?__=I64Fyx3LzkTC`，先 `curl -sL -w '%{url_effective}'` 展开成 `y.qq.com/n/ryqq_v2/mv/x0033x7iadr`，再抓页面 meta 确认是 Wax《지하철을 타고》官方 MV + `getinfo` em:0 可播。**没说用途时先问，不要自作主张加卡**；站长明确「单独加卡」后再动手。
 - **机器强制**：verify 锁两张平台卡都有 platform-cover class + CSS 360px 上限，Wax 进 KPOP 全套映射（中文 QQ MV / 三语 YouTube ID / 2002-07-04 / 第三张专辑 / 排序在 milksong 后）；6 组故障注入全判红；CDP 桌面手机实测宽度 + 四语链接核对。
+
+## 128. 「把原版全部移除」= 整段连同标注与来源一起换；翻译要逐行重做
+
+- **坑（旧版残留）**：站长给了一份 Gemini 整理的韩文歌词，要求「重新去翻译，把原版的全部移除」。旧歌词块是 66 行视频字幕版，里面混着重复副歌、桥段 2、旧译法。只改译文或只删几行都不算「全部移除」——折叠标题的「66 行」、卡 note「据视频自带韩语字幕整理」、歌词块首行的字幕 ID 来源说明，都是旧版的一部分，必须一起换；旧句子（如 `가짜도 아니고`、`이봐 일본`、`바로잡는 게`、`브릿지 2`）一行都不能留。
+- **做法**：整段 `<details class="lyrics-block">…</details>` 一次性替换；韩文逐行照站长给的文本（含标点），中文独立重译，不复用旧译文。改完 grep 旧版特征句确认全部为 false，并数 `class="lyrics-line"` 行数与新标注一致（37）。
+- **校验口径**：行数断言从 66 改成 37 只是必要条件，还要中韩各取几句做**正向断言**（新句子必须在），并给旧句列黑名单（旧句子不得出现），另外锁住 Gemini 署名——否则删掉几句仍能蒙混过关。3 组故障注入（旧歌词复活／署名被删／行数标签回退到 66）全部判红才算验证通过。
+- **CRLF 工作副本**：`index.html` / `verify-i18n.mjs` 都是 CRLF，跨多行的替换用 Python 读 bytes→decode→按 `\r\n` 拼接再写回，或让 Edit 只替换单行；写死 `\n` 的多行替换在 CRLF 文件上会失灵（§110 同坑）。
+- **CDP 脚本路径坑**：本地 HTTP 服务里 `path.resolve(ROOT, "." + p)` 产出反斜杠路径，而 `ROOT` 常量写的是正斜杠，`fp.startsWith(ROOT)` 恒 false → 所有请求 404、页面 body 只有 2 个字符。把 `ROOT` 也过一遍 `path.resolve()` 归一化即可。另 `Emulation.setDeviceMetricsOverride` 要先于 `Page.navigate`，否则手机视口测的还是桌面布局。
