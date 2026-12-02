@@ -913,3 +913,12 @@
 - **坑**：①中文源页的文本直接写在 HTML、不进 zh 段 i18n，但 `data-i18n-aria-label` 的 key 必须在四语 **attr** 段；把 aria 插进 html 段会让 build 报 `MISSING KEYS`。②aria 加进 zh 段时要确认插在 attr 段，且 en/jp/ko 三段都要有。③6 处校验断言写了精确 `class="pick-image pick-image-poster"`，给竖版加类后会判红，要放宽为正则允许附加类，同步改故障注入锚点。
 - **坑（CDP）**：长页面里 `scrollIntoView` 遇平滑滚动，400ms 滚不到 5000px 深处，真实鼠标坐标落在视口外、点击无效；这种情况下用元素 `.click()` 触发同一事件委托即可验证弹窗逻辑，居中位置用 `getBoundingClientRect` 量。误判「弹窗打不开」前先确认元素在视口内。
 - **机器强制**：verify 的 drama3 弹窗四语断言 + 弹窗居中断言 + 竖版海报 contain 断言 + 4 组故障注入；CDP 四语桌面/手机实测居中坐标 + 19 张海报 contain 加载 + Esc 关闭。
+
+
+## 116. 竖版海报修好了不代表横版图没事：窄列 cover 把横版裁成竖条
+
+- **现象**：上一条只给 19 张竖版海报加 `poster-tall` + contain，站长接着要求「横版缩略图也看看有没有被裁」。CDP 量 70 张图：**51 张横版图（16:9 MV / 2.14:1 游戏头图 / 4:3 / 1:1 单曲封面）在 `minmax(0,210px)` 窄列里被 `object-fit: cover` 裁掉 60–79%，只剩中间一条**，游戏头图的中文大字被切一半。凭肉眼在长页里翻很难发现，必须量 `naturalWidth/naturalHeight` 与 `getBoundingClientRect` 的宽高比差。
+- **规则**：`cover` + 固定窄列只适合竖版海报（ratio<1）或刚好 16:9 的图；横版图放进 210px 列必裁。修法不是在窄列里 contain（实测上下大量留白、照样难看），而是**整行改通栏**：`:has()` 找到含非 `poster-tall` 图的 `.pick-poster-row` → `grid-template-columns: 1fr`，figure 解除 `max-width`，img `height: auto; flex: none; object-fit: contain`，按自然比例铺满。竖版海报仍走原两列，互不干扰。
+- **坑（故障注入）**：给「收起按钮丢失 data-review-close」写注入时，只删了第一个按钮的钩子，断言却是整页 `page.includes('class="review-modal-done" data-review-close')`——另一个弹窗的按钮让它误通过，self-test 报 `missed`。修法是按 `data-i18n` key 精确定位按钮标签再查钩子：`page.match(new RegExp('<button[^>]*data-i18n="'+key+'"[^>]*>'))`。**同一结构出现两次时，断言必须锚到唯一标识，不能整页搜。**
+- **规则（手机弹窗）**：右上角 × 在手机上够不着，弹窗底部要放 `min-height: 44px` 的「收起」按钮，滚到底就能关；复用 `data-review-close` 事件委托即可，不要另写一套关闭逻辑。
+- **机器强制**：verify 横版通栏/contain/height auto 三条 CSS 断言 + 收起按钮四语结构/文案/触控断言 + 6 组故障注入；CDP 桌面 1440 + 手机 390 实测 51 张横版 + 19 张竖版零裁切、收起按钮四语文案与点击关闭。
