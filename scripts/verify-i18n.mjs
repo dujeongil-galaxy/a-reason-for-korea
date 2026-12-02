@@ -339,8 +339,8 @@ const SORT_RULES = {
             'eternalreturn','pubg','bladeandsoul','kart','audition','lineage2','bnb'],
     year: PC_GAME_YEAR,
     date: PC_GAME_DATE },
-  mobile: { grid: 'picks-mobile-games', order: ['browndust','nikke','momasong'],
-    year: { browndust:2023, nikke:2022, momasong:2016 } }
+  mobile: { grid: 'picks-mobile-games', order: ['sevenknights','browndust','nikke','momasong'],
+    year: { sevenknights:2025, browndust:2023, nikke:2022, momasong:2016 } }
 };
 
 /* 端游主机商店地区规则（站长 2026-11-23 定为长期规则）：
@@ -3036,6 +3036,26 @@ function verify(state) {
   const MOMA_GPLAY = 'https://play.google.com/store/apps/details?id=com.cjenm.ModooMarbleKakao';
   const ONESTORE_MOMA = 'https://m.onestore.co.kr/v2/app/0000686461';
   const ONESTORE_BD2 = 'https://m.onestore.co.kr/v2/app/0001004374';
+  /* 2026-12-03 站长：游戏区加《七骑士 Re:BIRTH》，四语按钮直推官网语言版。
+     路径必须是 sc / en / ja / ko；jp、kr 会静默回落英文，属错误写法。 */
+  const SK_LOCALE = { zh:'sc', en:'en', jp:'ja', ko:'ko' };
+  const SK_POSTER = 'assets/sevenknights-rebirth-poster.jpg';
+  if (!fs.existsSync(path.join(ROOT, SK_POSTER))) errors.push('picks: sevenknights poster missing from assets/');
+  if (!state.source.includes('src="' + SK_POSTER + '"')) errors.push('zh: sevenknights poster not referenced');
+  for (const lang of ['zh', ...LANGS]) {
+    const t = lang === 'zh' ? state.source : (state.pages[lang] || '');
+    const nodes = extractNodes(t);
+    for (const key of ['label','imageCredit','title','desc','actions','note']) {
+      if (!(nodes['picks.sevenknights.' + key] || '').length)
+        errors.push(lang + ': sevenknights missing key -> ' + key);
+    }
+    const act = nodes['picks.sevenknights.actions'] || '';
+    const ok = 'https://sena.netmarble.com/' + SK_LOCALE[lang];
+    if (!act.includes(ok)) errors.push(lang + ': sevenknights official site link must be ' + ok);
+    if (/sena\.netmarble\.com\/(jp|kr)\b/.test(act)) errors.push(lang + ': sevenknights jp/kr path silently falls back to English');
+    if (/apps\.apple\.com|play\.google\.com|onestore|qoo-app/.test(act))
+      errors.push(lang + ': sevenknights must link to official site only, not stores');
+  }
   const srcNodes = extractNodes(state.source);
   if (!state.source.includes('src="assets/kcm-loveyoutodeath-cover.jpg"')) errors.push('zh: kcm cover image not referenced');
   if (!state.source.includes('src="assets/modoomarble-poster.jpg"')) errors.push('zh: modoomarble poster not referenced');
@@ -4049,6 +4069,21 @@ const faults = [
   } },
   { name: 'game card missing from Chinese source', mutate: s => {
     s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.nikke\.label">[\s\S]*?<\/article>/, '');
+  } },
+  { name: 'Seven Knights card removed from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.sevenknights\.label">[\s\S]*?<\/article>\s*/, '');
+  } },
+  { name: 'Seven Knights Chinese link swapped to jp path', mutate: s => {
+    s.source = s.source.replace('sena.netmarble.com/sc', 'sena.netmarble.com/jp');
+  } },
+  { name: 'Seven Knights Japanese link swapped to ja-to-jp path', mutate: s => {
+    s.dict.jp.html['picks.sevenknights.actions'] = s.dict.jp.html['picks.sevenknights.actions'].replace('/ja', '/jp');
+  } },
+  { name: 'Seven Knights Korean link swapped to kr path', mutate: s => {
+    s.dict.ko.html['picks.sevenknights.actions'] = s.dict.ko.html['picks.sevenknights.actions'].replace('/ko', '/kr');
+  } },
+  { name: 'Seven Knights poster marked missing', mutate: s => {
+    s.source = s.source.replace('src="assets/sevenknights-rebirth-poster.jpg"', 'src="assets/nope.jpg"');
   } },
   { name: 'PC games order reversed (newest not first)', mutate: s => {
     s.source = s.source.replace(
