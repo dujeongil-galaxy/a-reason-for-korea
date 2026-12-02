@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`385fa92`（2026-12-03）永卓《꺾어》中文改挂网易云官方 MV（纠正「网易云无 MV」的错误说法）；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`4c60161`（2026-12-03）JISOO《ADDICTED》中文改挂 QQ 音乐官方 MV（纠正「播放接口受限=没有 MV」的错误）；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。

@@ -2,6 +2,13 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-03 · 4c60161 · JISOO《ADDICTED》中文改挂 QQ 音乐官方 MV
+
+- 站长甩出 `y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7` 质问「这就是你妈说的没有 MV」。核实：页面 meta 写明「JISOO《ADDICTED》MV在线看」「ADDICTED,JISOO,...官方mv」，是 QQ 音乐官方 MV 页面。此前我拿 `vv.video.qq.com/getinfo` 返回 `em:61 该内容暂不可观看` 当成「没有 MV」——播放接口限制不等于 MV 页面不存在，与永卓那次是同一个错。
+- 中文按钮改「在 QQ 音乐看官方 MV（大陆通道）」→ `https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7`；en/jp/ko 继续挂 `youtu.be/Pksr9T8m_aA`。四语 note 同步更正，不再写「单曲页／暂不可观看／网易云也没有」。
+- `NO_MV_QQ` 名单清空（永卓、JISOO 均已移出）；故障注入里误导性的 "dead QQ vid" 改名，新增「退回 YouTube／退回单曲页／note 重提无 MV／note 丢失肯定说法」4 组；note 增加正向断言（必须写「QQ 音乐看官方 MV」），永卓 note 同样补正向断言。
+- 验收：`VERIFY OK 613 nodes / 95 attrs`、`SELF-TEST 441/441`（第一次跑有一组注入没判红——只查禁词时删掉肯定说法仍能过，补正向断言后全判红）；CDP 四语 4/4 PASS，中文卡截图确认。
+
 ## 2026-12-03 · 385fa92 · 永卓《꺾어》中文改挂网易云官方 MV（纠正事实错误）
 
 - 站长提出异议并给出 `music.163.com/mv?id=34797175&uct2=...`。核实：这是真实 MV——`[MV] 꺾어`、永卓、177 秒、2026-09-14 发布、有 240/480/720/1080 mp4 源；1theK 与网易云有独家授权。此前卡片写「QQ 音乐与网易云收录的是单曲页，没有这支西装舞视频」是事实错误。
