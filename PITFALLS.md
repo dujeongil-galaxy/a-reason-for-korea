@@ -62,6 +62,7 @@
 - **路径层也统一（2026-11-13 站长指令：ja 改 jp）**：文件夹名、canonical / og:url / hreflang 链接的网址、语言切换器 href、`data-lang-link`、字典键、`body data-lang` 全部用 `jp`，与 JP 徽标一致；旧 `/ja/` 网址不再保留（改声誉留 redirect stub 会违背「文件夹统一」的本意）。**但 ISO 语言代码层不动**：`<html lang>` / `hreflang` / 切换器 `<a lang>` 仍是 `ja`（jp 不是合法语言代码，改了 hreflang 信号失效），`styles.css` 的 `html[lang="ja"]` 字体栈选择器也依赖这一点。三层各管各的：视觉缩写 `JP` ／ 路径与内部标识 `jp` ／ W3C 语言代码 `ja`。强制层：`build-i18n.mjs` 的 `LANGS` 用 `jp`、`LANG_ATTR = { jp: 'ja' }` 负责切换器 lang 回填 ISO；`verify-i18n.mjs` 的 `LANGS` / `HTML_LANG` / `SHORT_LABELS` / 故障注入同步改键，35 项自检必须全拒。
 - **顺带修掉的真问题**：窄屏原先用 `.lang-long { display: none }` 隐藏语言全名，读屏软件只剩「JP」「KR」这类缩写可念。改成 `clip` 视觉隐藏（1px + `position: absolute`，仍留在可访问性树里），短标签加 `aria-hidden="true"`。
 - **强制层**：`verify-i18n.mjs` 校验四个短标签的值、每个标签都匹配 `/^[A-Z]{2}$/`、`aria-hidden`、CSS 不允许 `display: none` 且必须有 `clip: rect(...)`；对应故障注入覆盖汉字回退（含中文）、非大写拉丁、日文不是 JP、标签丢失、`aria-hidden` 缺失、`display:none` 回归、`clip` 被删，必须判红。
+- **更新（2026-12-03）**：日文短徽标已由 `JP` 改为 `JA`，见 §131；本节其余口径（两字母大写拉丁、路径层 `jp`、ISO 层 `ja`）不变。
 
 ## 10. 别把站长本人给的材料写成「有人 / 读者提供」
 
@@ -1020,3 +1021,10 @@
 - **核实法**：除状态码外必须看 `url_effective` 是否留在原路径，并抓 `<html lang>` 与 `og:locale` 四语逐一比对（zh-hans / en / ja / ko），再对 `<title>` 确认本地化标题。
 - **页面写法**：四语按钮各自只挂对应语言官网，不带应用商店链接——站长明确「直接推官网」；note 里写清 `/sc /en /ja /ko` 四条路径，方便访客自己切换。
 - **机器强制**：verify 锁四语 `href` 精确等于各自路径，禁 `jp`/`kr` 路径、禁商店域名，5 组故障注入全判红；CDP 四语 × 桌面手机 8/8 复核真实渲染。
+
+## 131. 手机端短徽标 JA / 路径 jp / ISO ja：三层别互相带跑
+
+- **坑**：站长给官网 `/ja`、`/ko` 后说「我们站也改一下，手机端 jp 改 ja」。这里「jp」指手机端看得见的**短徽标**，不是文件夹和网址——站里唯一可见的 `JP` 只有 `.lang-short`，桌面端显示的是全名「日本語」。不要顺手把 `/jp/` 目录、`data-lang-link="jp"`、href 或 `hreflang` 一起改掉：那是 2026-11-13 刚按指令统一过的路径层，改了会全站断链、ISO 信号也会失效。
+- **三层拆开**：视觉徽标 `JA` ／ 路径与内部标识 `jp` ／ W3C 语言代码 `ja`。短标签只改 `index.html` 里那一处，`en/jp/ko` 由 `build-i18n.mjs` 重建；韩文 `KR` 没被点名就不动，不要自己顺手改成 `KO`。
+- **机器强制**：`verify-i18n.mjs` 的 `SHORT_LABELS.jp` 同步改 `JA`，故障注入加一条「JA 回退成 JP」+ 保留「JA 换成汉字」，确认断言真能判红；CDP 四语 × 桌面/手机复核短标签值、全名、当前高亮、`href`/`lang` 和无溢出。
+- **CDP 断言坑**：`.lang-switch a` 是 `inline-flex`，其子元素 `.lang-short` 会被 blockify，`getComputedStyle(...).display` 在窄屏得到 `block` 而不是 CSS 里写的 `inline`。别断言 display 字符串，改量 `getBoundingClientRect().width`：窄屏短标签 >0 且全名 1px，桌面反之。

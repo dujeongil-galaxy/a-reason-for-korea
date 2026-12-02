@@ -2,12 +2,19 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-03 · eb70af5 · 手机端日文短标签 JP 改 JA
+
+- 站长给了官网 `sena.netmarble.com/ja`、`/ko` 两条正确路径，要求「我们站也改一下，手机端 jp 改 ja，GitHub 仓库同步」。确认站内唯一可见的 `JP` 是手机端语言切换器的短徽标（桌面显示全名「日本語」），按指令把短标签改成 `JA`；韩文 `KR` 未点名，保持原样。
+- **三层口径仍分开**：视觉短徽标 `JA` ／ 路径与内部标识 `jp`（文件夹、`data-lang-link`、href 全部不动）／ W3C 语言代码 `ja`（`<html lang>`、`hreflang`、`<a lang>` 不动）。四语页面由 `build-i18n.mjs` 重建，短标签统一为 `CN / EN / JA / KR`。
+- 验收：`VERIFY OK 625 nodes / 97 attrs`、`SELF-TEST 458/458`（`SHORT_LABELS.jp` 改 JA，新增「JA 回退成 JP」故障注入，连同旧的「JA 换成汉字」共两条一起判红）；CDP 四语 × 桌面/手机 8/8 PASS（短标签、全名、当前高亮、`aria-hidden`、`href`/`lang`、无横向溢出），手机端头部截图肉眼确认 `CN / EN / JA / KR` 完整无截断。
+
 ## 2026-12-03 · 1475e35 · 手游区新增七骑士 Re:BIRTH 卡（四语直推官网）
 
 - 站长给官网 `sena.netmarble.com/sc`，要求「游戏区，直接推官网」，并说明改 `en` 是英文版、`jp`/`kr` 不行。实测各路径：`sc` 中文 / `en` 英文 / `ja` 日文 / `ko` 韩文均 200 且页面 `lang` 与 meta 正确；`jp`、`kr` 会 **静默 200 回落到 `/en`**（不是报错），所以必须用 `ja` / `ko`。
 - 官网标题确认：七骑士 Re:BIRTH（Seven Knights Re:BIRTH / セブンナイツ Re:BIRTH / 세븐나이츠 리버스），Netmarble 回合制收集 RPG；韩服 2025-05-15、全球服 2025-09-18 上线，手机与 PC 跨平台（Netmarble Newsroom + 官方论坛核对）。封面取官网 og:image（1200×630），存 `assets/sevenknights-rebirth-poster.jpg`。
 - 手游区首位新增卡（2025 最靠前），四语各 6 个 html 键 + imageAlt 共 7 键；每张卡只有一个按钮，直链各自语言官网：zh `/sc`、en `/en`、jp `/ja`、ko `/ko`，不挂应用商店。`SORT_RULES.mobile` 首位加入 `sevenknights:2025`。
 - 验收：`VERIFY OK 625 nodes / 97 attrs`、`SELF-TEST 457/457`（5 组故障注入：删卡／中文改 jp／日文改 jp／韩文改 kr／封面标缺失，全判红）；CDP 四语 × 桌面/手机 8/8 PASS（标题、按钮文案、`href` 精确路径、封面加载、无横向溢出），两张截图肉眼确认海报不裁切、布局无溢出。
+
 ## 2026-12-03 · 3e921c8 · 独岛歌词末尾加「给豆包的差评」
 
 - 站长要求「歌词最后额外写一段给豆包的差评」，明确「别复制我的话，你自己写」——用我自己的措辞写了一段：把歌词丢给豆包翻，它一句正经翻译都不给，张口「政治议题」、闭口「领土争议」，来来回回就那句「我无法翻译」；骂它一个翻译工具不是外交部发言人，连段歌词都接不住，一星都嫌多。
