@@ -901,16 +901,9 @@ function verify(state) {
      例外按「整卡」锁定而非按域名放行，避免整站 YouTube 禁令被稀释。 */
   const DOKDO_CARD_RE = /<article class="pick-card dokdo-card" data-zh-only>[\s\S]*?<\/article>/;
   const dokdoCard = (source.match(DOKDO_CARD_RE) || [])[0] || '';
-  /* 2026-12-02 站长新增 JISOO《ADDICTED》：QQ vid 播放接口失效、网易云无 MV，
-     中文页按「Q 音没有才用别的」的同一逻辑特批直挂官方 YouTube，整卡白名单锁定。 */
-  const JISOO_CARD_RE = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.jisoo\.label">[\s\S]*?<\/article>/;
-  const jisooCard = (source.match(JISOO_CARD_RE) || [])[0] || '';
-  /* 2026-12-02 永卓《꺾어》西装舞：QQ 只有单曲页、网易云无视频，中文页按同一逻辑特批直挂官方 YouTube。 */
-  const YOUNGTAK_CARD_RE = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.youngtak\.label">[\s\S]*?<\/article>/;
-  const youngtakCard = (source.match(YOUNGTAK_CARD_RE) || [])[0] || '';
-  /* 2026-12-02 游戏宣传 MV 卡：同 JISOO/YOUNGTAK 按整卡白名单，不稀释全站禁令。 */
-  const MOMASONG_CARD_RE = /<article class="pick-card momasong-card">[\s\S]*?<\/article>/;
-  let sourceNoExceptions = source.replace(DOKDO_CARD_RE, '').replace(JISOO_CARD_RE, '').replace(YOUNGTAK_CARD_RE, '').replace(MOMASONG_CARD_RE, '');
+  /* 2026-12-02 站长指令「没有 mv 的挂 QQ音乐或网易云」：JISOO / 永卓 / 旅游大亨三张卡
+     中文页已改挂 QQ 音乐单曲页，原整卡特批白名单全部撤掉；中文源现在只剩独岛卡一个例外。 */
+  const sourceNoExceptions = source.replace(DOKDO_CARD_RE, '');
   for (const link of YOUTUBE_DOMAINS) {
     if (sourceNoExceptions.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
@@ -3082,12 +3075,15 @@ function verify(state) {
   {
     const UNI_QQ = 'https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5';
     const UNI_YT = 'https://youtu.be/UWIGP0JuFAA';
-    /* 2026-12-02 新增 JISOO《ADDICTED》：中文页 QQ vid 失效、网易云无 MV，
-       四语统一直挂用户给的官方 YouTube（去 si），发布日 2026-10-29。 */
+    /* 2026-12-02 站长指令「没有 mv 的挂 QQ音乐或网易云」：JISOO《ADDICTED》在大陆平台
+       只有单曲页（QQ songid=736901203，其 vid 00273ARC1PZLC7 实测 em:61 不可播），
+       中文页照 hangroove / girlcrush 的样板挂 QQ 音乐听歌页；官方 YouTube MV 只留给外文页。 */
     const JISOO_YT = 'https://youtu.be/Pksr9T8m_aA';
+    const JISOO_QQ = 'songid=736901203';
     const zhJisoo = extractNodes(state.source)['picks.jisoo.actions'] || '';
-    if (!zhJisoo.includes(JISOO_YT)) errors.push('zh: jisoo 缺少官方 YouTube 链接');
-    if (/si=|y\.qq\.com|music\.163\.com/.test(zhJisoo)) errors.push('zh: jisoo 中文页不得挂大陆平台或 si 跟踪');
+    if (!zhJisoo.includes('i.y.qq.com/v8/playsong.html') || !zhJisoo.includes(JISOO_QQ))
+      errors.push('zh: jisoo 没有 MV 时须挂 QQ 音乐单曲页 ' + JISOO_QQ);
+    if (/si=|youtu\.?be|youtube\.com/.test(zhJisoo)) errors.push('zh: jisoo 中文页禁挂 YouTube / si 跟踪');
     for (const lang of LANGS) {
       const act = extractNodes(state.pages[lang] || '')['picks.jisoo.actions'] || '';
       if (!act.includes(JISOO_YT)) errors.push(lang + ': jisoo 缺少指定 YouTube 链接');
@@ -3096,11 +3092,15 @@ function verify(state) {
       if (!page.includes('data-i18n="picks.jisoo.label"')) errors.push(lang + ': jisoo card missing');
     }
     if (!state.source.includes('data-i18n="picks.jisoo.label"')) errors.push('zh: jisoo card missing');
-    /* 2026-12-02 永卓《꺾어》西装舞：四语直挂用户给的官方 YouTube（去 si），发布日 2026-09-15。 */
+    /* 2026-12-02 站长指令「没有 mv 的挂 QQ音乐或网易云」：永卓《꺾어》大陆平台只有单曲页
+       （QQ songid=725478457，vid 0037wYtB36PhSy 实测 em:61），没有这支西装舞视频，
+       中文页挂 QQ 音乐听歌页；西装舞表演版 YouTube 只留给外文页。 */
     const YOUNGTAK_YT = 'https://youtu.be/bKQ-3FzfEAg';
+    const YOUNGTAK_QQ = 'songid=725478457';
     const zhYoungtak = extractNodes(state.source)['picks.youngtak.actions'] || '';
-    if (!zhYoungtak.includes(YOUNGTAK_YT)) errors.push('zh: youngtak 缺少指定 YouTube 链接');
-    if (/si=|y\.qq\.com|music\.163\.com/.test(zhYoungtak)) errors.push('zh: youngtak 中文页不得挂大陆平台或 si 跟踪');
+    if (!zhYoungtak.includes('i.y.qq.com/v8/playsong.html') || !zhYoungtak.includes(YOUNGTAK_QQ))
+      errors.push('zh: youngtak 没有 MV 时须挂 QQ 音乐单曲页 ' + YOUNGTAK_QQ);
+    if (/si=|youtu\.?be|youtube\.com/.test(zhYoungtak)) errors.push('zh: youngtak 中文页禁挂 YouTube / si 跟踪');
     if (!state.kpopImages.youngtak || !assetRefs(state.source).includes(KPOP_IMAGE.youngtak))
       errors.push('zh: youngtak 西装舞缩略图不在 assets/ 或未被引用');
     for (const lang of LANGS) {
@@ -3253,22 +3253,32 @@ function verify(state) {
       if (!act.includes(TM_YT)) errors.push(lang + ': troublemaker 缺指定 YouTube 链接');
       if (/si=|music\.163|y\.qq/.test(act)) errors.push(lang + ': troublemaker 链接带 si 或大陆链接泄漏');
     }
+    /* 站长 2026-12-02 指令「没有 mv 的挂 QQ音乐或网易云」：这三张卡大陆平台只有单曲页、
+       没有可挂的 MV，中文页统一挂 QQ 音乐听歌页（与 hangroove / girlcrush / misskorea 同款），
+       YouTube 只留给外文页。momasong 的 2016 合作曲大陆无音源，挂的是 2013 游戏主题曲单曲页。 */
+    const NO_MV_QQ = { jisoo: 'songid=736901203', youngtak: 'songid=725478457', momasong: 'songid=230514158' };
+    for (const [slug, songid] of Object.entries(NO_MV_QQ)) {
+      const act = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
+      if (!act.includes('i.y.qq.com/v8/playsong.html') || !act.includes(songid))
+        errors.push('zh: ' + slug + ' 没有 MV 时须挂 QQ 音乐单曲页 ' + songid);
+      if (/youtu\.?be|youtube\.com|si=/.test(act))
+        errors.push('zh: ' + slug + ' 中文页禁挂 YouTube / si 跟踪');
+      const note = extractNodes(state.source)['picks.' + slug + '.note'] || '';
+      if (!/单曲页/.test(note))
+        errors.push('zh: ' + slug + ' note 须说明大陆平台只有单曲页、没有 MV');
+    }
     const MS_CARD_RE = /<article class="pick-card momasong-card">[\s\S]*?<\/article>/;
     const msCard = (state.source.match(MS_CARD_RE) || [])[0] || '';
     if (!msCard) errors.push('zh: momasong 游戏宣传 MV 卡缺失');
     if (!state.momaSongImage || !assetRefs(state.source).includes('assets/mv-modoomarble-song.jpg'))
       errors.push('zh: momasong 缩略图不在 assets/ 或未被引用');
-    const msZhAct = extractNodes(state.source)['picks.momasong.actions'] || '';
-    if (!msZhAct.includes(MS_YT)) errors.push('zh: momasong 缺官方 YouTube 链接');
-    if (/si=/.test(msZhAct)) errors.push('zh: momasong 不得带 si 跟踪');
     const msZhNote = extractNodes(state.source)['picks.momasong.note'] || '';
-    if (!/QQ 音乐与网易云都没有/.test(msZhNote))
-      errors.push('zh: momasong note 须说明两大陆平台均无此视频');
-    const afterRemove = state.source
-      .replace(DOKDO_CARD_RE, '').replace(JISOO_CARD_RE, '')
-      .replace(YOUNGTAK_CARD_RE, '').replace(MS_CARD_RE, '');
+    if (!/2016 年朴振英合作宣传曲.*没有上架音源/.test(msZhNote) || !/2013/.test(msZhNote))
+      errors.push('zh: momasong note 须说明 2016 合作曲大陆无音源、挂的是 2013 游戏主题曲');
+    /* 中文源禁 YouTube：三张卡改挂大陆单曲页后不再需要整卡特批，只剩独岛政治议题卡例外。 */
+    const afterRemove = state.source.replace(DOKDO_CARD_RE, '');
     for (const link of ['https://youtu.be/', 'youtube.com/watch'])
-      if (afterRemove.includes(link)) errors.push('zh: momasong 白名单外仍出现 YouTube -> ' + link);
+      if (afterRemove.includes(link)) errors.push('zh: 独岛卡白名单外仍出现 YouTube -> ' + link);
     for (const lang of LANGS) {
       const nodes = extractNodes(state.pages[lang] || '');
       if (!nodes['picks.momasong.actions'] || !nodes['picks.momasong.actions'].includes(MS_YT))
@@ -4695,8 +4705,22 @@ const faults = [
     s.source = s.source.replace('<article class="pick-card momasong-card">', '<article class="pick-card">');
   } },
   { name: 'momasong link swapped to dead video', mutate: s => {
-    s.source = s.source.replace('https://youtu.be/2lTXrUiOhB4', 'https://youtu.be/dQw4w9WgXcQ');
     for (const l of LANGS) s.dict[l].html['picks.momasong.actions'] = s.dict[l].html['picks.momasong.actions'].replace('https://youtu.be/2lTXrUiOhB4', 'https://youtu.be/dQw4w9WgXcQ');
+  } },
+  { name: 'jisoo Chinese page reverted to YouTube', mutate: s => {
+    s.source = s.source.replace('https://i.y.qq.com/v8/playsong.html?songid=736901203&amp;songtype=0', 'https://youtu.be/Pksr9T8m_aA');
+  } },
+  { name: 'youngtak Chinese page reverted to YouTube', mutate: s => {
+    s.source = s.source.replace('https://i.y.qq.com/v8/playsong.html?songid=725478457&amp;songtype=0', 'https://youtu.be/bKQ-3FzfEAg');
+  } },
+  { name: 'momasong Chinese page reverted to YouTube', mutate: s => {
+    s.source = s.source.replace('https://i.y.qq.com/v8/playsong.html?songid=230514158&amp;songtype=0', 'https://youtu.be/2lTXrUiOhB4');
+  } },
+  { name: 'momasong Chinese song id swapped', mutate: s => {
+    s.source = s.source.replace('songid=230514158', 'songid=999999999');
+  } },
+  { name: 'jisoo Chinese note dropped the song-page explanation', mutate: s => {
+    s.source = s.source.replace('QQ 音乐收录的是单曲页，MV 播放接口提示「该内容暂不可观看」，网易云也没有对应 MV；中文页给 QQ 音乐听歌，官方 MV 只在 YouTube。发布于 2026-10-29。', 'QQ 音乐与网易云都没有这条 MV，中文页直接挂官方 YouTube。发布于 2026-10-29。');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
