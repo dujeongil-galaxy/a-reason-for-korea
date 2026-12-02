@@ -933,6 +933,10 @@ function verify(state) {
       errors.push('zh: 独岛卡应在音乐 grid 结束后、1theK 之前（初始位置）');
     const lineCount = (dokdoCard.match(/class="lyrics-line"/g) || []).length;
     if (lineCount !== 66) errors.push('zh: 中韩对照歌词应为 66 行，实际 ' + lineCount);
+    /* 2026-12-02 站长：独岛是 grid 之外的独立卡，封面铺满整卡约 700px 太抢眼，
+       要缩成 360px 小图。这条断言锁住「不回退成通栏大图」。 */
+    if (!/\.dokdo-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/.test(state.css))
+      errors.push('css: 独岛卡封面须缩到 min(360px, 100%)，不许铺满整卡');
   }
   for (const lang of LANGS) {
     const page = pages[lang] || '';
@@ -4868,6 +4872,9 @@ const faults = [
   } },
   { name: 'mobile drama poster narrowed again', mutate: s => {
     s.css = s.css.replace(/(@media\s*\(max-width:\s*420px\)\s*\{[\s\S]*?\.pick-figure-poster:has\(\.pick-image-poster\.poster-tall\)\s*\{\s*max-width:\s*)none/, '$1150px');
+  } },
+  { name: 'dokdo cover restored to full width', mutate: s => {
+    s.css = s.css.replace(/\.dokdo-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/, m => m.replace('width: min(360px, 100%)', 'width: 100%'));
   } },
   { name: 'drama3 modal body restored inline prefix', mutate: s => {
     for (const l of LANGS) s.dict[l].html['picks.drama3.review'] = '站长备注：' + s.dict[l].html['picks.drama3.review'];

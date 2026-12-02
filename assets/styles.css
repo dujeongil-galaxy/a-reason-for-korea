@@ -641,6 +641,9 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 .pick-poster-row:has(.pick-image-poster:not(.poster-tall)) { grid-template-columns: 1fr; }
 .pick-figure-poster:has(.pick-image-poster:not(.poster-tall)) { max-width: none; }
 .pick-image-poster:not(.poster-tall) { height: auto; flex: none; object-fit: contain; }
+/* 独岛独立附加卡（grid 之外、仅中文页）：横版封面若铺满整卡约 700px 太抢眼，
+   站长 2026-12-02 指出「太大了，影响观感」——缩成 360px 小图，不喧宾夺主。 */
+.dokdo-card .pick-image-poster { width: min(360px, 100%); }
 .pick-figure-poster .pick-image-credit { flex: 0 0 auto; }
 .pick-poster-body { display: flex; flex-direction: column; min-width: 0; }
 .pick-poster-body .pick-actions { margin-top: auto; }
