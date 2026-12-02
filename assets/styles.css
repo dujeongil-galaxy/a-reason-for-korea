@@ -622,6 +622,12 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 .pick-image-poster { width: 100%; height: 100%; flex: 1; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: top center; }
 /* 竖版海报（2:3 / 3:4）：完整显示，不裁掉海报上的剧名大字；用浅底衬边代替纯黑信箱 */
 .pick-image-poster.poster-tall { object-fit: contain; object-position: center top; background: var(--surface-2); }
+/* 横版缩略图（MV 封面 16:9 / 游戏头图 2.14:1 / 4:3 / 方形单曲封面）：
+   改通栏按图片自然比例完整显示，不再在 210px 窄列里被 cover 裁成竖条
+   （站长 2026-12-02 要求）。竖版海报 poster-tall 仍走两列并排，不受影响。 */
+.pick-poster-row:has(.pick-image-poster:not(.poster-tall)) { grid-template-columns: 1fr; }
+.pick-figure-poster:has(.pick-image-poster:not(.poster-tall)) { max-width: none; }
+.pick-image-poster:not(.poster-tall) { height: auto; flex: none; object-fit: contain; }
 .pick-figure-poster .pick-image-credit { flex: 0 0 auto; }
 .pick-poster-body { display: flex; flex-direction: column; min-width: 0; }
 .pick-poster-body .pick-actions { margin-top: auto; }
@@ -683,10 +689,26 @@ body.review-modal-open { overflow: hidden; }
   margin: 0; padding: 18px 24px 26px;
   font-size: 14.5px; line-height: 1.85; color: var(--ink);
 }
+/* 底部「收起」按钮：手机上给足触控面积，滚到底就能关，不必够右上角的 × */
+.review-modal-foot {
+  flex: 0 0 auto; display: flex; justify-content: center;
+  padding: 0 24px 18px;
+}
+.review-modal-done {
+  width: 100%; max-width: 260px; min-height: 44px;
+  padding: 10px 18px; border: 1px solid var(--accent); border-radius: 12px;
+  background: var(--accent); color: #fff;
+  font: 600 14px/1.4 var(--sans); cursor: pointer;
+}
+.review-modal-done:hover, .review-modal-done:focus-visible {
+  background: var(--surface-2); color: var(--accent);
+}
 @media (max-width: 720px) {
   .review-modal-panel { width: calc(100% - 32px); border-radius: 16px; }
   .review-modal-head { padding: 14px 18px 10px; }
-  .review-modal-body { padding: 14px 18px 22px; }
+  .review-modal-body { padding: 14px 18px 18px; }
+  .review-modal-foot { padding: 0 18px 16px; }
+  .review-modal-done { max-width: none; }
 }
 /* 站长 2026-11-23：正文内联超链接改红色加粗（目前仅加速器两卡的正文含内联链接） */
 .pick-desc a { font-weight: 700; color: #C5221F; }

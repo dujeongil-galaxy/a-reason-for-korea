@@ -3231,6 +3231,41 @@ function verify(state) {
       }
     }
   }
+  /* 2026-12-02 站长追加：①横版缩略图不许在 210px 窄列里被 cover 裁成竖条，
+     须通栏按自然比例完整显示（poster-tall 竖版海报仍两列）；②弹窗加底部
+     「收起」按钮，手机上滚到底就能关，不必够右上角 ×。 */
+  {
+    // 横版缩略图：非 poster-tall 的 pick-image-poster 必须完整显示
+    if (!/\.pick-poster-row:has\(\.pick-image-poster:not\(\.poster-tall\)\)\s*\{[^}]*grid-template-columns:\s*1fr/.test(state.css))
+      errors.push('css: 横版缩略图卡必须通栏（grid-template-columns: 1fr），不许留 210px 窄列');
+    if (!/\.pick-image-poster:not\(\.poster-tall\)\s*\{[^}]*object-fit:\s*contain/.test(state.css))
+      errors.push('css: 横版缩略图必须 object-fit: contain 完整显示，不许 cover 裁切');
+    if (!/\.pick-image-poster:not\(\.poster-tall\)\s*\{[^}]*height:\s*auto/.test(state.css))
+      errors.push('css: 横版缩略图必须 height: auto 按自然比例，不许撑满卡片高度');
+    // 不能误伤竖版海报：poster-tall 仍须 contain + 两列结构断言仍在上方
+    if (/\.pick-image-poster:not\(\.poster-tall\)\s*\{[^}]*object-fit:\s*cover/.test(state.css))
+      errors.push('css: 横版缩略图退回 object-fit: cover');
+
+    const DONE_TEXT = { zh: '收起', en: 'Close', jp: '閉じる', ko: '닫기' };
+    for (const slug of ['universe', 'drama3']) {
+      const key = 'picks.' + slug + '.reviewDone';
+      for (const lang of ['zh', ...LANGS]) {
+        const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
+        if (!page.includes('data-i18n="' + key + '"'))
+          errors.push(lang + ': ' + slug + ' 弹窗缺收起按钮 data-i18n="' + key + '"');
+        const doneBtn = page.match(new RegExp('<button[^>]*data-i18n="' + key + '"[^>]*>'));
+        if (!doneBtn || !doneBtn[0].includes('data-review-close'))
+          errors.push(lang + ': ' + slug + ' 收起按钮缺 data-review-close 关闭钩子');
+        if (!page.includes('class="review-modal-foot"'))
+          errors.push(lang + ': ' + slug + ' 弹窗缺 review-modal-foot 容器');
+        const nodes = extractNodes(page);
+        if (nodes[key] !== DONE_TEXT[lang])
+          errors.push(lang + ': ' + slug + ' 收起按钮文案错误 -> ' + nodes[key]);
+      }
+    }
+    if (!/\.review-modal-done\s*\{[^}]*min-height:\s*44px/.test(state.css))
+      errors.push('css: 收起按钮须 min-height: 44px 给手机足够触控面积');
+  }
   /* 2026-12-01 站长新增四首歌：GIRLCRUSH / Orange Caramel / FIESTAR / 4MINUTE。
      长期规则「简中优先 Q 音乐，没有才去网易云」。FIESTAR 的 QQ vid k00132kbb74
      已失效（视频接口报「视频被外星人劫走」），按站长 2026-12-01 指令改挂网易云
@@ -4793,6 +4828,32 @@ const faults = [
   { name: 'drama3 modal body restored inline prefix', mutate: s => {
     for (const l of LANGS) s.dict[l].html['picks.drama3.review'] = '站长备注：' + s.dict[l].html['picks.drama3.review'];
     s.source = s.source.replace('data-i18n="picks.drama3.review">严格说', 'data-i18n="picks.drama3.review">站长备注：严格说');
+  } },
+  { name: 'landscape thumb back to narrow cover column', mutate: s => {
+    s.css = s.css.replace('.pick-image-poster:not(.poster-tall) { height: auto; flex: none; object-fit: contain; }', '.pick-image-poster:not(.poster-tall) { height: 100%; flex: 1; object-fit: cover; }');
+  } },
+  { name: 'landscape row lost single-column rule', mutate: s => {
+    s.css = s.css.replace('.pick-poster-row:has(.pick-image-poster:not(.poster-tall)) { grid-template-columns: 1fr; }', '.pick-poster-row:has(.pick-image-poster:not(.poster-tall)) { grid-template-columns: minmax(0, 210px) minmax(0, 1fr); }');
+  } },
+  { name: 'review modal done button removed', mutate: s => {
+    for (const l of LANGS) {
+      delete s.dict[l].html['picks.drama3.reviewDone'];
+      delete s.dict[l].html['picks.universe.reviewDone'];
+      s.pages[l] = s.pages[l].replace(/<div class="review-modal-foot">[\s\S]*?<\/div>\r?\n\s*<\/section>/g, '</section>');
+    }
+    s.source = s.source.replace(/<div class="review-modal-foot">[\s\S]*?<\/div>\r?\n\s*<\/section>/g, '</section>');
+  } },
+  { name: 'review done button lost close hook', mutate: s => {
+    s.source = s.source.replace('class="review-modal-done" data-review-close', 'class="review-modal-done"');
+    for (const l of LANGS)
+      s.pages[l] = s.pages[l].replace('class="review-modal-done" data-review-close', 'class="review-modal-done"');
+  } },
+  { name: 'review done touch target too small', mutate: s => {
+    s.css = s.css.replace('min-height: 44px;', 'min-height: 24px;');
+  } },
+  { name: 'review done label wrong language', mutate: s => {
+    s.dict.jp.html['picks.universe.reviewDone'] = 'Close';
+    s.pages.jp = s.pages.jp.replace('data-i18n="picks.universe.reviewDone">閉じる', 'data-i18n="picks.universe.reviewDone">Close');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
