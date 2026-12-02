@@ -3102,15 +3102,22 @@ function verify(state) {
   {
     const UNI_QQ = 'https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5';
     const UNI_YT = 'https://youtu.be/UWIGP0JuFAA';
-    /* 2026-12-02 站长指令「没有 mv 的挂 QQ音乐或网易云」：JISOO《ADDICTED》在大陆平台
-       只有单曲页（QQ songid=736901203，其 vid 00273ARC1PZLC7 实测 em:61 不可播），
-       中文页照 hangroove / girlcrush 的样板挂 QQ 音乐听歌页；官方 YouTube MV 只留给外文页。 */
+    /* 2026-12-03 站长纠正：QQ 音乐有 JISOO《ADDICTED》官方 MV 页面
+       （y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7，页面 meta 写明「JISOO《ADDICTED》MV在线看」）。
+       此前拿播放接口 em:61 当「没有 MV」是错的——接口限制不等于 MV 不存在。
+       现在中文页挂 QQ MV、外文页挂 YouTube，不再要求两边同一支。 */
     const JISOO_YT = 'https://youtu.be/Pksr9T8m_aA';
-    const JISOO_QQ = 'songid=736901203';
+    const JISOO_QQ_MV = 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7';
     const zhJisoo = extractNodes(state.source)['picks.jisoo.actions'] || '';
-    if (!zhJisoo.includes('i.y.qq.com/v8/playsong.html') || !zhJisoo.includes(JISOO_QQ))
-      errors.push('zh: jisoo 没有 MV 时须挂 QQ 音乐单曲页 ' + JISOO_QQ);
-    if (/si=|youtu\.?be|youtube\.com/.test(zhJisoo)) errors.push('zh: jisoo 中文页禁挂 YouTube / si 跟踪');
+    if (!zhJisoo.includes(JISOO_QQ_MV))
+      errors.push('zh: jisoo 中文页须挂 QQ 音乐官方 MV ' + JISOO_QQ_MV);
+    if (/songid=|i\.y\.qq\.com|si=|youtu\.?be|youtube\.com/.test(zhJisoo))
+      errors.push('zh: jisoo 中文页禁挂单曲页 / YouTube / si 跟踪');
+    const zhJisooNote = extractNodes(state.source)['picks.jisoo.note'] || '';
+    if (/暂不可观看|没有对应 MV|没有这条 MV|网易云也没有|单曲页/.test(zhJisooNote))
+      errors.push('zh: jisoo note 不得再说 QQ 没有 MV / 只有单曲页');
+    if (!/QQ 音乐看官方 MV/.test(zhJisooNote))
+      errors.push('zh: jisoo note 须说明中文页在 QQ 音乐看官方 MV');
     for (const lang of LANGS) {
       const act = extractNodes(state.pages[lang] || '')['picks.jisoo.actions'] || '';
       if (!act.includes(JISOO_YT)) errors.push(lang + ': jisoo 缺少指定 YouTube 链接');
@@ -3132,6 +3139,8 @@ function verify(state) {
     const zhYoungtakNote = extractNodes(state.source)['picks.youngtak.note'] || '';
     if (/没有这支西装舞视频|网易云.*单曲页|QQ 音乐与网易云/.test(zhYoungtakNote))
       errors.push('zh: youngtak note 不得再说网易云没有 MV');
+    if (!/网易云音乐看 MV/.test(zhYoungtakNote))
+      errors.push('zh: youngtak note 须说明中文页在网易云音乐看 MV');
     if (!state.kpopImages.youngtak || !assetRefs(state.source).includes(KPOP_IMAGE.youngtak))
       errors.push('zh: youngtak 西装舞缩略图不在 assets/ 或未被引用');
     for (const lang of LANGS) {
@@ -3461,11 +3470,11 @@ function verify(state) {
       if (!act.includes(TM_YT)) errors.push(lang + ': troublemaker 缺指定 YouTube 链接');
       if (/si=|music\.163|y\.qq/.test(act)) errors.push(lang + ': troublemaker 链接带 si 或大陆链接泄漏');
     }
-    /* 站长 2026-12-02 指令「没有 mv 的挂 QQ音乐或网易云」：JISOO 大陆平台只有单曲页、
-       中文页挂 QQ 音乐听歌页（与 hangroove / girlcrush / misskorea 同款），YouTube 只留给外文页。
-       永卓已于 2026-12-03 移出本名单——网易云有官方 MV，中文改挂网易云。
+    /* 站长 2026-12-02 指令「没有 mv 的挂 QQ音乐或网易云」。
+       永卓与 JISOO 已分别于 2026-12-03 移出本名单——两家大陆平台都有官方 MV，中文改挂 MV；
+       此名单现为空（hangroove / girlcrush / misskorea 走各自的独立断言）。
        momasong 本身有官方宣传 MV，站长要求「不准改，换回 YouTube」。 */
-    const NO_MV_QQ = { jisoo: 'songid=736901203' };
+    const NO_MV_QQ = {};
     for (const [slug, songid] of Object.entries(NO_MV_QQ)) {
       const act = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
       if (!act.includes('i.y.qq.com/v8/playsong.html') || !act.includes(songid))
@@ -4798,7 +4807,7 @@ const faults = [
   { name: 'desktop games submenu hover removed', mutate: s => {
     s.css = s.css.replace('.nav-dropdown-games:hover .nav-dropdown-submenu,', '');
   } },
-  { name: 'jisoo official YouTube replaced by dead QQ vid', mutate: s => {
+  { name: 'jisoo foreign page YouTube replaced by QQ MV (leak)', mutate: s => {
     s.source = s.source.replace('https://youtu.be/Pksr9T8m_aA', 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7');
     for (const l of LANGS) s.dict[l].html['picks.jisoo.actions'] = s.dict[l].html['picks.jisoo.actions'].replace('https://youtu.be/Pksr9T8m_aA', 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7');
   } },
@@ -4954,7 +4963,13 @@ const faults = [
     for (const l of LANGS) s.dict[l].html['picks.momasong.actions'] = s.dict[l].html['picks.momasong.actions'].replace('https://youtu.be/2lTXrUiOhB4', 'https://youtu.be/dQw4w9WgXcQ');
   } },
   { name: 'jisoo Chinese page reverted to YouTube', mutate: s => {
-    s.source = s.source.replace('https://i.y.qq.com/v8/playsong.html?songid=736901203&amp;songtype=0', 'https://youtu.be/Pksr9T8m_aA');
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7', 'https://youtu.be/Pksr9T8m_aA');
+  } },
+  { name: 'jisoo Chinese page reverted to QQ song page', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7', 'https://i.y.qq.com/v8/playsong.html?songid=736901203&amp;songtype=0');
+  } },
+  { name: 'jisoo note claims QQ has no MV again', mutate: s => {
+    s.source = s.source.replace('中文页在 QQ 音乐看官方 MV；其他地区用 YouTube。', 'QQ 音乐收录的是单曲页，MV 播放接口提示「该内容暂不可观看」；中文页给 QQ 音乐听歌。');
   } },
   { name: 'youngtak Chinese page reverted to YouTube', mutate: s => {
     s.source = s.source.replace('https://music.163.com/mv?id=34797175', 'https://youtu.be/bKQ-3FzfEAg');
@@ -4974,8 +4989,8 @@ const faults = [
   { name: 'momasong Chinese note reverted to QQ single', mutate: s => {
     s.source = s.source.replace('QQ 音乐与网易云都没有这条视频；四语都直挂 Netmarble 官方 YouTube', 'QQ 音乐与网易云都没有上架音源，中文页给 QQ 音乐收录的游戏主题曲单曲页');
   } },
-  { name: 'jisoo Chinese note dropped the song-page explanation', mutate: s => {
-    s.source = s.source.replace('QQ 音乐收录的是单曲页，MV 播放接口提示「该内容暂不可观看」，网易云也没有对应 MV；中文页给 QQ 音乐听歌，官方 MV 只在 YouTube。发布于 2026-10-29。', 'QQ 音乐与网易云都没有这条 MV，中文页直接挂官方 YouTube。发布于 2026-10-29。');
+  { name: 'jisoo Chinese note lost the MV explanation', mutate: s => {
+    s.source = s.source.replace('中文页在 QQ 音乐看官方 MV；其他地区用 YouTube。', '中文页给 QQ 音乐听歌。');
   } },
   { name: 'drama3 review reverted to inline paragraph', mutate: s => {
     s.source = s.source.replace('<button type="button" class="review-open" data-i18n="picks.drama3.reviewButton" data-review-open="drama3-review-modal" aria-haspopup="dialog" aria-controls="drama3-review-modal">站长备注</button>', '<p class="pick-review" data-i18n="picks.drama3.review">站长备注：严格说。</p>');
