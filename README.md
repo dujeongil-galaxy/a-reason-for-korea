@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`42887ec`（2026-12-02）韩剧板块参考 K-pop 改成图片在上（竖版海报通栏居中完整显示）；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`97a96f7`（2026-12-02）独岛独立卡封面缩到 360px 不再铺满整卡；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
