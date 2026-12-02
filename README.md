@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`97a96f7`（2026-12-02）独岛独立卡封面缩到 360px 不再铺满整卡；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`1fe79fb`（2026-12-02）修复手机端 K-pop 图片被 150px 压小（去掉 `:has()` 依赖）；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。

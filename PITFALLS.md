@@ -943,3 +943,10 @@
 - **坑（定位）**：站长发截图说「太大了」，我第一反应当成 K-pop grid 的横版通栏卡、还反问要不要缩小 K-pop——站长回「我截图的是一个独立的附加板块，不是吗？」才醒悟：那是 `dokdo-card`（grid 之外单独摆放、仅中文页、带 66 行歌词）。**先 grep 截图里独一无二的文案定位到具体元素、确认它属于哪个板块，再问/再改**；别拿上一次改动的上下文去套这次截图。
 - **坑（尺寸）**：独立全宽卡（1160px）里的横版封面按 grid 通栏规则铺满就是约 700px 大图，喧宾夺主。正解是给这类 grid 之外的附加卡单独限宽 `min(360px, 100%)`：桌面 360px、手机受卡片 354px 自然压到 308px，都用 contain 零裁切。限宽要用 `min(360px, 100%)` 而非死 360px，手机才不会溢出。
 - **机器强制**：verify 锁 `.dokdo-card .pick-image-poster` 的 `width: min(360px, 100%)` + 1 组故障注入；CDP 桌面/手机量封面宽度 + 零裁切 + 图片在文字上 + 截图。
+
+## 120. 手机端图片「不显示」可能是 :has() 不支持导致旧规则复活
+
+- **坑**：站长报「手机端 kpop 不显示图片」，但 CDP 常规手机视口 390px 下图片明明正常（308×174）。真相是 `@media (max-width:420px)` 里有条早期两列时代的 `.pick-figure-poster { max-width:150px }`，一直靠 `.pick-figure-poster:has(:not(.poster-tall)) { max-width:none }` 覆盖；**旧手机浏览器不支持 `:has()`**（iOS 15 及以下 / 老 Android WebView），整条 `:has` 规则被丢弃，150px 上限复活，横版图被压成 150×85 小条，看起来像没显示。
+- **定位法**：CDP 用 `Runtime.evaluate` 遍历 `document.styleSheets.cssRules`，删除所有 `selectorText` 含 `:has` 的规则（含 media 内递归），模拟不支持 `:has()` 的浏览器，再量图片几何——这是唯一能复现用户真机问题的方法，常规视口测不出来。
+- **修法**：核心布局不依赖 `:has()`。基础 `.pick-poster-row` 直接 `grid-template-columns:1fr`（所有卡片都已是图片在上的单列），删掉手机 media 里的 `max-width:150px` 和 `:has` 兜底。`:has` 只留作渐进增强（竖版海报居中），不支持也不影响可用性。
+- **机器强制**：verify 锁基础 `.pick-poster-row` 单列（行首锚定 `^\.pick-poster-row`，否则被 `:has` 规则蒙混）+ 手机块禁 `max-width:150px` + 2 组故障注入；CDP 常规四语桌面/手机 + 模拟无 `:has` 浏览器（K-pop 308×174）+ 剧卡/独岛卡复验。
