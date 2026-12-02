@@ -620,6 +620,8 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 .pick-poster-row { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 18px; flex: 1; }
 .pick-figure-poster { margin: 0; display: flex; flex-direction: column; }
 .pick-image-poster { width: 100%; height: 100%; flex: 1; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: top center; }
+/* 竖版海报（2:3 / 3:4）：完整显示，不裁掉海报上的剧名大字；用浅底衬边代替纯黑信箱 */
+.pick-image-poster.poster-tall { object-fit: contain; object-position: center top; background: var(--surface-2); }
 .pick-figure-poster .pick-image-credit { flex: 0 0 auto; }
 .pick-poster-body { display: flex; flex-direction: column; min-width: 0; }
 .pick-poster-body .pick-actions { margin-top: auto; }
@@ -651,7 +653,7 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 }
 .review-modal {
   position: fixed; inset: 0; z-index: 1000;
-  display: flex; align-items: flex-end; justify-content: center;
+  display: flex; align-items: center; justify-content: center;
 }
 .review-modal[hidden] { display: none; }
 body.review-modal-open { overflow: hidden; }
@@ -659,8 +661,8 @@ body.review-modal-open { overflow: hidden; }
 .review-modal-panel {
   position: relative; width: min(760px, 100%); height: 50vh; max-height: 560px;
   display: flex; flex-direction: column;
-  background: var(--surface); border: 1px solid var(--line); border-bottom: 0;
-  border-radius: 18px 18px 0 0; box-shadow: var(--shadow);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 18px; box-shadow: var(--shadow);
 }
 .review-modal-head {
   flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
@@ -682,7 +684,7 @@ body.review-modal-open { overflow: hidden; }
   font-size: 14.5px; line-height: 1.85; color: var(--ink);
 }
 @media (max-width: 720px) {
-  .review-modal-panel { width: 100%; border-radius: 16px 16px 0 0; }
+  .review-modal-panel { width: calc(100% - 32px); border-radius: 16px; }
   .review-modal-head { padding: 14px 18px 10px; }
   .review-modal-body { padding: 14px 18px 22px; }
 }

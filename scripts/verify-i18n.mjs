@@ -991,7 +991,7 @@ function verify(state) {
       errors.push('zh: film card must not carry any special stacked/feature layout');
     }
     if (!body.includes('class="pick-figure pick-figure-poster"') ||
-        !body.includes('class="pick-image pick-image-poster"')) {
+        !/class="pick-image pick-image-poster(?: poster-tall)?"/.test(body)) {
       errors.push('zh: film card must use the poster figure/image classes like drama cards');
     }
     const figEnd = body.indexOf('</figure>');
@@ -1019,7 +1019,7 @@ function verify(state) {
       errors.push('zh: music card must not carry any special layout');
     }
     if (!body.includes('class="pick-figure pick-figure-poster"') ||
-        !body.includes('class="pick-image pick-image-poster"')) {
+        !/class="pick-image pick-image-poster(?: poster-tall)?"/.test(body)) {
       errors.push('zh: music card must reuse the standard poster figure/image classes');
     }
     const figEnd = body.indexOf('</figure>');
@@ -1083,7 +1083,7 @@ function verify(state) {
       errors.push('zh: ' + slug + ' card must not carry any special layout');
     }
     if (!body.includes('class="pick-figure pick-figure-poster"') ||
-        !body.includes('class="pick-image pick-image-poster"')) {
+        !/class="pick-image pick-image-poster(?: poster-tall)?"/.test(body)) {
       errors.push('zh: ' + slug + ' card must reuse standard poster figure/image classes');
     }
     if (!assetRefs(source).includes(GAME_IMAGE[slug])) {
@@ -1145,7 +1145,7 @@ function verify(state) {
       errors.push('zh: ' + slug + ' chain card must not carry special layout');
     }
     if (!body.includes('class="pick-figure pick-figure-poster"') ||
-        !body.includes('class="pick-image pick-image-poster"')) {
+        !/class="pick-image pick-image-poster(?: poster-tall)?"/.test(body)) {
       errors.push('zh: ' + slug + ' chain card must reuse standard poster classes');
     }
     if (!assetRefs(source).includes(CHAIN_IMAGE[slug])) {
@@ -1191,7 +1191,7 @@ function verify(state) {
       errors.push('zh: ' + slug + ' accelerator card must not carry special layout');
     }
     if (!body.includes('class="pick-figure pick-figure-poster"') ||
-        !body.includes('class="pick-image pick-image-poster"')) {
+        !/class="pick-image pick-image-poster(?: poster-tall)?"/.test(body)) {
       errors.push('zh: ' + slug + ' accelerator card must reuse standard poster classes');
     }
     if (!assetRefs(source).includes(ACC_IMAGE[slug])) {
@@ -2760,7 +2760,7 @@ function verify(state) {
       if (!card) { errors.push('zh: new music card missing -> ' + slug); continue; }
       const body = card[1];
       if (!body.includes('<div class="pick-poster-row">') ||
-          !body.includes('class="pick-image pick-image-poster"') ||
+          !/class="pick-image pick-image-poster(?: poster-tall)?"/.test(body) ||
           /pick-poster-row-feature|pick-card-feature|pick-figure-still/.test(body))
         errors.push('zh: ' + slug + ' new card must use standard poster layout');
       if (!assetRefs(state.source).includes(KPOP_IMAGE[slug])) errors.push('zh: ' + slug + ' new poster not referenced');
@@ -3176,6 +3176,60 @@ function verify(state) {
         !state.appJs.includes('data-review-close') ||
         !state.appJs.includes("e.key === 'Escape'"))
       errors.push('js: universe review modal open/close/Escape hooks missing');
+
+    /* 2026-12-02 站长要求：①《来自星星的你》站长备注改弹窗（同译名说明样式）；
+       ②弹窗居中、不许置底；③竖版剧集海报不许裁掉剧名大字。 */
+    const D3_MODAL = 'drama3-review-modal';
+    const D3_TOKEN = { zh: ['大长今', '呼唤', '共同前提'], en: ['Dae Jang Geum', 'classroom sing-along', 'watched'],
+      jp: ['大長今', '呼喚', '共通の前提'], ko: ['대장금', '호환', '공통된 전제'] };
+    const tallPosters = (state.source.match(/class="pick-image pick-image-poster poster-tall"/g) || []).length;
+    if (tallPosters < 18) errors.push('zh: 竖版剧集海报 poster-tall 标记不足（' + tallPosters + '）');
+    if (!/\.pick-image-poster\.poster-tall\s*\{[^}]*object-fit:\s*contain/.test(state.css))
+      errors.push('css: 竖版剧集海报必须 object-fit: contain 完整显示（不裁剧名大字）');
+    if (!/\.review-modal\s*\{[^}]*align-items:\s*center/.test(state.css))
+      errors.push('css: 弹窗必须居中（align-items: center），不许置底');
+    if (/\.review-modal\s*\{[^}]*align-items:\s*flex-end/.test(state.css))
+      errors.push('css: 弹窗仍置底（align-items: flex-end）');
+    if (!/\.review-modal-panel\s*\{[^}]*border-radius:\s*18px/.test(state.css))
+      errors.push('css: 居中弹窗面板须四角圆角（18px）');
+    for (const lang of ['zh', ...LANGS]) {
+      const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
+      const nodes = extractNodes(page);
+      const review = nodes['picks.drama3.review'] || '';
+      for (const token of D3_TOKEN[lang])
+        if (!review.includes(token)) errors.push(lang + ': drama3 站长备注丢失关键词 "' + token + '"');
+      if (/^站长备注[:：]|^Webmaster's note:|^運営者のメモ：|^운영자의 한마디:/.test(review))
+        errors.push(lang + ': drama3 弹窗正文不该重复「站长备注」前缀（标题已承担）');
+      const cardMatch = page.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.drama3\.label">[\s\S]*?<\/article>/);
+      if (!cardMatch) {
+        errors.push(lang + ': drama3 card missing');
+      } else {
+        if (/class="pick-review"/.test(cardMatch[0]))
+          errors.push(lang + ': drama3 站长备注不得内联，必须是弹窗入口');
+        if (!cardMatch[0].includes('data-review-open="' + D3_MODAL + '"'))
+          errors.push(lang + ': drama3 卡缺弹窗入口按钮');
+      }
+      if (!page.includes('data-i18n="picks.drama3.reviewButton"'))
+        errors.push(lang + ': drama3 入口按钮文案 key 缺失');
+      if (!page.includes('data-i18n="picks.drama3.reviewTitle"'))
+        errors.push(lang + ': drama3 弹窗标题 key 缺失');
+      if (!page.includes('data-i18n-aria-label="picks.drama3.reviewCloseAria"'))
+        errors.push(lang + ': drama3 弹窗关闭 aria key 缺失');
+      const modalStart = page.indexOf('<div class="review-modal" id="' + D3_MODAL + '"');
+      if (modalStart < 0) {
+        errors.push(lang + ': drama3 站长备注弹窗缺失');
+      } else {
+        const modal = page.slice(modalStart);
+        if (!/^<div class="review-modal"[^>]*\bhidden>/.test(modal))
+          errors.push(lang + ': drama3 弹窗必须默认 hidden');
+        if (!modal.includes('role="dialog"') || !modal.includes('aria-modal="true"'))
+          errors.push(lang + ': drama3 弹窗缺 dialog 语义');
+        if (!modal.includes('class="review-modal-body" data-i18n="picks.drama3.review"'))
+          errors.push(lang + ': drama3 弹窗正文缺失');
+        if (!modal.includes('data-review-close'))
+          errors.push(lang + ': drama3 弹窗关闭控件缺失');
+      }
+    }
   }
   /* 2026-12-01 站长新增四首歌：GIRLCRUSH / Orange Caramel / FIESTAR / 4MINUTE。
      长期规则「简中优先 Q 音乐，没有才去网易云」。FIESTAR 的 QQ vid k00132kbb74
@@ -3728,7 +3782,7 @@ const faults = [
       '$1<div class="pick-poster-row pick-poster-row-feature">');
   } },
   { name: 'film card image reverted to plain still class', mutate: s => {
-    s.source = s.source.replace('class="pick-image pick-image-poster" src="assets/oh-my-gran-poster.jpg"',
+    s.source = s.source.replace('class="pick-image pick-image-poster poster-tall" src="assets/oh-my-gran-poster.jpg"',
       'class="pick-image" src="assets/oh-my-gran-poster.jpg"');
   } },
   { name: 'special film-card layout CSS reintroduced', mutate: s => {
@@ -4726,6 +4780,19 @@ const faults = [
   } },
   { name: 'jisoo Chinese note dropped the song-page explanation', mutate: s => {
     s.source = s.source.replace('QQ 音乐收录的是单曲页，MV 播放接口提示「该内容暂不可观看」，网易云也没有对应 MV；中文页给 QQ 音乐听歌，官方 MV 只在 YouTube。发布于 2026-10-29。', 'QQ 音乐与网易云都没有这条 MV，中文页直接挂官方 YouTube。发布于 2026-10-29。');
+  } },
+  { name: 'drama3 review reverted to inline paragraph', mutate: s => {
+    s.source = s.source.replace('<button type="button" class="review-open" data-i18n="picks.drama3.reviewButton" data-review-open="drama3-review-modal" aria-haspopup="dialog" aria-controls="drama3-review-modal">站长备注</button>', '<p class="pick-review" data-i18n="picks.drama3.review">站长备注：严格说。</p>');
+  } },
+  { name: 'review modal moved back to bottom', mutate: s => {
+    s.css = s.css.replace(/\.review-modal\s*\{[^}]*align-items:\s*center/, m => m.replace(/align-items:\s*center/, 'align-items: flex-end'));
+  } },
+  { name: 'tall posters cropped again', mutate: s => {
+    s.css = s.css.replace('.pick-image-poster.poster-tall { object-fit: contain; object-position: center top; background: var(--surface-2); }', '.pick-image-poster.poster-tall { object-fit: cover; object-position: top center; }');
+  } },
+  { name: 'drama3 modal body restored inline prefix', mutate: s => {
+    for (const l of LANGS) s.dict[l].html['picks.drama3.review'] = '站长备注：' + s.dict[l].html['picks.drama3.review'];
+    s.source = s.source.replace('data-i18n="picks.drama3.review">严格说', 'data-i18n="picks.drama3.review">站长备注：严格说');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
