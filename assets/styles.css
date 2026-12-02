@@ -149,13 +149,16 @@ ol, ul { padding: 0; list-style: none; }
    悬停展开（站长 2026-12-01「要的就是鼠标悬停」），向右弹出，透明桥接住空隙。 */
 .nav-dropdown-games { position: relative; }
 .nav-dropdown-submenu {
-  display: none; position: absolute; left: calc(100% - 6px); top: -8px;
+  /* 站长 2026-12-02：左边框与二级菜单右边框对齐、略留缝，不许覆盖二级菜单。
+     nav-dropdown-games 右边界比二级菜单右边框内缩 9px，故 100%+10px 恰好齐平。 */
+  display: none; position: absolute; left: calc(100% + 10px); top: -8px;
   min-width: 132px; padding: 8px; z-index: 40;
   background: var(--surface); border: 1px solid var(--line-strong);
   border-radius: 12px; box-shadow: var(--shadow-sm);
 }
 .nav-dropdown-submenu::before {
-  content: ""; position: absolute; left: -12px; right: 0; top: -12px; height: 12px;
+  /* 透明桥接覆盖三级菜单与「玩游戏」项之间的空隙，保证鼠标能移过去 */
+  content: ""; position: absolute; left: -22px; right: 0; top: -12px; height: 12px;
 }
 .nav-dropdown-games:hover .nav-dropdown-submenu,
 .nav-dropdown-games:focus-within .nav-dropdown-submenu { display: block; }

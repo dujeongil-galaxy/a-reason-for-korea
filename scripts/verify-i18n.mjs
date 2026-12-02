@@ -251,7 +251,7 @@ const KPOP_ZH_LINK = {
   troublemaker: 'music.163.com/mv?id=5234',
   universe: 'y.qq.com/n/ryqq_v2/mv/v0021s06nk5',
   catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'music.163.com/mv?id=10799469',
-  fourminute: 'y.qq.com/n/ryqq_v2/mv/w00166jjwyw'
+  fourminute: 'y.qq.com/n/ryqq_v2/mv/a0015v5ss8u'
 };
 const KPOP_YT_ID = {
   jisoo: 'Pksr9T8m_aA',
@@ -1358,6 +1358,16 @@ function verify(state) {
   if (!/\.nav-dropdown-submenu::before/.test(state.css)) {
     errors.push('css: desktop games submenu transparent bridge missing');
   }
+  /* 站长 2026-12-02：三级菜单左边框与二级菜单右边框对齐、不许覆盖二级菜单。
+     实测 nav-dropdown-games 右边界比二级菜单右边框内缩 9px，故 left 须 ≥100%+9px。 */
+  const submenuRule = (state.css.match(/\.nav-dropdown-submenu\s*\{([\s\S]*?)\}/) || [])[1] || '';
+  const submenuLeft = (submenuRule.match(/left:\s*calc\(100%\s*([+-])\s*(\d+)px\)/) || []);
+  if (!submenuLeft || submenuLeft[1] !== '+' || Number(submenuLeft[2]) < 9)
+    errors.push('css: 三级菜单须 left: calc(100% + Npx)（N≥9），左边框不许覆盖二级菜单');
+  const bridgeRule = (state.css.match(/\.nav-dropdown-submenu::before\s*\{([\s\S]*?)\}/) || [])[1] || '';
+  const bridgeLeft = (bridgeRule.match(/left:\s*-(\d+)px/) || [])[1];
+  if (!bridgeLeft || Number(bridgeLeft) < 22)
+    errors.push('css: 三级菜单透明桥接须 left ≤ -22px 覆盖挪出的空隙');
   if (!/\.nav-dropdown\.is-open \.nav-dropdown-menu[^{]*\{[^}]*display:\s*block/.test(state.css)) {
     errors.push('css: nav dropdown .is-open rule missing');
   }
@@ -3265,6 +3275,16 @@ function verify(state) {
     }
     if (!/\.review-modal-done\s*\{[^}]*min-height:\s*44px/.test(state.css))
       errors.push('css: 收起按钮须 min-height: 44px 给手机足够触控面积');
+
+    /* 站长 2026-12-02：4MINUTE《이름이 뭐예요?》此前挂的 w00166jjwyw 是
+       「K-Poppin' Dancing Queen 版」且播放接口 em:62 审核中；换成官方 MV
+       a0015v5ss8u（播放量 102.6 万）。旧 vid 与版本描述不得回退。 */
+    const fourAct = extractNodes(state.source)['picks.fourminute.actions'] || '';
+    if (!fourAct.includes(KPOP_ZH_LINK.fourminute))
+      errors.push('zh: fourminute 中文页须挂官方 MV ' + KPOP_ZH_LINK.fourminute);
+    if (/w00166jjwyw/.test(fourAct)) errors.push('zh: fourminute 禁用审核中的旧 vid w00166jjwyw');
+    const fourNote = extractNodes(state.source)['picks.fourminute.note'] || '';
+    if (/K-Poppin|Dancing Queen/.test(fourNote)) errors.push('zh: fourminute note 不该再写 K-Poppin\' Dancing Queen 版');
   }
   /* 2026-12-01 站长新增四首歌：GIRLCRUSH / Orange Caramel / FIESTAR / 4MINUTE。
      长期规则「简中优先 Q 音乐，没有才去网易云」。FIESTAR 的 QQ vid k00132kbb74
@@ -4854,6 +4874,18 @@ const faults = [
   { name: 'review done label wrong language', mutate: s => {
     s.dict.jp.html['picks.universe.reviewDone'] = 'Close';
     s.pages.jp = s.pages.jp.replace('data-i18n="picks.universe.reviewDone">閉じる', 'data-i18n="picks.universe.reviewDone">Close');
+  } },
+  { name: 'games submenu overlaps level-2 again', mutate: s => {
+    s.css = s.css.replace('left: calc(100% + 10px); top: -8px;', 'left: calc(100% - 6px); top: -8px;');
+  } },
+  { name: 'games submenu bridge too short', mutate: s => {
+    s.css = s.css.replace('left: -22px; right: 0;', 'left: -12px; right: 0;');
+  } },
+  { name: 'fourminute MV reverted to under-review version', mutate: s => {
+    s.source = s.source.replace('y.qq.com/n/ryqq_v2/mv/a0015v5ss8u', 'y.qq.com/n/ryqq_v2/mv/w00166jjwyw');
+  } },
+  { name: 'fourminute note restored wrong version', mutate: s => {
+    s.source = s.source.replace('中文页在 QQ 音乐看 MV；其他地区请用 YouTube（繁中字幕版）', '中文页在 QQ 音乐看 MV（K-Poppin’ Dancing Queen 版）；其他地区请用 YouTube（繁中字幕版）');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
