@@ -2418,13 +2418,14 @@ function verify(state) {
   }
 
   const sitemap = state.sitemap || '';
-  /* 2026-11-25：除四语入口外，新增中文专题页 report/minty/（只做中文，不翻译），
-     故断言改为「四语 + 1 篇专题」而非写死 4 条。 */
+  /* 中文专题页只做中文不翻译：2026-11-25 report/minty/，
+     2026-12-02 report/tara/（按站长要求把 T-ara 弹窗改成专题页）。 */
   const sitemapUrlCount = (sitemap.match(/<url>/g) || []).length;
-  if (sitemapUrlCount !== SEO_SITEMAP_URLS.length + 1) {
-    errors.push('sitemap: must contain ' + (SEO_SITEMAP_URLS.length + 1) + ' <url> entries (4 languages + report page)');
+  if (sitemapUrlCount !== SEO_SITEMAP_URLS.length + 2) {
+    errors.push('sitemap: must contain ' + (SEO_SITEMAP_URLS.length + 2) + ' <url> entries (4 languages + 2 report pages)');
   }
   if (!sitemap.includes('<loc>' + SITE + 'report/minty/</loc>')) errors.push('sitemap: missing report page loc -> ' + SITE + 'report/minty/');
+  if (!sitemap.includes('<loc>' + SITE + 'report/tara/</loc>')) errors.push('sitemap: missing report page loc -> ' + SITE + 'report/tara/');
   for (const url of SEO_SITEMAP_URLS) {
     if (!sitemap.includes('<loc>' + url + '</loc>')) errors.push('sitemap: missing loc -> ' + url);
   }
@@ -3278,7 +3279,7 @@ function verify(state) {
       errors.push('css: 横版缩略图退回 object-fit: cover');
 
     const DONE_TEXT = { zh: '收起', en: 'Close', jp: '閉じる', ko: '닫기' };
-    for (const slug of ['universe', 'drama3', 'daybyday']) {
+    for (const slug of ['universe', 'drama3']) {
       const key = 'picks.' + slug + '.reviewDone';
       for (const lang of ['zh', ...LANGS]) {
         const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
@@ -3297,51 +3298,39 @@ function verify(state) {
     if (!/\.review-modal-done\s*\{[^}]*min-height:\s*44px/.test(state.css))
       errors.push('css: 收起按钮须 min-height: 44px 给手机足够触控面积');
 
-    /* 2026-12-02 站长批准推送 T-ara 退团事件弹窗：口径保持中立（用户明确选「保持中立」），
-       只陈列可核实时间线，不写「霸凌属实」也不写「纯属误会」。四语都必须是弹窗，
-       不得退回卡片内联，正文关键词与中立收尾句都必须保留。 */
+    /* 2026-12-02 站长纠正：T-ara 事件不要用弹窗，按 minty 的样子单独做专题页 report/tara/，
+       卡片只留一条「专题报道：事件始末」指路。口径仍是中立：只列可核实时间线，
+       不写「霸凌属实」，也不写成「纯属误会」。 */
     {
-      const TARA_MODAL = 'tara-review-modal';
-      const TARA_TOKEN = {
-        zh: ['刘花英', '2017 年', '认定结论', '不对当事人是非作判断'],
-        en: ['Hwayoung', '2017', 'No police or court', 'does not judge'],
-        jp: ['ファヨン', '2017年', '警察や裁判所', '判断しません'],
-        ko: ['화영', '2017년', '경찰이나 법원', '판단하지 않습니다']
-      };
+      const report = state.reportTara || '';
+      if (!report) errors.push('report/tara/index.html 缺失或为空');
+      else {
+        for (const token of ['T-ara 事件始末', '不对当事人是非作判断', '没有警方或法院', '2017-02-08', '2024-11', '来源'])
+          if (!report.includes(token)) errors.push('report/tara: 缺关键内容 "' + token + '"');
+        if (/霸凌属实|集体霸凌属实|霸凌是真的/.test(report))
+          errors.push('report/tara: 不得替当事人下「霸凌属实」结论');
+        if (!report.includes('report-hero') || !report.includes('class="fact-table"'))
+          errors.push('report/tara: 缺专题页骨架（report-hero / fact-table）');
+        if (!report.includes('回到《Day By Day》那张卡'))
+          errors.push('report/tara: 缺回到卡片的链接');
+        if (!report.includes('href="../minty/"'))
+          errors.push('report/tara: 缺与 minty 专题页的互链');
+      }
+      if (!state.sitemap.includes('/report/tara/')) errors.push('sitemap 缺 report/tara/ 条目');
       for (const lang of ['zh', ...LANGS]) {
         const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
-        const nodes = extractNodes(page);
-        const review = nodes['picks.daybyday.review'] || '';
-        for (const token of TARA_TOKEN[lang])
-          if (!review.includes(token)) errors.push(lang + ': tara 弹窗正文丢失中立口径关键词 "' + token + '"');
         const cardMatch = page.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.daybyday\.label">[\s\S]*?<\/article>/);
-        if (!cardMatch) {
-          errors.push(lang + ': daybyday 卡缺失（tara 弹窗入口无处挂载）');
-        } else {
-          if (/class="pick-review"/.test(cardMatch[0]))
-            errors.push(lang + ': tara 事件正文不得内联在卡里，必须是弹窗');
-          if (!cardMatch[0].includes('data-review-open="' + TARA_MODAL + '"'))
-            errors.push(lang + ': daybyday 卡缺 tara 弹窗入口按钮');
-        }
-        for (const key of ['reviewButton', 'reviewTitle', 'review', 'reviewDone'])
-          if (!page.includes('data-i18n="picks.daybyday.' + key + '"'))
-            errors.push(lang + ': tara 弹窗缺 data-i18n 键 ' + key);
-        if (!page.includes('data-i18n-aria-label="picks.daybyday.reviewCloseAria"'))
-          errors.push(lang + ': tara 弹窗关闭按钮缺 aria 键');
-        const modalStart = page.indexOf('<div class="review-modal" id="' + TARA_MODAL + '"');
-        if (modalStart < 0) {
-          errors.push(lang + ': tara 弹窗缺失');
-        } else {
-          const modal = page.slice(modalStart);
-          if (!/^<div class="review-modal"[^>]*\bhidden>/.test(modal))
-            errors.push(lang + ': tara 弹窗必须默认 hidden');
-          if (!modal.includes('role="dialog"') || !modal.includes('aria-modal="true"'))
-            errors.push(lang + ': tara 弹窗缺 dialog 语义');
-          if (!modal.includes('class="review-modal-body" data-i18n="picks.daybyday.review"'))
-            errors.push(lang + ': tara 弹窗正文节点缺失');
-          if (!modal.includes('data-review-close'))
-            errors.push(lang + ': tara 弹窗关闭控件缺失');
-        }
+        if (!cardMatch) { errors.push(lang + ': daybyday 卡缺失'); continue; }
+        if (!cardMatch[0].includes('href="report/tara/"'))
+          errors.push(lang + ': daybyday 卡缺 report/tara/ 专题入口');
+        if (!cardMatch[0].includes('pick-report-link'))
+          errors.push(lang + ': daybyday 专题入口须用 pick-report-link（与 minty 一致）');
+        if (cardMatch[0].includes('data-review-open="tara-review-modal"'))
+          errors.push(lang + ': daybyday 卡不得再用弹窗入口');
+        if (page.includes('id="tara-review-modal"'))
+          errors.push(lang + ': 页面不得再保留 tara 弹窗');
+        if (page.includes('picks.daybyday.review'))
+          errors.push(lang + ': 页面不得再保留 tara 弹窗 i18n 键');
       }
     }
 
@@ -3557,6 +3546,7 @@ const state = {
     fs.existsSync(path.join(ROOT, ACC_IMAGE[slug]))])),
   gtaArmyImage: fs.existsSync(path.join(ROOT, 'assets/gta-army-thumb.jpg')),
   momaSongImage: fs.existsSync(path.join(ROOT, 'assets/mv-modoomarble-song.jpg')),
+  reportTara: fs.existsSync(path.join(ROOT, 'report/tara/index.html')) ? fs.readFileSync(path.join(ROOT, 'report/tara/index.html'), 'utf8') : '',
   sitemap: fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '',
   robots: fs.existsSync(path.join(ROOT, 'robots.txt')) ? fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8') : '',
   readme: fs.existsSync(path.join(ROOT, 'README.md')) ? fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8') : '',
@@ -5014,24 +5004,20 @@ const faults = [
     s.dict.jp.html['picks.universe.reviewDone'] = 'Close';
     s.pages.jp = s.pages.jp.replace('data-i18n="picks.universe.reviewDone">閉じる', 'data-i18n="picks.universe.reviewDone">Close');
   } },
-  { name: 'tara modal opener removed', mutate: s => {
-    for (const l of ['zh', ...LANGS]) {
-      const p = l === 'zh' ? 'source' : 'pages';
-      if (l === 'zh') s.source = s.source.replace(/<button[^>]*data-review-open="tara-review-modal"[^>]*>事件始末<\/button>/, '');
-      else s.pages[l] = s.pages[l].replace(/<button[^>]*data-review-open="tara-review-modal"[^>]*>[^<]*<\/button>/, '');
-    }
+  { name: 'tara report page removed', mutate: s => { s.reportTara = ''; } },
+  { name: 'tara report claims bullying proven', mutate: s => {
+    s.reportTara = s.reportTara.replace('不对当事人是非作判断', '霸凌属实');
   } },
-  { name: 'tara modal body back to inline card', mutate: s => {
-    s.source = s.source.replace('data-i18n="picks.daybyday.review">2012 年', 'data-i18n="picks.daybyday.review">站长备注：2012 年');
-    for (const l of LANGS) s.dict[l].html['picks.daybyday.review'] = '站长备注：' + s.dict[l].html['picks.daybyday.review'];
+  { name: 'tara report link removed from card', mutate: s => {
+    s.source = s.source.replace('href="report/tara/"', 'href="#"');
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace('href="report/tara/"', 'href="#"');
   } },
-  { name: 'tara modal no longer hidden', mutate: s => {
-    s.source = s.source.replace('<div class="review-modal" id="tara-review-modal" hidden>', '<div class="review-modal" id="tara-review-modal">');
-    for (const l of LANGS) s.pages[l] = s.pages[l].replace('<div class="review-modal" id="tara-review-modal" hidden>', '<div class="review-modal" id="tara-review-modal">');
+  { name: 'tara modal resurfaces', mutate: s => {
+    s.source = s.source.replace('</body>', '<div class="review-modal" id="tara-review-modal" hidden></div>\n</body>');
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace('</body>', '<div class="review-modal" id="tara-review-modal" hidden></div>\n</body>');
   } },
-  { name: 'tara neutrality lost (claims bullying proven)', mutate: s => {
-    s.source = s.source.replace('这里仅陈列可核实的时间线，不对当事人是非作判断。', '由此可知集体霸凌属实。');
-    for (const l of LANGS) s.dict[l].html['picks.daybyday.review'] = s.dict[l].html['picks.daybyday.review'].replace(/[\s\S]{0,60}$/, '霸凌属实。');
+  { name: 'tara report missing from sitemap', mutate: s => {
+    s.sitemap = s.sitemap.replace(/<loc>https:\/\/dujeongil-galaxy\.github\.io\/a-reason-for-korea\/report\/tara\/<\/loc>/, '');
   } },
   { name: 'minnie zh link reverted to QQ', mutate: s => {
     s.source = s.source.replace('https://music.163.com/mv?id=14600887', 'https://y.qq.com/n/ryqq_v2/mv/a0015v5ss8u');
