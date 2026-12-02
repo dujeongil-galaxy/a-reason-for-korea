@@ -220,13 +220,13 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
+const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
   jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg',
   minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
-  sospecial: 'assets/mv-soSpecial.jpg', milksong: 'assets/mv-milksong.jpg', jjarappappa: 'assets/mv-jjarappappa.jpg',
+  sospecial: 'assets/mv-soSpecial.jpg', milksong: 'assets/mv-milksong.jpg', waxsubway: 'assets/mv-wax-subway.jpg', jjarappappa: 'assets/mv-jjarappappa.jpg',
   misskorea: 'assets/mv-misskorea.jpg', study: 'assets/mv-study.jpg',
   jeonwondiary: 'assets/mv-jeonwondiary.jpg', daybyday: 'assets/mv-daybyday.jpg',
   ugogirl: 'assets/mv-ugogirl.jpg', nobody: 'assets/mv-nobody.jpg', bulkot: 'assets/mv-bulkot.jpg',
@@ -243,6 +243,7 @@ const KPOP_ZH_LINK = {
   ussoboy: 'music.163.com/#/mv?id=34726420',
   sospecial: 'y.qq.com/n/m/detail/mv/index.html?vid=s00256y3tzt',
   milksong: 'y.qq.com/n/m/detail/mv/index.html?vid=g0013sfftjs',
+  waxsubway: 'y.qq.com/n/ryqq_v2/mv/x0033x7iadr',
   jjarappappa: 'y.qq.com/n/m/detail/mv/index.html?vid=o00204lrds8',
   misskorea: 'i.y.qq.com/v8/playsong.html?songid=204137216', study: 'y.qq.com/n/m/detail/mv/index.html?vid=q0012sypyu1',
   jeonwondiary: 'y.qq.com/n/ryqq_v2/mv/p0024ssflc6', daybyday: 'y.qq.com/n/ryqq_v2/mv/S0010RmxY1E',
@@ -260,7 +261,7 @@ const KPOP_YT_ID = {
   jangminho: 'eSZiBdwbDH4',
   hangroove: 'VWzL61kyuF0',
   minty: '6rzemizJoNQ', seoeve: 'dd9yeNZXWXg', ussoboy: 'CD7J5oCKH2Q',
-  sospecial: 'pzP_w8rpxHA', milksong: 'bpGZSJPq3pk', jjarappappa: 'clgGG_qWFww',
+  sospecial: 'pzP_w8rpxHA', milksong: 'bpGZSJPq3pk', waxsubway: '4WvJBIyG-zk', jjarappappa: 'clgGG_qWFww',
   misskorea: 'iB0FLshLbLk', study: 'rS_k1DhhDy4',
   jeonwondiary: 'CyOK2kjczo0', daybyday: 'brnCe8lL7l4',
   ugogirl: 'v8Y3NL1KeNQ', nobody: 'QZBn1e9pr2Q', bulkot: 'lgRyvKDb9oI',
@@ -273,10 +274,10 @@ const KPOP_YT_ID = {
 const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', daybyday:'2012-07-03', jjarappappa:'2012',
-  ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004' };
+  ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04' };
 const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
-  daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26' };
+  daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   jp:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
@@ -329,9 +330,9 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong'],
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong','waxsubway'],
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, troublemaker:2011, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004 },
+            catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, troublemaker:2011, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004, waxsubway:2002 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -943,6 +944,16 @@ function verify(state) {
        要缩成 360px 小图。这条断言锁住「不回退成通栏大图」。 */
     if (!/\.dokdo-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/.test(state.css))
       errors.push('css: 独岛卡封面须缩到 min(360px, 100%)，不许铺满整卡');
+  }
+  /* 站长 2026-12-03「1theK、MelOn 还是那么大」：两张平台卡横图也要缩到 360px。 */
+  if (!/\.pick-image-poster\.platform-cover\s*\{[^}]*width:\s*min\(360px,\s*100%\)/.test(state.css))
+    errors.push('css: 1theK / MelOn 平台卡封面须缩到 min(360px, 100%)');
+  const platformCoverRe = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.(1thek|melon)\.label">[\s\S]*?<img class="pick-image pick-image-poster([^"]*)"/g;
+  const platformCovers = [...source.matchAll(platformCoverRe)];
+  if (platformCovers.length !== 2)
+    errors.push('zh: 1theK / MelOn 两张平台卡都须有 platform-cover 标记（实际 ' + platformCovers.length + '）');
+  for (const m of platformCovers) {
+    if (!/\bplatform-cover\b/.test(m[2])) errors.push('zh: ' + m[1] + ' 卡缺 platform-cover class');
   }
   for (const lang of LANGS) {
     const page = pages[lang] || '';
@@ -2458,6 +2469,15 @@ function verify(state) {
       const zhAct = zhNodesK['picks.' + slug + '.actions'] || '';
       if (!zhAct.includes(KPOP_ZH_LINK[slug])) errors.push('zh: kpop ' + slug + ' 大陆通道链接缺失');
       if (/youtu\.?be|youtube\.com/.test(zhAct)) errors.push('zh: kpop ' + slug + ' 中文页禁挂 YouTube');
+      if (slug === 'waxsubway') {
+        const zhNodesW = zhNodesK;
+        if (!/韩国音乐 · 2002/.test(zhNodesW['picks.waxsubway.label'] || ''))
+          errors.push('zh: waxsubway 年份须为 2002');
+        if (!/2002-07-04/.test(zhNodesW['picks.waxsubway.desc'] || ''))
+          errors.push('zh: waxsubway 发行日期须为 2002-07-04');
+        if (!/第三张专辑/.test(zhNodesW['picks.waxsubway.desc'] || ''))
+          errors.push('zh: waxsubway 简介须写明第三张专辑');
+      }
       if (!state.kpopImages[slug]) errors.push('kpop: ' + slug + ' 缩略图不在 assets/');
       if (!assetRefs(state.source).includes(KPOP_IMAGE[slug])) errors.push('zh: kpop ' + slug + ' 缩略图未被引用');
       for (const lang of LANGS) {
@@ -5009,6 +5029,21 @@ const faults = [
   } },
   { name: 'dokdo cover restored to full width', mutate: s => {
     s.css = s.css.replace(/\.dokdo-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/, m => m.replace('width: min(360px, 100%)', 'width: 100%'));
+  } },
+  { name: 'platform covers restored to full width', mutate: s => {
+    s.css = s.css.replace(/\.pick-image-poster\.platform-cover\s*\{[^}]*width:\s*min\(360px,\s*100%\)/, m => m.replace('width: min(360px, 100%)', 'width: 100%'));
+  } },
+  { name: 'platform cover class removed from 1theK', mutate: s => {
+    s.source = s.source.replace('pick-image pick-image-poster platform-cover" src="assets/1thek-nctdream.jpg', 'pick-image pick-image-poster" src="assets/1thek-nctdream.jpg');
+  } },
+  { name: 'platform cover class removed from MelOn', mutate: s => {
+    s.source = s.source.replace('pick-image pick-image-poster platform-cover" src="assets/melon-logo.jpg', 'pick-image pick-image-poster" src="assets/melon-logo.jpg');
+  } },
+  { name: 'waxsubway Chinese page reverted to YouTube', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/x0033x7iadr', 'https://youtu.be/4WvJBIyG-zk');
+  } },
+  { name: 'waxsubway year changed from 2002', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.waxsubway.label">韩国音乐 · 2002', 'data-i18n="picks.waxsubway.label">韩国音乐 · 2012');
   } },
   { name: 'base poster row back to two-column', mutate: s => {
     // 行首锚定，避免先匹配到 .pick-poster-row:has(...) 那两条
