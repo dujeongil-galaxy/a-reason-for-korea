@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`cf533cf`（2026-12-02）51 张横版缩略图通栏完整显示（不再被裁成竖条）+ 两个弹窗加「收起」按钮（手机可点）；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`020883a`（2026-12-02）PC 三级菜单不再覆盖二级菜单 + 修正 4MINUTE 官方 MV 链接；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。

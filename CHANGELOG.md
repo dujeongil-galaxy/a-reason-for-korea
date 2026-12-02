@@ -2,6 +2,15 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-02 · 020883a · 三级菜单不覆盖二级 + 修正 4MINUTE MV 链接
+
+- **站长截图指出两处**：①PC「玩游戏」三级菜单紧贴并覆盖二级菜单（红圈），要「两个边框对齐即可，往右边挪一点」；②4MINUTE 卡 MV 链接 `w00166jjwyw` 不对，「你不检查吗？」。
+- **①三级菜单**：实测二级菜单右边 x=1012、三级菜单左边 x=997——覆盖 15px。CSS `.nav-dropdown-submenu` 从 `left: calc(100% - 6px)` 改 `calc(100% + 10px)`（`nav-dropdown-games` 右边界比二级菜单右边框内缩 9px，+10px 恰好齐平略留缝），透明桥接 `::before` 从 `left:-12px` 扩到 `-22px` 接住空隙。改后实测三级左边 x=1013 ≥ 二级右边 x=1012，不覆盖；真鼠标悬停「站长推荐 → 玩游戏」两级都展开、横移到三级菜单仍保持展开，截图肉眼确认。
+- **②4MINUTE 链接**：实查 `w00166jjwyw` 是 4MINUTE《你叫什么名字》**K-Poppin' Dancing Queen 版**，播放接口 `em:62 该视频审核中，暂无法观看`；歌单里官方版 `a0015v5ss8u`（NAME IS 4MINUTE，102.6 万播放）才是正确的。中文页链接换 `a0015v5ss8u`，四语 note 删「K-Poppin' Dancing Queen 版」描述。网易云无此曲 MV，按规则中文页仍挂 QQ MV。
+- **机器强制**：verify 新增菜单断言（三级 `left: calc(100% + Npx)` 且 N≥9、桥接 left≤-22px）+ fourminute 断言（须官方 MV、禁旧 vid、note 禁版本描述）；新增 4 组故障注入（菜单覆盖回去 / 桥接缩短 / 链接换回旧 vid / note 恢复版本描述），自检 412 → 416/416。
+- **验收**：`VERIFY OK 607 nodes / 94 attrs`、`SELF-TEST 416/416`；CDP 真鼠标悬停菜单全 PASS（不覆盖 + 桥接有效）+ 截图确认。
+- **T-ara 事件（站长要求先别推）**：另做研究，草稿写在 `D:/WorkBuddy-Cache/tmp/tara-incident-draft.md`，**未改仓库、未推送**；等站长看完决定是否加进 T-ara 卡（daybyday / jeonwondiary）。
+
 ## 2026-12-02 · cf533cf · 横版缩略图通栏完整显示 + 弹窗加收起按钮
 
 - **站长指令**：「横版缩略图也看看有没有被裁，一并优化；弹窗加个收起按钮，手机上能关掉。」

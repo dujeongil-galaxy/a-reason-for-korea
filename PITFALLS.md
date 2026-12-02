@@ -922,3 +922,11 @@
 - **坑（故障注入）**：给「收起按钮丢失 data-review-close」写注入时，只删了第一个按钮的钩子，断言却是整页 `page.includes('class="review-modal-done" data-review-close')`——另一个弹窗的按钮让它误通过，self-test 报 `missed`。修法是按 `data-i18n` key 精确定位按钮标签再查钩子：`page.match(new RegExp('<button[^>]*data-i18n="'+key+'"[^>]*>'))`。**同一结构出现两次时，断言必须锚到唯一标识，不能整页搜。**
 - **规则（手机弹窗）**：右上角 × 在手机上够不着，弹窗底部要放 `min-height: 44px` 的「收起」按钮，滚到底就能关；复用 `data-review-close` 事件委托即可，不要另写一套关闭逻辑。
 - **机器强制**：verify 横版通栏/contain/height auto 三条 CSS 断言 + 收起按钮四语结构/文案/触控断言 + 6 组故障注入；CDP 桌面 1440 + 手机 390 实测 51 张横版 + 19 张竖版零裁切、收起按钮四语文案与点击关闭。
+
+
+## 117. 量悬停菜单坐标前得先展开父级；QQ MV 链接要看版本与播放接口
+
+- **坑（CDP 坐标）**：直接读 `.nav-dropdown-games` 的 `getBoundingClientRect()` 得到全 0——它在 `display:none` 的 `.nav-dropdown-menu` 里，没展开就没几何。真鼠标悬停验证要按层级来：先 hover「站长推荐」让二级菜单 `display:block`，再量「玩游戏」项坐标 hover 它，三级菜单才展开；只 hover 子项（坐标 0,0）会误判「悬停失效」。
+- **坑（菜单覆盖）**：三级菜单 `left: calc(100% - 6px)` 看着是「贴着」，实际 `nav-dropdown-games` 右边界比二级菜单右边框内缩 9px，减 6 后三级左边反而压进二级菜单 15px。站长要「边框对齐不覆盖」，正确算法是量两个 `getBoundingClientRect` 的差值再算 left（`+10px` → 齐平留 1px 缝），并把透明桥接从 -12px 扩到 -22px 才接得住移过去的鼠标。
+- **坑（QQ 音乐链接）**：歌名对了不代表链接对——`w00166jjwyw` 标题确实是 4MINUTE《你叫什么名字》，但它是 K-Poppin' Dancing Queen 版且 `getinfo` 报 `em:62 审核中`。要用 QQ 歌单页 WebFetch 拿每首歌的真实 MV vid（这次官方版是 `a0015v5ss8u`，102.6 万播放，em:93 需登录属正常）。**每次改 MV 链接都查 `vv.video.qq.com/getinfo?vid=...` 的 em 码和页面标题/版本，别只看搜索结果标题。**
+- **机器强制**：verify 断言三级菜单 `left: calc(100% + Npx)`（N≥9）+ 桥接 ≤-22px，fourminute 禁旧 vid/版本描述，4 组故障注入；CDP 真鼠标两级悬停链 + 几何断言 + 截图。
