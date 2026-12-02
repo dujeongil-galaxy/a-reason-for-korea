@@ -939,7 +939,23 @@ function verify(state) {
     if (!(gridAt < milkAt && milkAt < dokAt && dokAt < oneThekAt))
       errors.push('zh: 独岛卡应在音乐 grid 结束后、1theK 之前（初始位置）');
     const lineCount = (dokdoCard.match(/class="lyrics-line"/g) || []).length;
-    if (lineCount !== 66) errors.push('zh: 中韩对照歌词应为 66 行，实际 ' + lineCount);
+    if (lineCount !== 37) errors.push('zh: 中韩对照歌词应为 Gemini 版 37 行，实际 ' + lineCount);
+    /* 2026-12-03 站长：歌词整体换成 Gemini 整理版并重新翻译，旧字幕版 66 行全部移除。
+       正向断言锁住新版本关键句（中韩各取），防止删掉禁用词就蒙混过关。 */
+    for (const anchor of [
+      '어이 일본, 1905년, 전쟁 속에서 너희는 빼앗았지.',
+      '가해자와 피해자, 지울 수는 없어.',
+      '평화냐, 환상이냐 — the Japan, 그건 너의 비전이야.',
+      '우리의 역사, 우리의 플로우!',
+      '加害者与受害者，无法抹杀。',
+      '认清错误才是真正的勇气。',
+    ]) {
+      if (!dokdoCard.includes(anchor)) errors.push('zh: 独岛歌词缺 Gemini 版句子 -> ' + anchor);
+    }
+    for (const stale of ['가짜도 아니고', '이봐 일본', '허구야', '바로잡는 게', '브릿지 2', '66 行']) {
+      if (dokdoCard.includes(stale)) errors.push('zh: 独岛歌词仍有旧字幕版残留 -> ' + stale);
+    }
+    if (!dokdoCard.includes('韩文由 Gemini 整理')) errors.push('zh: 独岛歌词来源说明未标注 Gemini');
     /* 2026-12-02 站长：独岛是 grid 之外的独立卡，封面铺满整卡约 700px 太抢眼，
        要缩成 360px 小图。这条断言锁住「不回退成通栏大图」。 */
     if (!/\.dokdo-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/.test(state.css))
@@ -4752,6 +4768,15 @@ const faults = [
   } },
   { name: 'Dokdo card lyrics truncated', mutate: s => {
     s.source = s.source.replace(/<p class="lyrics-line">[\s\S]*?<\/p>\s*/, '');
+  } },
+  { name: 'Dokdo lyrics reverted to old subtitle version', mutate: s => {
+    s.source = s.source.replace('가해자와 피해자, 지울 수는 없어.', '가짜도 아니고 거짓도 아니야');
+  } },
+  { name: 'Dokdo lyrics source note stripped of Gemini credit', mutate: s => {
+    s.source = s.source.replace('韩文由 Gemini 整理', '韩文取自视频自带字幕');
+  } },
+  { name: 'Dokdo lyrics line-count label drifted back to 66', mutate: s => {
+    s.source = s.source.replace('中韩对照歌词（37 行）', '中韩对照歌词（66 行）');
   } },
   { name: 'Dokdo lyrics default expanded', mutate: s => {
     s.source = s.source.replace('<details class="lyrics-block">', '<details class="lyrics-block" open>');
