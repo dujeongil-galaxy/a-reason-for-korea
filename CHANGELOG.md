@@ -2,6 +2,15 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-02 · e45a47d · 站长备注改居中弹窗 + 竖版剧集海报完整显示
+
+- **站长截图质问三件事**：①《来自星星的你》卡里「站长备注：严格说，《大长今》不算真正看过的第一部韩剧……」长段内联占地方，要像《给你宇宙》「译名说明」那样做成弹窗；②弹窗要居中，不是置底；③《亲爱的恩东啊》《来自星星的你》竖版海报的剧名大字被裁成半截，看着难受，一并优化。
+- **①站长备注改弹窗**：drama3 卡的 `.pick-review` 内联长段改成 `<button class="review-open" data-review-open="drama3-review-modal">站长备注</button>` 入口；页底新增 `#drama3-review-modal`（复用现有 review-modal 机制，默认 hidden、Esc / 关闭按钮 / 遮罩可关、焦点回归）。四语 i18n 新增 `picks.drama3.reviewButton / reviewTitle / reviewCloseAria`（zh 的 aria 在 attr 段、en/jp/ko 的 aria 也在 attr 段），正文去掉「站长备注：/Webmaster's note:/運営者のメモ：/운영자의 한마디:」前缀（标题已承担）。文案一字未改写。
+- **②弹窗居中**：`.review-modal` 从 `align-items: flex-end` 改 `center`；面板四角圆角 18px、保留完整 1px 边框（原贴底时 `border-bottom: 0` + 下方两角直角）；手机端 `width: calc(100% - 32px)` + 16px 圆角，留左右边距。高度仍 50vh / max 560px。CDP 实测桌面上下各留 202px、手机上下各 211px、左右各 16px，精确居中。
+- **③竖版海报完整显示**：19 张竖版剧集海报（宽<高，2:3 / 3:4）img 加 `poster-tall` 类，CSS `object-fit: contain; object-position: center top; background: var(--surface-2)`——剧名大字完整可见，顶部对齐，下方浅底衬边；51 张横版图（MV 缩略图 / 游戏图）不动，仍 `cover`。
+- **机器强制**：verify 新增 drama3 弹窗四语断言（入口按钮 / 默认 hidden / dialog 语义 / 正文关键词 / 无前缀重复 / review 不内联）+ 弹窗居中断言（禁 flex-end、须 center、面板 18px 圆角）+ 竖版海报断言（≥18 张 poster-tall、须 contain）；6 处海报 class 精确断言放宽为正则（允许附加 poster-tall，不影响其他卡）；新增 4 组故障注入（备注改回内联 / 弹窗置底 / 竖版海报改回 cover / 正文恢复前缀），自检 402 → 406/406。
+- **验收**：`VERIFY OK 605 nodes / 94 attrs`、`SELF-TEST 406/406`；CDP 四语桌面 + 手机真渲染全 PASS（19 张竖版海报 contain 且已加载、弹窗点击打开 + 精确居中 + Esc 关闭），肉眼截图确认两张剧卡大字完整。
+
 ## 2026-12-02 · d6f971b · Trouble Maker 卡 note 改成访客口径
 
 - **站长质问**：「你觉得能面向访客说这种话？」——此前 Trouble Maker 卡的中文 note 写成了给我自己看的内部记录：「QQ 音乐搜到的 MV vid 实测播放受限，按『QQ 没有才退网易云』改用网易云官方 MV（id=5234）」。`vid`、`id=5234`、内部规则引用、「实测」这类字眼全是对访客无意义的内部用语，不能出现在页面上。

@@ -121,4 +121,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`d6f971b`（2026-12-02）Trouble Maker 卡 note 改成访客口径（删 vid / id=5234 / 内部规则引用），并加断言防止内部用语回流；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔：`e45a47d`（2026-12-02）《来自星星的你》站长备注改居中弹窗 + 19 张竖版剧集海报完整显示；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。

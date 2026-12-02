@@ -904,3 +904,12 @@
 - **现象**：站长看到 Trouble Maker 卡中文 note「QQ 音乐搜到的 MV vid 实测播放受限，按『QQ 没有才退网易云』改用网易云官方 MV（id=5234）」，质问「你觉得能面向访客说这种话？」——`vid`、`id=5234`、「按 XX 规则」、「实测」全是内部核查用语，访客既看不懂也不需要。
 - **正确口径**：note 只写访客需要知道的事：中文页在哪看、为什么不是 QQ（一句话说清即可）、其他地区去哪、发行日期。样板：`fiestar`「中文页在网易云音乐看 MV（QQ 音乐原视频已下架）；其他地区请用 YouTube。」
 - **机器强制**：verify 断言 note 禁止 `vid` / `id=数字` / 「按「」等字样 + 故障注入；写新卡时先看三张样板卡（`fiestar` / `minty` / `misskorea`）的 note 语气再动笔。
+
+
+## 115. 半屏弹窗改居中：贴底和居中不是一回事 + 竖版海报不能裁字
+
+- **现象**：站长截图质问「弹窗居中，不是让你置底」——此前「译名说明」弹窗用 `align-items: flex-end` 贴底、面板下两角直角、`border-bottom: 0`；站长要的是屏幕正中、四角圆角、完整边框。另两张剧卡竖版海报（2:3）被 `object-fit: cover` 塞进瘦高容器，剧名大字「My Love from the STAR」被裁成「y Lov… STAR」。
+- **规则**：弹窗要居中就 `align-items: center`（遮罩 `position:fixed; inset:0` 已具备），面板四角圆角 + 完整边框，手机端 `calc(100% - 32px)` 留边距别贴边。竖版海报（width<height）用单独 class `poster-tall` + `object-fit: contain; object-position: center top`，横版图仍 cover——不要全局改通用类，会误伤 51 张横版 MV / 游戏缩略图。
+- **坑**：①中文源页的文本直接写在 HTML、不进 zh 段 i18n，但 `data-i18n-aria-label` 的 key 必须在四语 **attr** 段；把 aria 插进 html 段会让 build 报 `MISSING KEYS`。②aria 加进 zh 段时要确认插在 attr 段，且 en/jp/ko 三段都要有。③6 处校验断言写了精确 `class="pick-image pick-image-poster"`，给竖版加类后会判红，要放宽为正则允许附加类，同步改故障注入锚点。
+- **坑（CDP）**：长页面里 `scrollIntoView` 遇平滑滚动，400ms 滚不到 5000px 深处，真实鼠标坐标落在视口外、点击无效；这种情况下用元素 `.click()` 触发同一事件委托即可验证弹窗逻辑，居中位置用 `getBoundingClientRect` 量。误判「弹窗打不开」前先确认元素在视口内。
+- **机器强制**：verify 的 drama3 弹窗四语断言 + 弹窗居中断言 + 竖版海报 contain 断言 + 4 组故障注入；CDP 四语桌面/手机实测居中坐标 + 19 张海报 contain 加载 + Esc 关闭。
