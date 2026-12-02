@@ -2,6 +2,15 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-02 · a9f3510 · 没有 MV 的三张音乐卡中文页改挂 QQ 音乐单曲页
+
+- **站长指令**：「没有 mv 的挂 QQ音乐或网易云，你不会看其他音乐卡片是怎么设计的吗？」——此前我把 `jisoo` / `youngtak` / `momasong` 三张卡中文页直挂官方 YouTube，理由是「大陆平台没有这条 MV / 视频」；这是错的。现有 `hangroove` / `girlcrush` / `misskorea` / `kcm` 的样板是「没有 MV 就挂 QQ 音乐或网易云的**歌曲页（听歌）**」，YouTube 只留给外文页。
+- **改动**：中文页三张卡主按钮统一改成 QQ 音乐听歌页（实测单曲 id）：JISOO《ADDICTED》`songid=736901203`、永卓《꺾어 (GOGO)》`songid=725478457`、旅游大亨宣传 MV 卡 `songid=230514158`；按钮文案「在 QQ 音乐听歌（大陆通道）」。en/jp/ko 三页保持原 YouTube 链接不变。
+- **核验**：QQ 音乐 `client_search_cp` + `vv.video.qq.com/getinfo` 实查——JISOO / 永卓的 MV vid（`00273ARC1PZLC7` / `0037wYtB36PhSy`）均返回 `em:61 该内容暂不可观看`，网易云也没有对应 MV，按「QQ 优先、没有 MV 就挂单曲页」落地。2016 朴振英合作宣传曲两平台都无音源，中文页挂 QQ 音乐收录的 2013 版《모두의 마블송》游戏主题曲，note 如实写明是哪首、哪一年，未冒充同一首歌。
+- **四语 note**：三张卡 × 三语的说明同步改成「中文页挂 QQ 音乐单曲页、官方 MV / 视频只在 YouTube」，删掉原「四语都直挂」的错误描述。
+- **机器强制**：verify 新增 `NO_MV_QQ` 断言（三张中文页必须含指定 songid 的 QQ 音乐听歌页、禁 YouTube / si、note 须含「单曲页」）；撤掉 JISOO / YOUNGTAK / MOMASONG 三张整卡特批白名单，中文源禁 YouTube 现在只剩独岛政治议题卡一个例外；新增 5 组故障注入（中文页换回 YouTube ×3、songid 换错、note 删说明），自检 396 → 401/401。
+- **验收**：`VERIFY OK 603 nodes / 93 attrs`、`SELF-TEST 401/401`；CDP 四语桌面真渲染 PASS（三张卡 + 样板 hangroove 均可见、缩略图 1280px 已加载、中文页全是 QQ 音乐听歌、外文页全是指定 YouTube、无横向溢出）。
+
 ## 2026-12-02 · d933e54 · README 摘要化 + 两张视频卡
 
 - **README 清理**（站长截图质问「不清理 README 吗？」）：「内容边界（重要）」原文 25 行 + 校验脚本 1 行 + 记账 3 行全部搬进新建 `README-细则.md`；README 只留 4 条摘要 + 链接，行数 142 → 124、体积 21 KB → 9.8 KB。verify 新增 4 条断言（必须有细则链接 / 总行数 ≤140 / 边界段 ≤14 行 / 归档四段齐全）+ 3 组故障注入。
