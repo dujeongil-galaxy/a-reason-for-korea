@@ -1035,3 +1035,10 @@
 - **断言漏洞（self-test 抓到）**：二级和三级都写 `var CLOSE_DELAY = 400`，verify 原来用 `/CLOSE_DELAY\s*=\s*400/.test(dropdownJs)` 扫整个 app.js。故障注入把二级改成 50 后，三级那处仍匹配，断言居然通过——`SELF-TEST 460/461 injected faults rejected` 直接点名漏判。**同款常量出现多次时，断言必须按代码段切分**（这里用 `var games = document.querySelector(...)` 作切点，拆 primaryJs / gamesJs 各自验），不能图省事扫全文件。
 - **CDP 取坐标的坑**：三级菜单嵌在默认 `display:none` 的二级菜单里，页面刚加载就去量 `.nav-dropdown-games > a` / `.nav-dropdown-submenu a` 的 rect，全是 0，鼠标事件打在 (0,0) 上，看起来像「菜单没打开」。正确顺序：先 move 到「站长推荐」→ 等二级展开 → 再量「玩游戏」→ move 过去 → 等三级展开 → 再量子项。实测两级之间空隙 19px（不是 CSS 里的 10px，含 padding/边框）。
 - **机器强制**：CSS 须同时有 hover / focus-within / `.is-open` 三条展开规则；app.js 三级段须有 mouseenter、mouseleave、is-open、400ms 四件；3 组故障注入全判红；CDP 用真实 `Input.dispatchMouseEvent`（不是直接调 classList）逐段采样 opened / inGap / onItem / justAfterLeave / afterDelay 五个状态。
+
+## 133. 「没核实」不能拿来搪塞站长早给过的网址；停服规则要按实测逐个套
+
+- **坑**：站长早在 2026-12-02 就给过台服官网 `au.mangot5.com`，日文页也挂了，我却在中文 note 写「台服现状未核实，故此处仅挂国服链接」。站长直接质问「我之前给过你台服官网……所以中文你也不改？还在台服未核实？」——**已给过、已在用的网址不能再写成未核实**，这是偷懒不是谨慎。
+- **同句第二个坑**：note 里还写「韩服已于 2019 年停运」——实测 `audition.hanbiton.com` 2026-12-03 仍在发定期维护公告、首页无停服字样，韩服没停。事实类文案（停服/运营）必须实测，不能凭印象写年份；停服该地区才挂台服官网，没停就走本地服。
+- **改法**：中文 note 写明三条——国服 au.9you.com、台服官网 au.mangot5.com（日文页在用）、停服地区改挂台服（日服 X-BEAT 2016 关服走台服；韩服仍在更新走韩服官网）。四语链接分配不变。
+- **机器强制**：verify 锁中文 note 禁「台服未核实」正则、必须含 au.mangot5.com、必须含停服挂台服规则；2 组故障注入全判红；CDP 四语 × 桌面手机 8/8 复核链接、note 关键词、无溢出。
