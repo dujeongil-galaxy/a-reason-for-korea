@@ -1052,3 +1052,9 @@
 ` 与 `
 ` 不匹配而静默失败；单行 token 替换读 bytes→decode→replace→encode 才能保住行尾。
 - **机器强制**：`LANGS`/`HTML_LANG`/`SHORT_LABELS`/`SEO_SITEMAP_URLS` 全改 ja 后，原有 canonical、hreflang、语言切换 href、sitemap loc 断言会随 `LANGS` 自动生成，但必须另加 4 组故障注入（中文源链接、生成页 canonical、语言切换 href、sitemap loc 各自回退 jp）证明断言真能判红；CDP 四语 × 桌面/手机 8/8 复核真实渲染的 URL 与语言代码。
+
+## 135. 「全站标识改完」要连 README 当前态一起扫；记账别把漏改说成完成
+
+- **坑**：`4cc627b` 那次把路径层 `jp` 全改成 `ja`，CHANGELOG 也写「全站标识改 ja」，但站长贴 GitHub 仓库 README 页截图问「你怎么改的？」——`README.md` 的四语网址表仍指 `a-reason-for-korea/jp/`、短标签说明写 `CN / EN / JP / KR`、文件结构写 `jp/index.html`、i18n 注释写 `en/jp/ko`。**站点和脚本改全了不等于「全站」改全，README 是访客第一眼看到的东西，属于当前态文档，必须跟站点同步。**
+- **区分当前态与历史**：README 里描述现状的四处（网址表 / 短标签 / 文件结构 / i18n 注释）全改 `ja`；记账段落里「4cc627b 把 jp 目录改成 ja」这类描述旧路径的历史文字保留不动——那是史实，不是当前态。CHANGELOG / PITFALLS 里的旧路径同理，别裸 replace。
+- **机器强制**：verify 补 README 断言（网址表必含 ja/、禁 jp/、短标签必写 JA、禁 JP、文件结构必含 ja/index.html、i18n 注释必写 en/ja/ko），加 4 组故障注入（README 四处分别回退 jp），确认判红，`SELF-TEST 471/471`。以后凡是「全站 XX 改 YY」，先把 README 当前态列入改动清单和断言清单。
