@@ -3243,14 +3243,40 @@ function verify(state) {
     }
     if (!state.source.includes('data-i18n="picks.youngtak.label"')) errors.push('zh: youngtak card missing');
     const UNI_MODAL = 'universe-review-modal';
+    /* 2026-12-04 站长指定：《给你宇宙》卡加同一组合另两曲 Dancing Cartoon / Red Lipstick 按钮。
+       中文页三首全挂 QQ 音乐，外文页三首全挂 YouTube，按精确 ID 锁死，不得带 si。 */
+    const UNI_MVS = {
+      dancing: { qq:'https://y.qq.com/n/ryqq_v2/mv/b0034ldz2x2', yt:'https://youtu.be/ZcwORBWKl-U', name:'Dancing Cartoon' },
+      red:     { qq:'https://y.qq.com/n/ryqq_v2/mv/s003434ui9k', yt:'https://youtu.be/0ByN6QEk4Sw', name:'Red Lipstick' }
+    };
     const zhAct = extractNodes(state.source)['picks.universe.actions'] || '';
     if (!zhAct.includes(UNI_QQ)) errors.push('zh: universe 缺少 QQ 音乐 MV 链接');
     if (/youtu\.?be|youtube\.com/.test(zhAct)) errors.push('zh: universe 中文页禁挂 YouTube');
+    for (const key of Object.keys(UNI_MVS)) {
+      const mv = UNI_MVS[key];
+      if (!zhAct.includes(mv.qq)) errors.push('zh: universe 第二/三按钮缺 ' + mv.name + ' QQ 音乐 MV');
+      if (!new RegExp('<a class="pick-link pick-link-secondary" href="' + mv.qq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"[^>]*>[\\s\\S]*?' + mv.name + '[\\s\\S]*?<\\/a>').test(zhAct))
+        errors.push('zh: universe ' + mv.name + ' 按钮须次要样式且写明歌名');
+    }
+    if (/si=/.test(zhAct)) errors.push('zh: universe 按钮不得带 si 跟踪');
+    const zhUniNote = extractNodes(state.source)['picks.universe.note'] || '';
+    for (const token of ['Dancing Cartoon', 'Red Lipstick', '同一组合', '不是同一首歌', 'Filmlet'])
+      if (!zhUniNote.includes(token)) errors.push('zh: universe note 缺标记 "' + token + '"');
     for (const lang of LANGS) {
       const nodes = extractNodes(state.pages[lang] || '');
       const act = nodes['picks.universe.actions'] || '';
       if (!act.includes(UNI_YT)) errors.push(lang + ': universe 缺少指定 YouTube 链接');
       if (/y\.qq\.com|music\.163\.com/.test(act)) errors.push(lang + ': universe 大陆链接泄漏');
+      for (const key of Object.keys(UNI_MVS)) {
+        const mv = UNI_MVS[key];
+        if (!act.includes(mv.yt)) errors.push(lang + ': universe 缺 ' + mv.name + ' YouTube 链接');
+        if (!/<a class="pick-link pick-link-secondary" href="https:\/\/youtu\.be\//.test(act))
+          errors.push(lang + ': universe ' + mv.name + ' 按钮须次要样式');
+      }
+      if (/si=/.test(act)) errors.push(lang + ': universe 按钮不得带 si 跟踪');
+      const note = nodes['picks.universe.note'] || '';
+      for (const token of ['Dancing Cartoon', 'Red Lipstick'])
+        if (!note.includes(token)) errors.push(lang + ': universe note 缺 ' + token);
     }
     const REVIEW_TOKEN = {
       zh: ['联想坑', '猫叫春', '사춘기', '少女心事'],
@@ -5304,6 +5330,27 @@ const faults = [
   } },
   { name: 'README i18n comment back to en/jp/ko', mutate: s => {
     s.readme = s.readme.replace('en/ja/ko 译文', 'en/jp/ko 译文');
+  } },
+  /* 2026-12-04 universe 两首 BOL4 另曲按钮专项 */
+  { name: 'universe Dancing Cartoon QQ link removed', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/b0034ldz2x2', 'https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5');
+  } },
+  { name: 'universe Red Lipstick QQ link removed', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/s003434ui9k', 'https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5');
+  } },
+  { name: 'universe Dancing Cartoon YouTube swapped on English', mutate: s => {
+    s.pages.en = s.pages.en.replace('https://youtu.be/ZcwORBWKl-U', 'https://youtu.be/AAAAAAAAAAA');
+    s.dict.en.html['picks.universe.actions'] = s.dict.en.html['picks.universe.actions'].replace('https://youtu.be/ZcwORBWKl-U', 'https://youtu.be/AAAAAAAAAAA');
+  } },
+  { name: 'universe Red Lipstick YouTube swapped on Japanese', mutate: s => {
+    s.pages.ja = s.pages.ja.replace('https://youtu.be/0ByN6QEk4Sw', 'https://youtu.be/AAAAAAAAAAA');
+    s.dict.ja.html['picks.universe.actions'] = s.dict.ja.html['picks.universe.actions'].replace('https://youtu.be/0ByN6QEk4Sw', 'https://youtu.be/AAAAAAAAAAA');
+  } },
+  { name: 'universe buttons carry si tracking', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/b0034ldz2x2"', 'https://y.qq.com/n/ryqq_v2/mv/b0034ldz2x2?si=x"');
+  } },
+  { name: 'universe note drops different-song disclosure', mutate: s => {
+    s.source = s.source.replace('与本卡不是同一首歌', '与本卡是同一首歌');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
