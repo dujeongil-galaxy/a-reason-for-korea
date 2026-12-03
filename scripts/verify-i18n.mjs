@@ -19,8 +19,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://dujeongil-galaxy.github.io/a-reason-for-korea/';
-const LANGS = ['en', 'jp', 'ko'];
-const HTML_LANG = { en: 'en', jp: 'ja', ko: 'ko', zh: 'zh-CN' };
+const LANGS = ['en', 'ja', 'ko'];
+const HTML_LANG = { en: 'en', ja: 'ja', ko: 'ko', zh: 'zh-CN' };
 const ATTR_TARGETS = new Set(['aria-label', 'placeholder', 'content', 'alt']);
 const CHINESE_MARKERS = [
   '哈韩，也要', '善意落在细节里', '喜欢不是免检',
@@ -41,17 +41,17 @@ const ARCHIVE_LINKS = [
 const FORBIDDEN_DEAD_DOMAINS = ['gd.people.com.cn', 'news.sxrb.com'];
 /* Mobile switcher labels: every one is a two-letter uppercase Latin code.
    No CJK glyph anywhere, including Chinese — the whole set must be one system. */
-const SHORT_LABELS = { zh: 'CN', en: 'EN', jp: 'JA', ko: 'KR' };
+const SHORT_LABELS = { zh: 'CN', en: 'EN', ja: 'JA', ko: 'KR' };
 const SHORT_LABEL_PATTERN = /^[A-Z]{2}$/;
 /* Two archives are dead, one is alive; the check date must stay visible. */
 const STATUS_COUNTS = { dead: 2, live: 1 };
 const OWNER_MARKERS = {
-  en: 'owner of this site', jp: 'このサイトの持ち主', ko: '이 사이트의 주인'
+  en: 'owner of this site', ja: 'このサイトの持ち主', ko: '이 사이트의 주인'
 };
 /* The clipping was handed by the site owner TO THE AI. No anonymous source,
    and no first-person "me" — the page is not spoken by the site owner. */
 const AI_MARKERS = {
-  zh: '站长给 AI 的', en: 'to the AI', jp: 'AI に渡した', ko: 'AI에게 건넨'
+  zh: '站长给 AI 的', en: 'to the AI', ja: 'AI に渡した', ko: 'AI에게 건넨'
 };
 const FIRST_PERSON_MARKERS = [
   '站长给我的',
@@ -69,7 +69,7 @@ const ANONYMOUS_MARKERS = [
   'いくつかのアーカイブに残っており', '몇 곳의 아카이브에 남아 있어'
 ];
 /* 抖音 的国际产品名是 TikTok。中文源页保留「抖音」，v.douyin.com 是原始
-   分享链接域名、不改。en/jp/ko 译文里不得再出现 Douyin / 더우인 / 抖音。
+   分享链接域名、不改。en/ja/ko 译文里不得再出现 Douyin / 더우인 / 抖音。
    （站长 2026-11-16 指令，机器强制防回退。） */
 const PRODUCT_NAME = 'TikTok';
 const STALE_PRODUCT_NAMES = ['Douyin', '더우인', '抖音'];
@@ -80,9 +80,9 @@ const ZH_PRODUCT_COPY = [
   '来自一条抖音分享',
   '那条抖音视频：'
 ];
-/* read4 标签口径（站长 2026-11-22 指令）：中文写「抖音」，en/jp/ko 一律用
+/* read4 标签口径（站长 2026-11-22 指令）：中文写「抖音」，en/ja/ko 一律用
    国际产品名 TikTok —— 不是逐字机翻的 Douyin，也不是含糊的旧标签「近例」。 */
-const READ4_TAG = { zh: '抖音', en: 'TikTok', jp: 'TikTok', ko: 'TikTok' };
+const READ4_TAG = { zh: '抖音', en: 'TikTok', ja: 'TikTok', ko: 'TikTok' };
 const STALE_READ4_TAGS = ['近例', 'Another', 'もう一本', '또 하나'];
 /* 站长推荐（2026-11-22 按区复核版）：片名线索来自盗版站，但该域名绝不能出现在页面上；
    主按钮按地区定：中文按港区挂 aff（邀请码逐字保留）；英文按美区挂 Prime Video 租买页；
@@ -102,20 +102,20 @@ const FORBIDDEN_NETFLIX_LINK = 'https://www.netflix.com/';
 const NETFLIX_TITLE_PREFIX = 'https://www.netflix.com/title/';
 /* 2026-11-24 站长要求日韩也挂 Netflix、中文按港区（港区没有再看台湾）。
    JustWatch 港/台/日/韩/美五区逐条实查：title ID 跨区通用，链接统一 netflix.com/title/ID。
-   zh 按港区（与台湾一致）；jp 按日区（星你/拥抱月亮/大长今/死亡游戏/鬼神/恩东啊/朋友们无 Netflix）；
+   zh 按港区（与台湾一致）；ja 按日区（星你/拥抱月亮/大长今/死亡游戏/鬼神/恩东啊/朋友们无 Netflix）；
    ko 按韩区（拥抱月亮/大长今等无）；en 沿用美区。查不到的区一律禁挂，aff 红字全部保留。 */
 const NETFLIX_TITLE_ID = {
   'zh/drama1': '81682438', 'zh/drama3': '80025266', 'zh/drama4': '81033650',
   'zh/drama7': '81422314', 'zh/drama8': '81243996', 'zh/drama9': '82024852',
   'en/drama1': '81682438', 'en/drama7': '81422314',
   'en/drama8': '81243996', 'en/drama9': '82024852',
-  'jp/drama1': '81682438', 'jp/drama4': '81033650', 'jp/drama7': '81422314',
-  'jp/drama8': '81243996', 'jp/drama9': '82024852',
+  'ja/drama1': '81682438', 'ja/drama4': '81033650', 'ja/drama7': '81422314',
+  'ja/drama8': '81243996', 'ja/drama9': '82024852',
   'ko/drama1': '81682438', 'ko/drama3': '80025266', 'ko/drama4': '81033650',
   'ko/drama7': '81422314', 'ko/drama8': '81243996', 'ko/drama9': '82024852',
   /* 2026-11-29 新增电影卡《寄生虫》：Netflix 条目 81221938 只在日区、韩区上架（2026-11-29 实查），
      美区与港台当时未上架 → 这两页改挂 Google Play 数字租购页，不得挂 Netflix 深链。 */
-  'jp/parasite': '81221938', 'ko/parasite': '81221938',
+  'ja/parasite': '81221938', 'ko/parasite': '81221938',
   /* 2026-11-30 站长新规：「港澳台有就挂，没有不挂」。中文页按台区实查：
      《拥抱太阳的月亮》台湾 Netflix 在架（JustWatch TW 第 1 季页标 Netflix），条目 80031790；
      《奇皇后》台湾 Netflix 在架，条目 80093324。两片港区均未见条目，红字如实写明，港区观众走 Viu。 */
@@ -123,25 +123,25 @@ const NETFLIX_TITLE_ID = {
 };
 const NETFLIX_LABEL = {
   zh: '在 Netflix 观看（订阅）', en: 'Watch on Netflix (subscription)',
-  jp: 'Netflix で見る（定額制）', ko: 'Netflix에서 보기 (정액제)'
+  ja: 'Netflix で見る（定額制）', ko: 'Netflix에서 보기 (정액제)'
 };
 /* 外文页按钮文案禁止直译中文语境的「港区」划分；中文源保留原始口径不受此限 */
 const FORBIDDEN_REGION_CALQUES = ['Hong Kong, China', '중국 홍콩', '香港地区', '香港地域'];
 const PICKS_HEAD = {
-  zh: '站长推荐', en: 'Picks from the webmaster', jp: '運営のおすすめ', ko: '운영자 추천'
+  zh: '站长推荐', en: 'Picks from the webmaster', ja: '運営のおすすめ', ko: '운영자 추천'
 };
 /* 站长推荐二级菜单（2026-11-22）：四语各三项，下拉只在桌面出现，手机端不做。
    K-pop / 游戏先占位，等站长写入数据；标题下的分类名必须与菜单对应。 */
 const NAV_SUB = {
   zh: { drama: '看韩剧', kpop: '听K-pop', game: '玩游戏', learn: '学韩语' },
   en: { drama: 'Watch K-dramas', kpop: 'Listen to K-pop', game: 'Play games', learn: 'Learn Korean' },
-  jp: { drama: '韓国ドラマを見る', kpop: 'K-popを聴く', game: 'ゲームを遊ぶ', learn: '韓国語を学ぶ' },
+  ja: { drama: '韓国ドラマを見る', kpop: 'K-popを聴く', game: 'ゲームを遊ぶ', learn: '韓国語を学ぶ' },
   ko: { drama: '한국 드라마 보기', kpop: 'K-pop 듣기', game: '게임 하기', learn: '한국어 배우기' }
 };
 const COMING_NOTE = {
   zh: '正在开发中，请等待站长写入数据',
   en: 'Under construction. The webmaster is preparing the content.',
-  jp: '準備中です。運営者がデータを入力するのをお待ちください。',
+  ja: '準備中です。運営者がデータを入力するのをお待ちください。',
   ko: '준비 중입니다. 운영자가 데이터를 입력할 때까지 기다려 주세요.'
 };
 const NAV_SUB_HREFS = ['#picks-dramas', '#picks-kpop', '#picks-pc-games', '#picks-learn'];
@@ -152,20 +152,20 @@ const MUSIC_FORBIDDEN = [
   '此专区正在建设中，请稍安勿躁', 'This section is under construction. Please stay tuned.',
   'このコーナーは準備中です。しばらくお待ちください。', '이 코너는 준비 중입니다. 조금만 기다려 주세요.'
 ];
-/* 整块 actions：zh=aff（港区）、en=Prime Video（美区）、jp=Apple TV（日区）、ko=YouTube（韩区）；
-   primary 逐语锁定。红字 note：中文保留原文；en/jp/ko 逐语本地化为「中国大陆用户点这里访问 Netflix」，
+/* 整块 actions：zh=aff（港区）、en=Prime Video（美区）、ja=Apple TV（日区）、ko=YouTube（韩区）；
+   primary 逐语锁定。红字 note：中文保留原文；en/ja/ko 逐语本地化为「中国大陆用户点这里访问 Netflix」，
    「这里」必须指向 aff 入口（AFF_LINK），不得回退成旧版机翻的「搜索片名观看」。 */
 const PICKS_ACTIONS_EXPECT = {
   zh: { primary: 'aff', note: '到 Netflix 搜索片名观看 · 请支持正版。（上方港区按钮为第三方合租平台，非 Netflix 官方渠道）' },
   en: { primary: 'amazon', note: 'Viewers in mainland China: <a href="' + AFF_LINK + '" target="_blank" rel="noopener noreferrer">click here</a> to access Netflix through a third-party account-sharing platform (not an official Netflix channel).' },
-  jp: { primary: 'youtube', note: '中国大陸からご覧になる場合は、<a href="' + AFF_LINK + '" target="_blank" rel="noopener noreferrer">こちら</a>（第三者のアカウント共有サービス経由、Netflix 公式窓口ではありません）から Netflix にアクセスできます。' },
+  ja: { primary: 'youtube', note: '中国大陸からご覧になる場合は、<a href="' + AFF_LINK + '" target="_blank" rel="noopener noreferrer">こちら</a>（第三者のアカウント共有サービス経由、Netflix 公式窓口ではありません）から Netflix にアクセスできます。' },
   ko: { primary: 'youtube', note: '중국 본토 시청자는 <a href="' + AFF_LINK + '" target="_blank" rel="noopener noreferrer">여기</a>(제3자 계정 공유 서비스, Netflix 공식 채널 아님)를 눌러 Netflix에 접속하세요.' }
 };
 /* 按钮文案逐语本地化锁定：不直译、不机翻、不漂移 */
 const PICKS_PRIMARY_LABEL = {
   zh: '中国香港地区：第三方合租平台开通（邀请码 5rfpUarUEd，非 Netflix 官方渠道）',
   en: 'Rent or buy on Prime Video',
-  jp: 'YouTube でレンタル・購入する · 正版で応援しましょう',
+  ja: 'YouTube でレンタル・購入する · 正版で応援しましょう',
   ko: 'YouTube에서 대여하거나 구매하기 · 정식 서비스로 응원해 주세요'
 };
 const PICKS_ZH_NODES = {
@@ -177,7 +177,7 @@ const PICKS_IMAGE = 'assets/oh-my-gran-poster.jpg';
 const PICKS_CREDIT = {
   zh: '海报：《哦！文姬》官方宣传物料（经 GoldPoster 收录）',
   en: 'Poster for Oh! My Gran (official promotional material, via GoldPoster)',
-  jp: '『오! 문희』のポスター（公式宣伝素材・GoldPoster 掲載）',
+  ja: '『오! 문희』のポスター（公式宣伝素材・GoldPoster 掲載）',
   ko: '『오! 문희』 포스터(공식 홍보 자료, GoldPoster 수록)'
 };
 
@@ -196,7 +196,7 @@ const YT_MV_LINK_WATCH = 'https://www.youtube.com/watch?v=GQ53MTOVS04';
 const MUSIC_CREDIT = {
   zh: 'MV 官方缩略图：任昌丁、金昌烈《请开门》（NH EMG 官方频道）',
   en: 'Official MV thumbnail: Lim Chang-jung & Kim Chang-ryeol "Open the Door" (문을 여시오, NH EMG official channel)',
-  jp: '公式 MV サムネイル：イム・チャンジョン＆キム・チャンリョル「문을 여시오」（NH EMG 公式チャンネル）',
+  ja: '公式 MV サムネイル：イム・チャンジョン＆キム・チャンリョル「문을 여시오」（NH EMG 公式チャンネル）',
   ko: '공식 MV 썸네일: 임창정 & 김창렬 『문을 여시오』 (NH EMG 공식 채널)'
 };
 /* 游戏区（2026-11-23 站长指令）：端游 4 款（Steam 商店页链接）+ 手游 2 款
@@ -209,14 +209,14 @@ const MUSIC_CREDIT = {
 const AI_PHRASE = {
   zh: 'AI',
   en: 'AI',
-  jp: 'AI',
+  ja: 'AI',
   ko: 'AI'
 };
 /* note 里的精确措辞（note 更短，用它断言） */
 const AI_NOTE = {
   zh: '制作过程使用了 AI',
   en: 'AI was used in the production',
-  jp: '制作過程に AI を活用',
+  ja: '制作過程に AI を活用',
   ko: '제작 과정에 AI를 활용'
 };
 
@@ -279,7 +279,7 @@ const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jiso
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
-  jp:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
+  ja:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
 const FORBIDDEN_DPRK = ['북한','北韓','北朝鲜','DPRK','North Korea','조선민주주의인민공화국'];
 
@@ -311,11 +311,11 @@ const PC_OFFICIAL_SLUGS = ['bladeandsoul', 'lineage2'];
 const PC_OFFICIAL_LINK = {
   bladeandsoul: {
     zh: 'https://tw.ncsoft.com/bns/', en: 'https://www.bladeandsoul.com/',
-    jp: 'https://tw.ncsoft.com/bns/', ko: 'https://bns.plaync.com/'
+    ja: 'https://tw.ncsoft.com/bns/', ko: 'https://bns.plaync.com/'
   },
   lineage2: {
     zh: 'https://tw.ncsoft.com/lineage2/', en: 'https://www.lineage2.com/',
-    jp: 'https://tw.ncsoft.com/lineage2/', ko: 'https://lineage2.plaync.com/'
+    ja: 'https://tw.ncsoft.com/lineage2/', ko: 'https://lineage2.plaync.com/'
   }
 };
 /* 天堂2(2003-10-01) 晚于泡泡堂(2003-04)，同年也要按日排序 */
@@ -344,12 +344,12 @@ const SORT_RULES = {
 };
 
 /* 端游主机商店地区规则（站长 2026-11-23 定为长期规则）：
-   zh=港区 / en=美区 / jp=日区 / ko=韩区。PS 用 concept 页（ID 跨区通用），
+   zh=港区 / en=美区 / ja=日区 / ko=韩区。PS 用 concept 页（ID 跨区通用），
    Xbox 用商品 ID（跨区通用）；PS 前缀全小写、Xbox 首字母大写，写错即 404。 */
 const REGION_LOCALE = {
   zh: { ps: 'zh-hant-hk', xb: 'zh-HK' },
   en: { ps: 'en-us', xb: 'en-US' },
-  jp: { ps: 'ja-jp', xb: 'ja-JP' },
+  ja: { ps: 'ja-jp', xb: 'ja-JP' },
   ko: { ps: 'ko-kr', xb: 'ko-KR' }
 };
 /* null = 该平台无可用版本，不得挂按钮（剑星无 Xbox；神佑释放主机服 2022 停服；永恒轮回 PC only） */
@@ -395,12 +395,12 @@ const CHAIN_LEGEND_ZH = '标记说明：健康＝运营与数据都在增长';
    日文「健全 / まずまず」本身就是汉字词，会被 CJK 正则误判。 */
 const CHAIN_HEALTH_EXPECT = {
   en: { good: 'Healthy', fair: 'Fair' },
-  jp: { good: '健全', fair: 'まずまず' },
+  ja: { good: '健全', fair: 'まずまず' },
   ko: { good: '양호', fair: '보통' }
 };
 const CHAIN_LEGEND_EXPECT = {
   en: 'Badge key: Healthy = operations and metrics are growing',
-  jp: 'バッジの意味：健全＝運用と指標が伸びている',
+  ja: 'バッジの意味：健全＝運用と指標が伸びている',
   ko: '배지 기준: 양호 = 운영과 지표가 성장 중'
 };
 
@@ -428,7 +428,7 @@ const DRAMA_IMAGE = {
 };
 const DRAMA_YEAR = { drama1: '2023', drama2: '2015', drama3: '2013', drama4: '2013', drama5: '2003' };
 /* 按区实查后的主按钮（2026-11-22）：无租买渠道的区只有红字，不挂购买按钮。
-   en/drama4 美区 Amazon 买断；jp/drama3 与 jp/drama4 日区 Amazon 租买；其余无。
+   en/drama4 美区 Amazon 买断；ja/drama3 与 ja/drama4 日区 Amazon 租买；其余无。
    中文五部统一 aff 港区口径；韩区五部均无租买 → 只有红字。 */
 const DRAMA_AMAZON_US = 'https://watch.amazon.com/detail?gti=amzn1.dv.gti.48bbb40c-29e6-73ba-eafe-e8d48570412f';
 const DRAMA_AMAZON_JP_STAR = 'https://watch.amazon.co.jp/detail?gti=amzn1.dv.gti.70ae1894-d080-80dc-72e9-3739218bb8a0';
@@ -438,12 +438,12 @@ const DRAMA_PRIMARY = {
   'zh/drama1': AFF_LINK, 'zh/drama3': AFF_LINK,
   'zh/drama4': AFF_LINK,
   'en/drama4': DRAMA_AMAZON_US,
-  'jp/drama3': DRAMA_AMAZON_JP_STAR, 'jp/drama4': DRAMA_AMAZON_JP_HEIRS
+  'ja/drama3': DRAMA_AMAZON_JP_STAR, 'ja/drama4': DRAMA_AMAZON_JP_HEIRS
 };
 const DRAMA_NOTE = {
   zh: '到 Netflix 搜索片名观看 · 请支持正版。（上方港区按钮为第三方合租平台，非 Netflix 官方渠道）',
   en: 'Viewers in mainland China: <a href="' + AFF_LINK + '" target="_blank" rel="noopener noreferrer">click here</a> to access Netflix through a third-party account-sharing platform (not an official Netflix channel).',
-  jp: '中国大陸からご覧になる場合は、<a href="https://nfshare.cn/?sid=5rfpUarUEd" target="_blank" rel="noopener noreferrer">こちら</a>（第三者のアカウント共有サービス経由、Netflix 公式窓口ではありません）から Netflix にアクセスできます。',
+  ja: '中国大陸からご覧になる場合は、<a href="https://nfshare.cn/?sid=5rfpUarUEd" target="_blank" rel="noopener noreferrer">こちら</a>（第三者のアカウント共有サービス経由、Netflix 公式窓口ではありません）から Netflix にアクセスできます。',
   ko: '중국 본토 시청자는 <a href="https://nfshare.cn/?sid=5rfpUarUEd" target="_blank" rel="noopener noreferrer">여기</a>(제3자 계정 공유 서비스, Netflix 공식 채널 아님)를 눌러 Netflix에 접속하세요.'
 };
 
@@ -467,16 +467,16 @@ const NO_NF_CH = {
   'en/drama13': 'Tubi (free with ads)',
   'en/drama14': 'Viki (free with ads)',
   'en/film': 'Prime Video or YouTube (rent/buy)',
-  'jp/drama2': '英語圏の Prime Video・Kocowa チャンネルまたは OnDemandKorea',
-  'jp/drama3': 'U-NEXT または Amazon（レンタル・購入）',
-  'jp/drama5': 'U-NEXT または FOD',
-  'jp/drama6': 'U-NEXT',
-  'jp/drama10': 'Amazon（サブスク）',
-  'jp/drama11': 'Amazon（サブスク）',
-  'jp/drama12': 'U-NEXT',
-  'jp/drama13': 'Amazon（サブスク）',
-  'jp/drama14': 'U-NEXT',
-  'jp/film': 'YouTube（レンタル・購入）',
+  'ja/drama2': '英語圏の Prime Video・Kocowa チャンネルまたは OnDemandKorea',
+  'ja/drama3': 'U-NEXT または Amazon（レンタル・購入）',
+  'ja/drama5': 'U-NEXT または FOD',
+  'ja/drama6': 'U-NEXT',
+  'ja/drama10': 'Amazon（サブスク）',
+  'ja/drama11': 'Amazon（サブスク）',
+  'ja/drama12': 'U-NEXT',
+  'ja/drama13': 'Amazon（サブスク）',
+  'ja/drama14': 'U-NEXT',
+  'ja/film': 'YouTube（レンタル・購入）',
   'ko/drama2': 'wavve',
   'ko/drama5': 'TVING 또는 wavve',
   'ko/drama6': 'wavve',
@@ -490,7 +490,7 @@ const NO_NF_CH = {
 const NO_NF_NOTE_TPL = {
   zh: (ch) => '本片未见 Netflix 条目，本站不挂 Netflix 入口；' + ch + '，按所在商店结算 · 请支持正版。',
   en: (ch) => 'Not on Netflix in this region — this site does not link a Netflix entry; use ' + ch + ' instead (billed by the store in your country).',
-  jp: (ch) => 'この地域の Netflix には掲載がありません（本站では Netflix の入口を掲載しません）。' + ch + 'をご利用ください（お住まいの地域のストアで決済されます）。',
+  ja: (ch) => 'この地域の Netflix には掲載がありません（本站では Netflix の入口を掲載しません）。' + ch + 'をご利用ください（お住まいの地域のストアで決済されます）。',
   ko: (ch) => '이 지역 Netflix에는 아직 없습니다(本站는 Netflix 入口를 걸지 않습니다). ' + ch + ' (결제·가격은 계정 지역 기준).'
 };
 const NO_NF_NOTE = {};
@@ -504,7 +504,7 @@ for (const key of Object.keys(NO_NF_CH)) {
    表里没有的 lang/slug（该区只有 Netflix，或查无订阅渠道）一律禁挂订阅按钮。 */
 const DRAMA_SUB = {
   /* 2026-11-25 站长「实在找不到就挂英语的」：日区《无理的前进》日区未配信，改挂英語圏美区两条（Kocowa 频道 + OnDemandKorea）。 */
-  'jp/drama2': [
+  'ja/drama2': [
     { url: 'https://watch.amazon.com/detail?gti=amzn1.dv.gti.7498e914-8cdf-4f9c-ad95-4342e43e3c90', label: '英語圏：Prime Video・Kocowa チャンネル（定額制）' },
     { url: 'https://www.ondemandkorea.com/player/vod/cheer-up-0-1?contentId=1609890', label: '英語圏：OnDemandKorea（定額制）' }
   ],
@@ -529,9 +529,9 @@ const DRAMA_SUB = {
   'en/drama4': { url: 'https://tubitv.com/series/300001259/the-heirs', label: 'Watch free on Tubi (with ads)' },
   'en/drama5': { url: 'https://watch.amazon.com/detail?gti=amzn1.dv.gti.e409f09d-a4d5-4c1a-b092-1f58faa85fb4', label: 'Watch on Kocowa via Prime Video (subscription)' },
   /* Netflix 订阅按钮统一由 NETFLIX_TITLE_ID 管理（四语按区），不再列入 DRAMA_SUB。 */
-  'jp/drama3': { url: 'https://video.unext.jp/episode/SID0003058/ED00073535', label: 'U-NEXT で見る（定額制）' },
-  'jp/drama4': { url: 'https://video.unext.jp/episode/SID0017711/ED00046626', label: 'U-NEXT で見る（定額制）' },
-  'jp/drama5': [
+  'ja/drama3': { url: 'https://video.unext.jp/episode/SID0003058/ED00073535', label: 'U-NEXT で見る（定額制）' },
+  'ja/drama4': { url: 'https://video.unext.jp/episode/SID0017711/ED00046626', label: 'U-NEXT で見る（定額制）' },
+  'ja/drama5': [
     { url: 'https://video.unext.jp/episode/SID0020374/ED00094308', label: 'U-NEXT で見る（定額制）' },
     { url: 'https://fod.fujitv.co.jp/title/4e07/4e07120001/', label: 'FOD で見る（定額制）' }
   ],
@@ -578,12 +578,12 @@ const LICENSED_SUB_EXTRA = {
      MBC 2013-10-28~2014-04-29，51 集。逐区实查后的四条入口——
      zh 港区：Viu 官方专题页列有该剧（含简中/英文字幕），商品 ID 从机房 IP 取不到，与港区 Viu 同一口径走站内搜索页；
      en 美区：Viki 官方商品页 37211c（51 集，英文字幕，免费带广告 + 订阅，JustWatch 美区同日确认在架）；
-     jp 日区：U-NEXT 商品页 SID0022475（全 51 话；从大陆 IP 返回 503 属地区封锁，不是死链）；
+     ja 日区：U-NEXT 商品页 SID0022475（全 51 话；从大陆 IP 返回 503 属地区封锁，不是死链）；
      ko 韩区：TVING 站内搜索结果页（拿不到 contents ID，文案写明「검색」，不冒充商品页）。
      Netflix 在多区有该剧（JustWatch SG/SA/FR 确认），但 netflix.com 商品页需 JS、ID 取不到，按规则不挂。 */
   'zh/drama14': { url: 'https://www.viu.com/ott/hk/zh-hk/search?q=%E5%A5%87%E7%9A%87%E5%90%8E', label: '香港：Viu 观看（订阅）' },
   'en/drama14': { url: 'https://www.viki.com/tv/37211c-empress-ki', label: 'Watch free on Viki (with ads)' },
-  'jp/drama14': { url: 'https://video.unext.jp/title/SID0022475', label: 'U-NEXT で見る（定額制）' },
+  'ja/drama14': { url: 'https://video.unext.jp/title/SID0022475', label: 'U-NEXT で見る（定額制）' },
   'ko/drama14': { url: 'https://www.tving.com/search?keyword=%EA%B8%B0%ED%99%A9%ED%9B%84', label: 'TVING에서 검색해 보기 (정액제)' },
   'zh/drama10': { url: 'https://app.primevideo.com/detail?gti=amzn1.dv.gti.a3b03bc3-0b7d-49e5-8eb1-6d80ac89dd13', label: '在 Prime Video 观看（订阅）' },
   'zh/film': { url: 'https://www.catchplay.com/tw/video/3ec4e52d-46b6-4b5e-aca4-f06ff0b46d45', label: '在 Catchplay 观看（订阅·台湾）' },
@@ -596,16 +596,16 @@ const LICENSED_SUB_EXTRA = {
      本条 27377c 实测 200 且标题匹配，作为美区唯一渠道挂上；日区《无理的前进》改挂英語圏美区入口。 */
   'en/drama12': { url: 'https://www.viki.com/tv/27377c-my-love-eun-dong', label: 'Watch free on Viki (with ads)' },
   'zh/drama12': { url: 'https://www.viki.com/tv/27377c-my-love-eun-dong', label: '英文区：Viki 观看（免费带广告）' },
-  'jp/drama2': { url: 'https://watch.amazon.com/detail?gti=amzn1.dv.gti.7498e914-8cdf-4f9c-ad95-4342e43e3c90', label: '英語圏：Prime Video・Kocowa チャンネル（定額制）' },
+  'ja/drama2': { url: 'https://watch.amazon.com/detail?gti=amzn1.dv.gti.7498e914-8cdf-4f9c-ad95-4342e43e3c90', label: '英語圏：Prime Video・Kocowa チャンネル（定額制）' },
   'zh/drama5': { url: 'https://watch.amazon.com/detail?gti=amzn1.dv.gti.e409f09d-a4d5-4c1a-b092-1f58faa85fb4', label: '英文区：Prime Video · Kocowa 频道（订阅）' },
   'zh/drama2': { url: 'https://watch.amazon.com/detail?gti=amzn1.dv.gti.7498e914-8cdf-4f9c-ad95-4342e43e3c90', label: '英文区：Prime Video · Kocowa 频道（订阅）' },
   'zh/drama13': { url: 'https://tubitv.com/series/300010014/dear-my-friends', label: '英文区：Tubi 观看（免费带广告）' },
   'zh/drama6': { url: 'https://www.viu.com/ott/hk/zh-hk/search?q=%E6%93%81%E6%8A%B1%E5%A4%AA%E9%99%BD%E7%9A%84%E6%9C%88%E4%BA%AE', label: '香港：Viu 观看（订阅）· 含粤语版' },
-  'jp/drama6': { url: 'https://video.unext.jp/episode/SID0003538/ED00032550', label: 'U-NEXT で見る（定額制）' },
-  'jp/drama10': { url: 'https://watch.amazon.co.jp/detail?gti=amzn1.dv.gti.a3b03bc3-0b7d-49e5-8eb1-6d80ac89dd13', label: 'Prime Video で見る（定額制）' },
-  'jp/drama11': { url: 'https://watch.amazon.co.jp/detail?gti=amzn1.dv.gti.63df4c98-3660-43f4-8225-5159e6364658', label: 'Prime Video で見る（定額制）' },
-  'jp/drama12': { url: 'https://video.unext.jp/episode/SID0026887/ED00139519', label: 'U-NEXT で見る（定額制）' },
-  'jp/drama13': { url: 'https://watch.amazon.co.jp/detail?gti=amzn1.dv.gti.bf528ebf-b037-45b2-8287-a86a55defa5e', label: 'Prime Video で見る（定額制）' },
+  'ja/drama6': { url: 'https://video.unext.jp/episode/SID0003538/ED00032550', label: 'U-NEXT で見る（定額制）' },
+  'ja/drama10': { url: 'https://watch.amazon.co.jp/detail?gti=amzn1.dv.gti.a3b03bc3-0b7d-49e5-8eb1-6d80ac89dd13', label: 'Prime Video で見る（定額制）' },
+  'ja/drama11': { url: 'https://watch.amazon.co.jp/detail?gti=amzn1.dv.gti.63df4c98-3660-43f4-8225-5159e6364658', label: 'Prime Video で見る（定額制）' },
+  'ja/drama12': { url: 'https://video.unext.jp/episode/SID0026887/ED00139519', label: 'U-NEXT で見る（定額制）' },
+  'ja/drama13': { url: 'https://watch.amazon.co.jp/detail?gti=amzn1.dv.gti.bf528ebf-b037-45b2-8287-a86a55defa5e', label: 'Prime Video で見る（定額制）' },
   'ko/drama6': { url: 'https://www.wavve.com/player/vod?contentid=M_EP201611284940.1', label: 'wavve에서 보기 (정액제)' },
   'ko/drama7': { url: 'https://www.tving.com/contents/P001443981', label: 'TVING에서 보기 (정액제)' },
   'ko/drama8': { url: 'https://www.tving.com/contents/P001158358', label: 'TVING에서 보기 (정액제)' },
@@ -628,22 +628,22 @@ const LICENSED_SUB_EXTRA = {
 const SUB_UNAVAILABLE = {
   zh: '本站未检索到正版资源，可能已下架。',
   en: 'Where no watch button is listed, no licensed source was found for this title and it may have been delisted.',
-  jp: '視聴ボタンのない作品は、正版の配信元が確認できず、配信終了の可能性があります。',
+  ja: '視聴ボタンのない作品は、正版の配信元が確認できず、配信終了の可能性があります。',
   ko: '시청 버튼이 없는 작품은 정식 스트리밍 서비스를 확인하지 못했으며 서비스가 종료되었을 수 있습니다.'
 };
 /* 已确认失效的订阅平台：Viki 三条剧集页实测打不开，四语一律禁挂。 */
 const DEAD_SUB_PLATFORMS = ['www.viki.com/tv/12699c-heirs', 'www.viki.com/tv/20503c-my-love-from-the-star'];
 /* 劲舞团服务器入口（2026-12-02 站长指定 + 外网核实）：
    zh=大陆国服（不动）；en=Steam 官方英文版 app 349720（T3 开发 / Redbana 发行）；
-   jp=台服 au.mangot5.com（日服 X-BEAT 2016-03-31 关服，无本地服）；
+   ja=台服 au.mangot5.com（日服 X-BEAT 2016-03-31 关服，无本地服）；
    ko=韩服 audition.hanbiton.com（实测仍运营）。 */
 const AUDITION_SERVER = {
   zh: 'https://au.9you.com/',
   en: 'https://store.steampowered.com/app/349720/',
-  jp: 'https://au.mangot5.com/',
+  ja: 'https://au.mangot5.com/',
   ko: 'https://audition.hanbiton.com/'
 };
-const AUDITION_FOREIGN = ['en', 'jp', 'ko'];
+const AUDITION_FOREIGN = ['en', 'ja', 'ko'];
 const SUB_DOMAINS = [
   'https://www.viki.com/tv/',
   'https://tubitv.com/series/',
@@ -675,21 +675,21 @@ const SUB_DOMAINS = [
    JSON-LD 逐语一段，inLanguage / url / keywords 必须与对应语言一致。 */
 const SEO_TITLE_KEYWORD = {
   zh: '为什么喜欢韩国', en: 'Why I Like Korea',
-  jp: '韓国が好きな理由', ko: '한국을 좋아하는 이유'
+  ja: '韓国が好きな理由', ko: '한국을 좋아하는 이유'
 };
 const SEO_DESC_KEYWORD = {
   zh: '为什么喜欢韩国', en: 'Why do people like Korea',
-  jp: 'なぜ韓国が好きなのか', ko: '한국을 좋아하는 이유는 무엇일까'
+  ja: 'なぜ韓国が好きなのか', ko: '한국을 좋아하는 이유는 무엇일까'
 };
 const SEO_STALE_TITLE = {
   zh: '哈韩，也要有一个理由 · 这个世界不能没有小猫',
   en: 'Liking Korea Needs a Reason · The World Needs Cats',
-  jp: '韓国が好きなら、理由も欲しい · 世界に猫は欠かせない',
+  ja: '韓国が好きなら、理由も欲しい · 世界に猫は欠かせない',
   ko: '한국을 좋아하는 데도 이유는 필요하다 · 이 세상엔 고양이가 필요해'
 };
-const SEO_LD_LANG = { zh: 'zh-CN', en: 'en', jp: 'ja', ko: 'ko' };
+const SEO_LD_LANG = { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko' };
 const SEO_SITEMAP_URLS = [
-  SITE, SITE + 'en/', SITE + 'jp/', SITE + 'ko/'
+  SITE, SITE + 'en/', SITE + 'ja/', SITE + 'ko/'
 ];
 const SEO_HREFLANG = ['zh', 'en', 'ja', 'ko', 'x-default'];
 
@@ -705,7 +705,7 @@ const FILM_SOURCE_LINKS = [
 const FILM_MARKERS = {
   zh: ['光州事件', '1980 年 5 月 18 日', '2,500', 'Kim Sa-bok', '698,090'],
   en: ['Gwangju Uprising', '18 to 27 May 1980', '2,500', 'Kim Sa-bok', '698,090'],
-  jp: ['光州事件', '1980年5月18日', '2,500', 'Kim Sa-bok', '698,090'],
+  ja: ['光州事件', '1980年5月18日', '2,500', 'Kim Sa-bok', '698,090'],
   ko: ['5·18 광주 민주화 운동', '1980년 5월 18일', '2,500', 'Kim Sa-bok', '698,090']
 };
 const FILM_KEYS = [
@@ -1273,7 +1273,7 @@ function verify(state) {
     const TOKEN = {
       zh: ['GTA 국군', '搜索页', '中字版本'],
       en: ['GTA-style parody', 'search page', 'subtitled version'],
-      jp: ['GTA 風のパロディ', '検索結果', '字幕版'],
+      ja: ['GTA 風のパロディ', '検索結果', '字幕版'],
       ko: ['GTA풍 패러디', '검색 결과', '자막 버전']
     };
     for (const lang of ['zh', ...LANGS]) {
@@ -1783,7 +1783,7 @@ function verify(state) {
       if (page.includes(marker)) errors.push(lang + ': first-person attribution returned -> ' + marker);
     }
 
-    /* 站长推荐：主按钮按区——zh=aff（港区）、en=Prime Video、jp=Apple TV、ko=YouTube；
+    /* 站长推荐：主按钮按区——zh=aff（港区）、en=Prime Video、ja=Apple TV、ko=YouTube；
        外文一律不直译港区；盗版域名与 Netflix 链接一律禁入。 */
     if (!page.includes('<section class="section picks" id="picks">')) {
       errors.push(lang + ': picks section missing');
@@ -2180,7 +2180,7 @@ function verify(state) {
     const DAKTER_REVIEW = {
       zh: '站长点评：这种电影只有韩国敢拍，人性的丑陋发挥到极致，全程看的心惊肉跳！',
       en: "Webmaster's note: Only Korea dares to make a film like this — human ugliness at its worst, heart-pounding from start to finish.",
-      jp: '運営者のメモ：こういう映画を撮れるのは韓国だけだ。人間の醜悪さを極限まで突き詰めて、見る間ずっと息を呑む。',
+      ja: '運営者のメモ：こういう映画を撮れるのは韓国だけだ。人間の醜悪さを極限まで突き詰めて、見る間ずっと息を呑む。',
       ko: '운영자의 한마디: 이런 영화는 한국만 만들 수 있다. 인간의 추악함을 극한까지 밀어붙여, 보는 내내 숨이 막힌다.'
     };
     const DAKTER_LINKS = {
@@ -2188,14 +2188,14 @@ function verify(state) {
            'https://www.primevideo.com/-/zh_HK/detail/%E3%83%89%E3%82%AF%E3%82%BF%E3%83%BC/0PX65SCPDHH3DU6GTVCH4438EA'],
       en: ['https://tubitv.com/movies/100008859',
            'https://watch.amazon.com/detail?gti=amzn1.dv.gti.b5d80bce-0867-4453-8b4c-6f315d617142'],
-      jp: ['https://www.primevideo.com/-/ja_JP/detail/%E3%83%89%E3%82%AF%E3%82%BF%E3%83%BC/0PX65SCPDHH3DU6GTVCH4438EA'],
+      ja: ['https://www.primevideo.com/-/ja_JP/detail/%E3%83%89%E3%82%AF%E3%82%BF%E3%83%BC/0PX65SCPDHH3DU6GTVCH4438EA'],
       ko: ['https://www.wavve.com/player/movie?movieid=MV_CK01_TCO000011312']
     };
     /* 别区渠道禁入：中文页不许出现美区 / 韩区通道，外文页不许出现港区 / 台区 / 日区通道 */
     const DAKTER_FOREIGN = {
       zh: ['tubitv.com', 'watch.amazon.com', 'wavve.com', 'primevideo.com/-/ja_JP', 'primevideo.com/-/ko_KR'],
       en: ['wavve.com', 'primevideo.com/-/zh_TW', 'primevideo.com/-/zh_HK', 'primevideo.com/-/ja_JP'],
-      jp: ['tubitv.com', 'watch.amazon.com', 'wavve.com', 'primevideo.com/-/zh_TW', 'primevideo.com/-/zh_HK'],
+      ja: ['tubitv.com', 'watch.amazon.com', 'wavve.com', 'primevideo.com/-/zh_TW', 'primevideo.com/-/zh_HK'],
       ko: ['tubitv.com', 'watch.amazon.com', 'primevideo.com/-/zh_TW', 'primevideo.com/-/zh_HK', 'primevideo.com/-/ja_JP']
     };
     if (!state.dakterPosterExists) errors.push('dakter: 海报文件缺失 -> ' + DAKTER_POSTER);
@@ -2292,7 +2292,7 @@ function verify(state) {
       if (p.includes(dead)) errors.push(lang + ': dead Viki title page still linked -> ' + dead);
     }
   }
-  /* 劲舞团四语服务器：zh 国服 / en Steam / jp 台服 / ko 韩服，串区判红。 */
+  /* 劲舞团四语服务器：zh 国服 / en Steam / ja 台服 / ko 韩服，串区判红。 */
   {
     const zhAct = extractNodes(state.source)['picks.audition.actions'] || '';
     if (!zhAct.includes(AUDITION_SERVER.zh)) errors.push('zh: audition CN server link missing');
@@ -2300,7 +2300,7 @@ function verify(state) {
       const p = state.pages[lang] || '';
       const act = extractNodes(p)['picks.audition.actions'] || '';
       if (!act.includes(AUDITION_SERVER[lang])) errors.push(lang + ': audition server link drift -> ' + AUDITION_SERVER[lang]);
-      for (const other of ['zh','en','jp','ko']) {
+      for (const other of ['zh','en','ja','ko']) {
         if (other === lang) continue;
         if (AUDITION_SERVER[other] !== AUDITION_SERVER[lang] && act.includes(AUDITION_SERVER[other])) {
           errors.push(lang + ': audition server leaked from ' + other);
@@ -2358,31 +2358,31 @@ function verify(state) {
     const PARASITE_REVIEW = {
       zh: '站长点评：奉俊昊把「穷」和「富」放进同一栋楼里对照，前半段笑着笑着后背发凉。奥斯卡史上第一部非英语片拿下最佳影片，韩国电影是真敢拍。',
       en: "Webmaster's note: Bong puts the poor and the rich in the same building and lets them argue. You laugh for the first hour, then the back of your neck goes cold. The first non-English film ever to win Best Picture — Korean cinema really does dare.",
-      jp: '運営者のメモ：ポン・ジョンホは「貧しさ」と「豊かさ」を同じ建物に置いて突き合わせる。前半は笑い、後半は背筋が冷える。アカデミー作品賞史上初の非英語映画。韓国映画は元和気だ。',
+      ja: '運営者のメモ：ポン・ジョンホは「貧しさ」と「豊かさ」を同じ建物に置いて突き合わせる。前半は笑い、後半は背筋が冷える。アカデミー作品賞史上初の非英語映画。韓国映画は元和気だ。',
       ko: '운영자의 한마디: 봉준호는 가난과 부자가 같은 건물에 살게 놓고 정면으로 밀어붙인다. 앞부분은 웃기다가 어느 순간 등줄기가 서늘해진다. 아카데미 작품상 역대 최초 비영어 영화. 한국 영화는 진짜 용감하다.'
     };
     const PARASITE_DATE = {
-      zh: '2019 年 5 月 30 日', en: '2019-05-30', jp: '2019年5月30日', ko: '2019년 5월 30일'
+      zh: '2019 年 5 月 30 日', en: '2019-05-30', ja: '2019年5月30日', ko: '2019년 5월 30일'
     };
     const PARASITE_RUNTIME = {
-      zh: '132 分钟', en: '132 minutes', jp: '全132分', ko: '132분'
+      zh: '132 分钟', en: '132 minutes', ja: '全132分', ko: '132분'
     };
     const PARASITE_CREDIT_SRC = {
-      zh: '维基百科', en: 'Wikipedia', jp: 'ウィキペディア', ko: '위키백과'
+      zh: '维基百科', en: 'Wikipedia', ja: 'ウィキペディア', ko: '위키백과'
     };
-    const PARASITE_FILM_WORD = { zh: '电影', en: 'Film', jp: '映画', ko: '영화' };
+    const PARASITE_FILM_WORD = { zh: '电影', en: 'Film', ja: '映画', ko: '영화' };
     /* 字幕实情必须写在按钮/说明里：Google Play 美区数字租购页明示「Subtitles: English」，
        没有中文字幕 —— 中文页若不写清楚，等于用「正版租购」误导中文观众。 */
-    const PARASITE_SUBTITLE_WORD = { zh: '中文字幕', en: 'English subtitles', jp: '字幕', ko: '자막' };
+    const PARASITE_SUBTITLE_WORD = { zh: '中文字幕', en: 'English subtitles', ja: '字幕', ko: '자막' };
     const PARASITE_LINKS = {
-      zh: [PARASITE_HAMI, PARASITE_MYVIDEO, PARASITE_FRIDAY], en: [PARASITE_GP], jp: [PARASITE_NF], ko: [PARASITE_NF]
+      zh: [PARASITE_HAMI, PARASITE_MYVIDEO, PARASITE_FRIDAY], en: [PARASITE_GP], ja: [PARASITE_NF], ko: [PARASITE_NF]
     };
     /* 别区渠道禁入：Netflix 深链只许出现在日区 / 韩区；美区租购页只许出现在中文页 / 英文页；
        台湾「在哪看」页只许出现在中文页。 */
     const PARASITE_FOREIGN = {
       zh: ['netflix.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com'],
       en: ['netflix.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com', 'today.line.me'],
-      jp: ['play.google.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com', 'today.line.me'],
+      ja: ['play.google.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com', 'today.line.me'],
       ko: ['play.google.com', 'watch.amazon.com', 'youtube.com', 'youtu.be', 'primevideo.com', 'tubitv.com', 'tving.com', 'viki.com', 'today.line.me']
     };
     if (!state.parasitePosterExists) errors.push('parasite: 海报文件缺失 -> ' + PARASITE_POSTER);
@@ -2611,79 +2611,79 @@ function verify(state) {
     drama9: {
       zh: [{ id: '2738613686', song: '시간을 넘어 너에게로 — 道英', note: '《暴君的厨师》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '2740922186', song: '있어줘요 — 许阁', note: '《暴君的厨师》OST Part.2 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: 'j2vcrm1oVJs', song: '시간을 넘어 너에게로 — 도영', note: 'Bon Appétit, Your Majesty (2025) OST Part.1 · YouTube' }, { id: '9DPKL8yizNM', song: '있어줘요 — 허각', note: 'Bon Appétit, Your Majesty (2025) OST Part.2 · YouTube' }],
-      jp: [{ id: 'j2vcrm1oVJs', song: '시간을 넘어 너에게로 — 도영', note: '暴君のシェフ（2025） OST Part.1 · YouTube' }, { id: '9DPKL8yizNM', song: '있어줘요 — 허각', note: '暴君のシェフ（2025） OST Part.2 · YouTube' }],
+      ja: [{ id: 'j2vcrm1oVJs', song: '시간을 넘어 너에게로 — 도영', note: '暴君のシェフ（2025） OST Part.1 · YouTube' }, { id: '9DPKL8yizNM', song: '있어줘요 — 허각', note: '暴君のシェフ（2025） OST Part.2 · YouTube' }],
       ko: [{ id: 'j2vcrm1oVJs', song: '시간을 넘어 너에게로 — 도영', note: '폭군의 셰프 (2025) OST Part.1 · YouTube' }, { id: '9DPKL8yizNM', song: '있어줘요 — 허각', note: '폭군의 셰프 (2025) OST Part.2 · YouTube' }]
     },
     drama1: {
       zh: [{ id: '2043178599', song: '숨 — 郑承焕', note: '《车贞淑医生》OST Part.3 · 网易云音乐（VIP 单曲）' }, { id: '2047059099', song: '이 밤이 지나면 — 朴敏惠', note: '《车贞淑医生》OST Part.4 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: 'ExdYYs1yHGg', song: '숨 — 정승환', note: 'Doctor Cha (2023) OST Part.3 · YouTube' }, { id: 'Y-NI2TKnZww', song: '이 밤이 지나면 — 박민혜', note: 'Doctor Cha (2023) OST Part.4 · YouTube' }],
-      jp: [{ id: 'ExdYYs1yHGg', song: '숨 — 정승환', note: 'ドクター・チャ・ジョンスク（2023） OST Part.3 · YouTube' }, { id: 'Y-NI2TKnZww', song: '이 밤이 지나면 — 박민혜', note: 'ドクター・チャ・ジョンスク（2023） OST Part.4 · YouTube' }],
+      ja: [{ id: 'ExdYYs1yHGg', song: '숨 — 정승환', note: 'ドクター・チャ・ジョンスク（2023） OST Part.3 · YouTube' }, { id: 'Y-NI2TKnZww', song: '이 밤이 지나면 — 박민혜', note: 'ドクター・チャ・ジョンスク（2023） OST Part.4 · YouTube' }],
       ko: [{ id: 'ExdYYs1yHGg', song: '숨 — 정승환', note: '닥터 차정숙 (2023) OST Part.3 · YouTube' }, { id: 'Y-NI2TKnZww', song: '이 밤이 지나면 — 박민혜', note: '닥터 차정숙 (2023) OST Part.4 · YouTube' }]
     },
     drama10: {
       zh: [{ id: '2108515847', song: '기적은 없어도 — 徐仁国', note: '《死期将至》OST Part.2 · 网易云音乐（单曲）' }, { id: '2103739607', song: '거짓말인데 — Sondia', note: '《死期将至》OST Part.1 · 网易云音乐（单曲）' }],
       en: [{ id: '1gE7VxIhAeE', song: '기적은 없어도 — 서인국', note: 'Death’s Game (2023) OST Part.2 · YouTube' }, { id: '7lRaRtnlVWs', song: '거짓말인데 — Sondia', note: 'Death’s Game (2023) OST Part.1 · YouTube' }],
-      jp: [{ id: '1gE7VxIhAeE', song: '기적은 없어도 — 서인국', note: '死期将至（2023） OST Part.2 · YouTube' }, { id: '7lRaRtnlVWs', song: '거짓말인데 — Sondia', note: '死期将至（2023） OST Part.1 · YouTube' }],
+      ja: [{ id: '1gE7VxIhAeE', song: '기적은 없어도 — 서인국', note: '死期将至（2023） OST Part.2 · YouTube' }, { id: '7lRaRtnlVWs', song: '거짓말인데 — Sondia', note: '死期将至（2023） OST Part.1 · YouTube' }],
       ko: [{ id: '1gE7VxIhAeE', song: '기적은 없어도 — 서인국', note: '이제 내가 죽으면 된다 (2023) OST Part.2 · YouTube' }, { id: '7lRaRtnlVWs', song: '거짓말인데 — Sondia', note: '이제 내가 죽으면 된다 (2023) OST Part.1 · YouTube' }]
     },
     drama7: {
       zh: [{ id: '1501717991', song: '봉환아（奉焕啊） — Norazo', note: '《哲仁王后》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '1806729608', song: '마음이 별이 되어 — 寒星', note: '《哲仁王后》OST Part.2 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: '8FS2pOOixSo', song: '봉환아 — 노라조 (Norazo)', note: 'Mr. Queen (2020) OST Part.1 · YouTube' }, { id: 'zfo7gb4OqnM', song: '마음이 별이 되어 — 장한별', note: 'Mr. Queen (2020) OST Part.2 · YouTube' }],
-      jp: [{ id: '8FS2pOOixSo', song: '봉환아 — 노라조 (Norazo)', note: '哲仁王后（2020） OST Part.1 · YouTube' }, { id: 'zfo7gb4OqnM', song: '마음이 별이 되어 — 장한별', note: '哲仁王后（2020） OST Part.2 · YouTube' }],
+      ja: [{ id: '8FS2pOOixSo', song: '봉환아 — 노라조 (Norazo)', note: '哲仁王后（2020） OST Part.1 · YouTube' }, { id: 'zfo7gb4OqnM', song: '마음이 별이 되어 — 장한별', note: '哲仁王后（2020） OST Part.2 · YouTube' }],
       ko: [{ id: '8FS2pOOixSo', song: '봉환아 — 노라조 (Norazo)', note: '철인왕후 (2020) OST Part.1 · YouTube' }, { id: 'zfo7gb4OqnM', song: '마음이 별이 되어 — 장한별', note: '철인왕후 (2020) OST Part.2 · YouTube' }]
     },
     drama8: {
       zh: [{ id: '1427705631', song: '별처럼 빛나는 시간 — JAMIE', note: '《你好妈妈，再见》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '1429356004', song: 'Touch — 김영근', note: '《你好妈妈，再见》OST Part 2 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: 'EDXVhBn9RB4', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: 'Hi Bye, Mama! (2020) OST Part.1 · YouTube' }, { id: 'uEVUOY-Ct9c', song: 'Touch — 김영근', note: 'Hi Bye, Mama! (2020) OST Part 2 · YouTube' }],
-      jp: [{ id: 'EDXVhBn9RB4', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: 'ハイ バイ ママ！（2020） OST Part.1 · YouTube' }, { id: 'uEVUOY-Ct9c', song: 'Touch — 김영근', note: 'ハイ バイ ママ！（2020） OST Part 2 · YouTube' }],
+      ja: [{ id: 'EDXVhBn9RB4', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: 'ハイ バイ ママ！（2020） OST Part.1 · YouTube' }, { id: 'uEVUOY-Ct9c', song: 'Touch — 김영근', note: 'ハイ バイ ママ！（2020） OST Part 2 · YouTube' }],
       ko: [{ id: 'EDXVhBn9RB4', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: '하이바이, 마마! (2020) OST Part.1 · YouTube' }, { id: 'uEVUOY-Ct9c', song: 'Touch — 김영근', note: '하이바이, 마마! (2020) OST Part 2 · YouTube' }]
     },
     drama11: {
       zh: [{ id: '421423448', song: '너만 보여 — 柳智娴', note: '《打架吧鬼神》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '423407596', song: '우연한 일들 — 金昭希 / 宋宥彬', note: '《打架吧鬼神》OST Part 3 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: '4lJy2AjqvQE', song: '너만 보여 — 류지현, 김민지', note: 'Let’s Fight, Ghost (2016) OST Part.1 · YouTube' }, { id: '1mUmECGzCGs', song: '우연한 일들 — 김소희, 송유빈', note: 'Let’s Fight, Ghost (2016) OST Part 3 · YouTube' }],
-      jp: [{ id: '4lJy2AjqvQE', song: '너만 보여 — 류지현, 김민지', note: '打架吧鬼神（2016） OST Part.1 · YouTube' }, { id: '1mUmECGzCGs', song: '우연한 일들 — 김소희, 송유빈', note: '打架吧鬼神（2016） OST Part 3 · YouTube' }],
+      ja: [{ id: '4lJy2AjqvQE', song: '너만 보여 — 류지현, 김민지', note: '打架吧鬼神（2016） OST Part.1 · YouTube' }, { id: '1mUmECGzCGs', song: '우연한 일들 — 김소희, 송유빈', note: '打架吧鬼神（2016） OST Part 3 · YouTube' }],
       ko: [{ id: '4lJy2AjqvQE', song: '너만 보여 — 류지현, 김민지', note: '싸우자 귀신아 (2016) OST Part.1 · YouTube' }, { id: '1mUmECGzCGs', song: '우연한 일들 — 김소희, 송유빈', note: '싸우자 귀신아 (2016) OST Part 3 · YouTube' }]
     },
     drama13: {
       zh: [{ id: '412902448', song: 'Baby Blue — Kevin Oh', note: '《我亲爱的朋友们》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '414979313', song: '바람에 머문다 — LYn', note: '《我亲爱的朋友们》OST Part.3 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: 'd3MoxJv6rMI', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: 'Dear My Friends (2016) OST Part.1 · YouTube' }, { id: 'MJym9hB74C8', song: '바람에 머문다 — LYn', note: 'Dear My Friends (2016) OST Part.3 · YouTube' }],
-      jp: [{ id: 'd3MoxJv6rMI', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: 'ディア マイ フレンズ（2016） OST Part.1 · YouTube' }, { id: 'MJym9hB74C8', song: '바람에 머문다 — LYn', note: 'ディア マイ フレンズ（2016） OST Part.3 · YouTube' }],
+      ja: [{ id: 'd3MoxJv6rMI', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: 'ディア マイ フレンズ（2016） OST Part.1 · YouTube' }, { id: 'MJym9hB74C8', song: '바람에 머문다 — LYn', note: 'ディア マイ フレンズ（2016） OST Part.3 · YouTube' }],
       ko: [{ id: 'd3MoxJv6rMI', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: '디어 마이 프렌즈 (2016) OST Part.1 · YouTube' }, { id: 'MJym9hB74C8', song: '바람에 머문다 — LYn', note: '디어 마이 프렌즈 (2016) OST Part.3 · YouTube' }]
     },
     drama2: {
       zh: [{ id: '35345403', song: 'Shooting Star — 寒星', note: '《无理的前进》OST Part.2 · 网易云音乐（VIP 单曲）' }, { id: '35090939', song: '거북이 날다 — Jadu', note: '《无理的前进》OST Part.1 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: '-Sy-TP1ICXQ', song: 'Shooting Star — 장한별', note: 'Sassy Go Go (2015) OST Part.2 · YouTube' }, { id: 'fZKg1ZhqyGM', song: '거북이 날다 — Jadu', note: 'Sassy Go Go (2015) OST Part.1 · YouTube' }],
-      jp: [{ id: '-Sy-TP1ICXQ', song: 'Shooting Star — 장한별', note: 'チアアップ！（2015） OST Part.2 · YouTube' }, { id: 'fZKg1ZhqyGM', song: '거북이 날다 — Jadu', note: 'チアアップ！（2015） OST Part.1 · YouTube' }],
+      ja: [{ id: '-Sy-TP1ICXQ', song: 'Shooting Star — 장한별', note: 'チアアップ！（2015） OST Part.2 · YouTube' }, { id: 'fZKg1ZhqyGM', song: '거북이 날다 — Jadu', note: 'チアアップ！（2015） OST Part.1 · YouTube' }],
       ko: [{ id: '-Sy-TP1ICXQ', song: 'Shooting Star — 장한별', note: '발칙하게 고고 (2015) OST Part.2 · YouTube' }, { id: 'fZKg1ZhqyGM', song: '거북이 날다 — Jadu', note: '발칙하게 고고 (2015) OST Part.1 · YouTube' }]
     },
     drama12: {
       zh: [{ id: '32451208', song: '내맘이 그래요 — 金泰贤', note: '《亲爱的恩东啊》OST Part.1 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: 'Tya5faAH9PQ', song: '내맘이 그래요 — 김태현', note: 'Beloved Eun-dong (2015) OST Part.1 · YouTube' }],
-      jp: [{ id: 'Tya5faAH9PQ', song: '내맘이 그래요 — 김태현', note: '愛するウンドンよ（2015） OST Part.1 · YouTube' }],
+      ja: [{ id: 'Tya5faAH9PQ', song: '내맘이 그래요 — 김태현', note: '愛するウンドンよ（2015） OST Part.1 · YouTube' }],
       ko: [{ id: 'Tya5faAH9PQ', song: '내맘이 그래요 — 김태현', note: '사랑하는 은동아 (2015) OST Part.1 · YouTube' }]
     },
     drama3: {
       zh: [{ id: '28228208', song: '안녕 — 孝琳', note: '《来自星星的你》OST Part.4 · 网易云音乐（VIP 单曲）' }, { id: '28242975', song: '너의 모든 순간 — 成始璄', note: '《来自星星的你》OST Part.7 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: 'CYyD1cQoIJY', song: '안녕 — 효린', note: 'My Love from the Star (2013) OST Part.4 · YouTube' }, { id: 'Dbxzh078jr4', song: '너의 모든 순간 — 성시cery', note: 'My Love from the Star (2013) OST Part.7 · YouTube' }],
-      jp: [{ id: 'CYyD1cQoIJY', song: '안녕 — 효린', note: '星から来たあなた（2013） OST Part.4 · YouTube' }, { id: 'Dbxzh078jr4', song: '너의 모든 순간 — 성시cery', note: '星から来たあなた（2013） OST Part.7 · YouTube' }],
+      ja: [{ id: 'CYyD1cQoIJY', song: '안녕 — 효린', note: '星から来たあなた（2013） OST Part.4 · YouTube' }, { id: 'Dbxzh078jr4', song: '너의 모든 순간 — 성시cery', note: '星から来たあなた（2013） OST Part.7 · YouTube' }],
       ko: [{ id: 'CYyD1cQoIJY', song: '안녕 — 효린', note: '별에서 온 그대 (2013) OST Part.4 · YouTube' }, { id: 'Dbxzh078jr4', song: '너의 모든 순간 — 성시cery', note: '별에서 온 그대 (2013) OST Part.7 · YouTube' }]
     },
     drama14: {
       zh: [{ id: '27901889', song: '가시사랑 — 4MEN', note: '《奇皇后》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '28095030', song: '사랑합니다 — 金俊秀', note: '《奇皇后》OST Part.3 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: 'Cn5-d0EdDFU', song: '가시사랑 — 4MEN', note: 'Empress Ki (2013) OST Part.1 · YouTube' }, { id: 'olcpLZV7Lzg', song: '사랑합니다 — XIA (준수)', note: 'Empress Ki (2013) OST Part.3 · YouTube' }],
-      jp: [{ id: 'Cn5-d0EdDFU', song: '가시사랑 — 4MEN', note: '奇皇后（2013） OST Part.1 · YouTube' }, { id: 'olcpLZV7Lzg', song: '사랑합니다 — XIA (준수)', note: '奇皇后（2013） OST Part.3 · YouTube' }],
+      ja: [{ id: 'Cn5-d0EdDFU', song: '가시사랑 — 4MEN', note: '奇皇后（2013） OST Part.1 · YouTube' }, { id: 'olcpLZV7Lzg', song: '사랑합니다 — XIA (준수)', note: '奇皇后（2013） OST Part.3 · YouTube' }],
       ko: [{ id: 'Cn5-d0EdDFU', song: '가시사랑 — 4MEN', note: '기황후 (2013) OST Part.1 · YouTube' }, { id: 'olcpLZV7Lzg', song: '사랑합니다 — XIA (준수)', note: '기황후 (2013) OST Part.3 · YouTube' }]
     },
     drama4: {
       zh: [{ id: '1476000538', song: 'My Wish — 朴正炫', note: '《继承者们》OST Part.8 · 李敏镐×朴信惠 爱情主题曲 · 网易云音乐（VIP 单曲）' }, { id: '27906297', song: '아랫입술 물고 — eSNa', note: '《继承者们》OST Part 4 · 网易云音乐（单曲）' }],
       en: [{ id: 'sOO9QuGKaCY', song: '마음으로만 — 박정현 (Lena Park)', note: 'The Heirs (2013) OST Part.8 · YouTube' }, { id: 'd-jxqm9JePk', song: '아랫입술 물고 — eSNa', note: 'The Heirs (2013) OST Part 4 · YouTube' }],
-      jp: [{ id: 'sOO9QuGKaCY', song: '마음으로만 — 박정현 (Lena Park)', note: '相続者たち（2013） OST Part.8 · YouTube' }, { id: 'd-jxqm9JePk', song: '아랫입술 물고 — eSNa', note: '相続者たち（2013） OST Part 4 · YouTube' }],
+      ja: [{ id: 'sOO9QuGKaCY', song: '마음으로만 — 박정현 (Lena Park)', note: '相続者たち（2013） OST Part.8 · YouTube' }, { id: 'd-jxqm9JePk', song: '아랫입술 물고 — eSNa', note: '相続者たち（2013） OST Part 4 · YouTube' }],
       ko: [{ id: 'sOO9QuGKaCY', song: '마음으로만 — 박정현 (Lena Park)', note: '상속자들 (2013) OST Part.8 · YouTube' }, { id: 'd-jxqm9JePk', song: '아랫입술 물고 — eSNa', note: '상속자들 (2013) OST Part 4 · YouTube' }]
     },
     drama6: {
       zh: [{ id: '5350321', song: '시간을 거슬러 — LYn', note: '《拥抱太阳的月亮》OST Part.2 · 网易云音乐（单曲）' }, { id: '527806269', song: '달빛이 지고 — 임세주', note: '《拥抱太阳的月亮》OST Part 1 · 网易云音乐（单曲）' }],
       en: [{ id: 'BgcRLIXw4dQ', song: '시간을 거슬러 — 린 (LYn)', note: 'The Moon Embracing the Sun (2011–2012) OST Part.2 · YouTube' }, { id: 'c4EsqYxRcsE', song: '달빛이 지고 — 해오라 (임세주)', note: 'The Moon Embracing the Sun (2011–2012) OST Part 1 · YouTube' }],
-      jp: [{ id: 'BgcRLIXw4dQ', song: '시간을 거슬러 — 린 (LYn)', note: '太陽を抱く月（2011–2012） OST Part.2 · YouTube' }, { id: 'c4EsqYxRcsE', song: '달빛이 지고 — 해오라 (임세주)', note: '太陽を抱く月（2011–2012） OST Part 1 · YouTube' }],
+      ja: [{ id: 'BgcRLIXw4dQ', song: '시간을 거슬러 — 린 (LYn)', note: '太陽を抱く月（2011–2012） OST Part.2 · YouTube' }, { id: 'c4EsqYxRcsE', song: '달빛이 지고 — 해오라 (임세주)', note: '太陽を抱く月（2011–2012） OST Part 1 · YouTube' }],
       ko: [{ id: 'BgcRLIXw4dQ', song: '시간을 거슬러 — 린 (LYn)', note: '해를 품은 달 (2011–2012) OST Part.2 · YouTube' }, { id: 'c4EsqYxRcsE', song: '달빛이 지고 — 해오라 (임세주)', note: '해를 품은 달 (2011–2012) OST Part 1 · YouTube' }]
     },
     drama5: {
@@ -2691,7 +2691,7 @@ function verify(state) {
             { id: '5413431', song: '하망연(何茫然) — Alessandro Safina', note: '《大长今》OST 原声配乐 · 网易云音乐（单曲）' }],
       en: [{ id: 'NhHftA5JeAc', song: '오나라 I (Onara) — 김지현', note: 'Jewel in the Palace (2003) OST theme song · YouTube' },
             { id: 'YrAUxK2SISU', song: 'Hamangyeon (何茫然) — Alessandro Safina', note: 'Jewel in the Palace (2003) OST score · YouTube' }],
-      jp: [{ id: 'NhHftA5JeAc', song: '오나라 I (Onara) — 김지현', note: '宮廷女官チャングムの誓い（2003）OST テーマソング · YouTube' },
+      ja: [{ id: 'NhHftA5JeAc', song: '오나라 I (Onara) — 김지현', note: '宮廷女官チャングムの誓い（2003）OST テーマソング · YouTube' },
             { id: 'YrAUxK2SISU', song: 'Hamangyeon (何茫然) — Alessandro Safina', note: '宮廷女官チャングムの誓い（2003）OST スコア · YouTube' }],
       ko: [{ id: 'NhHftA5JeAc', song: '오나라 I (Onara) — 김지현', note: '대장금 (2003) OST 테마송 · YouTube' },
             { id: 'YrAUxK2SISU', song: 'Hamangyeon (何茫然) — Alessandro Safina', note: '대장금 (2003) OST 스코어 · YouTube' }]
@@ -3004,7 +3004,7 @@ function verify(state) {
   const MELON_SITE = 'https://www.melon.com/';
   const MELON_COVER = 'assets/melon-logo.jpg';
   const MELON_NETEASE = {
-    zh: '网易云音乐', en: 'NetEase Cloud Music', jp: '網易雲音楽', ko: 'NetEase Cloud Music'
+    zh: '网易云音乐', en: 'NetEase Cloud Music', ja: '網易雲音楽', ko: 'NetEase Cloud Music'
   };
   const melonAt = source.indexOf('data-i18n="picks.melon.label"');
   const oneThekNoteAt = source.indexOf('id="1thek-note"');
@@ -3065,7 +3065,7 @@ function verify(state) {
   const ONESTORE_BD2 = 'https://m.onestore.co.kr/v2/app/0001004374';
   /* 2026-12-03 站长：游戏区加《七骑士 Re:BIRTH》，四语按钮直推官网语言版。
      路径必须是 sc / en / ja / ko；jp、kr 会静默回落英文，属错误写法。 */
-  const SK_LOCALE = { zh:'sc', en:'en', jp:'ja', ko:'ko' };
+  const SK_LOCALE = { zh:'sc', en:'en', ja:'ja', ko:'ko' };
   const SK_POSTER = 'assets/sevenknights-rebirth-poster.jpg';
   if (!fs.existsSync(path.join(ROOT, SK_POSTER))) errors.push('picks: sevenknights poster missing from assets/');
   if (!state.source.includes('src="' + SK_POSTER + '"')) errors.push('zh: sevenknights poster not referenced');
@@ -3116,8 +3116,8 @@ function verify(state) {
   const koBd2 = koNodes['picks.browndust.actions'] || '';
   if (!koBd2.includes(ONESTORE_BD2)) errors.push('ko: browndust missing One Store link');
   /* 站长 2026-12-01 口径：哪个语言页就写哪个语言的游戏名，标题/alt 不得混入其它语言。 */
-  const MOMA_NAMES = { zh: '旅游大亨', en: 'Get Rich', jp: 'モゥドゥマーブル', ko: '모두의마블' };
-  for (const lang of ['zh', 'en', 'jp', 'ko']) {
+  const MOMA_NAMES = { zh: '旅游大亨', en: 'Get Rich', ja: 'モゥドゥマーブル', ko: '모두의마블' };
+  for (const lang of ['zh', 'en', 'ja', 'ko']) {
     const pageHtml = lang === 'zh' ? state.source : (state.pages[lang] || '');
     const title = extractNodes(pageHtml)['picks.modoomarble.title'] || '';
     const alt = extractAttrs(pageHtml)['picks.modoomarble.imageAlt'] || '';
@@ -3129,8 +3129,8 @@ function verify(state) {
       errors.push('zh: modoomarble title/alt must not contain Hangul/Kana');
     if (lang === 'en' && /[\uAC00-\uD7AF\u3040-\u30FF\u4E00-\u9FFF]/.test(title + alt))
       errors.push('en: modoomarble title/alt must not contain Hangul/Kana/CJK');
-    if (lang === 'jp' && /[\uAC00-\uD7AF]/.test(title + alt))
-      errors.push('jp: modoomarble title/alt must not contain Hangul');
+    if (lang === 'ja' && /[\uAC00-\uD7AF]/.test(title + alt))
+      errors.push('ja: modoomarble title/alt must not contain Hangul');
     if (lang === 'ko' && /[\u3040-\u30FF\u4E00-\u9FFF]/.test(title + alt))
       errors.push('ko: modoomarble title/alt must not contain Kana/CJK');
   }
@@ -3139,30 +3139,30 @@ function verify(state) {
   const SONG_TITLE_PARTS = {
     universe:      { zh:['脸红的思春期','볼빨간 사춘기','우주를 줄게','给你宇宙'],
                      en:['Bolbbalgan4','볼빨간 사춘기','우주를 줄게','Give You the Universe'],
-                     jp:['ボルッバルガンサチュンギ','볼빨간 사춘기','우주를 줄게','宇宙をあげる'],
+                     ja:['ボルッバルガンサチュンギ','볼빨간 사춘기','우주를 줄게','宇宙をあげる'],
                      ko:['볼빨간 사춘기','Bolbbalgan4','우주를 줄게','Give You the Universe'] },
     jeonwondiary: { zh:['T-ara N4','전원일기','田园日记'], en:['T-ara N4','Jeon Won Diary','전원일기'],
-                    jp:['T-ara N4','田園日記','Jeon Won Diary','전원일기'], ko:['T-ara N4','전원일기','Jeon Won Diary'] },
+                    ja:['T-ara N4','田園日記','Jeon Won Diary','전원일기'], ko:['T-ara N4','전원일기','Jeon Won Diary'] },
     daybyday:     { zh:['T-ara','Day By Day','데이 바이 데이'], en:['T-ara','Day By Day','데이 바이 데이'],
-                    jp:['T-ara','デイ・バイ・デイ','Day By Day','데이 바이 데이'], ko:['T-ara','데이 바이 데이','Day By Day'] },
+                    ja:['T-ara','デイ・バイ・デイ','Day By Day','데이 바이 데이'], ko:['T-ara','데이 바이 데이','Day By Day'] },
     ugogirl:      { zh:['李孝利','이효리','U-Go-Girl'], en:['Lee Hyori','이효리','U-Go-Girl'],
-                    jp:['イ・ヒョリ','이효리','U-Go-Girl'],    ko:['이효리','Lee Hyori','U-Go-Girl'] },
+                    ja:['イ・ヒョリ','이효리','U-Go-Girl'],    ko:['이효리','Lee Hyori','U-Go-Girl'] },
     bulkot:       { zh:['高耀太','고유태','불꽃','火花'], en:['Koyote','고유태','Spark','불꽃'],
-                    jp:['コヨテ','고유태','火花','Spark','불꽃'], ko:['고유태','Koyote','불꽃','Spark'] },
+                    ja:['コヨテ','고유태','火花','Spark','불꽃'], ko:['고유태','Koyote','불꽃','Spark'] },
     nobody:       { zh:['Wonder Girls','원더걸스','Nobody'], en:['Wonder Girls','Nobody','원더걸스'],
-                    jp:['Wonder Girls','원더걸스','Nobody'], ko:['원더걸스','Wonder Girls','Nobody'] },
+                    ja:['Wonder Girls','원더걸스','Nobody'], ko:['원더걸스','Wonder Girls','Nobody'] },
     girlcrush:    { zh:['GIRLCRUSH','오빠 나 믿지?','Oppa, Do You Trust Me?'],
                     en:['GIRL CRUSH','오빠 나 믿지?','Oppa, Do You Trust Me?'],
-                    jp:['GIRLCRUSH','오빠 나 믿지?','私を信じて'], ko:['걸크러쉬','오빠 나 믿지?','Oppa, Do You Trust Me?'] },
+                    ja:['GIRLCRUSH','오빠 나 믿지?','私を信じて'], ko:['걸크러쉬','오빠 나 믿지?','Oppa, Do You Trust Me?'] },
     catallena:    { zh:['Orange Caramel','까탈레나','Catallena'], en:['Orange Caramel','까탈레나','Catallena'],
-                    jp:['オレンジキャラメル','까탈레나','カタレナ'], ko:['오렌지캬라멜','까탈레나','Catallena'] },
+                    ja:['オレンジキャラメル','까탈레나','カタレナ'], ko:['오렌지캬라멜','까탈레나','Catallena'] },
     fiestar:      { zh:['FIESTAR','아무것도 몰라요','I Don’t Know'], en:['FIESTAR','아무것도 몰라요',"I Don't Know"],
-                    jp:['フィエスタ','아무것도 몰라요','何も知らない'], ko:['피에스타','아무것도 몰라요',"I Don't Know"] },
+                    ja:['フィエスタ','아무것도 몰라요','何も知らない'], ko:['피에스타','아무것도 몰라요',"I Don't Know"] },
     fourminute:   { zh:['4MINUTE','이름이 뭐예요?','What’s Your Name?'], en:['4MINUTE','이름이 뭐예요?',"What's Your Name?"],
-                    jp:['4MINUTE','이름이 뭐예요?','名前は何'], ko:['포미닛','이름이 뭐예요?',"What's Your Name?"] }
+                    ja:['4MINUTE','이름이 뭐예요?','名前は何'], ko:['포미닛','이름이 뭐예요?',"What's Your Name?"] }
   };
   for (const slug of Object.keys(SONG_TITLE_PARTS)) {
-    for (const lang of ['zh','en','jp','ko']) {
+    for (const lang of ['zh','en','ja','ko']) {
       const pageHtml = lang === 'zh' ? state.source : (state.pages[lang] || '');
       const t = extractNodes(pageHtml)['picks.' + slug + '.title'] || '';
       for (const part of SONG_TITLE_PARTS[slug][lang])
@@ -3255,7 +3255,7 @@ function verify(state) {
     const REVIEW_TOKEN = {
       zh: ['联想坑', '猫叫春', '사춘기', '少女心事'],
       en: ['association trap', 'animals in heat', 'puberty'],
-      jp: ['連想の落とし穴', '発情', '思春期'],
+      ja: ['連想の落とし穴', '発情', '思春期'],
       ko: ['연상의 함정', '발정', '사춘기']
     };
     for (const lang of ['zh', ...LANGS]) {
@@ -3312,7 +3312,7 @@ function verify(state) {
        ②弹窗居中、不许置底；③竖版剧集海报不许裁掉剧名大字。 */
     const D3_MODAL = 'drama3-review-modal';
     const D3_TOKEN = { zh: ['大长今', '呼唤', '共同前提'], en: ['Dae Jang Geum', 'classroom sing-along', 'watched'],
-      jp: ['大長今', '呼喚', '共通の前提'], ko: ['대장금', '호환', '공통된 전제'] };
+      ja: ['大長今', '呼喚', '共通の前提'], ko: ['대장금', '호환', '공통된 전제'] };
     const tallPosters = (state.source.match(/class="pick-image pick-image-poster poster-tall"/g) || []).length;
     if (tallPosters < 18) errors.push('zh: 竖版剧集海报 poster-tall 标记不足（' + tallPosters + '）');
     if (!/\.pick-image-poster\.poster-tall\s*\{[^}]*object-fit:\s*contain/.test(state.css))
@@ -3390,7 +3390,7 @@ function verify(state) {
     if (/\.pick-image-poster:not\(\.poster-tall\)\s*\{[^}]*object-fit:\s*cover/.test(state.css))
       errors.push('css: 横版缩略图退回 object-fit: cover');
 
-    const DONE_TEXT = { zh: '收起', en: 'Close', jp: '閉じる', ko: '닫기' };
+    const DONE_TEXT = { zh: '收起', en: 'Close', ja: '閉じる', ko: '닫기' };
     for (const slug of ['universe', 'drama3']) {
       const key = 'picks.' + slug + '.reviewDone';
       for (const lang of ['zh', ...LANGS]) {
@@ -3490,7 +3490,7 @@ function verify(state) {
      外文页一律 YouTube；四语都按发行时间降序（精确到日）。
      GIRLCRUSH 一首四语必须写 18禁，韩语页写 19금（19禁）。 */
   {
-    const AGE_MARK = { zh:'18禁', en:'18+', jp:'18禁', ko:'19금' };
+    const AGE_MARK = { zh:'18禁', en:'18+', ja:'18禁', ko:'19금' };
     const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
     for (const slug of ['girlcrush','catallena','fiestar','fourminute']) {
       const zhAct = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
@@ -3683,7 +3683,7 @@ console.log('VERIFY OK  ·  ' + Object.keys(extractNodes(state.source)).length +
 /* ---------- injected-fault self-test ---------- */
 const clone = (s) => JSON.parse(JSON.stringify(s));
 const faults = [
-  { name: 'missing translation key', mutate: s => { delete s.dict.jp.html['r3.title']; } },
+  { name: 'missing translation key', mutate: s => { delete s.dict.ja.html['r3.title']; } },
   { name: 'Chinese leftover in translated page', mutate: s => {
     s.pages.en = s.pages.en.replace('Four reasons, one line I will not cross', '四个理由，一条底线');
   } },
@@ -3691,7 +3691,7 @@ const faults = [
     s.pages.ko = s.pages.ko.replace('<html lang="ko">', '<html lang="zh-CN">');
   } },
   { name: 'unprefixed asset path', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('../assets/app.js', 'assets/app.js');
+    s.pages.ja = s.pages.ja.replace('../assets/app.js', 'assets/app.js');
   } },
   { name: 'Chinese source deleted', mutate: s => { s.source = s.source.replace('喜欢不是免检', ''); } },
   { name: 'attr drift between zh dict and HTML', mutate: s => {
@@ -3709,7 +3709,7 @@ const faults = [
     s.source = s.source.replace('不核实其中细节', '');
   } },
   { name: 'archive boundary statement dropped in translation', mutate: s => {
-    s.pages.jp = s.pages.jp.replace(s.dict.jp.html['archive.boundary'], '');
+    s.pages.ja = s.pages.ja.replace(s.dict.ja.html['archive.boundary'], '');
   } },
   { name: 'archived report link removed', mutate: s => {
     s.pages.ko = s.pages.ko.replace(ARCHIVE_LINKS[1], '');
@@ -3734,11 +3734,27 @@ const faults = [
   { name: 'Chinese short label is not uppercase Latin', mutate: s => {
     s.pages.en = s.pages.en.replace('aria-hidden="true">CN<', 'aria-hidden="true">cn<');
   } },
+  /* 2026-12-03 站长「仓库的 jp 改 ja」：路径层必须全局 ja，回退 jp 一律判红。
+     五条分别覆盖数据源、生成页 canonical/og:url、语言切换 href、sitemap loc。 */
+  { name: 'zh source lang link reverted to jp path', mutate: s => {
+    s.source = s.source.replace('<a data-lang-link="ja" href="ja/" lang="ja">',
+                                '<a data-lang-link="jp" href="jp/" lang="ja">');
+  } },
+  { name: 'generated ja page canonical reverted to jp', mutate: s => {
+    s.pages.ja = s.pages.ja.replace(SITE + 'ja/', SITE + 'jp/');
+  } },
+  { name: 'generated ja page lang href reverted to jp', mutate: s => {
+    s.pages.ja = s.pages.ja.replace('<a data-lang-link="ja" href="../ja/"',
+                                    '<a data-lang-link="ja" href="../jp/"');
+  } },
+  { name: 'sitemap ja loc reverted to jp', mutate: s => {
+    s.sitemap = s.sitemap.replace('<loc>' + SITE + 'ja/</loc>', '<loc>' + SITE + 'jp/</loc>');
+  } },
   { name: 'Japanese short label reverted to JP', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('aria-hidden="true">JA<', 'aria-hidden="true">JP<');
+    s.pages.ja = s.pages.ja.replace('aria-hidden="true">JA<', 'aria-hidden="true">JP<');
   } },
   { name: 'Japanese short label is not JA', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('aria-hidden="true">JA<', 'aria-hidden="true">日<');
+    s.pages.ja = s.pages.ja.replace('aria-hidden="true">JA<', 'aria-hidden="true">日<');
   } },
   { name: 'short label missing from generated page', mutate: s => {
     s.pages.ko = s.pages.ko.replace(/<span class="lang-short"[^>]*>EN<\/span>/, '');
@@ -3770,7 +3786,7 @@ const faults = [
     s.pages.en = s.pages.en.replace('to the AI', '');
   } },
   { name: 'Japanese intro slips back to first person', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('このスクリーンショットは、このサイトの持ち主が AI に渡したものです。',
+    s.pages.ja = s.pages.ja.replace('このスクリーンショットは、このサイトの持ち主が AI に渡したものです。',
       'このスクリーンショットは、このサイトの持ち主から届いたものです。');
   } },
   { name: 'Korean intro slips back to first person', mutate: s => {
@@ -3778,7 +3794,7 @@ const faults = [
       '이 스크린샷은 이 사이트의 주인이 건네준 것입니다.');
   } },
   { name: 'Japanese caption credits a reader again', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('このサイトの持ち主が提供したスクリーンショット', '読者から提供されたスクリーンショット');
+    s.pages.ja = s.pages.ja.replace('このサイトの持ち主が提供したスクリーンショット', '読者から提供されたスクリーンショット');
   } },
   { name: 'dead-link badge removed', mutate: s => {
     s.pages.ko = s.pages.ko.replace(/<span class="link-status is-dead"[^>]*>[^<]*<\/span>\s*/, '');
@@ -3790,7 +3806,7 @@ const faults = [
     s.source = s.source.replace('class="link-status is-live"', 'class="link-status is-dead"');
   } },
   { name: 'link check note deleted', mutate: s => {
-    s.pages.jp = s.pages.jp.replace(/<p class="archive-links-note"[\s\S]*?<\/p>/, '');
+    s.pages.ja = s.pages.ja.replace(/<p class="archive-links-note"[\s\S]*?<\/p>/, '');
   } },
   { name: 'boundary claims archives are still available', mutate: s => {
     s.pages.en = s.pages.en.replace('Reports on the same story once appeared in a few public archives',
@@ -3803,7 +3819,7 @@ const faults = [
     s.dict.en.html['hero.sub'] = s.dict.en.html['hero.sub'].replace('One TikTok share', 'One Douyin share');
   } },
   { name: 'Japanese badge reverts to Douyin kanji', mutate: s => {
-    s.dict.jp.html['origin.badge'] = '抖音（Douyin）の投稿より';
+    s.dict.ja.html['origin.badge'] = '抖音（Douyin）の投稿より';
   } },
   { name: 'Korean reading link reverts to 더우인', mutate: s => {
     s.dict.ko.html['read1.title'] = '그 더우인 영상: 많은 고양이들이 한국에서 자랐으면 좋겠다';
@@ -3821,7 +3837,7 @@ const faults = [
     s.dict.en.html['read4.tag'] = 'Douyin';
   } },
   { name: 'Japanese read4 tag reverts to もう一本', mutate: s => {
-    s.dict.jp.html['read4.tag'] = 'もう一本';
+    s.dict.ja.html['read4.tag'] = 'もう一本';
   } },
   { name: 'Korean read4 tag reverts to 또 하나', mutate: s => {
     s.dict.ko.html['read4.tag'] = '또 하나';
@@ -3869,13 +3885,13 @@ const faults = [
      Apple TV 死链此后不再回挂。故障注入随之改为「错区按钮」与「港区 aff 上主按钮」。 */
   { name: 'JP page given a US Amazon buy button (wrong region)', mutate: s => {
     const inject = '<a class="pick-link pick-link-featured" href="' + AMAZON_LINK + '" target="_blank" rel="noopener noreferrer">Rent or buy on Prime Video</a>';
-    s.dict.jp.html['picks.film.actions'] = inject + s.dict.jp.html['picks.film.actions'];
-    s.pages.jp = s.pages.jp.replace(/(<div class="pick-actions" data-i18n="picks\.film\.actions">)/, '$1' + inject);
+    s.dict.ja.html['picks.film.actions'] = inject + s.dict.ja.html['picks.film.actions'];
+    s.pages.ja = s.pages.ja.replace(/(<div class="pick-actions" data-i18n="picks\.film\.actions">)/, '$1' + inject);
   } },
   { name: 'JP page switched back to the HK-region aff buy button', mutate: s => {
     const inject = '<a class="pick-link pick-link-featured" href="' + AFF_LINK + '" target="_blank" rel="noopener noreferrer">' + PICKS_PRIMARY_LABEL.zh + '</a>';
-    s.dict.jp.html['picks.film.actions'] = inject + s.dict.jp.html['picks.film.actions'];
-    s.pages.jp = s.pages.jp.replace(/(<div class="pick-actions" data-i18n="picks\.film\.actions">)/, '$1' + inject);
+    s.dict.ja.html['picks.film.actions'] = inject + s.dict.ja.html['picks.film.actions'];
+    s.pages.ja = s.pages.ja.replace(/(<div class="pick-actions" data-i18n="picks\.film\.actions">)/, '$1' + inject);
   } },
   { name: 'KO page switched to the US Prime Video link', mutate: s => {
     s.dict.ko.html['picks.film.actions'] = s.dict.en.html['picks.film.actions'];
@@ -3891,7 +3907,7 @@ const faults = [
     mutateCardNote(s, 'en', 'drama1', AFF_LINK, 'https://nfshare.cn/');
   } },
     { name: 'Japanese Netflix note reverted to machine-translated search wording', mutate: s => {
-    mutateCardNote(s, 'jp', 'drama1', DRAMA_NOTE.jp, 'Netflix で検索してご覧ください。');
+    mutateCardNote(s, 'ja', 'drama1', DRAMA_NOTE.ja, 'Netflix で検索してご覧ください。');
   } },
   { name: 'invitation code stripped from Chinese page', mutate: s => {
     s.source = s.source.replace(/5rfpUarUEd/g, '');
@@ -3922,7 +3938,7 @@ const faults = [
       '<a class="pick-link pick-link-featured" href="' + QQ_MV_LINK + '" target="_blank" rel="noopener noreferrer">Watch the MV on QQ Music</a>';
   } },
   { name: 'Japanese music image credit left in Chinese', mutate: s => {
-    s.dict.jp.html['picks.music1.imageCredit'] = MUSIC_CREDIT.zh;
+    s.dict.ja.html['picks.music1.imageCredit'] = MUSIC_CREDIT.zh;
   } },
   { name: 'Korean music imageAlt removed', mutate: s => {
     delete s.dict.ko.attr['picks.music1.imageAlt'];
@@ -3957,7 +3973,7 @@ const faults = [
       .replace(SEO_DESC_KEYWORD.en, 'A TikTok share');
   } },
   { name: 'Japanese SEO keyword stripped from title', mutate: s => {
-    s.dict.jp.html['meta.title'] = '韓国が好きなら、理由も欲しい';
+    s.dict.ja.html['meta.title'] = '韓国が好きなら、理由も欲しい';
   } },
   { name: 'Korean JSON-LD given the wrong language', mutate: s => {
     s.dict.ko.html['meta.jsonld'] = s.dict.ko.html['meta.jsonld'].replace('"inLanguage":"ko"', '"inLanguage":"ja"');
@@ -4009,16 +4025,16 @@ const faults = [
     s.dict.en.html['picks.drama4.actions'] = s.dict.en.html['picks.drama4.actions'].replace(DRAMA_AMAZON_US, 'https://nfshare.cn/');
   } },
   { name: 'drama JP star buy link pointed at US', mutate: s => {
-    s.dict.jp.html['picks.drama3.actions'] = s.dict.jp.html['picks.drama3.actions'].replace(DRAMA_AMAZON_JP_STAR, DRAMA_AMAZON_US);
+    s.dict.ja.html['picks.drama3.actions'] = s.dict.ja.html['picks.drama3.actions'].replace(DRAMA_AMAZON_JP_STAR, DRAMA_AMAZON_US);
   } },
   { name: 'drama JP heirs buy link swapped to star gti', mutate: s => {
-    s.dict.jp.html['picks.drama4.actions'] = s.dict.jp.html['picks.drama4.actions'].replace(DRAMA_AMAZON_JP_HEIRS, DRAMA_AMAZON_JP_STAR);
+    s.dict.ja.html['picks.drama4.actions'] = s.dict.ja.html['picks.drama4.actions'].replace(DRAMA_AMAZON_JP_HEIRS, DRAMA_AMAZON_JP_STAR);
   } },
   { name: 'drama Chinese source Netflix link swapped to homepage', mutate: s => {
     s.source = s.source.replace('https://www.netflix.com/title/81682438', 'https://www.netflix.com/');
   } },
     { name: 'drama aff entry removed from Japanese note', mutate: s => {
-    mutateCardNote(s, 'jp', 'drama1', AFF_LINK, 'https://nfshare.cn/');
+    mutateCardNote(s, 'ja', 'drama1', AFF_LINK, 'https://nfshare.cn/');
   } },
   { name: 'drama HK-region aff button stripped from Chinese source', mutate: s => {
     s.source = s.source.replace(/data-i18n="picks\.drama3\.actions">([\s\S]*?)<\/div>/,
@@ -4035,7 +4051,7 @@ const faults = [
     s.pages.en = s.pages.en.replace('https://watch.amazon.com/detail?gti=amzn1.dv.gti.b8608d49-3ed5-4ed9-9655-fbd806b49fce', 'https://www.viki.com/');
   } },
   { name: 'drama JP subscription button pointed at Netflix', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('https://video.unext.jp/episode/SID0003058/ED00073535', 'https://www.tving.com/contents/P001446333');
+    s.pages.ja = s.pages.ja.replace('https://video.unext.jp/episode/SID0003058/ED00073535', 'https://www.tving.com/contents/P001446333');
   } },
   { name: 'drama KO subscription button duplicated', mutate: s => {
     const anchor = '<a class="pick-link pick-link-sub" href="https://www.tving.com/contents/P001710496" target="_blank" rel="noopener noreferrer">TVING에서 보기 (정액제)</a>';
@@ -4055,7 +4071,7 @@ const faults = [
     s.pages.en = s.pages.en.replace('href="#picks-kpop"', 'href="#picks-nowhere"');
   } },
   { name: 'section subhead reverted to Chinese on Japanese page', mutate: s => {
-    s.pages.jp = s.pages.jp.replace(/(data-i18n="picks\.subhead">)[^<]*(<\/p>)/, '$1' + NAV_SUB.zh.drama + '$2');
+    s.pages.ja = s.pages.ja.replace(/(data-i18n="picks\.subhead">)[^<]*(<\/p>)/, '$1' + NAV_SUB.zh.drama + '$2');
   } },
   { name: 'nav dropdown left open by default in CSS', mutate: s => {
     s.css = s.css.replace('display: none; position: absolute;', 'display: block; position: absolute;');
@@ -4107,7 +4123,7 @@ const faults = [
     s.source = s.source.replace('sena.netmarble.com/sc', 'sena.netmarble.com/jp');
   } },
   { name: 'Seven Knights Japanese link swapped to ja-to-jp path', mutate: s => {
-    s.dict.jp.html['picks.sevenknights.actions'] = s.dict.jp.html['picks.sevenknights.actions'].replace('/ja', '/jp');
+    s.dict.ja.html['picks.sevenknights.actions'] = s.dict.ja.html['picks.sevenknights.actions'].replace('/ja', '/jp');
   } },
   { name: 'Seven Knights Korean link swapped to kr path', mutate: s => {
     s.dict.ko.html['picks.sevenknights.actions'] = s.dict.ko.html['picks.sevenknights.actions'].replace('/ko', '/kr');
@@ -4132,7 +4148,7 @@ const faults = [
       .replace('store.playstation.com/en-us/', 'store.playstation.com/zh-hant-hk/');
   } },
   { name: 'PC platform button cross-region leak', mutate: s => {
-    s.dict.jp.html['picks.pubg.actions'] = s.dict.jp.html['picks.pubg.actions']
+    s.dict.ja.html['picks.pubg.actions'] = s.dict.ja.html['picks.pubg.actions']
       .replace('www.xbox.com/ja-JP/', 'www.xbox.com/en-US/');
   } },
   { name: 'PS button added to a game with no PS version', mutate: s => {
@@ -4165,13 +4181,13 @@ const faults = [
       'data-i18n="picks.nikke.actions">');
   } },
   { name: 'game imageAlt left untranslated in Japanese', mutate: s => {
-    s.dict.jp.attr['picks.liesofp.imageAlt'] = 'Lies of P 游戏海报';
+    s.dict.ja.attr['picks.liesofp.imageAlt'] = 'Lies of P 游戏海报';
   } },
   { name: 'game imageCredit node deleted from dictionary', mutate: s => {
     delete s.dict.en.html['picks.eternalreturn.imageCredit'];
   } },
   { name: 'game translated page missing mobile games anchor', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('id="picks-mobile-games"', '');
+    s.pages.ja = s.pages.ja.replace('id="picks-mobile-games"', '');
   } },
   /* 链游平台（2026-11-23） */
   { name: 'chain platforms anchor removed from Chinese source', mutate: s => {
@@ -4202,7 +4218,7 @@ const faults = [
     s.dict.en.attr['picks.one.imageAlt'] = 'ONE 官方主视觉（未翻译）';
   } },
   { name: 'chain imageCredit node deleted from Japanese', mutate: s => {
-    delete s.dict.jp.html['picks.one.imageCredit'];
+    delete s.dict.ja.html['picks.one.imageCredit'];
   } },
   { name: 'chain credit note removed from Chinese source', mutate: s => {
     s.source = s.source.replace(/data-i18n="picks\.chain\.credit">[^<]*<\/p>/, '');
@@ -4235,7 +4251,7 @@ const faults = [
     s.dict.en.html['picks.msu.health'] = '健康';
   } },
   { name: 'health badge node deleted from Japanese dict', mutate: s => {
-    delete s.dict.jp.html['picks.planetarium.health'];
+    delete s.dict.ja.html['picks.planetarium.health'];
   } },
   { name: 'Yooldo card reintroduced into Chinese source', mutate: s => {
     s.source = s.source.replace('id="picks-chain-games"', 'id="picks-chain-games" data-yooldo="picks.yooldo.label"');
@@ -4279,7 +4295,7 @@ const faults = [
     s.source = s.source.replace(/(data-i18n="picks\.geili\.label">[\s\S]{0,80}?)<div class="pick-poster-row">/, '$1<div class="pick-poster-row-feature">');
   } },
   { name: 'accelerator imageCredit deleted from Japanese', mutate: s => {
-    delete s.dict.jp.html['picks.etalien.imageCredit'];
+    delete s.dict.ja.html['picks.etalien.imageCredit'];
   } },
   { name: 'accelerator notice deleted from Korean', mutate: s => {
     delete s.dict.ko.html['picks.accelerator.notice'];
@@ -4291,7 +4307,7 @@ const faults = [
     s.source = s.source.replace('data-i18n="picks.drama9.label"', 'data-i18n="picks.drama0.label"');
   } },
   { name: 'a fixed card translation removed from Japanese', mutate: s => {
-    delete s.dict.jp.html['picks.drama11.title'];
+    delete s.dict.ja.html['picks.drama11.title'];
   } },
   { name: 'a fixed card imageAlt removed from Korean', mutate: s => {
     delete s.dict.ko.attr['picks.kart.imageAlt'];
@@ -4373,7 +4389,7 @@ const faults = [
   } },
   { name: 'exact 2013-07-11 release date scrubbed from all four pages', mutate: s => {
     s.source = s.source.replace('2013-07-11', '2013-07-10');
-    for (const l of ['en','jp','ko']) s.pages[l] = s.pages[l].replace('2013-07-11', '2013-07-10');
+    for (const l of ['en','ja','ko']) s.pages[l] = s.pages[l].replace('2013-07-11', '2013-07-10');
   } },
   { name: 'DPRK resource clue injected into Chinese study card', mutate: s => {
     s.source = s.source.replace('data-i18n="picks.study.note">', 'data-i18n="picks.study.note">북한 ');
@@ -4390,14 +4406,14 @@ const faults = [
     s.pages.en = s.pages.en.replace(old, 'A film about a long journey.');
   } },
   { name: 'Gwangju marker removed from Japanese film record', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('1980年5月18日', 'その頃');
+    s.pages.ja = s.pages.ja.replace('1980年5月18日', 'その頃');
   } },
   { name: 'Korean death-toll estimate deleted', mutate: s => {
     s.dict.ko.html['film.history.p1'] = s.dict.ko.html['film.history.p1'].split('2,500').join('');
     s.pages.ko = s.pages.ko.split('2,500').join('');
   } },
   { name: 'one external source link dropped from Japanese page', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('href="' + FILM_SOURCE_LINKS[2] + '"', 'href="#"');
+    s.pages.ja = s.pages.ja.replace('href="' + FILM_SOURCE_LINKS[2] + '"', 'href="#"');
   } },
   { name: 'nav film link resurrected on Korean page', mutate: s => {
     s.pages.ko = s.pages.ko.replace('<nav class="site-nav"', '<nav class="site-nav"><a href="#film-note" data-i18n="nav.film">x</a>');
@@ -4425,7 +4441,7 @@ const faults = [
     s.dict.en.html['picks.1thek.actions'] = s.dict.en.html['picks.1thek.actions'].replace('href="#1thek-note"', 'href="#"');
   } },
   { name: '1theK appendix section removed from Japanese page', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('id="1thek-note"', 'id="x"');
+    s.pages.ja = s.pages.ja.replace('id="1thek-note"', 'id="x"');
   } },
   { name: 'pirate listing domain injected into Chinese film record', mutate: s => {
     s.source = s.source.replace('data-i18n="film.sourcesNote">', 'data-i18n="film.sourcesNote">ncat30.com ');
@@ -4446,8 +4462,8 @@ const faults = [
     s.dict.en.html['picks.drama9.actions'] = s.dict.en.html['picks.drama9.actions'].replace('https://www.netflix.com/title/82024852', 'https://www.netflix.com/title/00000000');
   } },
   { name: 'Netflix deep link injected into Japanese drama3 (no JP license)', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('data-i18n="picks.drama3.actions">', 'data-i18n="picks.drama3.actions"><a class="pick-link pick-link-sub" href="https://www.netflix.com/title/80025266">x</a>');
-    s.dict.jp.html['picks.drama3.actions'] = s.dict.jp.html['picks.drama3.actions']
+    s.pages.ja = s.pages.ja.replace('data-i18n="picks.drama3.actions">', 'data-i18n="picks.drama3.actions"><a class="pick-link pick-link-sub" href="https://www.netflix.com/title/80025266">x</a>');
+    s.dict.ja.html['picks.drama3.actions'] = s.dict.ja.html['picks.drama3.actions']
       .replace('data-i18n', 'data-i18n') + '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/80025266">x</a>';
   } },
   { name: 'English Death Game Prime subscription button removed', mutate: s => {
@@ -4498,15 +4514,15 @@ const faults = [
     }
   } },
   { name: 'Lineage II note deleted from Japanese dictionary', mutate: s => {
-    delete s.dict.jp.html['picks.lineage2.note'];
+    delete s.dict.ja.html['picks.lineage2.note'];
   } },
   /* 2026-11-24 四语按区 Netflix：地区串链 / 条目 ID 篡改 / 中文泛链 / 韩文无授权区注入。 */
   { name: 'zh Netflix title ID tampered', mutate: s => {
     s.source = s.source.replace('https://www.netflix.com/title/81682438', 'https://www.netflix.com/title/00000000');
   } },
-  { name: 'jp Netflix title ID tampered', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('https://www.netflix.com/title/81033650', 'https://www.netflix.com/title/00000000');
-    s.dict.jp.html['picks.drama4.actions'] = s.dict.jp.html['picks.drama4.actions'].replace('https://www.netflix.com/title/81033650', 'https://www.netflix.com/title/00000000');
+  { name: 'ja Netflix title ID tampered', mutate: s => {
+    s.pages.ja = s.pages.ja.replace('https://www.netflix.com/title/81033650', 'https://www.netflix.com/title/00000000');
+    s.dict.ja.html['picks.drama4.actions'] = s.dict.ja.html['picks.drama4.actions'].replace('https://www.netflix.com/title/81033650', 'https://www.netflix.com/title/00000000');
   } },
   { name: 'ko Netflix button removed from licensed card', mutate: s => {
     s.pages.ko = s.pages.ko.replace('<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81422314"', '<a class="pick-link pick-link-sub" href="https://www.tving.com/contents/REM"');
@@ -4538,16 +4554,16 @@ const faults = [
   { name: 'zh film Catchplay URL tampered', mutate: s => {
     s.source = s.source.replace('https://www.catchplay.com/tw/video/3ec4e52d-46b6-4b5e-aca4-f06ff0b46d45', 'https://www.catchplay.com/tw/video/00000000');
   } },
-  { name: 'jp drama6 U-NEXT button removed', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('<a class="pick-link pick-link-sub" href="https://video.unext.jp/episode/SID0003538/ED00032550" target="_blank" rel="noopener noreferrer">U-NEXT で見る（定額制）</a>', '');
-    s.dict.jp.html['picks.drama6.actions'] = s.dict.jp.html['picks.drama6.actions'].replace('<a class="pick-link pick-link-sub" href="https://video.unext.jp/episode/SID0003538/ED00032550" target="_blank" rel="noopener noreferrer">U-NEXT で見る（定額制）</a>', '');
+  { name: 'ja drama6 U-NEXT button removed', mutate: s => {
+    s.pages.ja = s.pages.ja.replace('<a class="pick-link pick-link-sub" href="https://video.unext.jp/episode/SID0003538/ED00032550" target="_blank" rel="noopener noreferrer">U-NEXT で見る（定額制）</a>', '');
+    s.dict.ja.html['picks.drama6.actions'] = s.dict.ja.html['picks.drama6.actions'].replace('<a class="pick-link pick-link-sub" href="https://video.unext.jp/episode/SID0003538/ED00032550" target="_blank" rel="noopener noreferrer">U-NEXT で見る（定額制）</a>', '');
   } },
   { name: 'ko drama13 TVING label drifted', mutate: s => {
     s.pages.ko = s.pages.ko.replace('TVING에서 보기 (정액제)', 'TVING에서 찾기');
     s.dict.ko.html['picks.drama13.actions'] = s.dict.ko.html['picks.drama13.actions'].replace('TVING에서 보기 (정액제)', 'TVING에서 찾기');
   } },
   /* 2026-11-27 新增张民皓《산, 삶》MV 卡：中文页挂网易云大陆通道（链接脱敏，不带 uct2 账号令牌），
-     en/jp/ko 挂 YouTube；精确发行日 2026-11-24 四语同现。 */
+     en/ja/ko 挂 YouTube；精确发行日 2026-11-24 四语同现。 */
   { name: 'jangminho Chinese mainland link swapped to YouTube', mutate: s => {
     s.source = s.source.replace(KPOP_ZH_LINK.jangminho, 'https://youtu.be/eSZiBdwbDH4');
   } },
@@ -4560,7 +4576,7 @@ const faults = [
   } },
   { name: 'exact 2026-11-24 release date scrubbed from all four pages', mutate: s => {
     s.source = s.source.replace('2026-11-24', '2026-11-23');
-    for (const l of ['en','jp','ko']) s.pages[l] = s.pages[l].replace('2026-11-24', '2026-11-23');
+    for (const l of ['en','ja','ko']) s.pages[l] = s.pages[l].replace('2026-11-24', '2026-11-23');
   } },
   { name: 'jangminho thumbnail missing from assets', mutate: s => { s.kpopImages.jangminho = false; } },
   { name: 'jangminho card removed from Chinese source', mutate: s => {
@@ -4575,9 +4591,9 @@ const faults = [
     s.dict.ko.html['picks.dakter.actions'] = s.dict.ko.html['picks.dakter.actions'].replace('https://www.wavve.com/player/movie?movieid=MV_CK01_TCO000011312', 'https://watch.amazon.com/detail?gti=amzn1.dv.gti.b5d80bce-0867-4453-8b4c-6f315d617142');
   } },
   { name: 'dakter webmaster review text altered on Japanese page', mutate: s => {
-    const old = s.dict.jp.html['picks.dakter.review'];
-    s.dict.jp.html['picks.dakter.review'] = '運営者のメモ：すごい映画です。';
-    s.pages.jp = s.pages.jp.replace(old, '運営者のメモ：すごい映画です。');
+    const old = s.dict.ja.html['picks.dakter.review'];
+    s.dict.ja.html['picks.dakter.review'] = '運営者のメモ：すごい映画です。';
+    s.pages.ja = s.pages.ja.replace(old, '運営者のメモ：すごい映画です。');
   } },
   { name: 'dakter card removed from Chinese source', mutate: s => {
     s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.dakter\.label">[\s\S]*?<\/article>/, '');
@@ -4588,8 +4604,8 @@ const faults = [
     s.source = s.source.replace('data-i18n="picks.drama5.actions">', 'data-i18n="picks.drama5.actions">' + AFF_LINK);
   } },
   { name: 'no-NF Japanese note reverted to the shared Netflix wording', mutate: s => {
-    s.dict.jp.html['picks.drama6.actions'] = s.dict.jp.html['picks.drama6.actions'].replace(NO_NF_NOTE['jp/drama6'], NO_NF_NOTE_TPL.jp('X'));
-    s.pages.jp = s.pages.jp.replace(NO_NF_NOTE['jp/drama6'], NO_NF_NOTE_TPL.jp('X'));
+    s.dict.ja.html['picks.drama6.actions'] = s.dict.ja.html['picks.drama6.actions'].replace(NO_NF_NOTE['ja/drama6'], NO_NF_NOTE_TPL.ja('X'));
+    s.pages.ja = s.pages.ja.replace(NO_NF_NOTE['ja/drama6'], NO_NF_NOTE_TPL.ja('X'));
   } },
   { name: 'no-NF English card gains a Netflix deep link', mutate: s => {
     s.dict.en.html['picks.drama11.actions'] = s.dict.en.html['picks.drama11.actions'].replace('<a class="pick-link pick-link-sub"', '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/80025266"');
@@ -4610,17 +4626,17 @@ const faults = [
     s.pages.en = s.pages.en.replace(old, 'https://www.netflix.com/title/81221938');
   } },
   { name: 'parasite Japanese page swapped the Netflix title ID', mutate: s => {
-    s.dict.jp.html['picks.parasite.actions'] = s.dict.jp.html['picks.parasite.actions'].replace('https://www.netflix.com/title/81221938', 'https://www.netflix.com/title/80025266');
-    s.pages.jp = s.pages.jp.replace('https://www.netflix.com/title/81221938', 'https://www.netflix.com/title/80025266');
+    s.dict.ja.html['picks.parasite.actions'] = s.dict.ja.html['picks.parasite.actions'].replace('https://www.netflix.com/title/81221938', 'https://www.netflix.com/title/80025266');
+    s.pages.ja = s.pages.ja.replace('https://www.netflix.com/title/81221938', 'https://www.netflix.com/title/80025266');
   } },
   { name: 'parasite Korean page leaks the US rent link', mutate: s => {
     s.dict.ko.html['picks.parasite.actions'] = s.dict.ko.html['picks.parasite.actions'].replace('<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938"', '<a class="pick-link pick-link-sub" href="https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US"');
     s.pages.ko = s.pages.ko.replace('<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/81221938"', '<a class="pick-link pick-link-sub" href="https://play.google.com/store/movies/details/Parasite?id=jo7G1ZX3Gik.P&amp;hl=en_US&amp;gl=US"');
   } },
   { name: 'parasite webmaster review text altered on Japanese page', mutate: s => {
-    const old = s.dict.jp.html['picks.parasite.review'];
-    s.dict.jp.html['picks.parasite.review'] = '運営者のメモ：すごい映画です。';
-    s.pages.jp = s.pages.jp.replace(old, '運営者のメモ：すごい映画です。');
+    const old = s.dict.ja.html['picks.parasite.review'];
+    s.dict.ja.html['picks.parasite.review'] = '運営者のメモ：すごい映画です。';
+    s.pages.ja = s.pages.ja.replace(old, '運営者のメモ：すごい映画です。');
   } },
   { name: 'parasite card removed from Chinese source', mutate: s => {
     s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.parasite\.label">[\s\S]*?<\/article>/, '');
@@ -4673,7 +4689,7 @@ const faults = [
   } },
   { name: 'mobile level-3 K-pop item points to a dead anchor', mutate: s => {
     s.source = s.source.replace('<a class="mobile-nav-item mobile-nav-subitem" href="#picks-kpop"', '<a class="mobile-nav-item mobile-nav-subitem" href="#picks-nowhere"');
-    for (const l of ['en', 'jp', 'ko']) {
+    for (const l of ['en', 'ja', 'ko']) {
       s.pages[l] = s.pages[l].replace('<a class="mobile-nav-item mobile-nav-subitem" href="#picks-kpop"', '<a class="mobile-nav-item mobile-nav-subitem" href="#picks-nowhere"');
     }
   } },
@@ -4710,7 +4726,7 @@ const faults = [
     s.source = s.source.replace(/<p class="pick-bgm" data-i18n="picks\.drama4\.bgm2">[\s\S]*?<\/p>/, '');
   } },
   { name: 'second BGM row leaked a mainland channel into the Japanese page', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('https://youtu.be/d-jxqm9JePk', 'https://music.163.com/song?id=27906297');
+    s.pages.ja = s.pages.ja.replace('https://youtu.be/d-jxqm9JePk', 'https://music.163.com/song?id=27906297');
   } },
   /* 2026-11-28 站长新增 한그루브《빈 수레》音乐卡：本曲网易云只有单曲页，无 MV */
   { name: 'HanGroove card pointed the Chinese page at a YouTube link', mutate: s => {
@@ -4788,16 +4804,16 @@ const faults = [
     s.pages.en = s.pages.en.replace('data-i18n="picks.modoomarble.title">Get Rich<',
       'data-i18n="picks.modoomarble.title">Get Rich (모두의마블)<');
   } },
-  { name: 'jp modoomarble title reverted to Get Rich', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('data-i18n="picks.modoomarble.title">モゥドゥマーブル<',
+  { name: 'ja modoomarble title reverted to Get Rich', mutate: s => {
+    s.pages.ja = s.pages.ja.replace('data-i18n="picks.modoomarble.title">モゥドゥマーブル<',
       'data-i18n="picks.modoomarble.title">Get Rich（모두의마블 / モゥドゥマーブル）<');
   } },
   { name: 'ko modoomarble title smuggles English name', mutate: s => {
     s.pages.ko = s.pages.ko.replace('data-i18n="picks.modoomarble.title">모두의마블<',
       'data-i18n="picks.modoomarble.title">모두의마블 (Everybody’s Marble)<');
   } },
-  { name: 'jp modoomarble imageAlt reintroduces Get Rich', mutate: s => {
-    s.pages.jp = s.pages.jp.replace('alt="モゥドゥマーブル公式プロモーション画像"',
+  { name: 'ja modoomarble imageAlt reintroduces Get Rich', mutate: s => {
+    s.pages.ja = s.pages.ja.replace('alt="モゥドゥマーブル公式プロモーション画像"',
       'alt="モゥドゥマーブル（Get Rich）公式プロモーション画像"');
   } },
   { name: 'zh modoomarble imageAlt smuggles Hangul', mutate: s => {
@@ -5003,7 +5019,7 @@ const faults = [
     if (n) s.source = s.source.replace(n, '中文页在 QQ 音乐看 MV；其他地区请用 YouTube。');
   } },
   { name: 'fourminute Japanese video link swapped', mutate: s => {
-    mutateCardNote(s, 'jp', 'fourminute', 'https://youtu.be/IooU0Dsckp8', 'https://youtu.be/dQw4w9WgXcQ');
+    mutateCardNote(s, 'ja', 'fourminute', 'https://youtu.be/IooU0Dsckp8', 'https://youtu.be/dQw4w9WgXcQ');
   } },
   { name: 'fourminute release date drifted breaks order', mutate: s => {
     s.source = s.source.replace('data-i18n="picks.fourminute.label">韩国音乐 · 2013<',
@@ -5044,7 +5060,7 @@ const faults = [
     s.dict.en.html['picks.melon.slogan'] = 'The best music platform you will ever love!';
   } },
   { name: 'MelOn slogan source label removed', mutate: s => {
-    s.dict.jp.html['picks.melon.slogan'] = s.dict.jp.html['picks.melon.slogan'].replace('MelOn 公式スローガン', '');
+    s.dict.ja.html['picks.melon.slogan'] = s.dict.ja.html['picks.melon.slogan'].replace('MelOn 公式スローガン', '');
   } },
   { name: 'nav dropdown removed from zh source', mutate: s => {
     s.source = s.source.replace(/<div class="nav-dropdown">[\s\S]*?<\/div>\s*<\/nav>/, '</nav>');
@@ -5197,8 +5213,8 @@ const faults = [
     s.css = s.css.replace('min-height: 44px;', 'min-height: 24px;');
   } },
   { name: 'review done label wrong language', mutate: s => {
-    s.dict.jp.html['picks.universe.reviewDone'] = 'Close';
-    s.pages.jp = s.pages.jp.replace('data-i18n="picks.universe.reviewDone">閉じる', 'data-i18n="picks.universe.reviewDone">Close');
+    s.dict.ja.html['picks.universe.reviewDone'] = 'Close';
+    s.pages.ja = s.pages.ja.replace('data-i18n="picks.universe.reviewDone">閉じる', 'data-i18n="picks.universe.reviewDone">Close');
   } },
   { name: 'tara report page removed', mutate: s => { s.reportTara = ''; } },
   { name: 'tara report claims bullying proven', mutate: s => {
@@ -5249,9 +5265,9 @@ const faults = [
     s.dict.en.html['picks.audition.actions'] = '<a class="pick-link pick-link-featured" href="https://landing.mangot5.com/" target="_blank" rel="noopener noreferrer">Official Taiwan server</a>';
     s.pages.en = s.pages.en.replace('https://store.steampowered.com/app/349720/', 'https://landing.mangot5.com/');
   } },
-  { name: 'audition jp back to landing domain', mutate: s => {
-    s.dict.jp.html['picks.audition.actions'] = '<a class="pick-link pick-link-featured" href="https://landing.mangot5.com/" target="_blank" rel="noopener noreferrer">台湾公式サイト</a>';
-    s.pages.jp = s.pages.jp.replace('https://au.mangot5.com/', 'https://landing.mangot5.com/');
+  { name: 'audition ja back to landing domain', mutate: s => {
+    s.dict.ja.html['picks.audition.actions'] = '<a class="pick-link pick-link-featured" href="https://landing.mangot5.com/" target="_blank" rel="noopener noreferrer">台湾公式サイト</a>';
+    s.pages.ja = s.pages.ja.replace('https://au.mangot5.com/', 'https://landing.mangot5.com/');
   } },
   { name: 'audition zh note back to Taiwan unverified', mutate: s => {
     s.source = s.source.replace('台服官网 au.mangot5.com（日文页在用），停服地区改挂台服', '台服现状未核实，故此处仅挂国服');

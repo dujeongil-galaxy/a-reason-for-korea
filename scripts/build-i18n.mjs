@@ -1,5 +1,5 @@
 /* ============================================================
-   Build the en / jp / ko static pages from index.html + i18n.js.
+   Build the en / ja / ko static pages from index.html + i18n.js.
 
    index.html is the ONLY source of Chinese copy. Every language page
    is fully translated HTML: it renders correctly even with JS off,
@@ -15,8 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://dujeongil-galaxy.github.io/a-reason-for-korea/';
-const LANGS = ['en', 'jp', 'ko'];
-const HTML_LANG = { zh: 'zh-CN', en: 'en', jp: 'ja', ko: 'ko' };
+const LANGS = ['en', 'ja', 'ko'];
+const HTML_LANG = { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko' };
 const ATTR_TARGETS = new Set(['aria-label', 'placeholder', 'content', 'alt']);
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -30,7 +30,7 @@ if (!I18N) throw new Error('i18n.js did not define window.SITE_I18N');
 const source = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const missing = [];
 
-/* --- 0. strip Chinese-only cards before generating en/jp/ko ---
+/* --- 0. strip Chinese-only cards before generating en/ja/ko ---
    Elements marked `data-zh-only` exist ONLY on the Chinese source page.
    They must carry no data-i18n keys (verified by verify-i18n.mjs), so
    removing the whole block here is enough to keep them off the other
@@ -85,11 +85,11 @@ function translateAttrs(html, dict) {
 }
 
 /* --- 3. language switch links + current state --- */
-/* 路径/文件夹/内部标识层 = jp（2026-11-13 站长指令：文件夹与网址从 ja 统一为 jp）；
-   手机端短徽标按 2026-12-03 站长指令改为 JA，与 W3C 语言代码层的 ISO 639-1 "ja" 一致：
-   日语页的 <html lang> / hreflang / <a lang> 仍为 "ja"（jp 不是合法语言代码），
-   styles.css 的 html[lang="ja"] 字体栈选择器也依赖这一点。 */
-const LANG_ATTR = { jp: 'ja' };
+/* 路径/文件夹/内部标识层与 W3C 语言代码层现已统一：日语页目录、href、
+   data-lang-link、<html lang>、hreflang、<a lang> 一律用 "ja"。
+   （2026-11-13 曾改成 jp，2026-12-03 站长指令「仓库的 jp 改 ja」后回退到 ISO 639-1 代码；
+   styles.css 的 html[lang="ja"] 字体栈选择器依赖这一点。） */
+const LANG_ATTR = { ja: 'ja' };
 
 function rewriteLangLinks(html, lang) {
   return html.replace(/<a\s+data-lang-link="([a-z]+)"[^>]*>/g, (match, code) => {

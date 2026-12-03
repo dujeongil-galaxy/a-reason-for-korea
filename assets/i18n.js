@@ -1,8 +1,8 @@
 /* ============================================================
-   i18n dictionary — zh / en / jp / ko
+   i18n dictionary — zh / en / ja / ko
 
    IMPORTANT: Chinese page copy lives ONLY in index.html (`data-i18n`
-   nodes are the source of truth). This file carries en/jp/ko `html`
+   nodes are the source of truth). This file carries en/ja/ko `html`
    translations plus `attr` and `js` strings for all four languages.
    scripts/verify-i18n.mjs asserts the key sets stay in sync.
 
@@ -855,7 +855,7 @@ window.SITE_I18N = {
     }
   },
 
-  jp: {
+  ja: {
     html: {
       'picks.bladeandsoul.label': '韓国 · NCSOFT · 2012',
       'picks.bladeandsoul.title': 'ブレイド アンド ソウル（剣霊）',
@@ -871,7 +871,7 @@ window.SITE_I18N = {
       'picks.lineage2.imageCredit': '画像：台湾公式サイトの公式キービジュアル',
 'picks.subUnavailable': '視聴ボタンのない作品は、正版の配信元が確認できず、配信終了の可能性があります。',
       'meta.title': '韓国が好きな理由｜猫と善意、K-POPと映画「オ！ムニ」',
-      'meta.jsonld': '{"@context":"https://schema.org","@type":"WebSite","name":"韓国が好きなら、理由も欲しい","alternateName":"韓国が好きな理由","url":"https://dujeongil-galaxy.github.io/a-reason-for-korea/jp/","inLanguage":"ja","description":"なぜ韓国が好きなのか。猫と善意とK-POPについてのTikTok投稿から、街角の猫の水入れや韓国映画「オ！ムニ」まで、四つの理由をやさしく考えました。","keywords":["韓国が好きな理由","K-POP","猫","善意","オ！ムニ"],"author":{"@type":"Organization","name":"韓国が好きなら、理由も欲しい"}}',
+      'meta.jsonld': '{"@context":"https://schema.org","@type":"WebSite","name":"韓国が好きなら、理由も欲しい","alternateName":"韓国が好きな理由","url":"https://dujeongil-galaxy.github.io/a-reason-for-korea/ja/","inLanguage":"ja","description":"なぜ韓国が好きなのか。猫と善意とK-POPについてのTikTok投稿から、街角の猫の水入れや韓国映画「オ！ムニ」まで、四つの理由をやさしく考えました。","keywords":["韓国が好きな理由","K-POP","猫","善意","オ！ムニ"],"author":{"@type":"Organization","name":"韓国が好きなら、理由も欲しい"}}',
       'skip': '本文へスキップ',
       'brand': '好きになる理由',
       'nav.origin': 'きっかけ',
