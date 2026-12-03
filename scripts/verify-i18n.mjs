@@ -2307,6 +2307,15 @@ function verify(state) {
         }
       }
     }
+    /* 2026-12-03 站长：台服官网早就给过，中文 note 不许再说「台服现状未核实」。
+       停服地区挂台服官网（日服 X-BEAT 2016 关服），台服网址须写明。 */
+    const zhNote = extractNodes(state.source)['picks.audition.note'] || '';
+    if (/台服.{0,4}未核实|台服现状未核实/.test(zhNote))
+      errors.push('zh: audition note still claims Taiwan server unverified');
+    if (!zhNote.includes('au.mangot5.com'))
+      errors.push('zh: audition note missing confirmed Taiwan server URL');
+    if (!/停服地区改挂台服|停服.*挂台服/.test(zhNote))
+      errors.push('zh: audition note missing stop-server-falls-back-to-Taiwan rule');
   }
   /* no Chinese body copy left behind */
     for (const marker of CHINESE_MARKERS) {
@@ -5243,6 +5252,12 @@ const faults = [
   { name: 'audition jp back to landing domain', mutate: s => {
     s.dict.jp.html['picks.audition.actions'] = '<a class="pick-link pick-link-featured" href="https://landing.mangot5.com/" target="_blank" rel="noopener noreferrer">台湾公式サイト</a>';
     s.pages.jp = s.pages.jp.replace('https://au.mangot5.com/', 'https://landing.mangot5.com/');
+  } },
+  { name: 'audition zh note back to Taiwan unverified', mutate: s => {
+    s.source = s.source.replace('台服官网 au.mangot5.com（日文页在用），停服地区改挂台服', '台服现状未核实，故此处仅挂国服');
+  } },
+  { name: 'audition zh note drops Taiwan server URL', mutate: s => {
+    s.source = s.source.replace('台服官网 au.mangot5.com（日文页在用）', '台服官网（日文页在用）');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
