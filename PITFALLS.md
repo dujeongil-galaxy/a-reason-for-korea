@@ -62,7 +62,7 @@
 - **路径层也统一（2026-11-13 站长指令：ja 改 jp）**：文件夹名、canonical / og:url / hreflang 链接的网址、语言切换器 href、`data-lang-link`、字典键、`body data-lang` 全部用 `jp`，与 JP 徽标一致；旧 `/ja/` 网址不再保留（改声誉留 redirect stub 会违背「文件夹统一」的本意）。**但 ISO 语言代码层不动**：`<html lang>` / `hreflang` / 切换器 `<a lang>` 仍是 `ja`（jp 不是合法语言代码，改了 hreflang 信号失效），`styles.css` 的 `html[lang="ja"]` 字体栈选择器也依赖这一点。三层各管各的：视觉缩写 `JP` ／ 路径与内部标识 `jp` ／ W3C 语言代码 `ja`。强制层：`build-i18n.mjs` 的 `LANGS` 用 `jp`、`LANG_ATTR = { jp: 'ja' }` 负责切换器 lang 回填 ISO；`verify-i18n.mjs` 的 `LANGS` / `HTML_LANG` / `SHORT_LABELS` / 故障注入同步改键，35 项自检必须全拒。
 - **顺带修掉的真问题**：窄屏原先用 `.lang-long { display: none }` 隐藏语言全名，读屏软件只剩「JP」「KR」这类缩写可念。改成 `clip` 视觉隐藏（1px + `position: absolute`，仍留在可访问性树里），短标签加 `aria-hidden="true"`。
 - **强制层**：`verify-i18n.mjs` 校验四个短标签的值、每个标签都匹配 `/^[A-Z]{2}$/`、`aria-hidden`、CSS 不允许 `display: none` 且必须有 `clip: rect(...)`；对应故障注入覆盖汉字回退（含中文）、非大写拉丁、日文不是 JP、标签丢失、`aria-hidden` 缺失、`display:none` 回归、`clip` 被删，必须判红。
-- **更新（2026-12-03）**：日文短徽标已由 `JP` 改为 `JA`，见 §131；本节其余口径（两字母大写拉丁、路径层 `jp`、ISO 层 `ja`）不变。
+- **更新（2026-12-03）**：日文短徽标已由 `JP` 改为 `JA`、路径层也由 `jp` 改成 `ja`，见 §131、§134；本节其余口径（两字母大写拉丁）不变。
 
 ## 10. 别把站长本人给的材料写成「有人 / 读者提供」
 
@@ -1028,6 +1028,7 @@
 - **三层拆开**：视觉徽标 `JA` ／ 路径与内部标识 `jp` ／ W3C 语言代码 `ja`。短标签只改 `index.html` 里那一处，`en/jp/ko` 由 `build-i18n.mjs` 重建；韩文 `KR` 没被点名就不动，不要自己顺手改成 `KO`。
 - **机器强制**：`verify-i18n.mjs` 的 `SHORT_LABELS.jp` 同步改 `JA`，故障注入加一条「JA 回退成 JP」+ 保留「JA 换成汉字」，确认断言真能判红；CDP 四语 × 桌面/手机复核短标签值、全名、当前高亮、`href`/`lang` 和无溢出。
 - **CDP 断言坑**：`.lang-switch a` 是 `inline-flex`，其子元素 `.lang-short` 会被 blockify，`getComputedStyle(...).display` 在窄屏得到 `block` 而不是 CSS 里写的 `inline`。别断言 display 字符串，改量 `getBoundingClientRect().width`：窄屏短标签 >0 且全名 1px，桌面反之。
+- **更新（2026-12-03，见 §134）**：站长随后明确「仓库的 jp 改 ja」——路径层也必须从 `jp` 改成 `ja`，本节「路径层 jp 不动」的口径已被覆盖。
 
 ## 132. 多级悬停菜单：每一级都要单独做延迟；同款常量别用整文件断言
 
@@ -1042,3 +1043,12 @@
 - **同句第二个坑**：note 里还写「韩服已于 2019 年停运」——实测 `audition.hanbiton.com` 2026-12-03 仍在发定期维护公告、首页无停服字样，韩服没停。事实类文案（停服/运营）必须实测，不能凭印象写年份；停服该地区才挂台服官网，没停就走本地服。
 - **改法**：中文 note 写明三条——国服 au.9you.com、台服官网 au.mangot5.com（日文页在用）、停服地区改挂台服（日服 X-BEAT 2016 关服走台服；韩服仍在更新走韩服官网）。四语链接分配不变。
 - **机器强制**：verify 锁中文 note 禁「台服未核实」正则、必须含 au.mangot5.com、必须含停服挂台服规则；2 组故障注入全判红；CDP 四语 × 桌面手机 8/8 复核链接、note 关键词、无溢出。
+
+## 134. 「手机端 jp 改 ja，仓库同步」= 目录也要改；别把外部域名一起扫了
+
+- **坑**：站长原话「我们站也改一下，手机端 jp 改 ja，GitHub 仓库同步」。我只改了手机端短徽标 `JP→JA`，把 `jp/` 目录、`data-lang-link="jp"`、href、canonical 全留着，还振振有词说「路径层不能改，否则断链」。站长贴图质问「我没说过仓库的 jp 改 ja 吗」——「仓库同步」就是指目录名和网址一起改。**站长点名的范围要按字面全做，不要自己缩窄成「只改看得见的那处」。**
+- **全量替换的正确姿势**：先按文件列出 `jp` 的所有 token 再分类——站内标识（目录、LANGS、字典键、`data-lang-link`/href、canonical/og:url/hreflang、sitemap、state 访问）全改；外部域名（`unext.jp`、`amazon.co.jp`、`fod.fujitv.co.jp`、`itunes.apple.com/jp`、`playstation.com/ja-jp`）、`.jpg` 图片、七骑士官网错误路径的负向断言（`sena.netmarble.com/jp`）一律不动。禁止裸 `s.replace("jp","ja")`。
+- **CRLF 坑**：多行注释块用 Python `replace` 会因 `
+` 与 `
+` 不匹配而静默失败；单行 token 替换读 bytes→decode→replace→encode 才能保住行尾。
+- **机器强制**：`LANGS`/`HTML_LANG`/`SHORT_LABELS`/`SEO_SITEMAP_URLS` 全改 ja 后，原有 canonical、hreflang、语言切换 href、sitemap loc 断言会随 `LANGS` 自动生成，但必须另加 4 组故障注入（中文源链接、生成页 canonical、语言切换 href、sitemap loc 各自回退 jp）证明断言真能判红；CDP 四语 × 桌面/手机 8/8 复核真实渲染的 URL 与语言代码。

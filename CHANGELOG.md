@@ -2,6 +2,13 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-03 · 4cc627b · 仓库路径层 jp 目录与全站标识改 ja
+
+- 站长贴图质问「我没说过仓库的 jp 改 ja 吗」——原话「我们站也改一下，手机端 jp 改 ja，GitHub 仓库同步」里的「仓库同步」指的是把仓库里的 `jp/` 目录也改成 `ja/`，我上一轮只改了手机端短徽标，把路径层留着，是理解错了。这次全站路径层一次改到位。
+- `git mv jp ja`；`index.html` 的 hreflang URL 与 `data-lang-link="ja" href="ja/"`；`build-i18n.mjs` 的 `LANGS`/`HTML_LANG`/`LANG_ATTR`；`assets/i18n.js` 的 `ja:` 字典键与 meta.jsonld URL；`sitemap.xml` 四条 hreflang + 一条 loc；`assets/styles.css` 注释；`verify-i18n.mjs` 全部站内 `jp` 标识（字典键 70 处、state 访问 98 处、复合键 31 处、字符串 10 处）。
+- **没动**：外部域名 `video.unext.jp` / `watch.amazon.co.jp` / `fod.fujitv.co.jp` / `itunes.apple.com/jp` / `store.playstation.com/ja-jp`、`.jpg` 图片、七骑士官网错误路径 `sena.netmarble.com/jp` 的负向断言——这些是外部 URL 或故障注入，不是本站路径层。
+- 验收：`VERIFY OK 625 nodes / 97 attrs`、`SELF-TEST 467/467`（新增 4 组路径回退故障注入：中文源语言链接回退 jp／生成页 canonical 回退 jp／语言切换 href 回退 jp／sitemap loc 回退 jp，全部判红）；CDP 四语 × 桌面/手机 8/8 PASS：canonical、og:url、hreflang `ja`、四个语言切换 href 全部指向 `ja/`（中文页 `./`），无横向溢出。
+
 ## 2026-12-03 · 150b1b4 · 劲舞团中文备注去掉「台服未核实」
 
 - 站长指出中文 note 的「台服现状未核实」是错的：台服官网 `au.mangot5.com` 早就给过、日文页正在用，并重申「哪里停服，哪里就挂台服官网」的规则。中文备注改写为：**中文走久游国服 au.9you.com；台服官网 au.mangot5.com（日文页在用），停服地区改挂台服：日服 X-BEAT 2016 年关服走台服；韩服 HanbitOn 仍在更新，韩文页走韩服官网。**
