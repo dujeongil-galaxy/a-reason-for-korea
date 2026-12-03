@@ -311,12 +311,13 @@
 
   /* ---- 三级菜单「玩游戏 → 端游/手游/加速器/韩综」同样给延迟关闭 ----
      2026-12-03 站长：鼠标根本放不上去。原三级只靠 CSS :hover，一离开就收起；
-     这里复用二级菜单的做法：mouseenter 立刻开，mouseleave 后等 400ms 再关，
-     期间回到菜单（含透明桥）就取消定时器。键盘 focus 同样给延迟。 */
+     这里复用二级菜单的做法：mouseenter 立刻开，mouseleave 后延迟再关，
+     期间回到菜单（含透明桥）就取消定时器。键盘 focus 同样给延迟。
+     2026-12-04 站长：400ms 仍容易打滑，三级单独放宽到 900ms（二级保持 400ms）。 */
   (function () {
     var games = document.querySelector('.nav-dropdown-games');
     if (!games) return;
-    var CLOSE_DELAY = 400;
+    var CLOSE_DELAY = 900;
     var timer = null;
     function cancelClose() {
       if (timer !== null) { window.clearTimeout(timer); timer = null; }

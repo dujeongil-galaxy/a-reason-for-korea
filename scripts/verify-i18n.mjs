@@ -220,7 +220,8 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
+const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
+  'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
@@ -234,7 +235,10 @@ const KPOP_IMAGE = {
   universe: 'assets/mv-universe.jpg',
   girlcrush: 'assets/mv-girlcrush.jpg', minnie: 'assets/mv-minnie.jpg', catallena: 'assets/mv-catallena.jpg',
   fiestar: 'assets/mv-fiestar.jpg', fourminute: 'assets/mv-fourminute.jpg',
-  psy: 'assets/mv-psy.jpg', crayonpop: 'assets/mv-crayonpop.jpg'
+  psy: 'assets/mv-psy.jpg', crayonpop: 'assets/mv-crayonpop.jpg',
+  aileenono: 'assets/mv-aileenono.jpg', apinknono: 'assets/mv-apinknono.jpg',
+  losingmymind: 'assets/mv-losingmymind.jpg', twopmtiktok: 'assets/mv-twopmtiktok.jpg',
+  notasingleday: 'assets/mv-notasingleday.jpg', imcoming: 'assets/mv-imcoming.jpg'
 };
 const KPOP_ZH_LINK = {
   jangminho: 'music.163.com/#/mv?id=34822862',
@@ -256,7 +260,13 @@ const KPOP_ZH_LINK = {
   catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'music.163.com/mv?id=10799469',
   fourminute: 'y.qq.com/n/ryqq_v2/mv/a0015v5ss8u',
   psy: 'y.qq.com/n/ryqq_v2/mv/j0015nxvoyg',
-  crayonpop: 'y.qq.com/n/ryqq_v2/mv/w0016pwl1wi'
+  crayonpop: 'y.qq.com/n/ryqq_v2/mv/w0016pwl1wi',
+  aileenono: 'i.y.qq.com/v8/playsong.html?songid=4965851',
+  apinknono: 'y.qq.com/n/ryqq_v2/mv/t001962cjk2',
+  losingmymind: 'y.qq.com/n/ryqq_v2/mv/d0013qi15gz',
+  twopmtiktok: 'i.y.qq.com/v8/playsong.html?songid=106001351',
+  notasingleday: 'i.y.qq.com/v8/playsong.html?songid=105788099',
+  imcoming: 'y.qq.com/n/ryqq_v2/mv/9TmcPIYxyz9'
 };
 const KPOP_YT_ID = {
   jisoo: 'Pksr9T8m_aA',
@@ -271,17 +281,24 @@ const KPOP_YT_ID = {
   troublemaker: 'jXmVh1taBYM',
   universe: 'UWIGP0JuFAA',
   girlcrush: 'F_06BQXvij0', minnie: 'pPLX4Y37dD0', catallena: 'Ahif51hqeA8', fiestar: '72se2qL33y4', fourminute: 'IooU0Dsckp8',
-  psy: '9bZkp7q19f0', crayonpop: 'yMqL1iWfku4'
+  psy: '9bZkp7q19f0', crayonpop: 'yMqL1iWfku4',
+  aileenono: '6RXlK7x8eJc', apinknono: 'hspqQuuuGIw',
+  losingmymind: 'NaoZ70RMjC8', twopmtiktok: '0TpU6zoLSfc',
+  notasingleday: 'zlm7v_e8Mt8', imcoming: 'yguo9JtpP8w'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
 const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
-  ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04' };
+  ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
+  aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
+  notasingleday:'2006-10-13', imcoming:'2006-09-21' };
 const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
-  psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04' };
+  psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
+  aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
+  notasingleday:'2006-10-13', imcoming:'2006-09-21' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   ja:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
@@ -334,9 +351,9 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong','waxsubway'],
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong','waxsubway'],
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, study:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004, waxsubway:2002 },
+            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -1448,8 +1465,9 @@ function verify(state) {
     errors.push('css: nav dropdown .is-open rule missing');
   }
   const dropdownJs = state.appJs || '';
-  /* 2026-12-03：二级/三级各有一段 CLOSE_DELAY = 400，断言必须分段检查，
-     否则改坏其中一段会被另一段蒙混过去（self-test 实测漏判过一次）。 */
+  /* 2026-12-03：二级/三级各有一段 CLOSE_DELAY，断言必须分段检查，
+     否则改坏其中一段会被另一段蒙混过去（self-test 实测漏判过一次）。
+     2026-12-04：二级 400ms、三级 900ms，数值不同更要分段锁。 */
   const gamesAt = dropdownJs.indexOf("var games = document.querySelector('.nav-dropdown-games')");
   const primaryJs = gamesAt < 0 ? dropdownJs : dropdownJs.slice(0, gamesAt);
   const gamesJs = gamesAt < 0 ? '' : dropdownJs.slice(gamesAt);
@@ -1465,7 +1483,7 @@ function verify(state) {
     errors.push('app.js: dropdown must be hover-driven, not click-to-toggle');
 
   /* 2026-12-03 站长：玩游戏的下一级菜单也要延迟，否则鼠标放不上去。
-     三级菜单复用二级那套 is-open + 400ms 延迟，四条断言缺一不可。 */
+     2026-12-04 站长：400ms 仍容易打滑，三级单独放宽到 900ms，四条断言缺一不可。 */
   if (!gamesJs)
     errors.push('app.js: games submenu hover-delay logic missing');
   if (!/games\.addEventListener\('mouseenter',\s*openNow\)/.test(gamesJs))
@@ -1474,8 +1492,8 @@ function verify(state) {
     errors.push('app.js: games submenu mouseleave delayed-close handler missing');
   if (!/games\.classList\.add\('is-open'\)/.test(gamesJs))
     errors.push('app.js: games submenu is-open toggle missing');
-  if (!/CLOSE_DELAY\s*=\s*400/.test(gamesJs))
-    errors.push('app.js: games submenu 400ms close delay missing');
+  if (!/CLOSE_DELAY\s*=\s*900/.test(gamesJs))
+    errors.push('app.js: games submenu 900ms close delay missing');
 
   /* 站长 2026-12-01 实测追问：下拉菜单不能被误删，且布局上「站长推荐」仍在导航里；
      grid 外单独摆放的三张卡（独岛 / 1theK / MelOn）必须与 grid 一样有 20px 间隔，
@@ -2874,7 +2892,7 @@ function verify(state) {
      歌名易混李孝利 → 四语必须写明「不是李孝利」。后者按 2013-07-11 精确发行日排。
      两条都不给任何北韩相关资源线索。 */
   {
-    const newSlugs = ['misskorea','study'];
+    const newSlugs = ['misskorea','study','aileenono','apinknono','losingmymind','twopmtiktok','notasingleday','imcoming'];
     const zhNewNodes = extractNodes(state.source);
     for (const slug of newSlugs) {
       const card = state.source.match(new RegExp('<article class="pick-card">\\s*<p class="pick-card-label" data-i18n="picks\\.' + slug + '\\.label">([\\s\\S]*?)<\\/article>'));
@@ -3650,6 +3668,52 @@ function verify(state) {
         errors.push(lang + ': girlcrush 缺 ' + AGE_MARK[lang] + ' 年龄提示');
       if (lang === 'ko' && /18禁|18\+/.test(note))
         errors.push('ko: girlcrush 韩语页须写 19금，不得写 18禁');
+    }
+  }
+
+  /* 2026-12-04 站长新增：Ailee / Apink 同歌名互注 + QQ 飞车四曲。
+     同一歌名两个不同歌手，四语卡片都要互相指向；没有 MV 的只在中文页挂大陆单曲页。 */
+  {
+    const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
+    const PEER = {
+      zh: { aileenono:'Apink', apinknono:'Ailee' },
+      en: { aileenono:'Apink', apinknono:'Ailee' },
+      ja: { aileenono:'Apink', apinknono:'Ailee' },
+      ko: { aileenono:'에이핑크', apinknono:'에일리' }
+    };
+    const NOT_MV = { zh:'不是 MV', en:'not an MV', ja:'MV ではない', ko:'MV가 아니다' };
+    const VARIETY = { zh:'不是综艺节目', en:'not a variety show clip', ja:'バラエティ番組ではない', ko:'예능 클립이 아니다' };
+    const GAME = { zh:'QQ 飞车', en:'QQ Speed', ja:'QQ スピード', ko:'QQ 스피드' };
+    for (const lang of ['zh', ...LANGS]) {
+      const nodes = extractNodes(pageOf(lang));
+      for (const slug of Object.keys(PEER[lang])) {
+        const note = nodes['picks.' + slug + '.note'] || '';
+        if (!note.includes(PEER[lang][slug]))
+          errors.push(lang + ': ' + slug + ' note 缺同歌名歌手互注 ' + PEER[lang][slug]);
+      }
+      for (const slug of ['aileenono','notasingleday']) {
+        const note = nodes['picks.' + slug + '.note'] || '';
+        if (!note.includes(NOT_MV[lang]))
+          errors.push(lang + ': ' + slug + ' note 须写明不是 MV');
+      }
+      const ttNote = nodes['picks.twopmtiktok.note'] || '';
+      if (!ttNote.includes(VARIETY[lang]))
+        errors.push(lang + ': twopmtiktok note 须写明视频不是综艺节目');
+      for (const slug of ['losingmymind','twopmtiktok','notasingleday','imcoming']) {
+        const desc = nodes['picks.' + slug + '.desc'] || '';
+        if (!desc.includes(GAME[lang]))
+          errors.push(lang + ': ' + slug + ' desc 缺 QQ 飞车曲目说明');
+      }
+    }
+    for (const slug of ['aileenono','twopmtiktok','notasingleday']) {
+      const zhAct = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
+      if (!/i\.y\.qq\.com\/v8\/playsong\.html\?songid=\d+/.test(zhAct))
+        errors.push('zh: ' + slug + ' 无 MV，须挂 QQ 音乐单曲页');
+      if (/\/mv\//.test(zhAct))
+        errors.push('zh: ' + slug + ' 不得挂 MV 页面');
+      const zhNote = extractNodes(state.source)['picks.' + slug + '.note'] || '';
+      if (!/听歌/.test(zhNote))
+        errors.push('zh: ' + slug + ' note 须写明听歌');
     }
   }
 
@@ -5105,9 +5169,9 @@ const faults = [
   { name: 'games submenu mouseleave delayed close removed', mutate: s => {
     s.appJs = s.appJs.replace("games.addEventListener('mouseleave', closeLater);", '');
   } },
-  { name: 'games submenu close delay changed from 400', mutate: s => {
+  { name: 'games submenu close delay changed from 900 back to 400', mutate: s => {
     const i = s.appJs.indexOf("var games = document.querySelector('.nav-dropdown-games')");
-    if (i >= 0) s.appJs = s.appJs.slice(0, i) + s.appJs.slice(i).replace('CLOSE_DELAY = 400', 'CLOSE_DELAY = 50');
+    if (i >= 0) s.appJs = s.appJs.slice(0, i) + s.appJs.slice(i).replace('CLOSE_DELAY = 900', 'CLOSE_DELAY = 400');
   } },
   { name: 'jisoo foreign page YouTube replaced by QQ MV (leak)', mutate: s => {
     s.source = s.source.replace('https://youtu.be/Pksr9T8m_aA', 'https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7');
@@ -5513,7 +5577,51 @@ const faults = [
   { name: 'chain credit AI badge removed', mutate: s => {
     s.source = s.source.replace('<span class="picks-chain-ai-badge" data-i18n="picks.chain.aiBadge">AI 生成</span> ', '');
   } },
+  /* 2026-12-04 新卡断言的故障注入 */
+  { name: 'apinknono Chinese MV link swapped to YouTube', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/t001962cjk2', 'https://youtu.be/hspqQuuuGIw');
+  } },
+  { name: 'aileenono Chinese song page swapped to an MV page', mutate: s => {
+    s.source = s.source.replace('https://i.y.qq.com/v8/playsong.html?songid=4965851', 'https://y.qq.com/n/ryqq_v2/mv/t001962cjk2');
+  } },
+  { name: 'aileenono peer note scrubbed from all four pages', mutate: s => {
+    const t = { zh:'Apink', en:'Apink', ja:'Apink', ko:'에이핑크' };
+    for (const [lang, token] of Object.entries(t)) mutateNodeText(s, lang, 'aileenono', 'note', token, '다른 가수');
+  } },
+  { name: 'apinknono peer note scrubbed from all four pages', mutate: s => {
+    const t = { zh:'Ailee', en:'Ailee', ja:'Ailee', ko:'에일리' };
+    for (const [lang, token] of Object.entries(t)) mutateNodeText(s, lang, 'apinknono', 'note', token, '다른 가수');
+  } },
+  { name: 'twopmtiktok variety disclaimer removed from English note', mutate: s => {
+    mutateNodeText(s, 'en', 'twopmtiktok', 'note', 'not a variety show clip', '');
+  } },
+  { name: 'notasingleday not-MV marker removed from Korean note', mutate: s => {
+    mutateNodeText(s, 'ko', 'notasingleday', 'note', 'MV가 아니다', 'MV입니다');
+  } },
+  { name: 'QQ Speed game marker removed from Chinese twopmtiktok desc', mutate: s => {
+    mutateNodeText(s, 'zh', 'twopmtiktok', 'desc', 'QQ 飞车', '');
+  } },
+  { name: 'aileenono foreign YouTube link swapped', mutate: s => {
+    for (const lang of LANGS) mutateNodeText(s, lang, 'aileenono', 'actions', 'https://youtu.be/6RXlK7x8eJc', 'https://youtu.be/dQw4w9WgXcR');
+  } },
+  { name: 'exact 2010-08-04 release date scrubbed from all four pages', mutate: s => {
+    s.source = s.source.replace('2010-08-04', '2010-08-03');
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace('2010-08-04', '2010-08-03');
+  } },
+  { name: 'twopmtiktok card moved before losingmymind (release order drift)', mutate: s => {
+    const re = /(<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.losingmymind\.label">[\s\S]*?<\/article>)(\s*)(<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.twopmtiktok\.label">[\s\S]*?<\/article>)/;
+    if (re.test(s.source)) s.source = s.source.replace(re, (_m, a, sp, b) => b + sp + a);
+  } },
 ];
+/* 故障注入用：只改某张卡某个节点的文案（dict 与生成页同时改，避免只改一半）。 */
+function mutateNodeText(st, lang, slug, key, find, repl) {
+  const full = 'picks.' + slug + '.' + key;
+  const re = new RegExp('(data-i18n="' + full.replace(/\./g, '\\.') + '">)([\\s\\S]*?)</' + (key === 'actions' ? 'div' : 'p') + '>');
+  const swap = (html) => html.replace(re, (m, a, inner) => a + inner.split(find).join(repl) + (key === 'actions' ? '</div>' : '</p>'));
+  if (lang === 'zh') { st.source = swap(st.source); return; }
+  if (st.dict[lang].html[full]) st.dict[lang].html[full] = st.dict[lang].html[full].split(find).join(repl);
+  st.pages[lang] = swap(st.pages[lang]);
+}
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
 function mutateCardNote(st, lang, slug, find, repl) {
   const key = 'picks.' + slug + '.actions';
