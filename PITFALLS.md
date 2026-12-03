@@ -1065,3 +1065,9 @@
 - **第二个坑**：我未核实 QQ 音乐就下结论「Dancing Cartoon 大陆未收录 MV、直挂 YouTube」。站长甩两条 QQ 短链（`QV6ixkLuH8pA` / `QewPpwmJBtuD`），解析后才发现两个 MV 都在 QQ 音乐（`b0034ldz2x2` / `s003434ui9k`）。**播放接口 em:61 或没查到，不等于平台没有 MV；短链要 curl -L 解析到最终 mv 页并 WebFetch 页面标题确认歌名，不能靠猜。**
 - **规矩**：加视频按钮前，(1) oembed/页面标题确认歌手+歌名；(2) 与目标卡标题逐一比对，歌手不同就是挂错；(3) 大陆平台先查 QQ/网易云有无官方 MV 页，有就中文挂平台、外文挂 YouTube，没有才例外直挂；(4) 去掉 `si=` 跟踪；(5) 用户说「本地看」就别提交，说「推」才推。
 - **机器强制**：verify 补 universe 专项断言（精确 QQ/YouTube ID、次要样式、无 si、note 关键词、四语同步）与 6 组故障注入（删 QQ 链接／换外文 ID／带 si／note 删「不是同一首歌」），`SELF-TEST 471→477` 全判红。中文页这次无 YouTube，不开白名单例外。
+
+## 137. 新建音乐卡要一次接进所有 slug 驱动的表，缺一个就判红
+
+- **坑**：新建 PSY 卡（`9e289be`）时，`index.html` 加卡 + i18n 四语补齐后，verify 仍会失败——因为 `scripts/verify-i18n.mjs` 里有 7 处 slug 驱动的表必须同步：`KPOP_SLUGS`、`KPOP_IMAGE`、`KPOP_ZH_LINK`、`KPOP_YT_ID`、`MUSIC_DATE`、`MUSIC_DATE_TEXT`、`SORT_RULES.music.order/year`。其中 `SORT_RULES.order` 是**全量相等比对**（不是包含即可），漏一个 slug 直接判红；`MUSIC_DATE_TEXT` 里的日期要求四语页面都出现该字符串，写进 desc/note 就必须在四语都写。
+- **日期降序**：PSY《Gangnam Style》2012-07-15 排在 daybyday 2012-07-03 之前。日期字符串比较，`'2012-07' < '2012-07-03'` 会误判降序失败，必须写全 `YYYY-MM-DD`。
+- **机器强制**：新卡专项断言用 `<a class="pick-link pick-link-(?:featured|secondary)"` 正则——主按钮是 featured、次按钮是 secondary，写死 secondary 会漏掉主按钮而误判。6 组故障注入（互换两个 QQ 链接／换外文 YouTube ID／中文挂 YouTube／note 删同歌手说明等）确认判红，`SELF-TEST 477→483`。

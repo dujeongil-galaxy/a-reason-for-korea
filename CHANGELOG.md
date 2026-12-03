@@ -2,6 +2,14 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-04 · 9e289be · 新建 PSY 卡（Gangnam Style / KOREA），同一歌手双曲
+
+- 站长给两支官方频道视频（`9bZkp7q19f0` Gangnam Style、`rpYq1lSce1U` KOREA），要求自己去 QQ 音乐找 MV、同步、推送，强调「同一歌手」。oembed 实测两支均 PSY（싸이）官方频道，确认同歌手。
+- QQ 音乐 MV 实测：`j0015nxvoyg`（Gangnam Style，PSY/泫雅，2012-07-17）、`z0029kyzl91`（KOREA，PSY，2012-07-18）；站内原无 PSY 卡，新建一张，两首放同一卡。中文页两首全挂 QQ 音乐大陆通道，en/ja/ko 两首全挂 YouTube（`9bZkp7q19f0` / `rpYq1lSce1U`），去掉 `si=` 跟踪。
+- 封面 `assets/mv-psy.jpg`（1280×720，Gangnam Style 官方 MV 缩略图）。四语 label/title/desc/actions/note/imageAlt/imageCredit 齐全，note 写明同一歌手、平台分工、发行日期 2012-07-15。按发行日期降序插在 fourminute 与 daybyday 之间（2012-07-15 在 2012-07-03 前）。
+- 校验补 PSY 专项断言（两首 QQ ID、两个 YouTube ID、中文禁 YouTube、外文禁大陆链接、无 si、note 关键词、四语同步）与 6 组故障注入（互换两个 QQ 链接／换外文 YouTube ID／中文挂 YouTube／note 删同歌手说明），确认判红。新 slug 接入 KPOP_SLUGS/IMAGE/ZH_LINK/YT_ID/MUSIC_DATE/MUSIC_DATE_TEXT/SORT_RULES。
+- 验收：`VERIFY OK 631 nodes / 98 attrs`（较上轮 625/97 增 6 节点 1 属性）、`SELF-TEST 483/483`（较上轮 477 增 6）。CDP 三视口实测两按钮渲染正确、桌面 1425 / 手机 390 无溢出。
+
 ## 2026-12-04 · 4fe8016 · 《给你宇宙》卡加 BOL4 另两曲按钮，中文 QQ 音乐外文 YouTube
 
 - 站长连续给出两组链接：Dancing Cartoon（QQ `b0034ldz2x2` / YouTube `ZcwORBWKl-U`）与 Red Lipstick（QQ `s003434ui9k` / YouTube `0ByN6QEk4Sw`），要求在《给你宇宙》卡加按钮。
