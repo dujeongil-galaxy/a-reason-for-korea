@@ -2,6 +2,14 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-04 · 4fe8016 · 《给你宇宙》卡加 BOL4 另两曲按钮，中文 QQ 音乐外文 YouTube
+
+- 站长连续给出两组链接：Dancing Cartoon（QQ `b0034ldz2x2` / YouTube `ZcwORBWKl-U`）与 Red Lipstick（QQ `s003434ui9k` / YouTube `0ByN6QEk4Sw`），要求在《给你宇宙》卡加按钮。
+- **先纠正上一轮错误**：此前误把 BOL4《Dancing Cartoon》按钮挂到 Orange Caramel《Catallena》卡（歌手张冠李戴），且错误声称"大陆未收录 MV、直挂 YouTube"。本轮把该错误改动整体回滚到干净 HEAD，Catallena 恢复原状；实测两个 QQ 短链均指向真实 MV 页面，Dancing Cartoon / Red Lipstick 都是脸红的思春期（BOL4）2020-11-04 单曲《Filmlet》曲目。
+- 《给你宇宙》卡现三个按钮：本卡《给你宇宙》MV + Dancing Cartoon + Red Lipstick。中文页三首全挂 QQ 音乐（大陆通道），en/ja/ko 三首全挂 YouTube；全部去掉 `si=` 跟踪参数。四语 note 写明另两首是同一组合另两曲、与本卡不是同一首歌、出自《Filmlet》。
+- 校验补 universe 专项断言（三个 QQ ID、两个 YouTube ID、次要样式、不带 si、note 五个关键词、四语同步）与 6 组故障注入（删两个 QQ 链接／换外文 YouTube ID／带 si／note 删"不是同一首歌"），确认判红。中文页无 YouTube，未开任何白名单例外。
+- 验收：`VERIFY OK 625 nodes / 97 attrs`、`SELF-TEST 477/477`（较上轮 471 增 6）。CDP 三视口实测三按钮渲染正确、桌面 1425 / 手机 390 无溢出。
+
 ## 2026-12-03 · eaf20e9 · README 当前态路径/短标签同步 ja，补校验断言
 
 - 站长贴 GitHub 仓库 README 页截图质问「你怎么改的？」——`4cc627b` 改路径层时只动了站点、构建脚本、sitemap，漏掉 `README.md` 的当前态说明：四语网址表「日本語」那行仍是 `a-reason-for-korea/jp/`、短标签说明写 `CN / EN / JP / KR`、文件结构写 `jp/index.html`、i18n 注释写 `en/jp/ko`。账单上写「全站标识改 ja」但文档没跟上，属漏改。

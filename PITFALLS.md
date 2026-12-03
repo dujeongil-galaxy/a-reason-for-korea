@@ -1058,3 +1058,10 @@
 - **坑**：`4cc627b` 那次把路径层 `jp` 全改成 `ja`，CHANGELOG 也写「全站标识改 ja」，但站长贴 GitHub 仓库 README 页截图问「你怎么改的？」——`README.md` 的四语网址表仍指 `a-reason-for-korea/jp/`、短标签说明写 `CN / EN / JP / KR`、文件结构写 `jp/index.html`、i18n 注释写 `en/jp/ko`。**站点和脚本改全了不等于「全站」改全，README 是访客第一眼看到的东西，属于当前态文档，必须跟站点同步。**
 - **区分当前态与历史**：README 里描述现状的四处（网址表 / 短标签 / 文件结构 / i18n 注释）全改 `ja`；记账段落里「4cc627b 把 jp 目录改成 ja」这类描述旧路径的历史文字保留不动——那是史实，不是当前态。CHANGELOG / PITFALLS 里的旧路径同理，别裸 replace。
 - **机器强制**：verify 补 README 断言（网址表必含 ja/、禁 jp/、短标签必写 JA、禁 JP、文件结构必含 ja/index.html、i18n 注释必写 en/ja/ko），加 4 组故障注入（README 四处分别回退 jp），确认判红，`SELF-TEST 471/471`。以后凡是「全站 XX 改 YY」，先把 README 当前态列入改动清单和断言清单。
+
+## 136. 同一歌手≠同一首歌；挂按钮前必须核实视频真实歌手与平台收录，别脑补
+
+- **坑（连续两次翻车）**：站长说「同一个歌手、加按钮」，贴 `ZcwORBWKl-U`。我 oembed 查出来是 BOL4《Dancing Cartoon》却没停手确认目标卡，硬把它塞进 Orange Caramel《Catallena》卡——歌手张冠李戴，站长暴怒「BOL4 怎么跑到另一个歌手那边去了」。站长追问「BOL4 是不是思春期？」才点破：BOL4 就是脸红的思春期，站点已有《给你宇宙》卡，按钮该挂那儿。
+- **第二个坑**：我未核实 QQ 音乐就下结论「Dancing Cartoon 大陆未收录 MV、直挂 YouTube」。站长甩两条 QQ 短链（`QV6ixkLuH8pA` / `QewPpwmJBtuD`），解析后才发现两个 MV 都在 QQ 音乐（`b0034ldz2x2` / `s003434ui9k`）。**播放接口 em:61 或没查到，不等于平台没有 MV；短链要 curl -L 解析到最终 mv 页并 WebFetch 页面标题确认歌名，不能靠猜。**
+- **规矩**：加视频按钮前，(1) oembed/页面标题确认歌手+歌名；(2) 与目标卡标题逐一比对，歌手不同就是挂错；(3) 大陆平台先查 QQ/网易云有无官方 MV 页，有就中文挂平台、外文挂 YouTube，没有才例外直挂；(4) 去掉 `si=` 跟踪；(5) 用户说「本地看」就别提交，说「推」才推。
+- **机器强制**：verify 补 universe 专项断言（精确 QQ/YouTube ID、次要样式、无 si、note 关键词、四语同步）与 6 组故障注入（删 QQ 链接／换外文 ID／带 si／note 删「不是同一首歌」），`SELF-TEST 471→477` 全判红。中文页这次无 YouTube，不开白名单例外。
