@@ -220,7 +220,7 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
+const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
@@ -233,7 +233,8 @@ const KPOP_IMAGE = {
   troublemaker: 'assets/mv-troublemaker.jpg',
   universe: 'assets/mv-universe.jpg',
   girlcrush: 'assets/mv-girlcrush.jpg', minnie: 'assets/mv-minnie.jpg', catallena: 'assets/mv-catallena.jpg',
-  fiestar: 'assets/mv-fiestar.jpg', fourminute: 'assets/mv-fourminute.jpg'
+  fiestar: 'assets/mv-fiestar.jpg', fourminute: 'assets/mv-fourminute.jpg',
+  psy: 'assets/mv-psy.jpg'
 };
 const KPOP_ZH_LINK = {
   jangminho: 'music.163.com/#/mv?id=34822862',
@@ -253,7 +254,8 @@ const KPOP_ZH_LINK = {
   troublemaker: 'music.163.com/mv?id=5234',
   universe: 'y.qq.com/n/ryqq_v2/mv/v0021s06nk5',
   catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'music.163.com/mv?id=10799469',
-  fourminute: 'y.qq.com/n/ryqq_v2/mv/a0015v5ss8u'
+  fourminute: 'y.qq.com/n/ryqq_v2/mv/a0015v5ss8u',
+  psy: 'y.qq.com/n/ryqq_v2/mv/j0015nxvoyg'
 };
 const KPOP_YT_ID = {
   jisoo: 'Pksr9T8m_aA',
@@ -267,17 +269,18 @@ const KPOP_YT_ID = {
   ugogirl: 'v8Y3NL1KeNQ', nobody: 'QZBn1e9pr2Q', bulkot: 'lgRyvKDb9oI',
   troublemaker: 'jXmVh1taBYM',
   universe: 'UWIGP0JuFAA',
-  girlcrush: 'F_06BQXvij0', minnie: 'pPLX4Y37dD0', catallena: 'Ahif51hqeA8', fiestar: '72se2qL33y4', fourminute: 'IooU0Dsckp8'
+  girlcrush: 'F_06BQXvij0', minnie: 'pPLX4Y37dD0', catallena: 'Ahif51hqeA8', fiestar: '72se2qL33y4', fourminute: 'IooU0Dsckp8',
+  psy: '9bZkp7q19f0'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
 const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
-  study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', daybyday:'2012-07-03', jjarappappa:'2012',
+  study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04' };
 const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
-  daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04' };
+  psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   ja:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
@@ -330,9 +333,9 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong','waxsubway'],
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong','waxsubway'],
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, daybyday:2012, jjarappappa:2012, troublemaker:2011, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004, waxsubway:2002 },
+            catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004, waxsubway:2002 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -3334,6 +3337,39 @@ function verify(state) {
         !state.appJs.includes("e.key === 'Escape'"))
       errors.push('js: universe review modal open/close/Escape hooks missing');
 
+    /* 2026-12-04 站长指定：新建 PSY 卡，同一歌手两曲（Gangnam Style / KOREA）。
+       中文页两首全挂 QQ 音乐，外文页两首全挂 YouTube，精确 ID 锁死，去 si。 */
+    {
+      const PSY_MVS = {
+        gangnam: { qq:'y.qq.com/n/ryqq_v2/mv/j0015nxvoyg', yt:'https://youtu.be/9bZkp7q19f0', name:'Gangnam Style' },
+        korea:   { qq:'y.qq.com/n/ryqq_v2/mv/z0029kyzl91', yt:'https://youtu.be/rpYq1lSce1U', name:'KOREA' }
+      };
+      const zhPsyAct = extractNodes(state.source)['picks.psy.actions'] || '';
+      if (/youtu\.?be|youtube\.com/.test(zhPsyAct)) errors.push('zh: psy 中文页禁挂 YouTube');
+      for (const key of Object.keys(PSY_MVS)) {
+        const mv = PSY_MVS[key];
+        if (!zhPsyAct.includes(mv.qq)) errors.push('zh: psy 缺 ' + mv.name + ' QQ 音乐 MV');
+        if (!new RegExp('<a class="pick-link pick-link-(?:featured|secondary)" href="https:\\/\\/y\\.qq\\.com\\/n\\/ryqq_v2\\/mv\\/' + (mv.qq.split('/').pop()) + '"[^>]*>[\\s\\S]*?' + mv.name.replace(' ', '\\s') + '[\\s\\S]*?<\\/a>').test(zhPsyAct))
+          errors.push('zh: psy ' + mv.name + ' 按钮须写明歌名');
+      }
+      if (/si=/.test(zhPsyAct)) errors.push('zh: psy 按钮不得带 si 跟踪');
+      const zhPsyNote = extractNodes(state.source)['picks.psy.note'] || '';
+      for (const token of ['同一歌手', 'PSY', 'QQ 音乐', 'YouTube'])
+        if (!zhPsyNote.includes(token)) errors.push('zh: psy note 缺标记 "' + token + '"');
+      for (const lang of LANGS) {
+        const nodes = extractNodes(state.pages[lang] || '');
+        const act = nodes['picks.psy.actions'] || '';
+        if (/y\.qq\.com|music\.163\.com/.test(act)) errors.push(lang + ': psy 大陆链接泄漏');
+        for (const key of Object.keys(PSY_MVS)) {
+          const mv = PSY_MVS[key];
+          if (!act.includes(mv.yt)) errors.push(lang + ': psy 缺 ' + mv.name + ' YouTube 链接');
+        }
+        if (/si=/.test(act)) errors.push(lang + ': psy 按钮不得带 si 跟踪');
+        const note = nodes['picks.psy.note'] || '';
+        if (!/PSY/.test(note)) errors.push(lang + ': psy note 缺 PSY');
+      }
+    }
+
     /* 2026-12-02 站长要求：①《来自星星的你》站长备注改弹窗（同译名说明样式）；
        ②弹窗居中、不许置底；③竖版剧集海报不许裁掉剧名大字。 */
     const D3_MODAL = 'drama3-review-modal';
@@ -5351,6 +5387,27 @@ const faults = [
   } },
   { name: 'universe note drops different-song disclosure', mutate: s => {
     s.source = s.source.replace('与本卡不是同一首歌', '与本卡是同一首歌');
+  } },
+  /* 2026-12-04 PSY 卡专项 */
+  { name: 'psy Gangnam QQ link swapped to KOREA', mutate: s => {
+    s.source = s.source.replace('y.qq.com/n/ryqq_v2/mv/j0015nxvoyg', 'y.qq.com/n/ryqq_v2/mv/z0029kyzl91');
+  } },
+  { name: 'psy KOREA QQ link swapped to Gangnam', mutate: s => {
+    s.source = s.source.replace('y.qq.com/n/ryqq_v2/mv/z0029kyzl91', 'y.qq.com/n/ryqq_v2/mv/j0015nxvoyg');
+  } },
+  { name: 'psy Gangnam YouTube swapped on English', mutate: s => {
+    s.pages.en = s.pages.en.replace('https://youtu.be/9bZkp7q19f0', 'https://youtu.be/AAAAAAAAAAA');
+    s.dict.en.html['picks.psy.actions'] = s.dict.en.html['picks.psy.actions'].replace('https://youtu.be/9bZkp7q19f0', 'https://youtu.be/AAAAAAAAAAA');
+  } },
+  { name: 'psy KOREA YouTube swapped on Korean', mutate: s => {
+    s.pages.ko = s.pages.ko.replace('https://youtu.be/rpYq1lSce1U', 'https://youtu.be/AAAAAAAAAAA');
+    s.dict.ko.html['picks.psy.actions'] = s.dict.ko.html['picks.psy.actions'].replace('https://youtu.be/rpYq1lSce1U', 'https://youtu.be/AAAAAAAAAAA');
+  } },
+  { name: 'psy Chinese actions carry YouTube', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.psy.actions">', 'data-i18n="picks.psy.actions"><a href="https://youtu.be/9bZkp7q19f0">bad</a>');
+  } },
+  { name: 'psy note drops same-artist disclosure', mutate: s => {
+    s.source = s.source.replace('两首歌都是同一歌手 PSY 的官方 MV', '两首歌来自不同歌手');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
