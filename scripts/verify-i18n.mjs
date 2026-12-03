@@ -220,7 +220,7 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
+const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
@@ -234,7 +234,7 @@ const KPOP_IMAGE = {
   universe: 'assets/mv-universe.jpg',
   girlcrush: 'assets/mv-girlcrush.jpg', minnie: 'assets/mv-minnie.jpg', catallena: 'assets/mv-catallena.jpg',
   fiestar: 'assets/mv-fiestar.jpg', fourminute: 'assets/mv-fourminute.jpg',
-  psy: 'assets/mv-psy.jpg'
+  psy: 'assets/mv-psy.jpg', crayonpop: 'assets/mv-crayonpop.jpg'
 };
 const KPOP_ZH_LINK = {
   jangminho: 'music.163.com/#/mv?id=34822862',
@@ -255,7 +255,8 @@ const KPOP_ZH_LINK = {
   universe: 'y.qq.com/n/ryqq_v2/mv/v0021s06nk5',
   catallena: 'y.qq.com/n/ryqq_v2/mv/h0016qhwgm3', fiestar: 'music.163.com/mv?id=10799469',
   fourminute: 'y.qq.com/n/ryqq_v2/mv/a0015v5ss8u',
-  psy: 'y.qq.com/n/ryqq_v2/mv/j0015nxvoyg'
+  psy: 'y.qq.com/n/ryqq_v2/mv/j0015nxvoyg',
+  crayonpop: 'y.qq.com/n/ryqq_v2/mv/w0016pwl1wi'
 };
 const KPOP_YT_ID = {
   jisoo: 'Pksr9T8m_aA',
@@ -270,16 +271,16 @@ const KPOP_YT_ID = {
   troublemaker: 'jXmVh1taBYM',
   universe: 'UWIGP0JuFAA',
   girlcrush: 'F_06BQXvij0', minnie: 'pPLX4Y37dD0', catallena: 'Ahif51hqeA8', fiestar: '72se2qL33y4', fourminute: 'IooU0Dsckp8',
-  psy: '9bZkp7q19f0'
+  psy: '9bZkp7q19f0', crayonpop: 'yMqL1iWfku4'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
 const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
-  study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
+  study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04' };
 const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', misskorea:'2017-09-20',
-  catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
+  catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   ja:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
@@ -333,9 +334,9 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong','waxsubway'],
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','study','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','nobody','ugogirl','bulkot','milksong','waxsubway'],
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, study:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004, waxsubway:2002 },
+            catallena:2014, fiestar:2013, music1:2013, study:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, ugogirl:2008, nobody:2008, bulkot:2004, milksong:2004, waxsubway:2002 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -903,6 +904,22 @@ function verify(state) {
     if (!state.css.includes(cssCls)) errors.push('css: missing health badge style ' + cssCls);
   }
   if (!state.css.includes('.picks-chain-legend')) errors.push('css: chain legend style missing');
+  /* 2026-12-04 站长要求：AI 内容单独给一个清晰可见的标记。紫色高对比药丸 + 文字，
+     CSS 必须存在，四处 AI 内容（AI 视频卡 / hangroove / 独岛 / 链游声明）都必须带标记。 */
+  if (!/\.ai-badge\s*\{[^}]*color:\s*#fff;\s*background:\s*#6A1B9A/.test(state.css))
+    errors.push('css: AI badge must be a high-contrast violet pill');
+  if (!state.css.includes('.ai-badge-row') || !state.css.includes('.ai-badge-text') ||
+      !state.css.includes('.picks-chain-ai-badge'))
+    errors.push('css: AI badge companion styles missing');
+  for (const lang of ['zh', ...LANGS]) {
+    const p = lang === 'zh' ? source : (pages[lang] || '');
+    const n = (p.match(/<span class="ai-badge">AI<\/span>/g) || []).length;
+    const need = lang === 'zh' ? 3 : 2;   // 独岛卡 data-zh-only，外文页只有 AI 视频卡 + hangroove
+    if (n < need) errors.push(lang + ': 醒目 AI 标记不足 ' + need + ' 处（实际 ' + n + '）');
+    if (!p.includes('picks-chain-ai-badge')) errors.push(lang + ': 链游声明缺 AI 生成标记');
+  }
+  if (!/picks\.hangroove\.badgeText/.test(source) || !extractNodes(source)['picks.hangroove.badgeText'])
+    errors.push('zh: hangroove 缺 AI 参与制作标记文案');
   /* 2026-12-01 站长特批：独岛专题音乐卡涉及政治议题、国内平台未上架，
      允许且仅允许这张中文专属卡挂原视频 YouTube 链接；其余中文内容仍按港区禁 YouTube。
      例外按「整卡」锁定而非按域名放行，避免整站 YouTube 禁令被稀释。 */
@@ -913,7 +930,10 @@ function verify(state) {
      故恢复该卡特批。中文源例外：独岛政治议题卡 + momasong 官方宣传 MV 卡，按整卡锁定。 */
   const DOKDO_CARD_RE_2 = DOKDO_CARD_RE;
   const MOMA_SONG_CARD_RE_TOP = /<article class="pick-card momasong-card">[\s\S]*?<\/article>/;
-  const sourceNoExceptions = source.replace(DOKDO_CARD_RE_2, '').replace(MOMA_SONG_CARD_RE_TOP, '');
+  /* 2026-12-04 站长指令：도깨비비트《인간이 되라》为 AI 创作视频，QQ 音乐与网易云均无收录，
+     四语直挂原频道 YouTube。按整卡锁定，纳入中文源 YouTube 白名单（仅此卡）。 */
+  const AI_VIDEO_CARD_RE_TOP = /<article class="pick-card ai-video-card">[\s\S]*?<\/article>/;
+  const sourceNoExceptions = source.replace(DOKDO_CARD_RE_2, '').replace(MOMA_SONG_CARD_RE_TOP, '').replace(AI_VIDEO_CARD_RE_TOP, '');
   for (const link of YOUTUBE_DOMAINS) {
     if (sourceNoExceptions.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
@@ -3370,6 +3390,55 @@ function verify(state) {
       }
     }
 
+    /* 2026-12-04 站长指定：新建 Crayon Pop《Bar Bar Bar》卡。中文 QQ 音乐官方 MV
+       （站长要求「国内源由我核实」），外文 YouTube 官方舞蹈版（안무버전），版本差异须写明。 */
+    {
+      const CP_QQ = 'y.qq.com/n/ryqq_v2/mv/w0016pwl1wi';
+      const CP_YT = 'https://youtu.be/yMqL1iWfku4';
+      const zhAct = extractNodes(state.source)['picks.crayonpop.actions'] || '';
+      if (!zhAct.includes(CP_QQ)) errors.push('zh: crayonpop 缺 QQ 音乐官方 MV');
+      if (/youtu\.?be|youtube\.com|si=/.test(zhAct)) errors.push('zh: crayonpop 中文页禁挂 YouTube / si');
+      const zhNote = extractNodes(state.source)['picks.crayonpop.note'] || '';
+      for (const token of ['QQ 音乐', '舞蹈版', '2013-06-20'])
+        if (!zhNote.includes(token)) errors.push('zh: crayonpop note 缺标记 "' + token + '"');
+      for (const lang of LANGS) {
+        const nodes = extractNodes(state.pages[lang] || '');
+        const act = nodes['picks.crayonpop.actions'] || '';
+        if (!act.includes(CP_YT)) errors.push(lang + ': crayonpop 缺 YouTube 舞蹈版链接');
+        if (/y\.qq\.com|music\.163\.com|si=/.test(act)) errors.push(lang + ': crayonpop 大陆链接泄漏 / si');
+        if (!/Bar Bar Bar/.test(nodes['picks.crayonpop.title'] || '')) errors.push(lang + ': crayonpop 标题缺歌名');
+      }
+    }
+
+    /* 2026-12-04 站长指定：도깨비비트《인간이 되라》AI 创作视频。国内无收录，四语直挂原频道
+       YouTube；必须带醒目 AI 标记、写明未正式发行，不得冒充官方 MV。 */
+    {
+      const AI_YT = 'https://youtu.be/VLhBeXzLmM8';
+      const aiCard = (state.source.match(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/) || [])[0] || '';
+      if (!aiCard) errors.push('zh: AI 视频卡缺失');
+      if (!aiCard.includes(AI_YT)) errors.push('zh: AI 视频卡缺原频道 YouTube 链接');
+      if (/si=/.test(aiCard)) errors.push('zh: AI 视频卡不得带 si 跟踪');
+      if (!/<span class="ai-badge">AI<\/span>/.test(aiCard)) errors.push('zh: AI 视频卡缺醒目 AI 标记');
+      const zhBadge = extractNodes(state.source)['picks.aivideo.badgeText'] || '';
+      if (!/AI 创作/.test(zhBadge) || !/非官方发行/.test(zhBadge))
+        errors.push('zh: AI 视频 badge 须写明 AI 创作 · 非官方发行');
+      const zhNote = extractNodes(state.source)['picks.aivideo.note'] || '';
+      for (const token of ['QQ 音乐与网易云都没有', '未正式发行', '不标注「官方 MV」', '2026-11-28'])
+        if (!zhNote.includes(token)) errors.push('zh: aivideo note 缺标记 "' + token + '"');
+      for (const lang of LANGS) {
+        const nodes = extractNodes(state.pages[lang] || '');
+        const act = nodes['picks.aivideo.actions'] || '';
+        if (!act.includes(AI_YT)) errors.push(lang + ': aivideo 缺原频道 YouTube 链接');
+        if (/y\.qq\.com|music\.163\.com|si=/.test(act)) errors.push(lang + ': aivideo 大陆链接泄漏 / si');
+        const p = state.pages[lang] || '';
+        if (!p.includes('<span class="ai-badge">AI</span>')) errors.push(lang + ': AI 视频卡缺醒目 AI 标记');
+        const badge = nodes['picks.aivideo.badgeText'] || '';
+        if (!/AI/.test(badge)) errors.push(lang + ': aivideo badge 缺 AI 字样');
+        const note = nodes['picks.aivideo.note'] || '';
+        if (!/2026-11-28/.test(note)) errors.push(lang + ': aivideo note 缺发布日期');
+      }
+    }
+
     /* 2026-12-02 站长要求：①《来自星星的你》站长备注改弹窗（同译名说明样式）；
        ②弹窗居中、不许置底；③竖版剧集海报不许裁掉剧名大字。 */
     const D3_MODAL = 'drama3-review-modal';
@@ -3667,8 +3736,8 @@ function verify(state) {
     const msZhNote = extractNodes(state.source)['picks.momasong.note'] || '';
     if (!/QQ 音乐与网易云都没有这条视频/.test(msZhNote) || !/四语都直挂 Netmarble 官方 YouTube/.test(msZhNote))
       errors.push('zh: momasong note 须说明大陆无此视频、四语直挂官方 YouTube');
-    /* 中文源禁 YouTube：独岛政治议题卡 + momasong 官方宣传 MV 卡两个整卡白名单外一律禁挂。 */
-    const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MS_CARD_RE, '');
+    /* 中文源禁 YouTube：独岛政治议题卡 + momasong 官方宣传 MV 卡 + AI 创作视频卡，三个整卡白名单外一律禁挂。 */
+    const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MS_CARD_RE, '').replace(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/, '');
     for (const link of ['https://youtu.be/', 'youtube.com/watch'])
       if (afterRemove.includes(link)) errors.push('zh: 白名单外仍出现 YouTube -> ' + link);
     for (const lang of LANGS) {
@@ -4301,7 +4370,7 @@ const faults = [
     delete s.dict.ja.html['picks.one.imageCredit'];
   } },
   { name: 'chain credit note removed from Chinese source', mutate: s => {
-    s.source = s.source.replace(/data-i18n="picks\.chain\.credit">[^<]*<\/p>/, '');
+    s.source = s.source.replace(/<span class="picks-chain-credit" data-i18n="picks\.chain\.credit">[^<]*<\/span>/, '');
   } },
   { name: 'chain credit text reverted to generic', mutate: s => {
     s.source = s.source.replace(CHAIN_CREDIT_ZH, '仅仅推荐');
@@ -5408,6 +5477,41 @@ const faults = [
   } },
   { name: 'psy note drops same-artist disclosure', mutate: s => {
     s.source = s.source.replace('两首歌都是同一歌手 PSY 的官方 MV', '两首歌来自不同歌手');
+  } },
+  /* 2026-12-04 Crayon Pop / AI 视频 / AI badge 专项 */
+  { name: 'crayonpop QQ MV link swapped', mutate: s => {
+    s.source = s.source.replace('y.qq.com/n/ryqq_v2/mv/w0016pwl1wi', 'y.qq.com/n/ryqq_v2/mv/AAAAAAAAAAA');
+  } },
+  { name: 'crayonpop English YouTube swapped', mutate: s => {
+    s.pages.en = s.pages.en.replace('https://youtu.be/yMqL1iWfku4', 'https://youtu.be/AAAAAAAAAAA');
+    s.dict.en.html['picks.crayonpop.actions'] = s.dict.en.html['picks.crayonpop.actions'].replace('https://youtu.be/yMqL1iWfku4', 'https://youtu.be/AAAAAAAAAAA');
+  } },
+  { name: 'crayonpop note drops dance-version disclosure', mutate: s => {
+    s.source = s.source.replace('其他地区用 YouTube 官方舞蹈版（안무버전），两版画面不同。', '其他地区用 YouTube。');
+  } },
+  { name: 'aivideo YouTube swapped', mutate: s => {
+    s.source = s.source.replace('https://youtu.be/VLhBeXzLmM8', 'https://youtu.be/AAAAAAAAAAA');
+  } },
+  { name: 'aivideo drops AI badge', mutate: s => {
+    s.source = s.source.replace('<span class="ai-badge">AI</span><span class="ai-badge-text" data-i18n="picks.aivideo.badgeText">', '<span class="ai-badge-text" data-i18n="picks.aivideo.badgeText">');
+  } },
+  { name: 'aivideo badge claims official MV', mutate: s => {
+    s.source = s.source.replace('AI 创作 · 非官方发行', '官方 MV');
+  } },
+  { name: 'aivideo note drops unofficial-release disclosure', mutate: s => {
+    s.source = s.source.replace('AI 创作、未正式发行，故不标注「官方 MV」。', '');
+  } },
+  { name: 'aivideo YouTube carries si tracking', mutate: s => {
+    s.source = s.source.replace('https://youtu.be/VLhBeXzLmM8"', 'https://youtu.be/VLhBeXzLmM8?si=x"');
+  } },
+  { name: 'AI badge style removed from CSS', mutate: s => {
+    s.css = s.css.replace('background: #6A1B9A; border: 1px solid #4A148C;', 'background: transparent; border: none;');
+  } },
+  { name: 'hangroove AI badge removed', mutate: s => {
+    s.source = s.source.replace('<span class="ai-badge">AI</span><span class="ai-badge-text" data-i18n="picks.hangroove.badgeText">', '<span class="ai-badge-text" data-i18n="picks.hangroove.badgeText">');
+  } },
+  { name: 'chain credit AI badge removed', mutate: s => {
+    s.source = s.source.replace('<span class="picks-chain-ai-badge" data-i18n="picks.chain.aiBadge">AI 生成</span> ', '');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
