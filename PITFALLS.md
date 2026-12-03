@@ -1078,3 +1078,13 @@
 - **坑 2（新增 i18n 的 actions 照抄中文）**：给 crayonpop 补 en/ja/ko 键时，我先写成 QQ 音乐链接（照抄中文 actions），校验立刻判红「外文页大陆链接泄漏」。外文页 actions 必须是 YouTube 舞蹈版 `yMqL1iWfku4`，与主卡视频一致；中文才是 QQ 音乐 `w0016pwl1wi`。
 - **坑 3（改 DOM 结构漏改故障注入）**：把 `picks.chain.credit` 从 `<p data-i18n>` 拆成 `<span data-i18n>` 后，两条老注入的 mutate 正则（`/data-i18n="picks\.chain\.credit">[^<]*<\/p>/`）失配，`SELF-TEST` 出现 `! self-test missed`。**改 DOM 结构必须同步检查所有 mutate 该节点的注入串**。
 - **AI 标记设计**：站长要「单独给一个 AI 标记、清晰可见」，做法是新 CSS `.ai-badge` 紫色药丸（`background:#6A1B9A` + 白字）+ `.ai-badge-text` 文案，四处覆盖 AI 视频卡 / hangroove / 独岛 / 链游声明。独岛卡 `data-zh-only` 外文页没有，故 badge 数量断言要分语言：zh≥3、外文≥2。AI 未发行内容一律不写「官方 MV」，如实标注 AI 创作。
+
+## 139. 查 MV 别只看搜索接口；用户给的 YouTube 要先验频道再决定用不用
+
+- **坑 1（QQ 音乐搜索接口变了）**：`c.y.qq.com/soso/fcgi-bin/client_search_cp` 现在的结果里 `mv` 字段恒为 `None`，照旧口径会误判「全都没有 MV」。正确做法：拿 `songid` 再打 `https://c.y.qq.com/v8/fcg-bin/fcg_play_single_song.fcg?songid=<id>&format=json`，读 `data[0].mv.vid`；有 vid 还要抓 `y.qq.com/n/ryqq_v2/mv/<vid>` 的 `<title>` / description 确认歌名和歌手。本次据此拿到 Apink `t001962cjk2`、李昇基 `d0013qi15gz`、Rain `9TmcPIYxyz9`，三页标题都对得上。
+- **坑 2（网易云 MV 搜索端点写错）**：`/api/search/get/web?type=1004` 返回 `{"code":400}`；可用的是 `https://music.163.com/api/search/get?s=<关键词>&type=1004`，再从 `result.mvs` 里按歌手逐一核对。搜「2PM Tik Tok」只出 Kesha 同名曲，搜「투피엠 틱톡」`mvCount=0`，才算真没有。
+- **坑 3（站长早已提醒的「瞎几把上传」）**：用户给的 `h1lYgqtxcWU` 标题带 `[Han & Eng]`，实际是 KookieCane13 粉丝做的字幕音频，`shortDescription` 里自己写了 non-profit disclaimer；不是 MV。YouTube 搜索找到 RAIN 官方频道 `zlm7v_e8Mt8`，但那也是唱片公司自动音频频道（描述含 `Provided to YouTube by JYP Entertainment`），照样不是 MV——最后如实写「官方音频频道版本，不是 MV」。`0TpU6zoLSfc` 是 NeoYayoiza 写 `Credit clip from cass.co.kr. Edited by me.` 的粉丝剪辑，没有官方频道版本可换，就照实标「非官方频道转载的广告 MV 剪辑，不是综艺节目」。
+- **规矩**：用户给 YouTube 链接时的核对顺序：oembed/页面 `<title>` 拿歌名 → 抓 watch 页 JSON 拿 `author` / `uploadDate` / `shortDescription` → 判断官方 MV / 舞台 / 粉丝剪辑 / 音频 → 有官方频道版本就替换，没有就保留用户链接但把真实性质写进 note。不要为了「看起来是 MV」把粉丝视频硬说成官方。
+- **机器强制**：`verify-i18n.mjs` 为六张卡锁住中文链接类型（有 MV 走 `/mv/`、没 MV 走 `playsong.html?songid=` 且 note 必含「听歌」）、外文 YouTube ID、四语互注词、非 MV / 非综艺声明、QQ 飞车曲目词；新增 10 组故障注入全判红，`SELF-TEST 494→504`。
+- **菜单延迟的坑**：站长说「400ms 还是不够，容易打滑」时，不能把二级菜单也一起改——二级原来 400ms 没被投诉，三级单独放宽到 900ms；断言已按 `var games = ...` 切段，各锁各的数值，故障注入验证「三级退回 400」必判红。
+- **截图验收的坑**：Edge 无头 `--screenshot` 直接带 `#picks-kpop` 锚点会输出整屏空白（截到布局前的滚动位置）。可靠做法：临时从 `index.html` 抽出音乐网格生成独立预览 HTML、`loading="lazy"` 全改 `eager`，用 `--window-size=1440,30000` / `390,30000` 整屏截图，截完删临时文件。本次桌面/手机逐卡肉眼验收，六卡无溢出、无重叠。

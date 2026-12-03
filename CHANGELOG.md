@@ -2,6 +2,15 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-04 · 74a2175 · Ailee / Apink 同名曲互注 + QQ 飞车四曲；三级菜单延迟放宽到 900ms
+
+- 站长给两支同歌名视频（`hspqQuuuGIw` = Apink《NoNoNo》1theK 官方 MV；`6RXlK7x8eJc` = Ailee《No No No》MBCkpop 的 2013-07-24《Show Champion》舞台），要求「ailee 给 apink 备注，apink 的卡片给 ailee 备注」，并确认国内可能没有 MV。实查：Apink 有 QQ 官方 MV `t001962cjk2`，Ailee 无 MV，中文页挂 QQ 单曲页 `songid=4965851`；四语 note 都写明同名但不同歌手/不同旋律、Ailee 视频是舞台不是 MV。发行日期 Apink 2013-07-05、Ailee 2013-07-12，按日期降序分插 study 前后。
+- 站长给四支「QQ 飞车」YouTube，要求中文 QQ 音乐→网易云→音乐页面，并提醒核对「瞎几把上传」的视频。逐条核对：2PM《Tik Tok》`0TpU6zoLSfc` 是 NeoYayoiza 转载的 Cass Beer 广告 MV 剪辑（非官方、但确是广告 MV，不是综艺），QQ/网易云都无 MV，中文挂 QQ 单曲页 `songid=106001351`；李昇基《정신이 나갔었나봐》`NaoZ70RMjC8` 是 1theK 官方 MV，QQ `d0013qi15gz`（2010-08-04）；Rain《하루도》用户给的 `h1lYgqtxcWU` 是粉丝字幕音频，改用唱片公司官方音频频道 `zlm7v_e8Mt8`，中文挂 QQ 单曲页 `songid=105788099`（2006-10-13）；Rain《I'm Coming》`yguo9JtpP8w` 是 RAIN 官方频道 MV，QQ `9TmcPIYxyz9`（2006-09-21）。四语都按发行日降序：2010-08-04 → 2010-01-12 → 2006-10-13 → 2006-09-21。
+- 新增六张标准两栏卡与六张封面（`mv-apinknono.jpg` / `mv-aileenono.jpg` / `mv-losingmymind.jpg` / `mv-twopmtiktok.jpg` / `mv-notasingleday.jpg` / `mv-imcoming.jpg`），四语键、imageAlt 与 slug 驱动表全接齐。外文页 actions 一律 YouTube（去 `si=`），中文页无 YouTube。
+- 站长反馈「玩游戏那个延迟还是不够，容易打滑」：三级菜单单独从 400ms 放宽到 **900ms**（二级保持 400ms），app.js 注释与 verify 分段断言同步改，故障注入改为「三级退回 400」判红。
+- 站长问网易云 `mv?id=10799469` 要不要评级：核实为 FIESTAR《아무것도 몰라요（I Don't Know）》2013-10-31 官方 MV，普通复古舞曲内容，没有需要年龄提示的镜头，不加 18禁 一类标记；现有 FIESTAR 卡保持不动。
+- 校验：`VERIFY OK 682 translated nodes / 106 translated attributes`，`SELF-TEST 504/504`（新增 10 组注入：中文 MV 链接换 YouTube、Ailee 单曲页换 MV 页、四语互注删除、综艺声明删除、非 MV 标记删除、QQ 飞车标记删除、外文 YouTube 换错、日期抹除、排序串位、三级延迟回退）。桌面 1440 与手机 390 的音乐网格独立预览截图逐卡肉眼验收，六张新卡图文完整、无溢出或重叠。
+
 ## 2026-12-04 · e53c4d1 · 新建 Crayon Pop 卡 + AI 视频卡，全站 AI 内容加醒目徽章
 
 - 站长给 `yMqL1iWfku4`（Crayon Pop《빠빠빠 Bar Bar Bar》官方舞蹈版），声明「以后国内源由我核实」。oembed 确认歌手歌名；QQ 音乐搜到官方 MV `w0016pwl1wi`（原版，2013-06-26 页面标注），新建 `crayonpop` 卡：中文 QQ 音乐官方 MV、en/ja/ko YouTube 舞蹈版（안무버전），note 写明「两版画面不同」，发行日期按韩国 2013-06-20。按日期降序插 study 与 jeonwondiary 之间，接入 7 张 slug 表。
