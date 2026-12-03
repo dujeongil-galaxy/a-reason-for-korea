@@ -1071,3 +1071,10 @@
 - **坑**：新建 PSY 卡（`9e289be`）时，`index.html` 加卡 + i18n 四语补齐后，verify 仍会失败——因为 `scripts/verify-i18n.mjs` 里有 7 处 slug 驱动的表必须同步：`KPOP_SLUGS`、`KPOP_IMAGE`、`KPOP_ZH_LINK`、`KPOP_YT_ID`、`MUSIC_DATE`、`MUSIC_DATE_TEXT`、`SORT_RULES.music.order/year`。其中 `SORT_RULES.order` 是**全量相等比对**（不是包含即可），漏一个 slug 直接判红；`MUSIC_DATE_TEXT` 里的日期要求四语页面都出现该字符串，写进 desc/note 就必须在四语都写。
 - **日期降序**：PSY《Gangnam Style》2012-07-15 排在 daybyday 2012-07-03 之前。日期字符串比较，`'2012-07' < '2012-07-03'` 会误判降序失败，必须写全 `YYYY-MM-DD`。
 - **机器强制**：新卡专项断言用 `<a class="pick-link pick-link-(?:featured|secondary)"` 正则——主按钮是 featured、次按钮是 secondary，写死 secondary 会漏掉主按钮而误判。6 组故障注入（互换两个 QQ 链接／换外文 YouTube ID／中文挂 YouTube／note 删同歌手说明等）确认判红，`SELF-TEST 477→483`。
+
+## 138. 中文源 YouTube 白名单是「整卡三项」；新增 AI 卡必须四处标记；i18n actions 别按中文照抄
+
+- **坑 1（中文源 YouTube 白名单漏项）**：新增 AI 视频卡（`aivideo`）走 momasong 模式——国内无收录、四语直挂原频道 YouTube。中文源禁 YouTube 的断言有**三处**：顶层 `sourceNoExceptions`（购买链接检查）、momasong 专项 `afterRemove`、以及 DOKDO 卡的整卡正则。必须把新卡整卡正则 `AI_VIDEO_CARD_RE_TOP` 同时加进这三处的 `.replace(...)` 剥除链，漏一处就判红。例外一律按「整卡」锁定，不按域名放行。
+- **坑 2（新增 i18n 的 actions 照抄中文）**：给 crayonpop 补 en/ja/ko 键时，我先写成 QQ 音乐链接（照抄中文 actions），校验立刻判红「外文页大陆链接泄漏」。外文页 actions 必须是 YouTube 舞蹈版 `yMqL1iWfku4`，与主卡视频一致；中文才是 QQ 音乐 `w0016pwl1wi`。
+- **坑 3（改 DOM 结构漏改故障注入）**：把 `picks.chain.credit` 从 `<p data-i18n>` 拆成 `<span data-i18n>` 后，两条老注入的 mutate 正则（`/data-i18n="picks\.chain\.credit">[^<]*<\/p>/`）失配，`SELF-TEST` 出现 `! self-test missed`。**改 DOM 结构必须同步检查所有 mutate 该节点的注入串**。
+- **AI 标记设计**：站长要「单独给一个 AI 标记、清晰可见」，做法是新 CSS `.ai-badge` 紫色药丸（`background:#6A1B9A` + 白字）+ `.ai-badge-text` 文案，四处覆盖 AI 视频卡 / hangroove / 独岛 / 链游声明。独岛卡 `data-zh-only` 外文页没有，故 badge 数量断言要分语言：zh≥3、外文≥2。AI 未发行内容一律不写「官方 MV」，如实标注 AI 创作。

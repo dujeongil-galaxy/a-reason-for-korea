@@ -2,6 +2,12 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-04 · e53c4d1 · 新建 Crayon Pop 卡 + AI 视频卡，全站 AI 内容加醒目徽章
+
+- 站长给 `yMqL1iWfku4`（Crayon Pop《빠빠빠 Bar Bar Bar》官方舞蹈版），声明「以后国内源由我核实」。oembed 确认歌手歌名；QQ 音乐搜到官方 MV `w0016pwl1wi`（原版，2013-06-26 页面标注），新建 `crayonpop` 卡：中文 QQ 音乐官方 MV、en/ja/ko YouTube 舞蹈版（안무버전），note 写明「两版画面不同」，发行日期按韩国 2013-06-20。按日期降序插 study 与 jeonwondiary 之间，接入 7 张 slug 表。
+- 站长给 `VLhBeXzLmM8`（도깨비비트《인간이 되라》），指明「这个也是 AI，推上去」。实测频道 2026-11-28 上传、4:43；QQ 音乐/网易云搜不到该视频（同名曲是 2007 乌龟组合，无关），确认国内无收录。新建 `aivideo` 卡，照 momasong 做 grid 外独立卡 + 中文源 YouTube 整卡白名单，四语直挂原频道；文案写明「AI 创作 · 非官方发行」、不冒充官方 MV。
+- 站长要求「其他的该给 AI 标记的，单独给一个 AI 标记，要求清晰可见」。新增 `.ai-badge` 紫色高对比药丸 + `.ai-badge-text` 文字，四处覆盖：AI 视频卡（AI 创作·非官方发行）、hangroove（AI 参与制作）、独岛卡（AI 整理歌词）、链游声明（AI 生成）；四语同步。verify 补 AI badge CSS/HTML 断言与专项链接锁，`SELF-TEST 483→494`（11 组新注入全判红）。封面 `assets/mv-crayonpop.jpg` / `assets/mv-dokkaebi.jpg`（均 1280×720 官方缩略图）。
+
 ## 2026-12-04 · 9e289be · 新建 PSY 卡（Gangnam Style / KOREA），同一歌手双曲
 
 - 站长给两支官方频道视频（`9bZkp7q19f0` Gangnam Style、`rpYq1lSce1U` KOREA），要求自己去 QQ 音乐找 MV、同步、推送，强调「同一歌手」。oembed 实测两支均 PSY（싸이）官方频道，确认同歌手。
