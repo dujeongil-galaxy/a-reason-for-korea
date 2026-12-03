@@ -3537,6 +3537,24 @@ function verify(state) {
       !state.readmeDetail.includes('## 记账明细（原文归档）'))
     errors.push('README-细则.md: 归档的四段全文（内容边界/aff/校验/记账）不完整');
 
+  /* 2026-12-03：README 的当前态说明必须跟站点路径层 jp→ja 同步。
+     只锁当前态的四处（网址表 / 短标签 / 文件结构 / i18n 注释），
+     记账段落里描述旧路径的历史文字不动。 */
+  if (!state.readme.includes('https://dujeongil-galaxy.github.io/a-reason-for-korea/ja/'))
+    errors.push('README: 四语网址表的日文页必须指 ja/');
+  if (state.readme.includes('a-reason-for-korea/jp/'))
+    errors.push('README: 四语网址表仍写 jp/，未跟站点路径层同步');
+  if (!state.readme.includes('CN / EN / JA / KR'))
+    errors.push('README: 短标签说明必须写 CN / EN / JA / KR');
+  if (state.readme.includes('CN / EN / JP / KR'))
+    errors.push('README: 短标签说明仍写 JP，未跟手机端徽标同步');
+  if (!state.readme.includes('ja/index.html'))
+    errors.push('README: 文件结构缺 ja/index.html');
+  if (state.readme.includes('jp/index.html'))
+    errors.push('README: 文件结构仍写 jp/index.html');
+  if (!state.readme.includes('en/ja/ko 译文'))
+    errors.push('README: i18n.js 注释须写 en/ja/ko 译文');
+
   /* 2026-12-02 站长新增两张视频卡：
      ① Trouble Maker 中文字幕版 → K-pop 区：QQ MV vid 播放受限，中文页退网易云官方 MV 5234，
         外文页挂用户给的 YouTube jXmVh1taBYM（去 si）；按 2011-12-01 发行日排序。
@@ -5274,6 +5292,18 @@ const faults = [
   } },
   { name: 'audition zh note drops Taiwan server URL', mutate: s => {
     s.source = s.source.replace('台服官网 au.mangot5.com（日文页在用）', '台服官网（日文页在用）');
+  } },
+  { name: 'README ja URL back to jp', mutate: s => {
+    s.readme = s.readme.replace('a-reason-for-korea/ja/', 'a-reason-for-korea/jp/');
+  } },
+  { name: 'README short label back to JP', mutate: s => {
+    s.readme = s.readme.replace('CN / EN / JA / KR', 'CN / EN / JP / KR');
+  } },
+  { name: 'README file structure back to jp/index.html', mutate: s => {
+    s.readme = s.readme.replace('ja/index.html', 'jp/index.html');
+  } },
+  { name: 'README i18n comment back to en/jp/ko', mutate: s => {
+    s.readme = s.readme.replace('en/ja/ko 译文', 'en/jp/ko 译文');
   } },
 ];
 /* 故障注入用：只改某张卡 actions 里的片段（dict 与生成页同时改，避免只改一半）。 */
