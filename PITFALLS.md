@@ -1098,3 +1098,13 @@
 - **坑 3（断言写太紧）**：`decoding=async` 数量断言要把档案页无 `loading="lazy"` 的那张 `<img>` 也算进去；外文页 source 路径是 `../assets/`，断言正则别写成只认 `assets/`。
 - **机器强制**：新增 4 组故障注入（中文源删一个 WebP source、外文页删一个 source、删 async、删 WebP 实体文件）全部判红，`SELF-TEST 504→508`。
 - **验收**：中文与英文页 1440 宽整屏截图肉眼确认无破图；`VERIFY OK 682 nodes / 106 attrs`。
+
+## 141. 年龄门槛弹窗：只判年龄、不核验不存储
+
+- **站长决策路径**：先问「要不要评级」，我看封面说「不用」→ 站长指出评论区+画面确有性暗示 → 我改口建议提示徽章 → 站长问韩国/中国台湾分级 → 定 15+。**教训：判断内容是否需提示，必须看评论 + 全片抽帧，不能只看标题封面**。网易云评论接口 threadId 是页面 `data-tid` 的 `R_MV_5_<id>`，不是 `R_MV_<id>`，写错返回 0 条。
+- **实现**：FIESTAR 卡加红色 `.age-badge`（15+）+ `.age-badge-row`；MV 链接加 `data-age-gate="fiestar"`，app.js 独立 IIFE 拦截点击（preventDefault）→ 打开 `#fiestar-age-modal` → 提交时 `parseBirth` 校验 → `isOldEnough` 判定 → 通过 `window.open(href, '_blank', 'noopener,noreferrer')`。用 `Date.UTC` 避免本地时区把生日推到前一天。
+- **坑 1（不核验不存储）**：站长明确「不进行真实性验证」，所以只按输入数字算，不联网、不查身份、不写 localStorage；校验里专门断言 ageJs 段不含 `localStorage|sessionStorage|fetch|XMLHttpRequest`。
+- **坑 2（老注入失配）**：app.js 新增第二处 `if (e.key === 'Escape') {` 后，老注入 `"if (e.key === 'Escape') {"` 只改到第一处，未触发漏判；改成 `split().join()` 全量替换。CSS 新增 `.age-modal-cancel/.submit` 的 `min-height:44px` 后，老注入 `.replace('min-height: 44px;', ...)` 改到 age-modal 那条而非 review-modal-done；改成精确正则 `(\.review-modal-done\s*\{[^}]*min-height:/s*)44px`。**加同类代码后必须回头检查老故障注入的 mutate 串是否仍唯一命中目标**。
+- **坑 3（跨行 mutate 在 CRLF 失配）**：注入用 `\n` 拼的跨行串替换 app.js 不生效（Windows CRLF），改用正则 `\s*` 跨行匹配。
+- **坑 4（断言过松）**：`e.preventDefault()` 在提交 handler 也有，只查全局会漏判删掉 gate 那处的情况；断言须锁定 `var gate = ...closest('[data-age-gate]'); if (gate) { e.preventDefault()` 这段。
+- **机器强制**：新增 13 组注入，`SELF-TEST 504→521`，全判红。
