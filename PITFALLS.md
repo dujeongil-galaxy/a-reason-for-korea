@@ -1140,3 +1140,10 @@
 - **校验口径**：`AGE_MARK`/`BADGE_MARK` 四语改成 `{zh:'18+', en:'18+', ja:'18+', ko:'19+'}`；韩文页断言要同时检查「有 19+」和「没有 18禁/19금/18+」——只查「包含期望值」时，旧的 `19금` 还在也能蒙混过关。
 - **旧注入要跟着改**：指向 `18禁：歌词含…`、`19금(19禁)`、`>18禁</span>`、`>19금</span>` 的注入目标已不存在，故障注入会静默失效（不判红也显示 OK）。同步更新目标串，并补 3 组「旧格式回潮」注入，`SELF-TEST 546→549` 全判红。
 - **通用教训**：改「文案格式」这类跨语言改动，先 `grep` 出全部出现位置逐项决定改不改，再让校验的注入目标跟着新文案走；注入没判红就等于没校验。
+
+## 146. 仓库改名 = Pages 域名后缀改，全站引用要一次扫净
+
+- GitHub Pages 项目站路径 `/xxx/` 就是仓库名，改后缀只能改仓库名（`github.com/owner/新名` API PATCH），本地 `git remote set-url` 同步；旧 Pages 路径直接 404，不像仓库页会重定向。
+- 旧 slug 不只在 URL 里：本仓 121 处，除 canonical/og:url/hreflang/sitemap/robots/README 外，还藏在专题页、`assets/i18n.js` 的正文说明（「(a-reason-for-korea) 留存」）、CHANGELOG/PITFALLS 的历史记录、校验脚本的故障注入目标串，以及 `.workbuddy/memory/MEMORY.md` 标题。只替换域名前缀会漏。
+- **注入目标串也要跟着换**：`verify-i18n.mjs` 里指向旧域名字符串的注入若不同步替换，会找不到目标而静默失效——表面 `SELF-TEST` 全过，实际那条断言没人测。新增 5 组「旧 slug 回潮」注入（canonical/生成页/sitemap/robots/README），`SELF-TEST 549→554` 全判红。
+- **浏览器验收的 oldSlug 判断要排除本地路径**：`file://D:/.../a-reason-for-korea/` 会让整页 HTML 字符串误判含旧 slug；只查 `href="…旧slug"` / `content="…旧slug"` 才是页面内容。

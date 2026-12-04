@@ -2,6 +2,14 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-04 · 8462c49 · 仓库改名 why-i-like-korea，全站域名后缀同步
+
+- 站长要求优化仓库名，并明确这次改动会同步改域名后缀。选 `why-i-like-korea`：正是四语 SEO 已定的核心长尾「为什么喜欢韩国」/ `Why I Like Korea`，比旧名 `a-reason-for-korea` 更短、可直接收录。
+- GitHub API PATCH 改名，本地 remote 同步；全站 121 处旧 slug 替换（四语页、两个专题页、i18n 正文、构建/校验脚本、sitemap、robots、README、CHANGELOG/PITFALLS、项目记忆）。
+- 校验新增「旧 slug 全站清零」断言（源码/生成页/专题页/sitemap/robots/README 分组）与 5 组回潮注入，`SELF-TEST 549→554` 全判红；`VERIFY OK 701 nodes / 108 attrs`。
+- 浏览器四语核对 canonical / og:url / hreflang 全部指向新域名、无旧 slug、0 控制台错误；新 Pages 200，旧路径 404。
+- README 精简：SEO 段去掉历史经过、提交身份段压成摘要，行数从 124 降到 118；「最近一笔」回填真实哈希。同批推送之前 4 个未推提交（9870893 / e76ee87 / bd2d5bb / 7b86099）。
+
 ## 2026-12-04 · bd2d5bb · GIRLCRUSH 分级标记统一为 18+/19+
 
 - 站长发截图：「一个是 15+，一个是 18禁，你统一不行吗，这里改 18+ 韩语同步 19+」。FIESTAR 徽章是 `15+`，GIRLCRUSH 却是 `18禁`/`19금`，格式不一致。
