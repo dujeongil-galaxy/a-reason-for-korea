@@ -68,6 +68,7 @@ window.SITE_I18N = {
       'picks.drama3.reviewCloseAria': '关闭弹窗',
       'picks.universe.reviewCloseAria': '关闭弹窗',
       'picks.fiestar.ageModalCloseAria': '关闭弹窗',
+      'picks.girlcrush.ageModalCloseAria': '关闭年龄确认弹窗',
       'picks.gtaarmy.imageAlt': 'SNL Korea《GTA 국군》中字搬运视频缩略图：三名穿军装戴头盔的演员',
       'picks.catallena.imageAlt': 'Orange Caramel《까탈레나（Catallena）》官方 MV 缩略图',
       'picks.fiestar.imageAlt': 'FIESTAR《아무것도 몰라요（I Don’t Know）》官方 MV 缩略图',
@@ -128,7 +129,10 @@ window.SITE_I18N = {
       'copy.suffix': '\n—— 哈韩，也要有一个理由 · 这个世界不能没有小猫',
       'picks.fiestar.ageDenied': '未满 15 岁，按本站的 15+ 提示，暂不跳转观看。',
       'picks.fiestar.ageInvalid': '请填写有效的出生年月日（年份 1900–今年，月 1–12，日 1–31）。',
-      'picks.fiestar.ageFuture': '出生日期不能晚于今天。'
+      'picks.fiestar.ageFuture': '出生日期不能晚于今天。',
+      'picks.girlcrush.ageInvalid': '请填写有效的出生年月日（年份 1900–今年，月 1–12，日 1–31）。',
+      'picks.girlcrush.ageFuture': '出生日期不能晚于今天。',
+      'picks.girlcrush.ageDenied': '未满本站标注的年龄（本页 18禁），暂不跳转观看。'
     }
   },
 
@@ -462,7 +466,7 @@ window.SITE_I18N = {
       'picks.girlcrush.imageCredit': 'Image: color-coded lyrics video thumbnail on YouTube (InsomniaZen, unofficial)',
       'picks.girlcrush.title': 'GIRL CRUSH (걸크러쉬) — 오빠 나 믿지? (Oppa, Do You Trust Me?)',
       'picks.girlcrush.desc': 'Digital single released 2023-02-05 by GIRL CRUSH, the last release with Taeri and the first with Hayun. The lyrics carry adult suggestions.',
-      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/F_06BQXvij0" target="_blank" rel="noopener noreferrer">Watch the lyrics video on YouTube</a>',
+      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/F_06BQXvij0" data-age-gate="girlcrush" target="_blank" rel="noopener noreferrer">Watch the lyrics video on YouTube (18+)</a>',
       'picks.girlcrush.note': 'Listen on QQ Music in mainland China; elsewhere watch the color-coded lyrics video on YouTube. 18+ (adults only): lyrics contain adult suggestions, not for minors. Released 2023-02-05.',
       'picks.minnie.label': 'Korean music · 2023',
       'picks.minnie.imageCredit': 'Image: making-of MV thumbnail on YouTube (DanalEntertainment)',
@@ -506,6 +510,13 @@ window.SITE_I18N = {
       'picks.fiestar.ageModalDay': 'Day',
       'picks.fiestar.ageModalCancel': 'Cancel',
       'picks.fiestar.ageModalSubmit': 'Confirm and watch',
+      'picks.girlcrush.ageModalTitle': 'Age check - 18+',
+      'picks.girlcrush.ageModalDesc': 'The lyrics contain adult suggestions. This site marks this release 18+ on the Chinese, English and Japanese pages, and 19+ on the Korean page under Korean standards. Enter your birth date to confirm your age. We do not verify identity or store what you enter.',
+      'picks.girlcrush.ageModalYear': 'Birth year',
+      'picks.girlcrush.ageModalMonth': 'Month',
+      'picks.girlcrush.ageModalDay': 'Day',
+      'picks.girlcrush.ageModalCancel': 'Cancel',
+      'picks.girlcrush.ageModalSubmit': 'Confirm and watch',
       'picks.fourminute.label': 'Korean music · 2013',
       'picks.fourminute.imageCredit': 'Image: Traditional-Chinese subtitled video thumbnail on YouTube (非正式频道, unofficial)',
       'picks.fourminute.title': '4MINUTE (포미닛) — 이름이 뭐예요? (What\'s Your Name?)',
@@ -879,6 +890,7 @@ window.SITE_I18N = {
       'picks.universe.reviewCloseAria': 'Close the popup',
       'picks.drama3.reviewCloseAria': 'Close the popup',
       'picks.fiestar.ageModalCloseAria': 'Close the age check popup',
+      'picks.girlcrush.ageModalCloseAria': 'Close the age check popup',
       'picks.gtaarmy.imageAlt': 'Thumbnail of a Chinese-subtitled SNL Korea GTA 국군 clip: three performers in military uniforms and helmets',
       'picks.catallena.imageAlt': 'Orange Caramel 〈Catallena〉 official MV thumbnail',
       'picks.fiestar.imageAlt': 'FIESTAR 〈I Don’t Know〉 official MV thumbnail',
@@ -942,7 +954,10 @@ window.SITE_I18N = {
       'copy.suffix': '\n— Liking Korea Needs a Reason · The World Needs Cats',
       'picks.fiestar.ageDenied': 'Under 15 by the date entered; this site\'s 15+ rating blocks the redirect.',
       'picks.fiestar.ageInvalid': 'Enter a valid birth date (year 1900–this year, month 1–12, day 1–31).',
-      'picks.fiestar.ageFuture': 'Birth date cannot be in the future.'
+      'picks.fiestar.ageFuture': 'Birth date cannot be in the future.',
+      'picks.girlcrush.ageInvalid': 'Enter a valid birth date (year 1900-this year, month 1-12, day 1-31).',
+      'picks.girlcrush.ageFuture': 'Birth date cannot be in the future.',
+      'picks.girlcrush.ageDenied': 'Under the age marked on this site (18+ on this page); the redirect is blocked.'
     }
   },
 
@@ -1276,7 +1291,7 @@ window.SITE_I18N = {
       'picks.girlcrush.imageCredit': '画像：YouTube カラー字幕歌詞版サムネイル（InsomniaZen チャンネル、非公式 MV）',
       'picks.girlcrush.title': 'GIRLCRUSH（걸크러쉬）— 오빠 나 믿지?（オッパ、私を信じて？ / Oppa, Do You Trust Me?）',
       'picks.girlcrush.desc': 'GIRL CRUSH が 2023-02-05 に発売したセカンドデジタルシングル。テリ最後の参加、ヘオン初参加の作品です。歌詞に成人向けの含みがあります。',
-      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/F_06BQXvij0" target="_blank" rel="noopener noreferrer">YouTube で歌詞版を見る</a>',
+      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/F_06BQXvij0" data-age-gate="girlcrush" target="_blank" rel="noopener noreferrer">YouTube で歌詞版を見る（18禁）</a>',
       'picks.girlcrush.note': '中国大陸では QQ ミュージックで試聴、それ以外は YouTube のカラー字幕歌詞版へ。18禁：歌詞に成人向けの含みがあるため、未成年者の視聴は不可。発売日 2023-02-05。',
       'picks.minnie.label': '韓国音楽 · 2023',
       'picks.minnie.imageCredit': '画像：YouTube メイキング MV サムネイル（DanalEntertainment）',
@@ -1320,6 +1335,13 @@ window.SITE_I18N = {
       'picks.fiestar.ageModalDay': '日',
       'picks.fiestar.ageModalCancel': 'キャンセル',
       'picks.fiestar.ageModalSubmit': '確認して視聴する',
+      'picks.girlcrush.ageModalTitle': '年齢確認 · 18禁',
+      'picks.girlcrush.ageModalDesc': 'この曲の歌詞には成人向けの含みがあります。当サイトでは中国語・英語・日本語ページは 18禁、韓国語ページは韓国の基準で 19금 と表示しています。生年月日を入力して年齢を確認してください。本人確認も入力内容の保存も行いません。',
+      'picks.girlcrush.ageModalYear': '生まれた年',
+      'picks.girlcrush.ageModalMonth': '月',
+      'picks.girlcrush.ageModalDay': '日',
+      'picks.girlcrush.ageModalCancel': 'キャンセル',
+      'picks.girlcrush.ageModalSubmit': '確認して視聴する',
       'picks.fourminute.label': '韓国音楽 · 2013',
       'picks.fourminute.imageCredit': '画像：YouTube 繁体字字幕版動画サムネイル（颩邦斯 チャンネル、非公式）',
       'picks.fourminute.title': '4MINUTE（포미닛）— 이름이 뭐예요?（名前は何？ / What\'s Your Name?）',
@@ -1694,6 +1716,7 @@ window.SITE_I18N = {
       'picks.universe.reviewCloseAria': 'ポップアップを閉じる',
       'picks.drama3.reviewCloseAria': 'ポップアップを閉じる',
       'picks.fiestar.ageModalCloseAria': '年齢確認のポップアップを閉じる',
+      'picks.girlcrush.ageModalCloseAria': '年齢確認のポップアップを閉じる',
       'picks.gtaarmy.imageAlt': 'SNL Korea「GTA 국군」中文字幕動画のサムネイル：軍服とヘルメット姿の三人',
       'picks.catallena.imageAlt': 'オレンジキャラメル「까탈레나（カタレナ）」公式 MV サムネイル',
       'picks.fiestar.imageAlt': 'フィエスタ「아무것도 몰라요（何も知らない）」公式 MV サムネイル',
@@ -1757,7 +1780,10 @@ window.SITE_I18N = {
       'copy.suffix': '\n—— 韓国が好きなら、理由も欲しい · 世界に猫は欠かせない',
       'picks.fiestar.ageDenied': '入力された日付では 15 歳未満です。当サイトの 15+ 表示により、視聴ページへ移動しません。',
       'picks.fiestar.ageInvalid': '有効な生年月日を入力してください（年は 1900〜今年、月は 1〜12、日は 1〜31）。',
-      'picks.fiestar.ageFuture': '生年月日は今日より未来にできません。'
+      'picks.fiestar.ageFuture': '生年月日は今日より未来にできません。',
+      'picks.girlcrush.ageInvalid': '有効な生年月日を入力してください（年は 1900〜今年、月は 1〜12、日は 1〜31）。',
+      'picks.girlcrush.ageFuture': '生年月日は今日より未来にできません。',
+      'picks.girlcrush.ageDenied': '当サイトの表示年齢（このページでは 18禁）に達していないため、移動しません。'
     }
   },
 
@@ -2091,7 +2117,7 @@ window.SITE_I18N = {
       'picks.girlcrush.imageCredit': '이미지: YouTube 컬러 자막 가사 영상 썸네일 (InsomniaZen 채널, 비공식 MV)',
       'picks.girlcrush.title': '걸크러쉬 (GIRL CRUSH) — 오빠 나 믿지? (Oppa, Do You Trust Me?)',
       'picks.girlcrush.desc': '걸크러쉬가 2023-02-05 발매한 두 번째 디지털 싱글로, 태리의 마지막 참여이자 하윤의 첫 참여작입니다. 가사에 성인용 표현이 포함되어 있습니다.',
-      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/F_06BQXvij0" target="_blank" rel="noopener noreferrer">YouTube에서 가사 영상 보기</a>',
+      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/F_06BQXvij0" data-age-gate="girlcrush" target="_blank" rel="noopener noreferrer">YouTube에서 가사 영상 보기 (19금)</a>',
       'picks.girlcrush.note': '중국 본토에서는 QQ 뮤직에서 감상하고, 그 외 지역은 YouTube 컬러 자막 가사 영상을 이용하세요. 19금(19禁): 가사에 성인용 표현이 포함되어 있어 미성년자는 시청할 수 없습니다. 발매일 2023-02-05.',
       'picks.minnie.label': '한국 음악 · 2023',
       'picks.minnie.imageCredit': '이미지: YouTube 메이킹 MV 썸네일 (DanalEntertainment)',
@@ -2135,6 +2161,13 @@ window.SITE_I18N = {
       'picks.fiestar.ageModalDay': '일',
       'picks.fiestar.ageModalCancel': '취소',
       'picks.fiestar.ageModalSubmit': '확인하고 시청하기',
+      'picks.girlcrush.ageModalTitle': '연령 확인 · 19금',
+      'picks.girlcrush.ageModalDesc': '이 곡 가사에는 성인용 표현이 포함되어 있습니다. 이 사이트에서는 중국어·영어·일본어 페이지를 18禁으로, 한국어 페이지는 한국 기준에 따라 19금으로 표시합니다. 생년월일을 입력해 연령을 확인하세요. 신원 확인이나 입력 내용 저장은 하지 않습니다.',
+      'picks.girlcrush.ageModalYear': '출생 연도',
+      'picks.girlcrush.ageModalMonth': '월',
+      'picks.girlcrush.ageModalDay': '일',
+      'picks.girlcrush.ageModalCancel': '취소',
+      'picks.girlcrush.ageModalSubmit': '확인하고 시청하기',
       'picks.fourminute.label': '한국 음악 · 2013',
       'picks.fourminute.imageCredit': '이미지: YouTube 번체 자막 영상 썸네일 (颩邦스 채널, 비공식)',
       'picks.fourminute.title': '포미닛 (4MINUTE) — 이름이 뭐예요? (What\'s Your Name?)',
@@ -2509,6 +2542,7 @@ window.SITE_I18N = {
       'picks.universe.reviewCloseAria': '팝업 닫기',
       'picks.drama3.reviewCloseAria': '팝업 닫기',
       'picks.fiestar.ageModalCloseAria': '연령 확인 팝업 닫기',
+      'picks.girlcrush.ageModalCloseAria': '연령 확인 팝업 닫기',
       'picks.gtaarmy.imageAlt': 'SNL Korea 《GTA 국군》 중국어 자막 클립 썸네일: 군복과 헬멧을 착용한 세 사람',
       'picks.catallena.imageAlt': '오렌지캬라멜 「까탈레나 (Catallena)」 공식 MV 썸네일',
       'picks.fiestar.imageAlt': '피에스타 「아무것도 몰라요 (I Don’t Know)」 공식 MV 썸네일',
@@ -2572,7 +2606,10 @@ window.SITE_I18N = {
       'copy.suffix': '\n—— 한국을 좋아하는 데도 이유는 필요하다 · 이 세상엔 고양이가 필요해',
       'picks.fiestar.ageDenied': '입력한 날짜로는 만 15세 미만입니다. 이 사이트의 15+ 표시에 따라 시청 페이지로 이동하지 않습니다.',
       'picks.fiestar.ageInvalid': '유효한 생년월일을 입력하세요(연도 1900~올해, 월 1~12, 일 1~31).',
-      'picks.fiestar.ageFuture': '생년월일은 오늘 이후로 설정할 수 없습니다.'
+      'picks.fiestar.ageFuture': '생년월일은 오늘 이후로 설정할 수 없습니다.',
+      'picks.girlcrush.ageInvalid': '유효한 생년월일을 입력하세요(연도 1900~올해, 월 1~12, 일 1~31).',
+      'picks.girlcrush.ageFuture': '생년월일은 오늘 이후로 설정할 수 없습니다.',
+      'picks.girlcrush.ageDenied': '이 사이트의 표시 연령(이 페이지에서는 19금)에 미달해 이동하지 않습니다.'
     }
   }
 };

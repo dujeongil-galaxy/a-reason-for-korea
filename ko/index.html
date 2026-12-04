@@ -899,7 +899,7 @@
             <div class="pick-poster-body">
               <h3 class="pick-title" data-i18n="picks.girlcrush.title">걸크러쉬 (GIRL CRUSH) — 오빠 나 믿지? (Oppa, Do You Trust Me?)</h3>
               <p class="pick-desc" data-i18n="picks.girlcrush.desc">걸크러쉬가 2023-02-05 발매한 두 번째 디지털 싱글로, 태리의 마지막 참여이자 하윤의 첫 참여작입니다. 가사에 성인용 표현이 포함되어 있습니다.</p>
-              <div class="pick-actions" data-i18n="picks.girlcrush.actions"><a class="pick-link pick-link-featured" href="https://youtu.be/F_06BQXvij0" target="_blank" rel="noopener noreferrer">YouTube에서 가사 영상 보기</a></div>
+              <div class="pick-actions" data-i18n="picks.girlcrush.actions"><a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/F_06BQXvij0" data-age-gate="girlcrush" target="_blank" rel="noopener noreferrer">YouTube에서 가사 영상 보기 (19금)</a></div>
               <p class="pick-note" data-i18n="picks.girlcrush.note">중국 본토에서는 QQ 뮤직에서 감상하고, 그 외 지역은 YouTube 컬러 자막 가사 영상을 이용하세요. 19금(19禁): 가사에 성인용 표현이 포함되어 있어 미성년자는 시청할 수 없습니다. 발매일 2023-02-05.</p>
             </div>
           </div>
@@ -2102,13 +2102,39 @@
       <form class="age-modal-form" data-age-form novalidate>
         <div class="age-modal-fields">
           <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalYear">출생 연도</span><input type="number" inputmode="numeric" name="year" min="1900" max="2026" placeholder="YYYY" data-age-year required></label>
-          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalMonth">월</span><input type="number" inputmode="numeric" name="month" min="1" max="12" placeholder="1–12" data-age-month required></label>
-          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalDay">일</span><input type="number" inputmode="numeric" name="day" min="1" max="31" placeholder="1–31" data-age-day required></label>
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalMonth">월</span><select name="month" data-age-month required><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalDay">일</span><select name="day" data-age-day required><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></label>
         </div>
         <p class="age-modal-error" data-age-error hidden></p>
         <div class="age-modal-foot">
           <button type="button" class="age-modal-cancel" data-age-close data-i18n="picks.fiestar.ageModalCancel">취소</button>
           <button type="submit" class="age-modal-submit" data-i18n="picks.fiestar.ageModalSubmit">확인하고 시청하기</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+
+<div class="age-modal" id="girlcrush-age-modal" hidden>
+  <div class="age-modal-backdrop" data-age-close></div>
+  <section class="age-modal-panel" role="dialog" aria-modal="true" aria-labelledby="girlcrush-age-title" aria-describedby="girlcrush-age-desc">
+    <header class="age-modal-head">
+      <h2 id="girlcrush-age-title" class="age-modal-title" data-i18n="picks.girlcrush.ageModalTitle">연령 확인 · 19금</h2>
+      <button type="button" class="age-modal-close" data-age-close data-i18n-aria-label="picks.girlcrush.ageModalCloseAria" aria-label="연령 확인 팝업 닫기">×</button>
+    </header>
+    <div class="age-modal-body">
+      <p id="girlcrush-age-desc" class="age-modal-desc" data-i18n="picks.girlcrush.ageModalDesc">이 곡 가사에는 성인용 표현이 포함되어 있습니다. 이 사이트에서는 중국어·영어·일본어 페이지를 18禁으로, 한국어 페이지는 한국 기준에 따라 19금으로 표시합니다. 생년월일을 입력해 연령을 확인하세요. 신원 확인이나 입력 내용 저장은 하지 않습니다.</p>
+      <form class="age-modal-form" data-age-form novalidate>
+        <div class="age-modal-fields">
+          <label class="age-modal-field"><span data-i18n="picks.girlcrush.ageModalYear">출생 연도</span><input type="number" inputmode="numeric" name="year" min="1900" max="2026" placeholder="YYYY" data-age-year required></label>
+          <label class="age-modal-field"><span data-i18n="picks.girlcrush.ageModalMonth">월</span><select name="month" data-age-month required><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+          <label class="age-modal-field"><span data-i18n="picks.girlcrush.ageModalDay">일</span><select name="day" data-age-day required><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></label>
+        </div>
+        <p class="age-modal-error" data-age-error hidden></p>
+        <div class="age-modal-foot">
+          <button type="button" class="age-modal-cancel" data-age-close data-i18n="picks.girlcrush.ageModalCancel">취소</button>
+          <button type="submit" class="age-modal-submit" data-i18n="picks.girlcrush.ageModalSubmit">확인하고 시청하기</button>
         </div>
       </form>
     </div>

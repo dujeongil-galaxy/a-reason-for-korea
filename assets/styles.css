@@ -743,12 +743,12 @@ body.age-modal-open { overflow: hidden; }
 .age-modal-desc { margin: 0 0 16px; font-size: 13.5px; line-height: 1.8; color: var(--ink-soft); }
 .age-modal-fields { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
 .age-modal-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-soft); }
-.age-modal-field input {
+.age-modal-field input, .age-modal-field select {
   width: 100%; min-height: 42px; padding: 8px 10px;
   border: 1px solid var(--line-strong); border-radius: 10px;
   background: var(--surface); color: var(--ink); font: 400 15px/1.4 var(--sans);
 }
-.age-modal-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.age-modal-field input:focus-visible, .age-modal-field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .age-modal-error {
   margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
   background: #FCEBEB; border: 1px solid #F09595; color: #791F1F;
@@ -769,7 +769,7 @@ body.age-modal-open { overflow: hidden; }
   .age-modal-head { padding: 14px 18px 10px; }
   .age-modal-body { padding: 14px 18px 18px; }
   .age-modal-fields { grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
-  .age-modal-field input { padding: 8px 6px; font-size: 14px; }
+  .age-modal-field input, .age-modal-field select { padding: 8px 6px; font-size: 14px; }
 }
 .review-modal {
   position: fixed; inset: 0; z-index: 1000;

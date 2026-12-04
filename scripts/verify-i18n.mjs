@@ -3714,7 +3714,8 @@ function verify(state) {
       if (!/15\+/.test(nodes['picks.fiestar.note'] || ''))
         errors.push(lang + ': FIESTAR note 须写明 15+ 自评');
       if (!page.includes('id="fiestar-age-modal"')) errors.push(lang + ': 缺年龄确认弹窗');
-      if (!page.includes('data-age-form')) errors.push(lang + ': 年龄弹窗缺表单钩子');
+      if ((page.match(/data-age-form/g) || []).length !== 2)
+        errors.push(lang + ': 两个年龄弹窗各须一个表单钩子');
       for (const h of ['data-age-year','data-age-month','data-age-day'])
         if (!page.includes(h)) errors.push(lang + ': 年龄弹窗缺输入 ' + h);
       if (!page.includes('data-age-error')) errors.push(lang + ': 年龄弹窗缺错误提示位');
@@ -3729,8 +3730,8 @@ function verify(state) {
     }
     const ageJs = state.appJs.slice(state.appJs.indexOf('var AGE_MIN ='));
     if (!/AGE_MIN\s*=\s*15\b/.test(ageJs)) errors.push('app.js: 年龄门槛阈值须为 15');
-    if (!/var gate = el\.closest\('\[data-age-gate\]'\);\s*if \(gate\) \{\s*e\.preventDefault\(\)/.test(ageJs))
-      errors.push('app.js: gate 链接点击须拦截默认跳转');
+    if (!/var gate = el\.closest\('\[data-age-gate="fiestar"\]'\);\s*if \(gate\) \{\s*e\.preventDefault\(\)/.test(ageJs))
+      errors.push('app.js: fiestar gate 链接点击须拦截默认跳转');
     if (!/function parseBirth|parseBirth\(/.test(ageJs)) errors.push('app.js: 缺出生年月日解析');
     if (!/getUTCFullYear\(\)\s*-\s*AGE_MIN/.test(ageJs)) errors.push('app.js: 缺满 15 岁判定');
     if (!/window\.open\(href, '_blank', 'noopener,noreferrer'\)/.test(ageJs))
@@ -3743,6 +3744,60 @@ function verify(state) {
       errors.push('css: 15+ 徽章须醒目红底');
     if (!/\.age-modal\s*\{[^}]*align-items:\s*center[^}]*justify-content:\s*center/.test(state.css))
       errors.push('css: 年龄弹窗须居中');
+  }
+
+  /* 2026-12-04 站长：GIRLCRUSH 歌词含成人向暗示，中文/英文/日文 18禁、韩文页 19금。
+     门槛按 body data-lang 取 18/19；两个弹窗的月/日一律下拉；不核验、不联网、不存储。 */
+  {
+    const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
+    const GC_KEYS = ['ageModalTitle','ageModalDesc','ageModalYear','ageModalMonth',
+      'ageModalDay','ageModalCancel','ageModalSubmit'];
+    for (const lang of ['zh', ...LANGS]) {
+      const page = pageOf(lang);
+      const nodes = extractNodes(page);
+      const acts = nodes['picks.girlcrush.actions'] || '';
+      if (!/class="pick-link pick-link-featured age-gated-link"/.test(acts))
+        errors.push(lang + ': GIRLCRUSH 按钮缺 age-gated-link');
+      if (!/data-age-gate="girlcrush"/.test(acts))
+        errors.push(lang + ': GIRLCRUSH 按钮缺 data-age-gate 钩子');
+      if ((page.match(/data-age-gate="girlcrush"/g) || []).length !== 1)
+        errors.push(lang + ': GIRLCRUSH gate 钩子须恰好一处');
+      if (!page.includes('id="girlcrush-age-modal"'))
+        errors.push(lang + ': 缺 girlcrush 年龄确认弹窗');
+      for (const k of GC_KEYS)
+        if (!nodes['picks.girlcrush.' + k]) errors.push(lang + ': girlcrush 弹窗缺键 ' + k);
+      const title = nodes['picks.girlcrush.ageModalTitle'] || '';
+      const want = lang === 'ko' ? '19' : '18';
+      if (!title.includes(want)) errors.push(lang + ': girlcrush 标题须写 ' + want + '，实际 ' + title);
+      if (!/18禁|18\+|19금/.test(nodes['picks.girlcrush.note'] || ''))
+        errors.push(lang + ': girlcrush note 须保留年龄标注');
+      const months = page.match(/<select name="month" data-age-month required>[\s\S]*?<\/select>/g) || [];
+      const days = page.match(/<select name="day" data-age-day required>[\s\S]*?<\/select>/g) || [];
+      if (months.length !== 2) errors.push(lang + ': 月下拉须两个弹窗各一处，实际 ' + months.length);
+      if (days.length !== 2) errors.push(lang + ': 日下拉须两个弹窗各一处，实际 ' + days.length);
+      for (const m of months)
+        if ((m.match(/<option /g) || []).length !== 12) errors.push(lang + ': 月下拉须 12 个选项');
+      for (const d of days)
+        if ((d.match(/<option /g) || []).length !== 31) errors.push(lang + ': 日下拉须 31 个选项');
+    }
+    for (const lang of LANGS) {
+      const js = dict[lang].js || {};
+      for (const k of ['ageDenied','ageInvalid','ageFuture'])
+        if (!js['picks.girlcrush.' + k]) errors.push(lang + ': girlcrush js 缺键 ' + k);
+    }
+    const gcJs = state.appJs.slice(state.appJs.indexOf("var AGE_MIN = (document.body.getAttribute('data-lang')"));
+    if (!/data-lang'\)\s*===\s*'ko'\)\s*\?\s*19\s*:\s*18/.test(gcJs))
+      errors.push('app.js: girlcrush 阈值须按语言取 18/19');
+    if (!/var gate = el\.closest\('\[data-age-gate="girlcrush"\]'\);\s*if \(gate\) \{\s*e\.preventDefault\(\)/.test(gcJs))
+      errors.push('app.js: girlcrush gate 点击须拦截默认跳转');
+    if (!/showError\('picks\.girlcrush\.ageDenied'\)/.test(gcJs))
+      errors.push('app.js: girlcrush 未满须拦截');
+    if (!/showError\('picks\.girlcrush\.ageInvalid'\)/.test(gcJs))
+      errors.push('app.js: girlcrush 无效日期须提示');
+    if (/localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest/.test(gcJs))
+      errors.push('app.js: girlcrush 年龄门槛不得联网或存储');
+    if (!/\.age-modal-field input,\s*\.age-modal-field select/.test(state.css))
+      errors.push('css: 下拉菜单须与输入框共用样式');
   }
 
   /* 2026-12-04 站长新增：Ailee / Apink 同歌名互注 + QQ 飞车四曲。
@@ -5721,7 +5776,7 @@ const faults = [
     s.appJs = s.appJs.replace("if (!isOldEnough(birth)) { showError('picks.fiestar.ageDenied'); return; }", '');
   } },
   { name: 'fiestar age pass no longer opens MV', mutate: s => {
-    s.appJs = s.appJs.replace("if (href) window.open(href, '_blank', 'noopener,noreferrer');", '');
+    s.appJs = s.appJs.split("if (href) window.open(href, '_blank', 'noopener,noreferrer');").join('');
   } },
   { name: 'fiestar age modal form hook removed', mutate: s => {
     s.source = s.source.replace('<form class="age-modal-form" data-age-form novalidate>', '<form class="age-modal-form" novalidate>');
@@ -5736,10 +5791,39 @@ const faults = [
     s.css = s.css.replace(/\.age-modal \{[^}]*justify-content:\s*center/, '.age-modal { display: flex; justify-content: flex-start');
   } },
   { name: 'fiestar gate click no longer prevents default', mutate: s => {
-    s.appJs = s.appJs.replace(/(var gate = el\.closest\('\[data-age-gate\]'\);\s*if \(gate\) \{\s*)e\.preventDefault\(\);/, '$1');
+    s.appJs = s.appJs.replace(/(var gate = el\.closest\('\[data-age-gate="fiestar"\]'\);\s*if \(gate\) \{\s*)e\.preventDefault\(\);/, '$1');
   } },
   { name: 'fiestar age check started storing input', mutate: s => {
     s.appJs = s.appJs.replace('var AGE_MIN = 15;', "var AGE_MIN = 15; localStorage.setItem('age', yearEl.value);");
+  } },
+  { name: 'girlcrush gate hook removed from all pages', mutate: s => {
+    s.source = s.source.replace(' data-age-gate="girlcrush"', '');
+    for (const lang of LANGS) if (s.pages[lang]) s.pages[lang] = s.pages[lang].replace(' data-age-gate="girlcrush"', '');
+  } },
+  { name: 'girlcrush threshold changed away from 18/19', mutate: s => {
+    s.appJs = s.appJs.replace("document.body.getAttribute('data-lang') === 'ko') ? 19 : 18", "document.body.getAttribute('data-lang') === 'ko') ? 15 : 15");
+  } },
+  { name: 'girlcrush gate click no longer prevents default', mutate: s => {
+    s.appJs = s.appJs.replace(/(var gate = el\.closest\('\[data-age-gate="girlcrush"\]'\);\s*if \(gate\) \{\s*)e\.preventDefault\(\);/, '$1');
+  } },
+  { name: 'girlcrush underage redirect no longer blocked', mutate: s => {
+    s.appJs = s.appJs.replace("if (!isOldEnough(birth)) { showError('picks.girlcrush.ageDenied'); return; }", '');
+  } },
+  { name: 'girlcrush modal removed', mutate: s => {
+    s.source = s.source.replace('id="girlcrush-age-modal"', 'id="gone-age-modal"');
+    for (const lang of LANGS) if (s.pages[lang]) s.pages[lang] = s.pages[lang].replace('id="girlcrush-age-modal"', 'id="gone-age-modal"');
+  } },
+  { name: 'girlcrush month dropdown replaced with input', mutate: s => {
+    s.source = s.source.replace(/<select name="month" data-age-month required>[\s\S]*?<\/select>/, '<input data-age-month>');
+  } },
+  { name: 'girlcrush day dropdown truncated to one option', mutate: s => {
+    s.source = s.source.replace(/<select name="day" data-age-day required>[\s\S]*?<\/select>/, '<select name="day" data-age-day required><option value="1">1</option></select>');
+  } },
+  { name: 'girlcrush denied copy removed from dictionary', mutate: s => {
+    for (const lang of LANGS) delete s.dict[lang].js['picks.girlcrush.ageDenied'];
+  } },
+  { name: 'girlcrush age check started storing input', mutate: s => {
+    s.appJs = s.appJs.replace("var AGE_MIN = (document.body.getAttribute('data-lang') === 'ko') ? 19 : 18;", "var AGE_MIN = (document.body.getAttribute('data-lang') === 'ko') ? 19 : 18; localStorage.setItem('age', yearEl.value);");
   } },
 ];
 /* 故障注入用：只改某张卡某个节点的文案（dict 与生成页同时改，避免只改一半）。 */
