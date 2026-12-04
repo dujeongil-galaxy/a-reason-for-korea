@@ -105,7 +105,7 @@
 
 ## 16. 推送 403：账号有权限不等于令牌有权限
 
-- **现象**：本地 `git push` 与 GitHub 连接器写入同一仓库都返回 403。用 `curl /repos/dujeongil-galaxy/a-reason-for-korea` 看到 `"push": true`，据此判断「权限够，是 git 传凭据方式不对」，于是绕了一圈改 URL 内嵌凭据、测 `GIT_TRACE_CURL`、给连接器重授权，全无效。真正原因：本地那把 fine-grained PAT 的 **Contents 权限是只读**。
+- **现象**：本地 `git push` 与 GitHub 连接器写入同一仓库都返回 403。用 `curl /repos/dujeongil-galaxy/why-i-like-korea` 看到 `"push": true`，据此判断「权限够，是 git 传凭据方式不对」，于是绕了一圈改 URL 内嵌凭据、测 `GIT_TRACE_CURL`、给连接器重授权，全无效。真正原因：本地那把 fine-grained PAT 的 **Contents 权限是只读**。
 - **真因**：`/repos/...` 的 `permissions` 字段反映的是**发起请求的账号在该仓库的权限**，不是**这把令牌被授予的权限**。fine-grained PAT 的权限是独立的一层，必须单独看。此外 GitHub App 安装令牌（`x-access-token`，前缀 `ghs_`）与连接器走的 integration 令牌是另外两套身份，都可能没有本站 Contents 写权限。
 - **规则**：诊断顺序应为 ① `curl -X POST /repos/<o>/<r>/git/blobs` 做最小写探测 → ② 看响应是 `Resource not accessible by personal access token`（PAT 权限不足）还是 `by integration`（App/连接器授权范围不足）→ ③ 再决定去 PAT 页改 Contents 还是去 App 安装页勾仓库。**不要拿 `/repos` 的 `push: true` 当令牌可写的证据**；认证失败用 reconnect，权限不足别去 reconnect。
 - **解决**：让站长新建 fine-grained PAT（Resource owner 选组织、Only select repositories 勾本站、Repository permissions → Contents: Read and write），用 `git -c credential.helper= push "https://x-access-token:<PAT>@github.com/<o>/<r>.git" main` 直推；令牌只走 shell 变量，不写文件、不进日志、不改 `origin`。本次 `c231dc5` 三笔据此推送成功（`00c724f..1f9ca34`）。
@@ -1055,7 +1055,7 @@
 
 ## 135. 「全站标识改完」要连 README 当前态一起扫；记账别把漏改说成完成
 
-- **坑**：`4cc627b` 那次把路径层 `jp` 全改成 `ja`，CHANGELOG 也写「全站标识改 ja」，但站长贴 GitHub 仓库 README 页截图问「你怎么改的？」——`README.md` 的四语网址表仍指 `a-reason-for-korea/jp/`、短标签说明写 `CN / EN / JP / KR`、文件结构写 `jp/index.html`、i18n 注释写 `en/jp/ko`。**站点和脚本改全了不等于「全站」改全，README 是访客第一眼看到的东西，属于当前态文档，必须跟站点同步。**
+- **坑**：`4cc627b` 那次把路径层 `jp` 全改成 `ja`，CHANGELOG 也写「全站标识改 ja」，但站长贴 GitHub 仓库 README 页截图问「你怎么改的？」——`README.md` 的四语网址表仍指 `why-i-like-korea/jp/`、短标签说明写 `CN / EN / JP / KR`、文件结构写 `jp/index.html`、i18n 注释写 `en/jp/ko`。**站点和脚本改全了不等于「全站」改全，README 是访客第一眼看到的东西，属于当前态文档，必须跟站点同步。**
 - **区分当前态与历史**：README 里描述现状的四处（网址表 / 短标签 / 文件结构 / i18n 注释）全改 `ja`；记账段落里「4cc627b 把 jp 目录改成 ja」这类描述旧路径的历史文字保留不动——那是史实，不是当前态。CHANGELOG / PITFALLS 里的旧路径同理，别裸 replace。
 - **机器强制**：verify 补 README 断言（网址表必含 ja/、禁 jp/、短标签必写 JA、禁 JP、文件结构必含 ja/index.html、i18n 注释必写 en/ja/ko），加 4 组故障注入（README 四处分别回退 jp），确认判红，`SELF-TEST 471/471`。以后凡是「全站 XX 改 YY」，先把 README 当前态列入改动清单和断言清单。
 

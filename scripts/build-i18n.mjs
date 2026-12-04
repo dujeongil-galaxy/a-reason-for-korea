@@ -14,7 +14,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://dujeongil-galaxy.github.io/a-reason-for-korea/';
+const SITE = 'https://dujeongil-galaxy.github.io/why-i-like-korea/';
 const LANGS = ['en', 'ja', 'ko'];
 const HTML_LANG = { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko' };
 const ATTR_TARGETS = new Set(['aria-label', 'placeholder', 'content', 'alt']);

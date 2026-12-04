@@ -86,7 +86,7 @@
 
 ## 2026-12-03 · eaf20e9 · README 当前态路径/短标签同步 ja，补校验断言
 
-- 站长贴 GitHub 仓库 README 页截图质问「你怎么改的？」——`4cc627b` 改路径层时只动了站点、构建脚本、sitemap，漏掉 `README.md` 的当前态说明：四语网址表「日本語」那行仍是 `a-reason-for-korea/jp/`、短标签说明写 `CN / EN / JP / KR`、文件结构写 `jp/index.html`、i18n 注释写 `en/jp/ko`。账单上写「全站标识改 ja」但文档没跟上，属漏改。
+- 站长贴 GitHub 仓库 README 页截图质问「你怎么改的？」——`4cc627b` 改路径层时只动了站点、构建脚本、sitemap，漏掉 `README.md` 的当前态说明：四语网址表「日本語」那行仍是 `why-i-like-korea/jp/`、短标签说明写 `CN / EN / JP / KR`、文件结构写 `jp/index.html`、i18n 注释写 `en/jp/ko`。账单上写「全站标识改 ja」但文档没跟上，属漏改。
 - README.md 四处当前态描述全部改 `ja` / `JA`；记账段落里描述旧路径的历史文字保留不动（那是史实，不是当前态）。
 - 校验补 8 条 README 断言（网址表 ja/、禁 jp/、短标签 JA、禁 JP、文件结构 ja/index.html、i18n 注释 en/ja/ko 等），加 4 组故障注入（README 网址/短标签/文件结构/i18n 注释回退 jp），确认判红。
 - 验收：`VERIFY OK 625 nodes / 97 attrs`、`SELF-TEST 471/471`（较上轮 467 增 4）。无站点代码改动，不需重建语言页。
@@ -1273,7 +1273,7 @@
 
 ## 2026-11-13 · 附页失效外链统一口径
 
-- `7f0d1a3` — 站长指令：附页「同题公开报道存档 · 外部链接」里前两条失效外链（人民网广东频道、山西新闻网，均 404/504）不再保留原死链，href 统一改为 `https://dujeongil-galaxy.github.io/a-reason-for-korea/`；凤凰网仍可访问，保留。四语核查说明末句改为「前两条已失效的外链统一指向本页（a-reason-for-korea）留存」。
+- `7f0d1a3` — 站长指令：附页「同题公开报道存档 · 外部链接」里前两条失效外链（人民网广东频道、山西新闻网，均 404/504）不再保留原死链，href 统一改为 `https://dujeongil-galaxy.github.io/why-i-like-korea/`；凤凰网仍可访问，保留。四语核查说明末句改为「前两条已失效的外链统一指向本页（why-i-like-korea）留存」。
   - **改了什么**：`index.html`（中文源）两条失效 `<a>` 的 `href`；`assets/i18n.js` 的 en/jp/ko 三语 `archive.linksNote`；`scripts/verify-i18n.mjs` 的 `ARCHIVE_LINKS` 常量前两项改为本页 URL，新增 `FORBIDDEN_DEAD_DOMAINS`（旧 `gd.people.com.cn` / `news.sxrb.com`）断言 + 一条「死链域名被加回」故障注入；`en/index.html` / `jp/index.html` / `ko/index.html` 由 `build-i18n.mjs` 重建（构建逐字复制中文源 href）。
   - **为什么**：原死链本身已是「这一页曾经存在过」的痕迹（附页主题），但 404/504 既打不开又误导；站长要求「失效的都是 404，统一口径本页」。`is-dead` 仍 2 个、`is-live` 仍 1 个，徽章与核查日期不变。
   - **机器强制**：`verify-i18n.mjs` 新增「旧死链域名不得复现」断言（中文源 + 三张生成页）；`SELF-TEST` 由 35/35 升到 **36/36**。
@@ -1281,7 +1281,7 @@
 ## 2026-11-13 · 日语版路径统一 ja→jp
 
 - `351aa6d` — 站长指令：日语版的 `ja` 全部改成 `jp`，包括文件夹和网址。路径/文件夹/内部标识层与语言切换器已有的 **JP** 徽标统一，语言代码层保持 ISO。
-  - **改了什么**：文件夹 `ja/` → `jp/`（git mv）；根页与四页的 hreflang 链接网址 `/a-reason-for-korea/ja/` → `/jp/`；语言切换器 href `ja/`、`../ja/` → `jp/`、`../jp/`；`data-lang-link="ja"` → `"jp"`；`assets/i18n.js` 字典键 `ja:` → `jp:`；`scripts/build-i18n.mjs`（`LANGS`、`HTML_LANG`、新增 `LANG_ATTR = { jp: 'ja' }` 负责切换器 `<a lang>` 回填 ISO）与 `scripts/verify-i18n.mjs`（`LANGS` / `HTML_LANG` / `SHORT_LABELS` / `OWNER_MARKERS` / `AI_MARKERS` / 全部故障注入改键）同步；en/ko/jp 三页全部由脚本重新生成，不手改；README 网址表与文件树、PITFALLS 第 2 / 第 9 条同步。
+  - **改了什么**：文件夹 `ja/` → `jp/`（git mv）；根页与四页的 hreflang 链接网址 `/why-i-like-korea/ja/` → `/jp/`；语言切换器 href `ja/`、`../ja/` → `jp/`、`../jp/`；`data-lang-link="ja"` → `"jp"`；`assets/i18n.js` 字典键 `ja:` → `jp:`；`scripts/build-i18n.mjs`（`LANGS`、`HTML_LANG`、新增 `LANG_ATTR = { jp: 'ja' }` 负责切换器 `<a lang>` 回填 ISO）与 `scripts/verify-i18n.mjs`（`LANGS` / `HTML_LANG` / `SHORT_LABELS` / `OWNER_MARKERS` / `AI_MARKERS` / 全部故障注入改键）同步；en/ko/jp 三页全部由脚本重新生成，不手改；README 网址表与文件树、PITFALLS 第 2 / 第 9 条同步。
   - **什么没改、为什么**：W3C 语言代码层不动——`<html lang="ja">`、`hreflang="ja"`、切换器 `<a lang="ja">` 仍按 ISO 639-1 用 `ja`（`jp` 不是合法语言代码，改了 hreflang 信号会失效），`styles.css` 的 `html[lang="ja"]` 字体栈选择器也依赖这一点。三层各管各的：视觉缩写 `JP` ／ 路径与内部标识 `jp` ／ W3C 语言代码 `ja`。
   - **旧网址**：`/ja/` 改名后为 404，不留 redirect stub（会违背「文件夹统一」的本意）；如有外链需要可后续在 Pages 层加跳转。
   - 校验：`node scripts/verify-i18n.mjs` → **VERIFY OK（84 译文节点 + 11 译文属性 + 四语）· SELF-TEST 35/35 注入故障全拒**。
@@ -1293,7 +1293,7 @@
   - 内容边界：个人观点页，不引用未经核实的数据，不写全称判断；延伸阅读只列公开链接并明确声明不核查、不背书。
   - 技术：纯静态 HTML + CSS + JS，零依赖、零网络请求、零埋点；全部资源相对路径，适配 GitHub Pages 子路径。
   - 交互：滚动淡入（内容默认可见，只对首屏外元素做动画，并有 2.5s 兜底）、「留一盏灯」本地计数、「写下你的理由」卡片生成与复制（用户输入走 `textContent`）。
-  - 部署：公开仓库 `dujeongil-galaxy/a-reason-for-korea`，GitHub Pages 从 **main 分支 / 根目录** 发布。
+  - 部署：公开仓库 `dujeongil-galaxy/why-i-like-korea`，GitHub Pages 从 **main 分支 / 根目录** 发布。
 
 ### 首版已跑过的校验
 

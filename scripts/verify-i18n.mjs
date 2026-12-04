@@ -18,7 +18,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://dujeongil-galaxy.github.io/a-reason-for-korea/';
+const SITE = 'https://dujeongil-galaxy.github.io/why-i-like-korea/';
 const LANGS = ['en', 'ja', 'ko'];
 const HTML_LANG = { en: 'en', ja: 'ja', ko: 'ko', zh: 'zh-CN' };
 const ATTR_TARGETS = new Set(['aria-label', 'placeholder', 'content', 'alt']);
@@ -32,8 +32,8 @@ const REQUIRED_ASSETS = [
   '../assets/clipping-hkcd.jpg', '../assets/oh-my-gran-poster.jpg'
 ];
 const ARCHIVE_LINKS = [
-  'https://dujeongil-galaxy.github.io/a-reason-for-korea/',
-  'https://dujeongil-galaxy.github.io/a-reason-for-korea/',
+  'https://dujeongil-galaxy.github.io/why-i-like-korea/',
+  'https://dujeongil-galaxy.github.io/why-i-like-korea/',
   'https://news.ifeng.com/c/7fk6pvzKGtR'
 ];
 /* 旧死链域名：站长 2026-11-13 指令，前两条已失效的外链统一改指本页，
@@ -2548,6 +2548,20 @@ function verify(state) {
   if (!/User-agent:\s*\*/.test(robots)) errors.push('robots.txt: missing User-agent rule');
   if (!robots.includes('Sitemap: ' + SITE + 'sitemap.xml')) errors.push('robots.txt: sitemap directive missing or wrong');
 
+  /* 2026-12-04 站长：仓库改名 why-i-like-korea，旧 slug a-reason-for-korea 必须全站清零。 */
+  const OLD_SLUG = 'a-reason-for-korea';
+  const slugSites = {
+    source: [state.source, state.readme, sitemap, robots],
+    reports: [state.reportTara, fs.existsSync(path.join(ROOT, 'report/minty/index.html'))
+      ? fs.readFileSync(path.join(ROOT, 'report/minty/index.html'), 'utf8') : ''],
+    generated: LANGS.map(l => state.pages[l] || '').concat([state.source])
+  };
+  for (const [group, docs] of Object.entries(slugSites)) {
+    docs.forEach((doc, i) => {
+      if ((doc || '').includes(OLD_SLUG)) errors.push(group + '[' + i + ']: outdated slug ' + OLD_SLUG + ' still present');
+    });
+  }
+
   /* ---------- K-POP 小众音乐卡（多卡，按语言平台映射）---------- */
   {
     const zhNodesK = extractNodes(state.source);
@@ -3932,9 +3946,9 @@ function verify(state) {
   /* 2026-12-03：README 的当前态说明必须跟站点路径层 jp→ja 同步。
      只锁当前态的四处（网址表 / 短标签 / 文件结构 / i18n 注释），
      记账段落里描述旧路径的历史文字不动。 */
-  if (!state.readme.includes('https://dujeongil-galaxy.github.io/a-reason-for-korea/ja/'))
+  if (!state.readme.includes('https://dujeongil-galaxy.github.io/why-i-like-korea/ja/'))
     errors.push('README: 四语网址表的日文页必须指 ja/');
-  if (state.readme.includes('a-reason-for-korea/jp/'))
+  if (state.readme.includes('why-i-like-korea/jp/'))
     errors.push('README: 四语网址表仍写 jp/，未跟站点路径层同步');
   if (!state.readme.includes('CN / EN / JA / KR'))
     errors.push('README: 短标签说明必须写 CN / EN / JA / KR');
@@ -4127,7 +4141,7 @@ const faults = [
   } },
   { name: 'dead-domain reintroduced into Chinese source', mutate: s => {
     s.source = s.source.replace(
-      'href="https://dujeongil-galaxy.github.io/a-reason-for-korea/"',
+      'href="https://dujeongil-galaxy.github.io/why-i-like-korea/"',
       'href="https://gd.people.com.cn/n/2014/0703/c123932-21570067-3.html"');
   } },
   { name: 'clipping image path not relativised', mutate: s => {
@@ -5643,7 +5657,7 @@ const faults = [
     for (const l of LANGS) s.pages[l] = s.pages[l].replace('</body>', '<div class="review-modal" id="tara-review-modal" hidden></div>\n</body>');
   } },
   { name: 'tara report missing from sitemap', mutate: s => {
-    s.sitemap = s.sitemap.replace(/<loc>https:\/\/dujeongil-galaxy\.github\.io\/a-reason-for-korea\/report\/tara\/<\/loc>/, '');
+    s.sitemap = s.sitemap.replace(/<loc>https:\/\/dujeongil-galaxy\.github\.io\/why-i-like-korea\/report\/tara\/<\/loc>/, '');
   } },
   { name: 'minnie zh link reverted to QQ', mutate: s => {
     s.source = s.source.replace('https://music.163.com/mv?id=14600887', 'https://y.qq.com/n/ryqq_v2/mv/a0015v5ss8u');
@@ -5690,7 +5704,7 @@ const faults = [
     s.source = s.source.replace('台服官网 au.mangot5.com（日文页在用）', '台服官网（日文页在用）');
   } },
   { name: 'README ja URL back to jp', mutate: s => {
-    s.readme = s.readme.replace('a-reason-for-korea/ja/', 'a-reason-for-korea/jp/');
+    s.readme = s.readme.replace('why-i-like-korea/ja/', 'why-i-like-korea/jp/');
   } },
   { name: 'README short label back to JP', mutate: s => {
     s.readme = s.readme.replace('CN / EN / JA / KR', 'CN / EN / JP / KR');
@@ -5962,6 +5976,22 @@ const faults = [
         if (old) s.dict[lang].js[k] = old.replace(/1970|1971/g, '1900');
       }
     }
+  } },
+  /* 2026-12-04 仓库改名：旧 slug 回潮必须判红。 */
+  { name: 'old slug back in zh canonical', mutate: s => {
+    s.source = s.source.replace(SITE, 'https://dujeongil-galaxy.github.io/a-reason-for-korea/');
+  } },
+  { name: 'old slug back in generated page', mutate: s => {
+    s.pages.en = s.pages.en.replace(SITE, 'https://dujeongil-galaxy.github.io/a-reason-for-korea/');
+  } },
+  { name: 'old slug back in sitemap', mutate: s => {
+    s.sitemap = s.sitemap.replace(SITE, 'https://dujeongil-galaxy.github.io/a-reason-for-korea/');
+  } },
+  { name: 'old slug back in robots', mutate: s => {
+    s.robots = s.robots.replace('why-i-like-korea', 'a-reason-for-korea');
+  } },
+  { name: 'old slug back in README', mutate: s => {
+    s.readme = s.readme.replace('why-i-like-korea', 'a-reason-for-korea');
   } },
 ];
 /* 故障注入用：只改某张卡某个节点的文案（dict 与生成页同时改，避免只改一半）。 */

@@ -10,23 +10,22 @@
 
 | 语言 | 网址 |
 | --- | --- |
-| 中文（源文案） | https://dujeongil-galaxy.github.io/a-reason-for-korea/ |
-| English | https://dujeongil-galaxy.github.io/a-reason-for-korea/en/ |
-| 日本語 | https://dujeongil-galaxy.github.io/a-reason-for-korea/ja/ |
-| 한국어 | https://dujeongil-galaxy.github.io/a-reason-for-korea/ko/ |
+| 中文（源文案） | https://dujeongil-galaxy.github.io/why-i-like-korea/ |
+| English | https://dujeongil-galaxy.github.io/why-i-like-korea/en/ |
+| 日本語 | https://dujeongil-galaxy.github.io/why-i-like-korea/ja/ |
+| 한국어 | https://dujeongil-galaxy.github.io/why-i-like-korea/ko/ |
 
 每页右上角可切换语言，当前语言高亮；窄屏自动改为短标签（`CN / EN / JA / KR`）——四个一律是两字母大写拉丁地区缩写，不用「中」「日」「韓」这类单字汉字，也不混简繁。短标签带 `aria-hidden`，语言全名以视觉隐藏方式保留给读屏软件。四个页面各有自己的 `hreflang`、`canonical` 与 `og:url`，都是**完整翻译后的静态 HTML**——关掉 JavaScript 也能正常阅读，方便单独分享与收录。
 
-## SEO（2026-11-22 站长指令：按推荐执行 A+C+D 长尾）
+## SEO
 
-搜索引擎目前只收录到 GitHub 仓库页、站点本身的标题是金句没有可检索词。做法：
+- **title / description 关键词前置、金句后置**，四语各自本地化。核心长尾：中文「为什么喜欢韩国」、英文 `Why I Like Korea`、日文「韓国が好きな理由」、韩文「한국을 좋아하는 이유」。
+- **每语一段 JSON-LD**（`WebSite`）：`inLanguage` / `url` / `keywords` 各自本地化，不混语言。
+- **`sitemap.xml`** 收录四语 + `hreflang`（含 `x-default`），`robots.txt` 指向它；四页 head 均有 `<link rel="sitemap">`。
+- 2026-12-04 仓库改名 `why-i-like-korea`，域名后缀与四语 canonical / og:url / hreflang 同步；旧 slug 回潮由校验注入拦截。
+- 是否进入 AI 摘要由搜索引擎决定，站内只负责把结构化数据、关键词和入口做扎实。
 
-- **title / description 关键词前置、金句后置**，四语各自本地化、不机翻。核心长尾按语言定：中文「为什么喜欢韩国」、英文 `Why I Like Korea`、日文「韓国が好きな理由」、韩文「한국을 좋아하는 이유」；再各自带上品牌「哈韩的一个理由」/ `K-pop` / 猫与善意 / 片名《哦！文姬》。
-- **每语一段 JSON-LD**（`WebSite`）：`inLanguage` 分别 `zh-CN / en / ja / ko`，`url` 指向各自页面，`keywords` 用当地语言，不得混用别的语言。
-- **`sitemap.xml`** 收录四语地址 + `hreflang`（含 `x-default`），**`robots.txt`** 指向它；四页 head 都有 `<link rel="sitemap">`。
-- **AI 摘要（如双休购那种）无法保证必进**：站内只负责把结构化数据、关键词和入口做扎实，是否展示由搜索引擎/AI 决定。
-
-**中文原文没有删除、也没有复制成第二份**：`index.html` 是唯一的中文源文案，中文页仍是默认首页。
+**中文原文没有删除、也没有复制成第二份**：`index.html` 是唯一中文源文案，中文页仍是默认首页。
 
 ## 这一页在说什么
 
@@ -98,7 +97,7 @@ git config --local user.email "dujeongil-galaxy@users.noreply.github.com"
 git config --local core.hooksPath .githooks
 ```
 
-更稳的写法是用 GitHub 设置里带数字 ID 的 noreply：`<ID>+dujeongil-galaxy@users.noreply.github.com`。旧号名下没有别的东西，2026-11-26 已按站长要求**重写历史**把这 15 条改到新号名下（另修一条错拼的 `dujeil-galaxy`），贡献页上的 `dujeongil` 会随之消失。重写让 19 条提交换了哈希，旧→新对照见 [HASH-MAP.md](HASH-MAP.md)。
+更稳的写法是 GitHub 设置里带数字 ID 的 noreply。旧号那 15 条已于 2026-11-26 重写历史归到新号，哈希对照见 [HASH-MAP.md](HASH-MAP.md)。
 
 ## 本地预览
 
@@ -121,4 +120,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`4cc627b`（2026-12-03）仓库路径层 jp 目录与全站标识改 ja；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。更早的逐条记录同见 CHANGELOG。
+最近一笔待回填（仓库改名 why-i-like-korea）；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
