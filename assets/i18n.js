@@ -132,7 +132,7 @@ window.SITE_I18N = {
       'picks.fiestar.ageFuture': '出生日期不能晚于今天。',
       'picks.girlcrush.ageInvalid': '请选择有效的出生年月日（1970年之前或 1971–今年；日数按当月，闰年 2 月 29 天）。',
       'picks.girlcrush.ageFuture': '出生日期不能晚于今天。',
-      'picks.girlcrush.ageDenied': '未满本站标注的年龄（本页 18禁），暂不跳转观看。'
+      'picks.girlcrush.ageDenied': '未满本站标注的年龄（本页 18+），暂不跳转观看。'
     }
   },
 
@@ -1292,13 +1292,13 @@ window.SITE_I18N = {
       'picks.hangroove.badgeText': 'AI 制作協力',
       'picks.chain.aiBadge': 'AI 生成',
       'picks.girlcrush.label': '韓国音楽 · 2023',
-      'picks.girlcrush.ageBadge': '18禁',
-      'picks.girlcrush.ageBadgeText': '歌詞に成人向けの含み · 当ページでは 18禁',
+      'picks.girlcrush.ageBadge': '18+',
+      'picks.girlcrush.ageBadgeText': '歌詞に成人向けの含み · 当ページでは 18+',
       'picks.girlcrush.imageCredit': '画像：YouTube カラー字幕歌詞版サムネイル（InsomniaZen チャンネル、非公式 MV）',
       'picks.girlcrush.title': 'GIRLCRUSH（걸크러쉬）— 오빠 나 믿지?（オッパ、私を信じて？ / Oppa, Do You Trust Me?）',
       'picks.girlcrush.desc': 'GIRL CRUSH が 2023-02-05 に発売したセカンドデジタルシングル。テリ最後の参加、ヘオン初参加の作品です。歌詞に成人向けの含みがあります。',
-      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/F_06BQXvij0" data-age-gate="girlcrush" target="_blank" rel="noopener noreferrer">YouTube で歌詞版を見る（18禁）</a>',
-      'picks.girlcrush.note': '中国大陸では QQ ミュージックで試聴、それ以外は YouTube のカラー字幕歌詞版へ。18禁：歌詞に成人向けの含みがあるため、未成年者の視聴は不可。発売日 2023-02-05。',
+      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/F_06BQXvij0" data-age-gate="girlcrush" target="_blank" rel="noopener noreferrer">YouTube で歌詞版を見る（18+）</a>',
+      'picks.girlcrush.note': '中国大陸では QQ ミュージックで試聴、それ以外は YouTube のカラー字幕歌詞版へ。18+：歌詞に成人向けの含みがあるため、未成年者の視聴は不可。発売日 2023-02-05。',
       'picks.minnie.label': '韓国音楽 · 2023',
       'picks.minnie.imageCredit': '画像：YouTube メイキング MV サムネイル（DanalEntertainment）',
       'picks.minnie.title': 'MINNIE（민니、(G)I-DLE）— In The Novel',
@@ -1342,8 +1342,8 @@ window.SITE_I18N = {
       'picks.fiestar.ageModalDay': '日',
       'picks.fiestar.ageModalCancel': 'キャンセル',
       'picks.fiestar.ageModalSubmit': '確認して視聴する',
-      'picks.girlcrush.ageModalTitle': '年齢確認 · 18禁',
-      'picks.girlcrush.ageModalDesc': 'この曲の歌詞には成人向けの含みがあります。当サイトでは中国語・英語・日本語ページは 18禁、韓国語ページは韓国の基準で 19금 と表示しています。生年月日を入力して年齢を確認してください。本人確認も入力内容の保存も行いません。',
+      'picks.girlcrush.ageModalTitle': '年齢確認 · 18+',
+      'picks.girlcrush.ageModalDesc': 'この曲の歌詞には成人向けの含みがあります。当サイトでは中国語・英語・日本語ページは 18+、韓国語ページは韓国の基準で 19+ と表示しています。生年月日を入力して年齢を確認してください。本人確認も入力内容の保存も行いません。',
       'picks.girlcrush.ageYearBefore': '1970年以前',
       'picks.girlcrush.ageModalYear': '生まれた年',
       'picks.girlcrush.ageModalMonth': '月',
@@ -1791,7 +1791,7 @@ window.SITE_I18N = {
       'picks.fiestar.ageFuture': '生年月日は今日より未来にできません。',
       'picks.girlcrush.ageInvalid': '有効な生年月日を選択してください（1970年以前または1971年〜今年、日は月により異なり、うるう年の2月は29日）。',
       'picks.girlcrush.ageFuture': '生年月日は今日より未来にできません。',
-      'picks.girlcrush.ageDenied': '当サイトの表示年齢（このページでは 18禁）に達していないため、移動しません。'
+      'picks.girlcrush.ageDenied': '当サイトの表示年齢（このページでは 18+）に達していないため、移動しません。'
     }
   },
 
@@ -2122,13 +2122,13 @@ window.SITE_I18N = {
       'picks.hangroove.badgeText': 'AI 제작 참여',
       'picks.chain.aiBadge': 'AI 생성',
       'picks.girlcrush.label': '한국 음악 · 2023',
-      'picks.girlcrush.ageBadge': '19금',
-      'picks.girlcrush.ageBadgeText': '가사에 성인용 표현 포함 · 이 페이지는 19금',
+      'picks.girlcrush.ageBadge': '19+',
+      'picks.girlcrush.ageBadgeText': '가사에 성인용 표현 포함 · 이 페이지는 19+',
       'picks.girlcrush.imageCredit': '이미지: YouTube 컬러 자막 가사 영상 썸네일 (InsomniaZen 채널, 비공식 MV)',
       'picks.girlcrush.title': '걸크러쉬 (GIRL CRUSH) — 오빠 나 믿지? (Oppa, Do You Trust Me?)',
       'picks.girlcrush.desc': '걸크러쉬가 2023-02-05 발매한 두 번째 디지털 싱글로, 태리의 마지막 참여이자 하윤의 첫 참여작입니다. 가사에 성인용 표현이 포함되어 있습니다.',
-      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/F_06BQXvij0" data-age-gate="girlcrush" target="_blank" rel="noopener noreferrer">YouTube에서 가사 영상 보기 (19금)</a>',
-      'picks.girlcrush.note': '중국 본토에서는 QQ 뮤직에서 감상하고, 그 외 지역은 YouTube 컬러 자막 가사 영상을 이용하세요. 19금(19禁): 가사에 성인용 표현이 포함되어 있어 미성년자는 시청할 수 없습니다. 발매일 2023-02-05.',
+      'picks.girlcrush.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/F_06BQXvij0" data-age-gate="girlcrush" target="_blank" rel="noopener noreferrer">YouTube에서 가사 영상 보기 (19+)</a>',
+      'picks.girlcrush.note': '중국 본토에서는 QQ 뮤직에서 감상하고, 그 외 지역은 YouTube 컬러 자막 가사 영상을 이용하세요. 19+: 가사에 성인용 표현이 포함되어 있어 미성년자는 시청할 수 없습니다. 발매일 2023-02-05.',
       'picks.minnie.label': '한국 음악 · 2023',
       'picks.minnie.imageCredit': '이미지: YouTube 메이킹 MV 썸네일 (DanalEntertainment)',
       'picks.minnie.title': 'MINNIE (민니, (G)I-DLE) — In The Novel',
@@ -2172,8 +2172,8 @@ window.SITE_I18N = {
       'picks.fiestar.ageModalDay': '일',
       'picks.fiestar.ageModalCancel': '취소',
       'picks.fiestar.ageModalSubmit': '확인하고 시청하기',
-      'picks.girlcrush.ageModalTitle': '연령 확인 · 19금',
-      'picks.girlcrush.ageModalDesc': '이 곡 가사에는 성인용 표현이 포함되어 있습니다. 이 사이트에서는 중국어·영어·일본어 페이지를 18禁으로, 한국어 페이지는 한국 기준에 따라 19금으로 표시합니다. 생년월일을 입력해 연령을 확인하세요. 신원 확인이나 입력 내용 저장은 하지 않습니다.',
+      'picks.girlcrush.ageModalTitle': '연령 확인 · 19+',
+      'picks.girlcrush.ageModalDesc': '이 곡 가사에는 성인용 표현이 포함되어 있습니다. 이 사이트에서는 중국어·영어·일본어 페이지를 18+로, 한국어 페이지는 한국 기준에 따라 19+로 표시합니다. 생년월일을 입력해 연령을 확인하세요. 신원 확인이나 입력 내용 저장은 하지 않습니다.',
       'picks.girlcrush.ageYearBefore': '1970년 이전',
       'picks.girlcrush.ageModalYear': '출생 연도',
       'picks.girlcrush.ageModalMonth': '월',
@@ -2621,7 +2621,7 @@ window.SITE_I18N = {
       'picks.fiestar.ageFuture': '생년월일은 오늘 이후로 설정할 수 없습니다.',
       'picks.girlcrush.ageInvalid': '유효한 생년월일을 선택하세요(1970년 이전 또는 1971~올해, 일은 해당 월에 따라 다르며 윤년 2월은 29일).',
       'picks.girlcrush.ageFuture': '생년월일은 오늘 이후로 설정할 수 없습니다.',
-      'picks.girlcrush.ageDenied': '이 사이트의 표시 연령(이 페이지에서는 19금)에 미달해 이동하지 않습니다.'
+      'picks.girlcrush.ageDenied': '이 사이트의 표시 연령(이 페이지에서는 19+)에 미달해 이동하지 않습니다.'
     }
   }
 };

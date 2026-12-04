@@ -3656,9 +3656,9 @@ function verify(state) {
      已失效（视频接口报「视频被外星人劫走」），按站长 2026-12-01 指令改挂网易云
      MV id=10799469，是「Q 音没有」的合规例外，其余三首仍走 QQ 音乐。
      外文页一律 YouTube；四语都按发行时间降序（精确到日）。
-     GIRLCRUSH 一首四语必须写 18禁，韩语页写 19금（19禁）。 */
+     GIRLCRUSH 一首四语统一用「+」格式：中/英/日 18+，韩语页 19+。 */
   {
-    const AGE_MARK = { zh:'18禁', en:'18+', ja:'18禁', ko:'19금' };
+    const AGE_MARK = { zh:'18+', en:'18+', ja:'18+', ko:'19+' };
     const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
     for (const slug of ['girlcrush','catallena','fiestar','fourminute']) {
       const zhAct = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
@@ -3685,8 +3685,8 @@ function verify(state) {
       const note = extractNodes(pageOf(lang))['picks.girlcrush.note'] || '';
       if (!note.includes(AGE_MARK[lang]))
         errors.push(lang + ': girlcrush 缺 ' + AGE_MARK[lang] + ' 年龄提示');
-      if (lang === 'ko' && /18禁|18\+/.test(note))
-        errors.push('ko: girlcrush 韩语页须写 19금，不得写 18禁');
+      if (lang === 'ko' && (/18禁|19금|18\+/.test(note) || !note.includes('19+')))
+        errors.push('ko: girlcrush 韩语页须写 19+，不得写 18禁/19금/18+');
     }
   }
 
@@ -3746,7 +3746,7 @@ function verify(state) {
       errors.push('css: 年龄弹窗须居中');
   }
 
-  /* 2026-12-04 站长：GIRLCRUSH 歌词含成人向暗示，中文/英文/日文 18禁、韩文页 19금。
+  /* 2026-12-04 站长：GIRLCRUSH 歌词含成人向暗示，四语统一「+」格式：中/英/日 18+、韩文 19+。
      门槛按 body data-lang 取 18/19；两个弹窗的月/日一律下拉；不核验、不联网、不存储。 */
   {
     const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
@@ -3763,7 +3763,7 @@ function verify(state) {
       if ((page.match(/data-age-gate="girlcrush"/g) || []).length !== 1)
         errors.push(lang + ': GIRLCRUSH gate 钩子须恰好一处');
       /* 卡片上必须直接看得见分级标签，不能只在按钮/说明里写 */
-      const BADGE_MARK = { zh:'18禁', en:'18+', ja:'18禁', ko:'19금' };
+      const BADGE_MARK = { zh:'18+', en:'18+', ja:'18+', ko:'19+' };
       const badge = nodes['picks.girlcrush.ageBadge'] || '';
       const badgeText = nodes['picks.girlcrush.ageBadgeText'] || '';
       if (!/<span class="age-badge" data-i18n="picks\.girlcrush\.ageBadge"/.test(page))
@@ -3771,8 +3771,8 @@ function verify(state) {
       if (!badge.includes(BADGE_MARK[lang]))
         errors.push(lang + ': GIRLCRUSH 徽章须写 ' + BADGE_MARK[lang] + '，实际 ' + badge);
       if (!badgeText) errors.push(lang + ': GIRLCRUSH 缺 ageBadgeText 文案');
-      if (lang === 'ko' && /18禁|18\+/.test(badge + badgeText))
-        errors.push('ko: GIRLCRUSH 徽章须用 19금，不得写 18禁/18+');
+      if (lang === 'ko' && (/18禁|19금|18\+/.test(badge + badgeText) || !badge.includes('19+')))
+        errors.push('ko: GIRLCRUSH 徽章须用 19+，不得写 18禁/19금/18+');
       if (!page.includes('id="girlcrush-age-modal"'))
         errors.push(lang + ': 缺 girlcrush 年龄确认弹窗');
       for (const k of GC_KEYS)
@@ -3780,8 +3780,8 @@ function verify(state) {
       const title = nodes['picks.girlcrush.ageModalTitle'] || '';
       const want = lang === 'ko' ? '19' : '18';
       if (!title.includes(want)) errors.push(lang + ': girlcrush 标题须写 ' + want + '，实际 ' + title);
-      if (!/18禁|18\+|19금/.test(nodes['picks.girlcrush.note'] || ''))
-        errors.push(lang + ': girlcrush note 须保留年龄标注');
+      if (!/18\+|19\+/.test(nodes['picks.girlcrush.note'] || ''))
+        errors.push(lang + ': girlcrush note 须保留 18+/19+ 年龄标注');
       const months = page.match(/<select name="month" data-age-month required>[\s\S]*?<\/select>/g) || [];
       const days = page.match(/<select name="day" data-age-day required>[\s\S]*?<\/select>/g) || [];
       if (months.length !== 2) errors.push(lang + ': 月下拉须两个弹窗各一处，实际 ' + months.length);
@@ -5338,12 +5338,12 @@ const faults = [
   { name: 'girlcrush Chinese page swapped to YouTube', mutate: s => {
     mutateCardNote(s, 'zh', 'girlcrush', 'https://i.y.qq.com/v8/playsong.html?songid=413013917', 'https://youtu.be/F_06BQXvij0');
   } },
-  { name: 'girlcrush age marker 18禁 removed from Chinese note', mutate: s => {
-    s.source = s.source.replace('18禁：歌词含成人向暗示，未成年人请勿观看。', '歌词含成人向暗示。');
+  { name: 'girlcrush age marker 18+ removed from Chinese note', mutate: s => {
+    s.source = s.source.replace('18+：歌词含成人向暗示，未成年人请勿观看。', '歌词含成人向暗示。');
   } },
-  { name: 'girlcrush Korean page 19금 replaced with 18禁', mutate: s => {
-    s.dict.ko.html['picks.girlcrush.note'] = s.dict.ko.html['picks.girlcrush.note'].replace('19금(19禁)', '18禁');
-    s.pages.ko = s.pages.ko.replace('19금(19禁)', '18禁');
+  { name: 'girlcrush Korean page 19+ replaced with 18禁', mutate: s => {
+    s.dict.ko.html['picks.girlcrush.note'] = s.dict.ko.html['picks.girlcrush.note'].replace('19+:', '18禁:');
+    s.pages.ko = s.pages.ko.replace('19+:', '18禁:');
   } },
   { name: 'girlcrush English YouTube link swapped', mutate: s => {
     mutateCardNote(s, 'en', 'girlcrush', 'https://youtu.be/F_06BQXvij0', 'https://youtu.be/dQw4w9WgXcR');
@@ -5864,15 +5864,26 @@ const faults = [
   { name: 'fiestar age check started storing input', mutate: s => {
     s.appJs = s.appJs.replace('var AGE_MIN = 15;', "var AGE_MIN = 15; localStorage.setItem('age', yearEl.value);");
   } },
-  { name: 'girlcrush 18禁 badge removed from Chinese source', mutate: s => {
-    s.source = s.source.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18禁</span>', '');
+  { name: 'girlcrush 18+ badge removed from Chinese source', mutate: s => {
+    s.source = s.source.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18+</span>', '');
   } },
   { name: 'girlcrush 18+ badge removed from English page', mutate: s => {
     s.pages.en = s.pages.en.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18+</span>', '');
   } },
   { name: 'girlcrush Korean badge downgraded to 18禁', mutate: s => {
-    s.pages.ko = s.pages.ko.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">19금</span>', '<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18禁</span>');
+    s.pages.ko = s.pages.ko.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">19+</span>', '<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18禁</span>');
     s.dict.ko.html['picks.girlcrush.ageBadge'] = '18禁';
+  } },
+  { name: 'girlcrush Chinese badge reverted to old 18禁 format', mutate: s => {
+    s.source = s.source.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18+</span>', '<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18禁</span>');
+  } },
+  { name: 'girlcrush Japanese badge reverted to old 18禁 format', mutate: s => {
+    s.dict.ja.html['picks.girlcrush.ageBadge'] = '18禁';
+    s.pages.ja = s.pages.ja.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18+</span>', '<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18禁</span>');
+  } },
+  { name: 'girlcrush Korean badge reverted to old 19금 format', mutate: s => {
+    s.dict.ko.html['picks.girlcrush.ageBadge'] = '19금';
+    s.pages.ko = s.pages.ko.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">19+</span>', '<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">19금</span>');
   } },
   { name: 'girlcrush badge caption removed from dictionary', mutate: s => {
     for (const lang of LANGS) delete s.dict[lang].html['picks.girlcrush.ageBadgeText'];
