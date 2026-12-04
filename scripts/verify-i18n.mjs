@@ -3762,6 +3762,17 @@ function verify(state) {
         errors.push(lang + ': GIRLCRUSH 按钮缺 data-age-gate 钩子');
       if ((page.match(/data-age-gate="girlcrush"/g) || []).length !== 1)
         errors.push(lang + ': GIRLCRUSH gate 钩子须恰好一处');
+      /* 卡片上必须直接看得见分级标签，不能只在按钮/说明里写 */
+      const BADGE_MARK = { zh:'18禁', en:'18+', ja:'18禁', ko:'19금' };
+      const badge = nodes['picks.girlcrush.ageBadge'] || '';
+      const badgeText = nodes['picks.girlcrush.ageBadgeText'] || '';
+      if (!/<span class="age-badge" data-i18n="picks\.girlcrush\.ageBadge"/.test(page))
+        errors.push(lang + ': GIRLCRUSH 卡缺醒目分级徽章');
+      if (!badge.includes(BADGE_MARK[lang]))
+        errors.push(lang + ': GIRLCRUSH 徽章须写 ' + BADGE_MARK[lang] + '，实际 ' + badge);
+      if (!badgeText) errors.push(lang + ': GIRLCRUSH 缺 ageBadgeText 文案');
+      if (lang === 'ko' && /18禁|18\+/.test(badge + badgeText))
+        errors.push('ko: GIRLCRUSH 徽章须用 19금，不得写 18禁/18+');
       if (!page.includes('id="girlcrush-age-modal"'))
         errors.push(lang + ': 缺 girlcrush 年龄确认弹窗');
       for (const k of GC_KEYS)
@@ -5795,6 +5806,19 @@ const faults = [
   } },
   { name: 'fiestar age check started storing input', mutate: s => {
     s.appJs = s.appJs.replace('var AGE_MIN = 15;', "var AGE_MIN = 15; localStorage.setItem('age', yearEl.value);");
+  } },
+  { name: 'girlcrush 18禁 badge removed from Chinese source', mutate: s => {
+    s.source = s.source.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18禁</span>', '');
+  } },
+  { name: 'girlcrush 18+ badge removed from English page', mutate: s => {
+    s.pages.en = s.pages.en.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18+</span>', '');
+  } },
+  { name: 'girlcrush Korean badge downgraded to 18禁', mutate: s => {
+    s.pages.ko = s.pages.ko.replace('<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">19금</span>', '<span class="age-badge" data-i18n="picks.girlcrush.ageBadge">18禁</span>');
+    s.dict.ko.html['picks.girlcrush.ageBadge'] = '18禁';
+  } },
+  { name: 'girlcrush badge caption removed from dictionary', mutate: s => {
+    for (const lang of LANGS) delete s.dict[lang].html['picks.girlcrush.ageBadgeText'];
   } },
   { name: 'girlcrush gate hook removed from all pages', mutate: s => {
     s.source = s.source.replace(' data-age-gate="girlcrush"', '');
