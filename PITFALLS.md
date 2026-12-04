@@ -1117,3 +1117,10 @@
 - **坑 3（zh attr 同步）**：新增 `data-i18n-aria-label` 时，i18n.js 里 zh.attr 的值必须与 index.html 里 `aria-label` 的实际文本逐字一致，否则 verify 报 `dictionary attr out of sync`。
 - **月/日下拉**：`<select name="month" data-age-month required>` / `data-age-day`，分别 12 / 31 个 `<option>`；校验按页面统计 select 数量与 option 数（两个弹窗各一），CSS 用 `.age-modal-field input, .age-modal-field select` 共用样式，Tab 循环选择器加 `select`。
 - **机器强制**：新增 9 组注入，`SELF-TEST 521→530`，全判红。浏览器实测 84 项，四语两卡成年/未成年/边界/居中/焦点/下拉项数/不存储全过。
+
+## 143. 分级标签必须肉眼可见，不能只写在按钮和说明里
+
+- **站长反馈**：截图里 GIRLCRUSH 卡看不到年龄标签，只有按钮文字与正文里的 18禁/19금。虽然门槛与文案都做了，访客扫卡片时完全没有视觉提示——「标签呢？」就是要求的全部。
+- **修法**：复用 FIESTAR 的 `.age-badge-row` / `.age-badge`（红底 `#B3261E`），在卡片 `<p class="pick-card-label">` 之后、海报之前插徽章；中文源页用 `data-i18n="picks.girlcrush.ageBadge"`，en/ja/ko 词典各加 `ageBadge` + `ageBadgeText`。韩文页必须是 `19금`，不得沿用 18禁/18+。
+- **坑**：FIESTAR 的 `15+` 在四种语言里同形，徽章可以不翻译；GIRLCRUSH 的分级文本按语言不同，必须走 `data-i18n`，不能把数字写死在 HTML 里。校验不能只查「有没有按钮钩子」，要直接断言徽章节点存在、文本按语言正确、韩文不出现 18 标记。
+- **机器强制**：新增 4 组注入（删中文/英文徽章、韩文降级成 18禁、删徽章说明），`SELF-TEST 530→534` 全判红。截图肉眼确认红底徽章位置。
