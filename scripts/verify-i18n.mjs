@@ -3695,7 +3695,7 @@ function verify(state) {
   {
     const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
     const AGE_KEYS = ['ageBadgeText','ageModalTitle','ageModalDesc','ageModalYear','ageModalMonth',
-      'ageModalDay','ageModalCancel','ageModalSubmit'];
+      'ageModalDay','ageYearBefore','ageModalCancel','ageModalSubmit'];
     for (const lang of ['zh', ...LANGS]) {
       const page = pageOf(lang);
       const nodes = extractNodes(page);
@@ -3751,7 +3751,7 @@ function verify(state) {
   {
     const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
     const GC_KEYS = ['ageModalTitle','ageModalDesc','ageModalYear','ageModalMonth',
-      'ageModalDay','ageModalCancel','ageModalSubmit'];
+      'ageModalDay','ageYearBefore','ageModalCancel','ageModalSubmit'];
     for (const lang of ['zh', ...LANGS]) {
       const page = pageOf(lang);
       const nodes = extractNodes(page);
@@ -3809,6 +3809,63 @@ function verify(state) {
       errors.push('app.js: girlcrush 年龄门槛不得联网或存储');
     if (!/\.age-modal-field input,\s*\.age-modal-field select/.test(state.css))
       errors.push('css: 下拉菜单须与输入框共用样式');
+  }
+
+  /* 2026-12-04 站长：两个年龄弹窗的年月日一律下拉；年份从 1971 起，
+     1970 年及以前并为「1970年之前」；日按月份与闰年收敛，提交时再校验一次。 */
+  {
+    const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
+    const THIS_YEAR = new Date().getFullYear();
+    for (const lang of ['zh', ...LANGS]) {
+      const page = pageOf(lang);
+      const years = page.match(/<select name="year" data-age-year required>[\s\S]*?<\/select>/g) || [];
+      if (years.length !== 2)
+        errors.push(lang + ': 年份下拉须两个弹窗各一处，实际 ' + years.length);
+      for (const sel of years) {
+        if (!/<option value="before1970" data-i18n="picks\.(fiestar|girlcrush)\.ageYearBefore">/.test(sel))
+          errors.push(lang + ': 年份下拉缺「1970年之前」选项');
+        if (/(value="19\d{2}"|value="20\d{2}")/.test(sel) && /value="1900"/.test(sel))
+          errors.push(lang + ': 年份下拉不得从 1900 起');
+        for (let y = 1971; y <= THIS_YEAR; y++) {
+          if (!sel.includes('<option value="' + y + '">' + y + '</option>'))
+            errors.push(lang + ': 年份下拉缺 ' + y);
+        }
+        if ((sel.match(/<option /g) || []).length !== THIS_YEAR - 1971 + 2)
+          errors.push(lang + ': 年份下拉选项数不符（1970年之前 + 1971~今年）');
+      }
+      for (const slug of ['fiestar', 'girlcrush']) {
+        const nodes = extractNodes(page);
+        if (!nodes['picks.' + slug + '.ageYearBefore'])
+          errors.push(lang + ': 缺 ' + slug + ' ageYearBefore 文案');
+      }
+    }
+    for (const lang of ['zh', ...LANGS]) {
+      for (const slug of ['fiestar', 'girlcrush']) {
+        const invalid = (dict[lang].js || {})['picks.' + slug + '.ageInvalid'] || '';
+        if (!/1970/.test(invalid) || !/1971/.test(invalid))
+          errors.push(lang + ': ' + slug + ' 无效日期提示须写 1970/1971 新口径');
+        if (/1900/.test(invalid))
+          errors.push(lang + ': ' + slug + ' 无效日期提示残留 1900 旧口径');
+      }
+    }
+    const js = state.appJs;
+    if (!/function ageDaysInMonth\(/.test(js)) errors.push('app.js: 缺按月份算日数的工具函数');
+    if (!/var AGE_YEAR_FLOOR = 1971;/.test(js)) errors.push('app.js: 年份下限须为 1971');
+    if (!/mm === 2[\s\S]{0,220}yy % 4 === 0 && \(yy % 100 !== 0 \|\| yy % 400 === 0\)/.test(js))
+      errors.push('app.js: 2 月须按闰年算 28/29 天');
+    if (!/mm === 4 \|\| mm === 6 \|\| mm === 9 \|\| mm === 11/.test(js))
+      errors.push('app.js: 4/6/9/11 月须算 30 天');
+    if (!/function ageSyncDays\(/.test(js)) errors.push('app.js: 缺日下拉收敛函数');
+    if (!/o\.hidden = d > max;\s*o\.disabled = d > max;/.test(js))
+      errors.push('app.js: 无效日须隐藏且禁用');
+    if (!/function ageFillYears\(/.test(js)) errors.push('app.js: 缺自动补年份函数');
+    if (!/function ageParseBirth\(/.test(js)) errors.push('app.js: 提交时缺日期再校验');
+    if (!/dd > ageDaysInMonth\(y, mm\)/.test(js))
+      errors.push('app.js: 提交时须按当月天数拒绝无效日');
+    if (!/y === 'before1970'/.test(js)) errors.push('app.js: 须识别「1970年之前」');
+    if (!/yearEl\.addEventListener\('change'[\s\S]{0,80}ageSyncDays/.test(js) ||
+        !/monthEl\.addEventListener\('change'[\s\S]{0,80}ageSyncDays/.test(js))
+      errors.push('app.js: 年/月变动须联动日下拉');
   }
 
   /* 2026-12-04 站长新增：Ailee / Apink 同歌名互注 + QQ 飞车四曲。
@@ -5848,6 +5905,52 @@ const faults = [
   } },
   { name: 'girlcrush age check started storing input', mutate: s => {
     s.appJs = s.appJs.replace("var AGE_MIN = (document.body.getAttribute('data-lang') === 'ko') ? 19 : 18;", "var AGE_MIN = (document.body.getAttribute('data-lang') === 'ko') ? 19 : 18; localStorage.setItem('age', yearEl.value);");
+  } },
+  /* 2026-12-04 年月日全下拉 + 闰年的故障注入 */
+  { name: 'year dropdown reverted to input on Chinese source', mutate: s => {
+    s.source = s.source.replace(/<select name="year" data-age-year required>[\s\S]*?<\/select>/, '<input type="number" name="year" data-age-year required>');
+  } },
+  { name: 'before1970 option removed from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<option value="before1970" data-i18n="picks\.(fiestar|girlcrush)\.ageYearBefore">[^<]*<\/option>/g, '');
+  } },
+  { name: 'before1970 copy removed from foreign dictionaries', mutate: s => {
+    for (const lang of LANGS) {
+      delete s.dict[lang].html['picks.fiestar.ageYearBefore'];
+      delete s.dict[lang].html['picks.girlcrush.ageYearBefore'];
+    }
+  } },
+  { name: '1971 option removed from English page', mutate: s => {
+    s.pages.en = s.pages.en.replace('<option value="1971">1971</option>', '');
+  } },
+  { name: 'year floor moved back to 1900 in app.js', mutate: s => {
+    s.appJs = s.appJs.replace('var AGE_YEAR_FLOOR = 1971;', 'var AGE_YEAR_FLOOR = 1900;');
+  } },
+  { name: 'leap year formula simplified to every 4 years', mutate: s => {
+    s.appJs = s.appJs.replace('(yy % 4 === 0 && (yy % 100 !== 0 || yy % 400 === 0))', '(yy % 4 === 0)');
+  } },
+  { name: '30-day months dropped from app.js', mutate: s => {
+    s.appJs = s.appJs.replace('mm === 4 || mm === 6 || mm === 9 || mm === 11', 'mm === 4 || mm === 6');
+  } },
+  { name: 'invalid days no longer hidden or disabled', mutate: s => {
+    s.appJs = s.appJs.replace(/o\.hidden = d > max;\s*o\.disabled = d > max;/, '');
+  } },
+  { name: 'month change no longer resyncs day dropdown', mutate: s => {
+    s.appJs = s.appJs.split("if (monthEl) monthEl.addEventListener('change', function () { ageSyncDays(yearEl, monthEl, dayEl); });").join('');
+  } },
+  { name: 'submit no longer checks day against month length', mutate: s => {
+    s.appJs = s.appJs.replace('dd > ageDaysInMonth(y, mm)', 'dd > 31');
+  } },
+  { name: 'before1970 bucket removed from date parser', mutate: s => {
+    s.appJs = s.appJs.split("y === 'before1970'").join("y === 'never1970'");
+  } },
+  { name: 'age invalid copy reverted to old 1900 range', mutate: s => {
+    for (const lang of LANGS) {
+      for (const slug of ['fiestar', 'girlcrush']) {
+        const k = 'picks.' + slug + '.ageInvalid';
+        const old = s.dict[lang].js[k];
+        if (old) s.dict[lang].js[k] = old.replace(/1970|1971/g, '1900');
+      }
+    }
   } },
 ];
 /* 故障注入用：只改某张卡某个节点的文案（dict 与生成页同时改，避免只改一半）。 */

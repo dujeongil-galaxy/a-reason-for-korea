@@ -426,6 +426,55 @@
     });
   })();
 
+  /* 2026-12-04 站长：年龄弹窗年月日一律下拉。年份 1970年之前 + 1971~今年；
+     日按月份与闰年收敛：2 月 28/29，4/6/9/11 月 30，其余 31；
+     提交时再校验一次，避免绕过 UI 传无效日期。不联网、不存储。 */
+  var AGE_YEAR_FLOOR = 1971;
+  function ageDaysInMonth(y, m) {
+    var mm = Number(m);
+    if (!mm || mm < 1 || mm > 12) return 0;
+    if (mm === 2) {
+      if (y === 'before1970') return 29; /* 1970 年之前含闰年，允许 2 月 29 日 */
+      var yy = Number(y);
+      return (yy % 4 === 0 && (yy % 100 !== 0 || yy % 400 === 0)) ? 29 : 28;
+    }
+    if (mm === 4 || mm === 6 || mm === 9 || mm === 11) return 30;
+    return 31;
+  }
+  function ageFillYears(yearEl) {
+    if (!yearEl || !yearEl.options || !yearEl.options.length) return;
+    var last = Number(yearEl.options[yearEl.options.length - 1].value);
+    var thisYear = new Date().getFullYear();
+    for (var y = last + 1; y <= thisYear; y++) {
+      var o = document.createElement('option');
+      o.value = String(y);
+      o.textContent = String(y);
+      yearEl.appendChild(o);
+    }
+  }
+  function ageSyncDays(yearEl, monthEl, dayEl) {
+    if (!yearEl || !monthEl || !dayEl) return;
+    var max = ageDaysInMonth(yearEl.value, monthEl.value);
+    var selected = Number(dayEl.value);
+    Array.prototype.forEach.call(dayEl.options, function (o) {
+      var d = Number(o.value);
+      o.hidden = d > max;
+      o.disabled = d > max;
+    });
+    if (selected > max) dayEl.value = String(max);
+  }
+  function ageParseBirth(y, m, d) {
+    if (!/^\d{1,2}$/.test(String(m)) || !/^\d{1,2}$/.test(String(d))) return null;
+    var mm = Number(m), dd = Number(d);
+    if (mm < 1 || mm > 12 || dd < 1 || dd > ageDaysInMonth(y, mm)) return null;
+    var before = y === 'before1970';
+    if (!before && (!/^\d{4}$/.test(String(y)) || Number(y) < AGE_YEAR_FLOOR || Number(y) > new Date().getFullYear())) return null;
+    var yy = before ? 1968 : Number(y); /* 1968 是闰年，代表 1970 年之前的闰年 */
+    var birth = new Date(Date.UTC(yy, mm - 1, dd));
+    if (birth.getUTCFullYear() !== yy || birth.getUTCMonth() !== mm - 1 || birth.getUTCDate() !== dd) return null;
+    return birth;
+  }
+
   /* 2026-12-04 站长：FIESTAR MV 打 15+，点按钮弹出生年月日确认。
      只按用户填写的日期判断是否满 15 岁——不核验身份、不联网、不存储。
      未满则拦截不跳转；满 15 岁则在新标签打开链接原本的 href。 */
@@ -441,6 +490,11 @@
     var pendingHref = null;
     var lastTrigger = null;
 
+    ageFillYears(yearEl);
+    ageSyncDays(yearEl, monthEl, dayEl);
+    if (yearEl) yearEl.addEventListener('change', function () { ageSyncDays(yearEl, monthEl, dayEl); });
+    if (monthEl) monthEl.addEventListener('change', function () { ageSyncDays(yearEl, monthEl, dayEl); });
+
     function showError(key) { errEl.textContent = t(key); errEl.hidden = false; }
     function clearError() { errEl.textContent = ''; errEl.hidden = true; }
     function close() {
@@ -449,6 +503,7 @@
       document.body.classList.remove('age-modal-open');
       clearError();
       form.reset();
+      ageSyncDays(yearEl, monthEl, dayEl);
       if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
       lastTrigger = null;
     }
@@ -457,20 +512,13 @@
       lastTrigger = trigger;
       clearError();
       form.reset();
+      ageSyncDays(yearEl, monthEl, dayEl);
       modal.hidden = false;
       document.body.classList.add('age-modal-open');
       if (yearEl && yearEl.focus) yearEl.focus();
     }
     /* 用 UTC 构造日期，避免本地时区把 00:00 推到前一天。 */
-    function parseBirth(y, m, d) {
-      if (!/^\d{4}$/.test(y) || !/^\d{1,2}$/.test(m) || !/^\d{1,2}$/.test(d)) return null;
-      var yy = Number(y), mm = Number(m), dd = Number(d);
-      if (yy < 1900 || yy > new Date().getFullYear()) return null;
-      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
-      var birth = new Date(Date.UTC(yy, mm - 1, dd));
-      if (birth.getUTCFullYear() !== yy || birth.getUTCMonth() !== mm - 1 || birth.getUTCDate() !== dd) return null;
-      return birth;
-    }
+    function parseBirth(y, m, d) { return ageParseBirth(y, m, d); }
     function isOldEnough(birth) {
       var today = new Date();
       var cutoff = new Date(Date.UTC(today.getUTCFullYear() - AGE_MIN, today.getUTCMonth(), today.getUTCDate()));
@@ -528,6 +576,11 @@
     var pendingHref = null;
     var lastTrigger = null;
 
+    ageFillYears(yearEl);
+    ageSyncDays(yearEl, monthEl, dayEl);
+    if (yearEl) yearEl.addEventListener('change', function () { ageSyncDays(yearEl, monthEl, dayEl); });
+    if (monthEl) monthEl.addEventListener('change', function () { ageSyncDays(yearEl, monthEl, dayEl); });
+
     function showError(key) { errEl.textContent = t(key); errEl.hidden = false; }
     function clearError() { errEl.textContent = ''; errEl.hidden = true; }
     function close() {
@@ -536,6 +589,7 @@
       document.body.classList.remove('age-modal-open');
       clearError();
       form.reset();
+      ageSyncDays(yearEl, monthEl, dayEl);
       if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
       lastTrigger = null;
     }
@@ -544,19 +598,12 @@
       lastTrigger = trigger;
       clearError();
       form.reset();
+      ageSyncDays(yearEl, monthEl, dayEl);
       modal.hidden = false;
       document.body.classList.add('age-modal-open');
       if (yearEl && yearEl.focus) yearEl.focus();
     }
-    function parseBirth(y, m, d) {
-      if (!/^\d{4}$/.test(y) || !/^\d{1,2}$/.test(m) || !/^\d{1,2}$/.test(d)) return null;
-      var yy = Number(y), mm = Number(m), dd = Number(d);
-      if (yy < 1900 || yy > new Date().getFullYear()) return null;
-      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
-      var birth = new Date(Date.UTC(yy, mm - 1, dd));
-      if (birth.getUTCFullYear() !== yy || birth.getUTCMonth() !== mm - 1 || birth.getUTCDate() !== dd) return null;
-      return birth;
-    }
+    function parseBirth(y, m, d) { return ageParseBirth(y, m, d); }
     function isOldEnough(birth) {
       var today = new Date();
       var cutoff = new Date(Date.UTC(today.getUTCFullYear() - AGE_MIN, today.getUTCMonth(), today.getUTCDate()));
