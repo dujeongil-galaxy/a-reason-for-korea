@@ -1,3 +1,9 @@
+## 2026-12-05 · 死链修复：外文页专题入口回指中文专题页
+
+- 全账号链接审计发现：四语首页里 `report/minty/`、`report/tara/` 两条专题入口在 en/ja/ko 页仍沿用中文源的相对路径，实际落到 `/en/report/…`，均为 404。中文专题页按站长口径只做中文，不扩四语。
+- `scripts/build-i18n.mjs` 生成外文页时把 `href="report/` 改写为 `href="../report/`，四语页重建；中文源不动。
+- `scripts/verify-i18n.mjs` 的 tara 入口断言按语言区分 zh/en/ja/ko，新增「外文页不得留裸 `report/` 入口」断言 + 1 组故障注入。`VERIFY OK 767 nodes / 109 attrs`、`SELF-TEST 561/561`。
+
 ## 2026-12-04 · 友链新增 crab-pain（二次改名 one-crab-note → crab-pain）
 
 - 中文源友链列表新增「螃蟹有痛觉吗？」→ https://dujeongil-galaxy.github.io/crab-pain/ ，位置在投资理财之前；assets/i18n.js 的 en/ja/ko 各补 friendLinks.crab.name/desc，重建四语页。

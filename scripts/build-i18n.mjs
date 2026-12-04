@@ -120,6 +120,9 @@ for (const lang of LANGS) {
   out = out.replace(/\b(href|src)="(assets\/|favicon\.svg)/g, '$1="../$2');
   /* srcset 里的 WebP 资源同样要加一层 ../，否则外文页会去 en/assets/ 找图（404） */
   out = out.replace(/\bsrcset="(assets\/)/g, 'srcset="../$1');
+  /* 2026-12-05 死链修复：report/minty 与 report/tara 专题页只做中文（站长已排除四语化），
+     外文页的入口若沿用中文源里的相对路径会落到 /en/report/… 变成 404，回指根目录中文专题页。 */
+  out = out.replace(/\bhref="report\//g, 'href="../report/');
 
   /* provenance banner */
   out = out.replace(

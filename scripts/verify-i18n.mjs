@@ -3658,12 +3658,22 @@ function verify(state) {
           errors.push('report/tara: 缺与 minty 专题页的互链');
       }
       if (!state.sitemap.includes('/report/tara/')) errors.push('sitemap 缺 report/tara/ 条目');
+      /* 2026-12-05 死链：外文页专题入口必须回指中文专题页，不能留在 /en|ja|ko/report/ 下。 */
+      for (const lang of LANGS) {
+        const page = state.pages[lang] || '';
+        if (page.includes('href="report/minty/"') || page.includes('href="report/tara/"'))
+          errors.push(lang + ': 专题入口相对路径未回指根目录（外文页会 404）');
+        if (!page.includes('href="../report/minty/"')) errors.push(lang + ': minty 专题入口缺 ../ 前缀');
+        if (!page.includes('href="../report/tara/"')) errors.push(lang + ': tara 专题入口缺 ../ 前缀');
+      }
       for (const lang of ['zh', ...LANGS]) {
         const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
         const cardMatch = page.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.daybyday\.label">[\s\S]*?<\/article>/);
         if (!cardMatch) { errors.push(lang + ': daybyday 卡缺失'); continue; }
-        if (!cardMatch[0].includes('href="report/tara/"'))
-          errors.push(lang + ': daybyday 卡缺 report/tara/ 专题入口');
+        /* 2026-12-05：中文专题页不翻译，外文页入口须回指根目录，否则 /en/report/tara/ 404。 */
+        const reportHref = lang === 'zh' ? 'href="report/tara/"' : 'href="../report/tara/"';
+        if (!cardMatch[0].includes(reportHref))
+          errors.push(lang + ': daybyday 卡缺 ' + reportHref + ' 专题入口');
         if (!cardMatch[0].includes('pick-report-link'))
           errors.push(lang + ': daybyday 专题入口须用 pick-report-link（与 minty 一致）');
         if (cardMatch[0].includes('data-review-open="tara-review-modal"'))
@@ -5697,7 +5707,10 @@ const faults = [
   } },
   { name: 'tara report link removed from card', mutate: s => {
     s.source = s.source.replace('href="report/tara/"', 'href="#"');
-    for (const l of LANGS) s.pages[l] = s.pages[l].replace('href="report/tara/"', 'href="#"');
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace('href="../report/tara/"', 'href="#"');
+  } },
+  { name: 'foreign report links point to nonexistent /en/report/', mutate: s => {
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace(/href="\.\.\/report\//g, 'href="report/');
   } },
   { name: 'tara modal resurfaces', mutate: s => {
     s.source = s.source.replace('</body>', '<div class="review-modal" id="tara-review-modal" hidden></div>\n</body>');
