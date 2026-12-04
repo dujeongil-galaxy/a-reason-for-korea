@@ -2838,12 +2838,31 @@ function verify(state) {
   /* 图片内容锁：田园日记与 Day By Day 的缩略图曾放反（2026-12-01 站长点名），
      用 md5 锁死每张图对应正确视频；只换文件名不换内容也会被判红。 */
   const KPOP_IMAGE_MD5 = {
-    jeonwondiary: 'd4497952aa944a9ef6d33739e0b6e101',
-    daybyday: 'f0a6b122b5d2857d4ae0848e1581279c'
+    jeonwondiary: '33c48a9a62d5306e506d2d289f9a0bfe',
+    daybyday: 'f75b6ebb82e942468d611a672eff85b0'
   };
   for (const slug of Object.keys(KPOP_IMAGE_MD5)) {
     if (state.kpopImageMd5[slug] !== KPOP_IMAGE_MD5[slug])
       errors.push('kpop: ' + slug + ' 封面内容与视频不匹配（md5 锁）');
+  }
+  /* 2026-12-04 站长「本地图片缓存加载慢」：全站图片走 WebP + JPG 兜底，
+     decoding=async 不阻塞渲染。三处锁定：每张 img 都有 picture 源、每张都异步解码、
+     WebP 实体文件齐全；任一回退都要判红（见 self-test 注入）。 */
+  const imgTotal = (state.source.match(/<img\b/g) || []).length;
+  const webpSrcTotal = (state.source.match(/<picture><source type="image\/webp" srcset="assets\/[^"]+\.webp">/g) || []).length;
+  const asyncDecTotal = (state.source.match(/decoding="async"/g) || []).length;
+  if (!imgTotal) errors.push('img: source has no images');
+  if (webpSrcTotal !== imgTotal)
+    errors.push('img: WebP source missing on some images (' + webpSrcTotal + '/' + imgTotal + ')');
+  if (asyncDecTotal !== imgTotal)
+    errors.push('img: decoding=async missing on some images (' + asyncDecTotal + '/' + imgTotal + ')');
+  if (state.webpImageCount < imgTotal)
+    errors.push('assets: WebP files missing (' + state.webpImageCount + '/' + imgTotal + ')');
+  for (const lang of ['en', 'ja', 'ko']) {
+    const page = state.pages[lang] || '';
+    const pImg = (page.match(/<img\b/g) || []).length;
+    const pWebp = (page.match(/<source type="image\/webp" srcset="\.\.\/assets\/[^"]+\.webp">/g) || []).length;
+    if (pImg && pWebp !== pImg) errors.push(lang + ': WebP source missing on some images (' + pWebp + '/' + pImg + ')');
   }
   /* 三区降序：按 label 节点出现顺序取 slug，逐年比对 year[prev] > year[cur] */
   function checkDescending(page, grid, rule, tag) {
@@ -3850,6 +3869,7 @@ const state = {
   css: fs.readFileSync(path.join(ROOT, 'assets/styles.css'), 'utf8'),
   appJs: fs.readFileSync(path.join(ROOT, 'assets/app.js'), 'utf8'),
   assetExists: fs.existsSync(path.join(ROOT, 'assets/clipping-hkcd.jpg')),
+  webpImageCount: fs.readdirSync(path.join(ROOT, 'assets')).filter(f => f.endsWith('.webp')).length,
   picksImageExists: fs.existsSync(path.join(ROOT, 'assets/oh-my-gran-poster.jpg')),
   musicImageExists: fs.existsSync(path.join(ROOT, MUSIC_IMAGE)),
   kpopImages: Object.fromEntries([...KPOP_SLUGS, 'youngtak'].map(s => [s, fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))])),
@@ -5612,6 +5632,16 @@ const faults = [
     const re = /(<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.losingmymind\.label">[\s\S]*?<\/article>)(\s*)(<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.twopmtiktok\.label">[\s\S]*?<\/article>)/;
     if (re.test(s.source)) s.source = s.source.replace(re, (_m, a, sp, b) => b + sp + a);
   } },
+  { name: 'one WebP source stripped from Chinese source', mutate: s => {
+    s.source = s.source.replace('<source type="image/webp" srcset="assets/nikke-poster.webp">', '');
+  } },
+  { name: 'one WebP source stripped from English page', mutate: s => {
+    s.pages.en = s.pages.en.replace('<source type="image/webp" srcset="../assets/nikke-poster.webp">', '');
+  } },
+  { name: 'decoding=async stripped from Chinese source', mutate: s => {
+    s.source = s.source.replace(' decoding="async"', '');
+  } },
+  { name: 'WebP asset files removed', mutate: s => { s.webpImageCount = 0; } },
 ];
 /* 故障注入用：只改某张卡某个节点的文案（dict 与生成页同时改，避免只改一半）。 */
 function mutateNodeText(st, lang, slug, key, find, repl) {

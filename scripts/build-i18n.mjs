@@ -118,6 +118,8 @@ for (const lang of LANGS) {
 
   /* relative assets, now one directory deeper */
   out = out.replace(/\b(href|src)="(assets\/|favicon\.svg)/g, '$1="../$2');
+  /* srcset 里的 WebP 资源同样要加一层 ../，否则外文页会去 en/assets/ 找图（404） */
+  out = out.replace(/\bsrcset="(assets\/)/g, 'srcset="../$1');
 
   /* provenance banner */
   out = out.replace(
