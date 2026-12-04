@@ -1088,3 +1088,13 @@
 - **机器强制**：`verify-i18n.mjs` 为六张卡锁住中文链接类型（有 MV 走 `/mv/`、没 MV 走 `playsong.html?songid=` 且 note 必含「听歌」）、外文 YouTube ID、四语互注词、非 MV / 非综艺声明、QQ 飞车曲目词；新增 10 组故障注入全判红，`SELF-TEST 494→504`。
 - **菜单延迟的坑**：站长说「400ms 还是不够，容易打滑」时，不能把二级菜单也一起改——二级原来 400ms 没被投诉，三级单独放宽到 900ms；断言已按 `var games = ...` 切段，各锁各的数值，故障注入验证「三级退回 400」必判红。
 - **截图验收的坑**：Edge 无头 `--screenshot` 直接带 `#picks-kpop` 锚点会输出整屏空白（截到布局前的滚动位置）。可靠做法：临时从 `index.html` 抽出音乐网格生成独立预览 HTML、`loading="lazy"` 全改 `eager`，用 `--window-size=1440,30000` / `390,30000` 整屏截图，截完删临时文件。本次桌面/手机逐卡肉眼验收，六卡无溢出、无重叠。
+
+## 140. 图片体积优化：WebP + 降采样 + 构建脚本资源路径
+
+- **站长反馈**：「本站图片缓存（在本地浏览器上）加载有点慢」。85 张图全 JPEG 7.75MB，1280×720 缩略图单张上百 K，而卡片实际最宽 600px / 手机 350px，像素过剩。
+- **做法**：JPEG 重压缩（`quality=80` + progressive + subsampling=2）、最长边 1100px（比例不变，HTML 的 width/height 属性只影响 aspect-ratio，无需改）→ 5.11MB；再逐张生成同名 `.webp`（`quality=78, method=6`）→ 3.12MB。HTML 用 `<picture><source type="image/webp" srcset="..."><img src="....jpg" ...></picture>`，旧浏览器自动走 JPG 兜底。所有 `<img>` 补 `decoding="async"`（档案页那张没有 `loading` 属性的也要补）。
+- **坑 1（外文页 srcset 没被改写）**：`build-i18n.mjs` 原来只把 `href/src="assets/..."` 改成 `../assets/...`，不认 `srcset`。外文页生成的 `<source srcset="assets/...">` 会去 `en/assets/` 找图，全部 404。必须补一条 `/\bsrcset="(assets\/)/g → 'srcset="../$1'`；四语页都要断言 WebP 源数量。
+- **坑 2（MD5 封面锁）**：压缩改了图片二进制，触发 `verify-i18n.mjs` 里 jeonwondiary / daybyday 两张「曾放反过」的封面 MD5 锁判红。压缩后必须重算并更新 `KPOP_IMAGE_MD5`，否则误以为换错图。
+- **坑 3（断言写太紧）**：`decoding=async` 数量断言要把档案页无 `loading="lazy"` 的那张 `<img>` 也算进去；外文页 source 路径是 `../assets/`，断言正则别写成只认 `assets/`。
+- **机器强制**：新增 4 组故障注入（中文源删一个 WebP source、外文页删一个 source、删 async、删 WebP 实体文件）全部判红，`SELF-TEST 504→508`。
+- **验收**：中文与英文页 1440 宽整屏截图肉眼确认无破图；`VERIFY OK 682 nodes / 106 attrs`。

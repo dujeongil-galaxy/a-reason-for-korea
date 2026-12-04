@@ -2,13 +2,22 @@
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。
 
+## 2026-12-04 · 0b66330 · 全站图片 WebP 化 + 压缩，本地加载体积降到 40%
+
+- 站长反馈「本站图片缓存（在本地浏览器上）加载有点慢」。排查：85 张图片全为未优化 JPEG，共 7.75MB；1280×720 缩略图单张 130–265K，而卡片实际最宽约 600px（手机 350px），像素严重过剩。
+- 优化两步：① 全部 JPEG 重压缩（`quality=80` + progressive + 4:2:0），最长边限 1100px，JPEG 兜底 7.75MB → 5.11MB；② 每张图生成同名 `.webp`（`quality=78`），HTML 用 `<picture><source type="image/webp">` + 原 JPG 兜底，**浏览器实际下载 3.12MB，较原始降 60%**。全部 82 张卡片图 + 1 张档案页截图覆盖，四语页构建后各自 82 个 WebP 源。
+- 顺带给所有 `<img>` 加 `decoding="async"`，避免图片解码阻塞主线程（档案页那张无 `loading="lazy"` 的图也补上）。
+- **坑**：`build-i18n.mjs` 原本只改写 `href/src="assets/..."`，不认 `srcset`——外文页生成的 `<source srcset="assets/...">` 会去 `en/assets/` 找图直接 404。已补 `srcset="assets/` → `srcset="../assets/` 改写；外文页断言同步锁定。
+- 压缩改了图片二进制，触发两张曾放反过的封面 MD5 锁（`mv-jeonwondiary.jpg` / `mv-daybyday.jpg`），按新内容更新哈希，防止误换图保护失效。
+- 校验：`VERIFY OK 682 nodes / 106 attrs`，`SELF-TEST 508/508`（新增 4 组注入：中文源/外文页删 WebP 源、删 async 解码、删 WebP 实体文件，全部判红）。中文与英文页 1440 宽整屏截图肉眼验收，图片全部正常显示、无破图或裁切异常。
+
 ## 2026-12-04 · 74a2175 · Ailee / Apink 同名曲互注 + QQ 飞车四曲；三级菜单延迟放宽到 900ms
 
 - 站长给两支同歌名视频（`hspqQuuuGIw` = Apink《NoNoNo》1theK 官方 MV；`6RXlK7x8eJc` = Ailee《No No No》MBCkpop 的 2013-07-24《Show Champion》舞台），要求「ailee 给 apink 备注，apink 的卡片给 ailee 备注」，并确认国内可能没有 MV。实查：Apink 有 QQ 官方 MV `t001962cjk2`，Ailee 无 MV，中文页挂 QQ 单曲页 `songid=4965851`；四语 note 都写明同名但不同歌手/不同旋律、Ailee 视频是舞台不是 MV。发行日期 Apink 2013-07-05、Ailee 2013-07-12，按日期降序分插 study 前后。
 - 站长给四支「QQ 飞车」YouTube，要求中文 QQ 音乐→网易云→音乐页面，并提醒核对「瞎几把上传」的视频。逐条核对：2PM《Tik Tok》`0TpU6zoLSfc` 是 NeoYayoiza 转载的 Cass Beer 广告 MV 剪辑（非官方、但确是广告 MV，不是综艺），QQ/网易云都无 MV，中文挂 QQ 单曲页 `songid=106001351`；李昇基《정신이 나갔었나봐》`NaoZ70RMjC8` 是 1theK 官方 MV，QQ `d0013qi15gz`（2010-08-04）；Rain《하루도》用户给的 `h1lYgqtxcWU` 是粉丝字幕音频，改用唱片公司官方音频频道 `zlm7v_e8Mt8`，中文挂 QQ 单曲页 `songid=105788099`（2006-10-13）；Rain《I'm Coming》`yguo9JtpP8w` 是 RAIN 官方频道 MV，QQ `9TmcPIYxyz9`（2006-09-21）。四语都按发行日降序：2010-08-04 → 2010-01-12 → 2006-10-13 → 2006-09-21。
 - 新增六张标准两栏卡与六张封面（`mv-apinknono.jpg` / `mv-aileenono.jpg` / `mv-losingmymind.jpg` / `mv-twopmtiktok.jpg` / `mv-notasingleday.jpg` / `mv-imcoming.jpg`），四语键、imageAlt 与 slug 驱动表全接齐。外文页 actions 一律 YouTube（去 `si=`），中文页无 YouTube。
 - 站长反馈「玩游戏那个延迟还是不够，容易打滑」：三级菜单单独从 400ms 放宽到 **900ms**（二级保持 400ms），app.js 注释与 verify 分段断言同步改，故障注入改为「三级退回 400」判红。
-- 站长问网易云 `mv?id=10799469` 要不要评级：核实为 FIESTAR《아무것도 몰라요（I Don't Know）》2013-10-31 官方 MV，普通复古舞曲内容，没有需要年龄提示的镜头，不加 18禁 一类标记；现有 FIESTAR 卡保持不动。
+- ~~站长问网易云 `mv?id=10799469` 要不要评级：核实为 FIESTAR《아무것도 몰라요（I Don't Know）》2013-10-31 官方 MV，普通复古舞曲内容，没有需要年龄提示的镜头，不加 18禁 一类标记；现有 FIESTAR 卡保持不动。~~ **此结论当日被站长推翻**：只看标题/封面就下判断，没翻评论也没看全片。评论区 21 条，热评「性暗示好强……现在找回来了真的好黄」（12 赞）、「这MV看不下去」（12 赞）；下载 MV 每 8 秒抽帧确认吊带低胸特写、撩衣露腰、短裙扭舞反复出现。建议加「含性暗示镜头」提示徽章（四语），不写「18禁」硬分级。已征询站长是否执行，**尚未改动卡片，等明确指令**。
 - 校验：`VERIFY OK 682 translated nodes / 106 translated attributes`，`SELF-TEST 504/504`（新增 10 组注入：中文 MV 链接换 YouTube、Ailee 单曲页换 MV 页、四语互注删除、综艺声明删除、非 MV 标记删除、QQ 飞车标记删除、外文 YouTube 换错、日期抹除、排序串位、三级延迟回退）。桌面 1440 与手机 390 的音乐网格独立预览截图逐卡肉眼验收，六张新卡图文完整、无溢出或重叠。
 
 ## 2026-12-04 · e53c4d1 · 新建 Crayon Pop 卡 + AI 视频卡，全站 AI 内容加醒目徽章
