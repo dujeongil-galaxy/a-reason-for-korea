@@ -1,3 +1,8 @@
+## 2026-12-04 · 友链新增 crab-pain（二次改名 one-crab-note → crab-pain）
+
+- 中文源友链列表新增「螃蟹有痛觉吗？」→ https://dujeongil-galaxy.github.io/crab-pain/ ，位置在投资理财之前；assets/i18n.js 的 en/ja/ko 各补 friendLinks.crab.name/desc，重建四语页。
+- verify-i18n.mjs 的 FRIEND_SLUGS 加 crab、中文残留名单加新站名/描述，新增 2 组故障注入（英文页删螃蟹友链、日文站名退回中文）。`VERIFY OK 767 nodes / 109 attrs`、`SELF-TEST 560/560`。
+
 # CHANGELOG
 
 本站按「改动必记账」维护：改完代码 → 跑校验 → 用**真实提交号**记一笔 → 踩到的新坑写进 [PITFALLS.md](PITFALLS.md)。

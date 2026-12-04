@@ -1029,7 +1029,7 @@ function verify(state) {
   /* 2026-12-04 站长：独岛卡四语齐全 + 友情链接全量翻译（含链接文字与描述）。 */
   const DOKDO_KEYS = ['label','imageCredit','imageAlt','aiBadgeText','title','desc','actions','note',
     'lyricsTitle','lyricsHint','lyricsSource','stanzaChorus','stanzaBridge','stanzaHook','stanzaRant','rant'];
-  const FRIEND_SLUGS = ['sxg','putian','etc','dating','metro','formulas'];
+  const FRIEND_SLUGS = ['sxg','putian','etc','dating','metro','crab','formulas'];
   for (const lang of LANGS) {
     const tag = lang + ': ';
     const page = pages[lang] || '';
@@ -1067,7 +1067,7 @@ function verify(state) {
         else if (!page.includes(desc)) errors.push(tag + '友链描述未渲染 -> ' + slug);
       }
     }
-    for (const cn of ['友情链接','各行业双休公司名录','公开数据整理的莆田系','各车企 ETC','婚恋数据核查与防骗','成都地铁 16 年线网','投资理财五个公式笔记','双休购 ShuangxiuGo','莆田系医院名单查询','车企 ETC 费用对比','婚恋数据溯源核查','成都地铁16年']) {
+    for (const cn of ['友情链接','各行业双休公司名录','公开数据整理的莆田系','各车企 ETC','婚恋数据核查与防骗','成都地铁 16 年线网','投资理财五个公式笔记','双休购 ShuangxiuGo','莆田系医院名单查询','车企 ETC 费用对比','婚恋数据溯源核查','成都地铁16年','螃蟹有痛觉吗？','甲壳类疼痛观察笔记']) {
       if (page.includes(cn)) errors.push(tag + '友链中文文案残留 -> ' + cn);
     }
   }
@@ -6054,6 +6054,13 @@ const faults = [
   { name: 'friend links heading left untranslated in Korean', mutate: s => {
     delete s.dict.ko.html['friendLinks.heading'];
     s.pages.ko = s.pages.ko.replace('친구 링크', '友情链接');
+  } },
+  { name: 'crab friend link removed from English page', mutate: s => {
+    s.pages.en = s.pages.en.replace(/<li[^>]*>\s*<a href="https:\/\/dujeongil-galaxy\.github\.io\/crab-pain\/"[\s\S]*?<\/li>/, '');
+  } },
+  { name: 'crab friend link name reverted to Chinese in Japanese', mutate: s => {
+    s.dict.ja.html['friendLinks.crab.name'] = '螃蟹有痛觉吗？';
+    s.pages.ja = s.pages.ja.replace('カニに痛覚はあるのか？</a>', '螃蟹有痛觉吗？</a>');
   } },
 
 ];
