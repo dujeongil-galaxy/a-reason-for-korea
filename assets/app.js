@@ -425,4 +425,91 @@
       }
     });
   })();
+
+  /* 2026-12-04 站长：FIESTAR MV 打 15+，点按钮弹出生年月日确认。
+     只按用户填写的日期判断是否满 15 岁——不核验身份、不联网、不存储。
+     未满则拦截不跳转；满 15 岁则在新标签打开链接原本的 href。 */
+  (function () {
+    var AGE_MIN = 15;
+    var modal = document.getElementById('fiestar-age-modal');
+    if (!modal) return;
+    var form = modal.querySelector('[data-age-form]');
+    var yearEl = modal.querySelector('[data-age-year]');
+    var monthEl = modal.querySelector('[data-age-month]');
+    var dayEl = modal.querySelector('[data-age-day]');
+    var errEl = modal.querySelector('[data-age-error]');
+    var pendingHref = null;
+    var lastTrigger = null;
+
+    function showError(key) { errEl.textContent = t(key); errEl.hidden = false; }
+    function clearError() { errEl.textContent = ''; errEl.hidden = true; }
+    function close() {
+      modal.hidden = true;
+      pendingHref = null;
+      document.body.classList.remove('age-modal-open');
+      clearError();
+      form.reset();
+      if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+      lastTrigger = null;
+    }
+    function open(href, trigger) {
+      pendingHref = href;
+      lastTrigger = trigger;
+      clearError();
+      form.reset();
+      modal.hidden = false;
+      document.body.classList.add('age-modal-open');
+      if (yearEl && yearEl.focus) yearEl.focus();
+    }
+    /* 用 UTC 构造日期，避免本地时区把 00:00 推到前一天。 */
+    function parseBirth(y, m, d) {
+      if (!/^\d{4}$/.test(y) || !/^\d{1,2}$/.test(m) || !/^\d{1,2}$/.test(d)) return null;
+      var yy = Number(y), mm = Number(m), dd = Number(d);
+      if (yy < 1900 || yy > new Date().getFullYear()) return null;
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+      var birth = new Date(Date.UTC(yy, mm - 1, dd));
+      if (birth.getUTCFullYear() !== yy || birth.getUTCMonth() !== mm - 1 || birth.getUTCDate() !== dd) return null;
+      return birth;
+    }
+    function isOldEnough(birth) {
+      var today = new Date();
+      var cutoff = new Date(Date.UTC(today.getUTCFullYear() - AGE_MIN, today.getUTCMonth(), today.getUTCDate()));
+      return birth <= cutoff;
+    }
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target : null;
+      if (!el) return;
+      var gate = el.closest('[data-age-gate]');
+      if (gate) {
+        e.preventDefault();
+        open(gate.getAttribute('href'), gate);
+        return;
+      }
+      if (el.closest('[data-age-close]')) close();
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearError();
+      var birth = parseBirth(String(yearEl.value).trim(), String(monthEl.value).trim(), String(dayEl.value).trim());
+      if (!birth) { showError('picks.fiestar.ageInvalid'); return; }
+      if (birth > new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()))) {
+        showError('picks.fiestar.ageFuture');
+        return;
+      }
+      if (!isOldEnough(birth)) { showError('picks.fiestar.ageDenied'); return; }
+      var href = pendingHref;
+      close();
+      if (href) window.open(href, '_blank', 'noopener,noreferrer');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key !== 'Tab') return;
+      var items = modal.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])');
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  })();
 })();

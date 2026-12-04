@@ -67,6 +67,7 @@ window.SITE_I18N = {
       'picks.youngtak.imageAlt': '永卓（영탁）《꺾어（GOGO）》Suit Dance 官方视频缩略图',
       'picks.drama3.reviewCloseAria': '关闭弹窗',
       'picks.universe.reviewCloseAria': '关闭弹窗',
+      'picks.fiestar.ageModalCloseAria': '关闭弹窗',
       'picks.gtaarmy.imageAlt': 'SNL Korea《GTA 국군》中字搬运视频缩略图：三名穿军装戴头盔的演员',
       'picks.catallena.imageAlt': 'Orange Caramel《까탈레나（Catallena）》官方 MV 缩略图',
       'picks.fiestar.imageAlt': 'FIESTAR《아무것도 몰라요（I Don’t Know）》官方 MV 缩略图',
@@ -124,7 +125,10 @@ window.SITE_I18N = {
       'card.fallback': '我喜欢这里，因为它让善意有落脚的地方。',
       'copy.ok': '已复制，可以贴给朋友了。',
       'copy.fail': '复制没成功，可以直接选中卡片文字。',
-      'copy.suffix': '\n—— 哈韩，也要有一个理由 · 这个世界不能没有小猫'
+      'copy.suffix': '\n—— 哈韩，也要有一个理由 · 这个世界不能没有小猫',
+      'picks.fiestar.ageDenied': '未满 15 岁，按本站的 15+ 提示，暂不跳转观看。',
+      'picks.fiestar.ageInvalid': '请填写有效的出生年月日（年份 1900–今年，月 1–12，日 1–31）。',
+      'picks.fiestar.ageFuture': '出生日期不能晚于今天。'
     }
   },
 
@@ -492,8 +496,16 @@ window.SITE_I18N = {
       'picks.fiestar.imageCredit': 'Image: official MV thumbnail on YouTube (1theK)',
       'picks.fiestar.title': 'FIESTAR (피에스타) — 아무것도 몰라요 (I Don\'t Know)',
       'picks.fiestar.desc': 'Lead track of FIESTAR\'s third single album Curious, produced by Shinsadong Tiger and released 2013-11-01. A bright retro dance song, the last release with Cheska.',
-      'picks.fiestar.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/72se2qL33y4" target="_blank" rel="noopener noreferrer">Watch the MV on YouTube</a>',
-      'picks.fiestar.note': 'Watch the MV on NetEase Cloud Music in mainland China (the QQ Music video is offline); elsewhere use YouTube. Released 2013-11-01.',
+      'picks.fiestar.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/72se2qL33y4" data-age-gate="fiestar" target="_blank" rel="noopener noreferrer">Watch the MV on YouTube (15+)</a>',
+      'picks.fiestar.note': 'This MV contains many sexually suggestive shots; this site rates it 15+ and asks for a birth date first. No identity check, nothing stored. Watch on NetEase Cloud Music in mainland China (the QQ Music video is offline); elsewhere use YouTube. Released 2013-11-01.',
+      'picks.fiestar.ageBadgeText': 'Sexually suggestive scenes · 15+ recommended',
+      'picks.fiestar.ageModalTitle': 'Age check · 15+',
+      'picks.fiestar.ageModalDesc': 'This MV contains many sexually suggestive shots, rated 15+ by this site. Enter your birth date to confirm your age. We do not verify identity or store what you enter.',
+      'picks.fiestar.ageModalYear': 'Birth year',
+      'picks.fiestar.ageModalMonth': 'Month',
+      'picks.fiestar.ageModalDay': 'Day',
+      'picks.fiestar.ageModalCancel': 'Cancel',
+      'picks.fiestar.ageModalSubmit': 'Confirm and watch',
       'picks.fourminute.label': 'Korean music · 2013',
       'picks.fourminute.imageCredit': 'Image: Traditional-Chinese subtitled video thumbnail on YouTube (非正式频道, unofficial)',
       'picks.fourminute.title': '4MINUTE (포미닛) — 이름이 뭐예요? (What\'s Your Name?)',
@@ -866,6 +878,7 @@ window.SITE_I18N = {
       'picks.universe.imageAlt': 'Bolbbalgan4 우주를 줄게 official MV cover',
       'picks.universe.reviewCloseAria': 'Close the popup',
       'picks.drama3.reviewCloseAria': 'Close the popup',
+      'picks.fiestar.ageModalCloseAria': 'Close the age check popup',
       'picks.gtaarmy.imageAlt': 'Thumbnail of a Chinese-subtitled SNL Korea GTA 국군 clip: three performers in military uniforms and helmets',
       'picks.catallena.imageAlt': 'Orange Caramel 〈Catallena〉 official MV thumbnail',
       'picks.fiestar.imageAlt': 'FIESTAR 〈I Don’t Know〉 official MV thumbnail',
@@ -926,7 +939,10 @@ window.SITE_I18N = {
       'card.fallback': 'I like it here because kindness has somewhere to land.',
       'copy.ok': 'Copied. You can send it to a friend.',
       'copy.fail': 'Copy did not work. You can select the card text directly.',
-      'copy.suffix': '\n— Liking Korea Needs a Reason · The World Needs Cats'
+      'copy.suffix': '\n— Liking Korea Needs a Reason · The World Needs Cats',
+      'picks.fiestar.ageDenied': 'Under 15 by the date entered; this site\'s 15+ rating blocks the redirect.',
+      'picks.fiestar.ageInvalid': 'Enter a valid birth date (year 1900–this year, month 1–12, day 1–31).',
+      'picks.fiestar.ageFuture': 'Birth date cannot be in the future.'
     }
   },
 
@@ -1294,8 +1310,16 @@ window.SITE_I18N = {
       'picks.fiestar.imageCredit': '画像：YouTube 公式 MV サムネイル（1theK）',
       'picks.fiestar.title': 'フィエスタ（피에스타）— 아무것도 몰라요（何も知らない / I Don\'t Know）',
       'picks.fiestar.desc': 'フィエスタのサードシングルアルバム『Curious』のタイトル曲。シンサドンタイガーがプロデュースし、2013-11-01 に発売。チェスカ最後の参加作品です。',
-      'picks.fiestar.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/72se2qL33y4" target="_blank" rel="noopener noreferrer">YouTube で MV を見る</a>',
-      'picks.fiestar.note': '中国大陸では網易雲音楽で MV を（QQ ミュージックの動画は配信終了）、それ以外は YouTube をどうぞ。発売日 2013-11-01。',
+      'picks.fiestar.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/72se2qL33y4" data-age-gate="fiestar" target="_blank" rel="noopener noreferrer">YouTube で MV を見る（15+）</a>',
+      'picks.fiestar.note': 'この MV には性的な暗示が多いシーンがあります。当サイトでは 15+ と表示し、視聴前に生年月日の確認をお願いします。本人確認は行わず、入力内容も保存しません。中国大陸では網易雲音楽で MV を（QQ ミュージックの動画は配信終了）、それ以外は YouTube をどうぞ。発売日 2013-11-01。',
+      'picks.fiestar.ageBadgeText': '性的な暗示を含むシーン · 15+ 推奨',
+      'picks.fiestar.ageModalTitle': '年齢確認 · 15+',
+      'picks.fiestar.ageModalDesc': 'この MV には性的な暗示が多いシーンがあり、当サイトでは 15+ と表示しています。生年月日を入力して年齢を確認してください。本人確認も入力内容の保存も行いません。',
+      'picks.fiestar.ageModalYear': '生まれた年',
+      'picks.fiestar.ageModalMonth': '月',
+      'picks.fiestar.ageModalDay': '日',
+      'picks.fiestar.ageModalCancel': 'キャンセル',
+      'picks.fiestar.ageModalSubmit': '確認して視聴する',
       'picks.fourminute.label': '韓国音楽 · 2013',
       'picks.fourminute.imageCredit': '画像：YouTube 繁体字字幕版動画サムネイル（颩邦斯 チャンネル、非公式）',
       'picks.fourminute.title': '4MINUTE（포미닛）— 이름이 뭐예요?（名前は何？ / What\'s Your Name?）',
@@ -1669,6 +1693,7 @@ window.SITE_I18N = {
       'picks.universe.imageAlt': 'ボルッバルガンサチュンギ「우주를 줄게」公式 MV カバー',
       'picks.universe.reviewCloseAria': 'ポップアップを閉じる',
       'picks.drama3.reviewCloseAria': 'ポップアップを閉じる',
+      'picks.fiestar.ageModalCloseAria': '年齢確認のポップアップを閉じる',
       'picks.gtaarmy.imageAlt': 'SNL Korea「GTA 국군」中文字幕動画のサムネイル：軍服とヘルメット姿の三人',
       'picks.catallena.imageAlt': 'オレンジキャラメル「까탈레나（カタレナ）」公式 MV サムネイル',
       'picks.fiestar.imageAlt': 'フィエスタ「아무것도 몰라요（何も知らない）」公式 MV サムネイル',
@@ -1729,7 +1754,10 @@ window.SITE_I18N = {
       'card.fallback': '善意が居場所を持っているから、この場所が好きです。',
       'copy.ok': 'コピーしました。友だちに送れます。',
       'copy.fail': 'コピーできませんでした。カードの文字を直接選んでください。',
-      'copy.suffix': '\n—— 韓国が好きなら、理由も欲しい · 世界に猫は欠かせない'
+      'copy.suffix': '\n—— 韓国が好きなら、理由も欲しい · 世界に猫は欠かせない',
+      'picks.fiestar.ageDenied': '入力された日付では 15 歳未満です。当サイトの 15+ 表示により、視聴ページへ移動しません。',
+      'picks.fiestar.ageInvalid': '有効な生年月日を入力してください（年は 1900〜今年、月は 1〜12、日は 1〜31）。',
+      'picks.fiestar.ageFuture': '生年月日は今日より未来にできません。'
     }
   },
 
@@ -2097,8 +2125,16 @@ window.SITE_I18N = {
       'picks.fiestar.imageCredit': '이미지: YouTube 공식 MV 썸네일 (1theK)',
       'picks.fiestar.title': '피에스타 (FIESTAR) — 아무것도 몰라요 (I Don\'t Know)',
       'picks.fiestar.desc': '피에스타의 세 번째 싱글 앨범 《Curious》의 타이틀곡으로, 신사동호랑이가 프로듀싱하고 2013-11-01 발매했습니다. 체스카의 마지막 참여작입니다.',
-      'picks.fiestar.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/72se2qL33y4" target="_blank" rel="noopener noreferrer">YouTube에서 MV 보기</a>',
-      'picks.fiestar.note': '중국 본토에서는 NetEase Cloud Music에서 MV를(QQ 뮤직 동영상은 서비스 종료), 그 외 지역은 YouTube를 이용하세요. 발매일 2013-11-01.',
+      'picks.fiestar.actions': '<a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/72se2qL33y4" data-age-gate="fiestar" target="_blank" rel="noopener noreferrer">YouTube에서 MV 보기 (15+)</a>',
+      'picks.fiestar.note': '이 MV에는 성적 암시가 강한 장면이 많습니다. 이 사이트는 15+로 표시하며 시청 전에 생년월일 확인을 요청합니다. 신원 확인도, 입력 내용 저장도 하지 않습니다. 중국 본토에서는 NetEase Cloud Music에서 MV를(QQ 뮤직 동영상은 서비스 종료), 그 외 지역은 YouTube를 이용하세요. 발매일 2013-11-01.',
+      'picks.fiestar.ageBadgeText': '성적 암시 장면 포함 · 15+ 권장',
+      'picks.fiestar.ageModalTitle': '연령 확인 · 15+',
+      'picks.fiestar.ageModalDesc': '이 MV에는 성적 암시가 강한 장면이 많아 이 사이트에서 15+로 표시합니다. 생년월일을 입력해 연령을 확인하세요. 신원 확인이나 입력 내용 저장은 하지 않습니다.',
+      'picks.fiestar.ageModalYear': '출생 연도',
+      'picks.fiestar.ageModalMonth': '월',
+      'picks.fiestar.ageModalDay': '일',
+      'picks.fiestar.ageModalCancel': '취소',
+      'picks.fiestar.ageModalSubmit': '확인하고 시청하기',
       'picks.fourminute.label': '한국 음악 · 2013',
       'picks.fourminute.imageCredit': '이미지: YouTube 번체 자막 영상 썸네일 (颩邦스 채널, 비공식)',
       'picks.fourminute.title': '포미닛 (4MINUTE) — 이름이 뭐예요? (What\'s Your Name?)',
@@ -2472,6 +2508,7 @@ window.SITE_I18N = {
       'picks.universe.imageAlt': '볼빨간 사춘기 「우주를 줄게」 공식 MV 커버',
       'picks.universe.reviewCloseAria': '팝업 닫기',
       'picks.drama3.reviewCloseAria': '팝업 닫기',
+      'picks.fiestar.ageModalCloseAria': '연령 확인 팝업 닫기',
       'picks.gtaarmy.imageAlt': 'SNL Korea 《GTA 국군》 중국어 자막 클립 썸네일: 군복과 헬멧을 착용한 세 사람',
       'picks.catallena.imageAlt': '오렌지캬라멜 「까탈레나 (Catallena)」 공식 MV 썸네일',
       'picks.fiestar.imageAlt': '피에스타 「아무것도 몰라요 (I Don’t Know)」 공식 MV 썸네일',
@@ -2532,7 +2569,10 @@ window.SITE_I18N = {
       'card.fallback': '선의가 머물 자리가 있는 곳이라서, 나는 이곳을 좋아한다.',
       'copy.ok': '복사했습니다. 친구에게 보낼 수 있어요.',
       'copy.fail': '복사하지 못했습니다. 카드의 글자를 직접 선택해 주세요.',
-      'copy.suffix': '\n—— 한국을 좋아하는 데도 이유는 필요하다 · 이 세상엔 고양이가 필요해'
+      'copy.suffix': '\n—— 한국을 좋아하는 데도 이유는 필요하다 · 이 세상엔 고양이가 필요해',
+      'picks.fiestar.ageDenied': '입력한 날짜로는 만 15세 미만입니다. 이 사이트의 15+ 표시에 따라 시청 페이지로 이동하지 않습니다.',
+      'picks.fiestar.ageInvalid': '유효한 생년월일을 입력하세요(연도 1900~올해, 월 1~12, 일 1~31).',
+      'picks.fiestar.ageFuture': '생년월일은 오늘 이후로 설정할 수 없습니다.'
     }
   }
 };

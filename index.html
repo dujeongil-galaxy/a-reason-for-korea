@@ -1019,6 +1019,10 @@
         </article>
         <article class="pick-card">
           <p class="pick-card-label" data-i18n="picks.fiestar.label">韩国音乐 · 2013</p>
+          <div class="age-badge-row">
+            <span class="age-badge">15+</span>
+            <span class="age-badge-text" data-i18n="picks.fiestar.ageBadgeText">含性暗示镜头 · 建议 15 岁以上观看</span>
+          </div>
           <div class="pick-poster-row">
             <figure class="pick-figure pick-figure-poster">
               <picture><source type="image/webp" srcset="assets/mv-fiestar.webp">
@@ -1028,8 +1032,8 @@
             <div class="pick-poster-body">
               <h3 class="pick-title" data-i18n="picks.fiestar.title">FIESTAR（피에스타）— 아무것도 몰라요（I Don’t Know / 什么都不知道）</h3>
               <p class="pick-desc" data-i18n="picks.fiestar.desc">FIESTAR 第三张单曲《Curious》的主打曲，由新沙洞老虎制作，2013-11-01 发行。轻快的复古舞曲，也是成员 Cheska 退团前最后一张作品。</p>
-              <div class="pick-actions" data-i18n="picks.fiestar.actions"><a class="pick-link pick-link-featured" href="https://music.163.com/mv?id=10799469" target="_blank" rel="noopener noreferrer">在网易云音乐看 MV（大陆通道）</a></div>
-              <p class="pick-note" data-i18n="picks.fiestar.note">中文页在网易云音乐看 MV（QQ 音乐原视频已下架）；其他地区请用 YouTube。发行日期 2013-11-01。</p>
+              <div class="pick-actions" data-i18n="picks.fiestar.actions"><a class="pick-link pick-link-featured age-gated-link" href="https://music.163.com/mv?id=10799469" data-age-gate="fiestar" target="_blank" rel="noopener noreferrer">在网易云音乐看 MV（大陆通道 · 15+）</a></div>
+              <p class="pick-note" data-i18n="picks.fiestar.note">本 MV 含较多性暗示镜头，本站自行标记为 15+，点击按钮需先确认出生年月日；不核验身份，也不保存填写内容。中文页在网易云音乐看 MV（QQ 音乐原视频已下架）；其他地区请用 YouTube。发行日期 2013-11-01。</p>
             </div>
           </div>
         </article>
@@ -2220,6 +2224,32 @@
     <p id="drama3-review-body" class="review-modal-body" data-i18n="picks.drama3.review">严格说，《大长今》不算真正看过的第一部韩剧。小学音乐课上，老师教全班唱过它的中文版主题曲《呼唤》，留在记忆里的是那段合唱，剧本身反倒没正经看。真正一集一集追完的第一部是《来自星星的你》。这一栏里的片子都有个共同前提：自己看过、也觉得值得推荐才放上来——它正好是最早追完的那一部。</p>
     <div class="review-modal-foot">
       <button type="button" class="review-modal-done" data-review-close data-i18n="picks.drama3.reviewDone">收起</button>
+    </div>
+  </section>
+</div>
+
+<!-- FIESTAR 15+ 年龄门槛：点 MV 按钮才打开，按出生年月日判断是否满 15 岁 -->
+<div class="age-modal" id="fiestar-age-modal" hidden>
+  <div class="age-modal-backdrop" data-age-close></div>
+  <section class="age-modal-panel" role="dialog" aria-modal="true" aria-labelledby="fiestar-age-title" aria-describedby="fiestar-age-desc">
+    <header class="age-modal-head">
+      <h2 id="fiestar-age-title" class="age-modal-title" data-i18n="picks.fiestar.ageModalTitle">年龄确认 · 15+</h2>
+      <button type="button" class="age-modal-close" data-age-close data-i18n-aria-label="picks.fiestar.ageModalCloseAria" aria-label="关闭弹窗">×</button>
+    </header>
+    <div class="age-modal-body">
+      <p id="fiestar-age-desc" class="age-modal-desc" data-i18n="picks.fiestar.ageModalDesc">这支 MV 含较多性暗示镜头，本站自行标记为 15+。请输入出生年月日确认年龄。本站不核验身份，也不会保存你填写的内容。</p>
+      <form class="age-modal-form" data-age-form novalidate>
+        <div class="age-modal-fields">
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalYear">出生年份</span><input type="number" inputmode="numeric" name="year" min="1900" max="2026" placeholder="YYYY" data-age-year required></label>
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalMonth">月</span><input type="number" inputmode="numeric" name="month" min="1" max="12" placeholder="1–12" data-age-month required></label>
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalDay">日</span><input type="number" inputmode="numeric" name="day" min="1" max="31" placeholder="1–31" data-age-day required></label>
+        </div>
+        <p class="age-modal-error" data-age-error hidden></p>
+        <div class="age-modal-foot">
+          <button type="button" class="age-modal-cancel" data-age-close data-i18n="picks.fiestar.ageModalCancel">取消</button>
+          <button type="submit" class="age-modal-submit" data-i18n="picks.fiestar.ageModalSubmit">确认并观看</button>
+        </div>
+      </form>
     </div>
   </section>
 </div>

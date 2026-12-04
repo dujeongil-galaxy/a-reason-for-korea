@@ -1020,6 +1020,10 @@
         </article>
         <article class="pick-card">
           <p class="pick-card-label" data-i18n="picks.fiestar.label">Korean music · 2013</p>
+          <div class="age-badge-row">
+            <span class="age-badge">15+</span>
+            <span class="age-badge-text" data-i18n="picks.fiestar.ageBadgeText">Sexually suggestive scenes · 15+ recommended</span>
+          </div>
           <div class="pick-poster-row">
             <figure class="pick-figure pick-figure-poster">
               <picture><source type="image/webp" srcset="../assets/mv-fiestar.webp">
@@ -1029,8 +1033,8 @@
             <div class="pick-poster-body">
               <h3 class="pick-title" data-i18n="picks.fiestar.title">FIESTAR (피에스타) — 아무것도 몰라요 (I Don't Know)</h3>
               <p class="pick-desc" data-i18n="picks.fiestar.desc">Lead track of FIESTAR's third single album Curious, produced by Shinsadong Tiger and released 2013-11-01. A bright retro dance song, the last release with Cheska.</p>
-              <div class="pick-actions" data-i18n="picks.fiestar.actions"><a class="pick-link pick-link-featured" href="https://youtu.be/72se2qL33y4" target="_blank" rel="noopener noreferrer">Watch the MV on YouTube</a></div>
-              <p class="pick-note" data-i18n="picks.fiestar.note">Watch the MV on NetEase Cloud Music in mainland China (the QQ Music video is offline); elsewhere use YouTube. Released 2013-11-01.</p>
+              <div class="pick-actions" data-i18n="picks.fiestar.actions"><a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/72se2qL33y4" data-age-gate="fiestar" target="_blank" rel="noopener noreferrer">Watch the MV on YouTube (15+)</a></div>
+              <p class="pick-note" data-i18n="picks.fiestar.note">This MV contains many sexually suggestive shots; this site rates it 15+ and asks for a birth date first. No identity check, nothing stored. Watch on NetEase Cloud Music in mainland China (the QQ Music video is offline); elsewhere use YouTube. Released 2013-11-01.</p>
             </div>
           </div>
         </article>
@@ -2081,6 +2085,32 @@
     <p id="drama3-review-body" class="review-modal-body" data-i18n="picks.drama3.review">Strictly speaking, Dae Jang Geum doesn't count as the first Korean drama actually watched. In primary school the music teacher taught the whole class to sing the Chinese version of its theme song "Calling"; what stayed was that classroom sing-along, while the series itself was never properly watched. The first one followed episode by episode was My Love from the Star. Everything in this section shares one condition: it was watched, and it was thought worth recommending. This one just happens to be the first followed to the end.</p>
     <div class="review-modal-foot">
       <button type="button" class="review-modal-done" data-review-close data-i18n="picks.drama3.reviewDone">Close</button>
+    </div>
+  </section>
+</div>
+
+<!-- FIESTAR 15+ 年龄门槛：点 MV 按钮才打开，按出生年月日判断是否满 15 岁 -->
+<div class="age-modal" id="fiestar-age-modal" hidden>
+  <div class="age-modal-backdrop" data-age-close></div>
+  <section class="age-modal-panel" role="dialog" aria-modal="true" aria-labelledby="fiestar-age-title" aria-describedby="fiestar-age-desc">
+    <header class="age-modal-head">
+      <h2 id="fiestar-age-title" class="age-modal-title" data-i18n="picks.fiestar.ageModalTitle">Age check · 15+</h2>
+      <button type="button" class="age-modal-close" data-age-close data-i18n-aria-label="picks.fiestar.ageModalCloseAria" aria-label="Close the age check popup">×</button>
+    </header>
+    <div class="age-modal-body">
+      <p id="fiestar-age-desc" class="age-modal-desc" data-i18n="picks.fiestar.ageModalDesc">This MV contains many sexually suggestive shots, rated 15+ by this site. Enter your birth date to confirm your age. We do not verify identity or store what you enter.</p>
+      <form class="age-modal-form" data-age-form novalidate>
+        <div class="age-modal-fields">
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalYear">Birth year</span><input type="number" inputmode="numeric" name="year" min="1900" max="2026" placeholder="YYYY" data-age-year required></label>
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalMonth">Month</span><input type="number" inputmode="numeric" name="month" min="1" max="12" placeholder="1–12" data-age-month required></label>
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalDay">Day</span><input type="number" inputmode="numeric" name="day" min="1" max="31" placeholder="1–31" data-age-day required></label>
+        </div>
+        <p class="age-modal-error" data-age-error hidden></p>
+        <div class="age-modal-foot">
+          <button type="button" class="age-modal-cancel" data-age-close data-i18n="picks.fiestar.ageModalCancel">Cancel</button>
+          <button type="submit" class="age-modal-submit" data-i18n="picks.fiestar.ageModalSubmit">Confirm and watch</button>
+        </div>
+      </form>
     </div>
   </section>
 </div>

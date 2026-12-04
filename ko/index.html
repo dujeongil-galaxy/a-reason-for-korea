@@ -1020,6 +1020,10 @@
         </article>
         <article class="pick-card">
           <p class="pick-card-label" data-i18n="picks.fiestar.label">한국 음악 · 2013</p>
+          <div class="age-badge-row">
+            <span class="age-badge">15+</span>
+            <span class="age-badge-text" data-i18n="picks.fiestar.ageBadgeText">성적 암시 장면 포함 · 15+ 권장</span>
+          </div>
           <div class="pick-poster-row">
             <figure class="pick-figure pick-figure-poster">
               <picture><source type="image/webp" srcset="../assets/mv-fiestar.webp">
@@ -1029,8 +1033,8 @@
             <div class="pick-poster-body">
               <h3 class="pick-title" data-i18n="picks.fiestar.title">피에스타 (FIESTAR) — 아무것도 몰라요 (I Don't Know)</h3>
               <p class="pick-desc" data-i18n="picks.fiestar.desc">피에스타의 세 번째 싱글 앨범 《Curious》의 타이틀곡으로, 신사동호랑이가 프로듀싱하고 2013-11-01 발매했습니다. 체스카의 마지막 참여작입니다.</p>
-              <div class="pick-actions" data-i18n="picks.fiestar.actions"><a class="pick-link pick-link-featured" href="https://youtu.be/72se2qL33y4" target="_blank" rel="noopener noreferrer">YouTube에서 MV 보기</a></div>
-              <p class="pick-note" data-i18n="picks.fiestar.note">중국 본토에서는 NetEase Cloud Music에서 MV를(QQ 뮤직 동영상은 서비스 종료), 그 외 지역은 YouTube를 이용하세요. 발매일 2013-11-01.</p>
+              <div class="pick-actions" data-i18n="picks.fiestar.actions"><a class="pick-link pick-link-featured age-gated-link" href="https://youtu.be/72se2qL33y4" data-age-gate="fiestar" target="_blank" rel="noopener noreferrer">YouTube에서 MV 보기 (15+)</a></div>
+              <p class="pick-note" data-i18n="picks.fiestar.note">이 MV에는 성적 암시가 강한 장면이 많습니다. 이 사이트는 15+로 표시하며 시청 전에 생년월일 확인을 요청합니다. 신원 확인도, 입력 내용 저장도 하지 않습니다. 중국 본토에서는 NetEase Cloud Music에서 MV를(QQ 뮤직 동영상은 서비스 종료), 그 외 지역은 YouTube를 이용하세요. 발매일 2013-11-01.</p>
             </div>
           </div>
         </article>
@@ -2081,6 +2085,32 @@
     <p id="drama3-review-body" class="review-modal-body" data-i18n="picks.drama3.review">엄밀히 말하면 《대장금》은 정말로 처음 본 한국 드라마가 아니다. 초등학교 음악 시간에 선생님이 반 전체에게 중국어판 주제곡 「호환」을 가르쳐 함께 불렀지만, 기억에 남은 것은 그 합창이고 드라마 본편은 제대로 보지 못했다. 한 회씩 끝까지 따라간 첫 작품이 《별에서 온 그대》다. 이 코너의 작품들에는 공통된 전제가 있다 — 직접 보고, 추천할 만하다고 생각한 것만 올린다. 이 작품은 그중 가장 먼저 끝까지 본 한 편일 뿐이다.</p>
     <div class="review-modal-foot">
       <button type="button" class="review-modal-done" data-review-close data-i18n="picks.drama3.reviewDone">닫기</button>
+    </div>
+  </section>
+</div>
+
+<!-- FIESTAR 15+ 年龄门槛：点 MV 按钮才打开，按出生年月日判断是否满 15 岁 -->
+<div class="age-modal" id="fiestar-age-modal" hidden>
+  <div class="age-modal-backdrop" data-age-close></div>
+  <section class="age-modal-panel" role="dialog" aria-modal="true" aria-labelledby="fiestar-age-title" aria-describedby="fiestar-age-desc">
+    <header class="age-modal-head">
+      <h2 id="fiestar-age-title" class="age-modal-title" data-i18n="picks.fiestar.ageModalTitle">연령 확인 · 15+</h2>
+      <button type="button" class="age-modal-close" data-age-close data-i18n-aria-label="picks.fiestar.ageModalCloseAria" aria-label="연령 확인 팝업 닫기">×</button>
+    </header>
+    <div class="age-modal-body">
+      <p id="fiestar-age-desc" class="age-modal-desc" data-i18n="picks.fiestar.ageModalDesc">이 MV에는 성적 암시가 강한 장면이 많아 이 사이트에서 15+로 표시합니다. 생년월일을 입력해 연령을 확인하세요. 신원 확인이나 입력 내용 저장은 하지 않습니다.</p>
+      <form class="age-modal-form" data-age-form novalidate>
+        <div class="age-modal-fields">
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalYear">출생 연도</span><input type="number" inputmode="numeric" name="year" min="1900" max="2026" placeholder="YYYY" data-age-year required></label>
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalMonth">월</span><input type="number" inputmode="numeric" name="month" min="1" max="12" placeholder="1–12" data-age-month required></label>
+          <label class="age-modal-field"><span data-i18n="picks.fiestar.ageModalDay">일</span><input type="number" inputmode="numeric" name="day" min="1" max="31" placeholder="1–31" data-age-day required></label>
+        </div>
+        <p class="age-modal-error" data-age-error hidden></p>
+        <div class="age-modal-foot">
+          <button type="button" class="age-modal-cancel" data-age-close data-i18n="picks.fiestar.ageModalCancel">취소</button>
+          <button type="submit" class="age-modal-submit" data-i18n="picks.fiestar.ageModalSubmit">확인하고 시청하기</button>
+        </div>
+      </form>
     </div>
   </section>
 </div>

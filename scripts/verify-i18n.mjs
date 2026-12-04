@@ -3690,6 +3690,61 @@ function verify(state) {
     }
   }
 
+  /* 2026-12-04 站长：FIESTAR 自评 15+，MV 按钮加出生年月日门槛。
+     不核验身份、不联网、不存储；只按填写日期判断是否满 15 岁，未满拦截、满则跳转。 */
+  {
+    const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
+    const AGE_KEYS = ['ageBadgeText','ageModalTitle','ageModalDesc','ageModalYear','ageModalMonth',
+      'ageModalDay','ageModalCancel','ageModalSubmit'];
+    for (const lang of ['zh', ...LANGS]) {
+      const page = pageOf(lang);
+      const nodes = extractNodes(page);
+      if (!/<span class="age-badge">15\+<\/span>/.test(page))
+        errors.push(lang + ': FIESTAR 卡缺醒目 15+ 徽章');
+      if (!nodes['picks.fiestar.ageBadgeText'])
+        errors.push(lang + ': FIESTAR 缺 ageBadgeText 文案');
+      for (const k of AGE_KEYS)
+        if (!nodes['picks.fiestar.' + k]) errors.push(lang + ': 年龄弹窗缺键 picks.fiestar.' + k);
+      const acts = nodes['picks.fiestar.actions'] || '';
+      if (!/class="pick-link pick-link-featured age-gated-link"/.test(acts))
+        errors.push(lang + ': FIESTAR MV 按钮缺 age-gated-link');
+      if (!/data-age-gate="fiestar"/.test(acts))
+        errors.push(lang + ': FIESTAR MV 按钮缺 data-age-gate 钩子');
+      if (!/15\+/.test(acts)) errors.push(lang + ': FIESTAR MV 按钮须标 15+');
+      if (!/15\+/.test(nodes['picks.fiestar.note'] || ''))
+        errors.push(lang + ': FIESTAR note 须写明 15+ 自评');
+      if (!page.includes('id="fiestar-age-modal"')) errors.push(lang + ': 缺年龄确认弹窗');
+      if (!page.includes('data-age-form')) errors.push(lang + ': 年龄弹窗缺表单钩子');
+      for (const h of ['data-age-year','data-age-month','data-age-day'])
+        if (!page.includes(h)) errors.push(lang + ': 年龄弹窗缺输入 ' + h);
+      if (!page.includes('data-age-error')) errors.push(lang + ': 年龄弹窗缺错误提示位');
+      if (!page.includes('data-age-close')) errors.push(lang + ': 年龄弹窗缺关闭钩子');
+      if ((page.match(/data-age-gate="fiestar"/g) || []).length !== 1)
+        errors.push(lang + ': data-age-gate 钩子须恰好一处');
+    }
+    for (const lang of LANGS) {
+      const js = (dict[lang].js || {});
+      for (const k of ['ageDenied','ageInvalid','ageFuture'])
+        if (!js['picks.fiestar.' + k]) errors.push(lang + ': 年龄弹窗 js 缺键 ' + k);
+    }
+    const ageJs = state.appJs.slice(state.appJs.indexOf('var AGE_MIN ='));
+    if (!/AGE_MIN\s*=\s*15\b/.test(ageJs)) errors.push('app.js: 年龄门槛阈值须为 15');
+    if (!/var gate = el\.closest\('\[data-age-gate\]'\);\s*if \(gate\) \{\s*e\.preventDefault\(\)/.test(ageJs))
+      errors.push('app.js: gate 链接点击须拦截默认跳转');
+    if (!/function parseBirth|parseBirth\(/.test(ageJs)) errors.push('app.js: 缺出生年月日解析');
+    if (!/getUTCFullYear\(\)\s*-\s*AGE_MIN/.test(ageJs)) errors.push('app.js: 缺满 15 岁判定');
+    if (!/window\.open\(href, '_blank', 'noopener,noreferrer'\)/.test(ageJs))
+      errors.push('app.js: 通过后须在新标签打开原 MV 链接');
+    if (!/showError\('picks\.fiestar\.ageDenied'\)/.test(ageJs))
+      errors.push('app.js: 未满须拦截并提示 ageDenied');
+    if (/localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest/.test(ageJs))
+      errors.push('app.js: 年龄门槛不得联网或存储用户填写内容');
+    if (!/\.age-badge\s*\{[^}]*background:\s*#B3261E/.test(state.css))
+      errors.push('css: 15+ 徽章须醒目红底');
+    if (!/\.age-modal\s*\{[^}]*align-items:\s*center[^}]*justify-content:\s*center/.test(state.css))
+      errors.push('css: 年龄弹窗须居中');
+  }
+
   /* 2026-12-04 站长新增：Ailee / Apink 同歌名互注 + QQ 飞车四曲。
      同一歌名两个不同歌手，四语卡片都要互相指向；没有 MV 的只在中文页挂大陆单曲页。 */
   {
@@ -5229,7 +5284,9 @@ const faults = [
     s.css = s.css.replace('height: 50vh; max-height: 560px;', 'height: 90vh; max-height: 560px;');
   } },
   { name: 'universe modal Escape handler removed', mutate: s => {
-    s.appJs = s.appJs.replace("if (e.key === 'Escape') {", "if (false) {");
+    /* 2026-12-04 加了 age-modal 的第二处 Escape；两处都要改才能触发漏判。 */
+    s.appJs = s.appJs.split("if (e.key === 'Escape') {").join('if (false) {');
+    s.appJs = s.appJs.split("{ close(); return; }").join('{ return; }');
   } },
   { name: 'universe YouTube si tracking restored', mutate: s => {
     s.dict.en.html['picks.universe.actions'] = s.dict.en.html['picks.universe.actions'].replace('UWIGP0JuFAA', 'UWIGP0JuFAA?si=46S7hQblRm6XUasf');
@@ -5443,7 +5500,8 @@ const faults = [
       s.pages[l] = s.pages[l].replace('class="review-modal-done" data-review-close', 'class="review-modal-done"');
   } },
   { name: 'review done touch target too small', mutate: s => {
-    s.css = s.css.replace('min-height: 44px;', 'min-height: 24px;');
+    /* age-modal 也用了 min-height:44px，必须只改 review-modal-done 那条。 */
+    s.css = s.css.replace(/(\.review-modal-done\s*\{[^}]*min-height:\s*)44px/, '$124px');
   } },
   { name: 'review done label wrong language', mutate: s => {
     s.dict.ja.html['picks.universe.reviewDone'] = 'Close';
@@ -5642,6 +5700,47 @@ const faults = [
     s.source = s.source.replace(' decoding="async"', '');
   } },
   { name: 'WebP asset files removed', mutate: s => { s.webpImageCount = 0; } },
+  /* 2026-12-04 FIESTAR 15+ 年龄门槛的故障注入 */
+  { name: 'fiestar 15+ badge removed from Chinese source', mutate: s => {
+    s.source = s.source.replace('<span class="age-badge">15+</span>', '');
+  } },
+  { name: 'fiestar 15+ badge removed from English page', mutate: s => {
+    s.pages.en = s.pages.en.replace('<span class="age-badge">15+</span>', '');
+  } },
+  { name: 'fiestar age gate hook removed from Chinese MV button', mutate: s => {
+    mutateCardNote(s, 'zh', 'fiestar', ' class="pick-link pick-link-featured age-gated-link" href="https://music.163.com/mv?id=10799469" data-age-gate="fiestar"',
+      ' class="pick-link pick-link-featured" href="https://music.163.com/mv?id=10799469"');
+  } },
+  { name: 'fiestar age gate hook removed from foreign MV button', mutate: s => {
+    for (const lang of LANGS) mutateCardNote(s, lang, 'fiestar', ' data-age-gate="fiestar"', '');
+  } },
+  { name: 'fiestar age threshold changed away from 15', mutate: s => {
+    s.appJs = s.appJs.replace('var AGE_MIN = 15;', 'var AGE_MIN = 18;');
+  } },
+  { name: 'fiestar underage redirect no longer blocked', mutate: s => {
+    s.appJs = s.appJs.replace("if (!isOldEnough(birth)) { showError('picks.fiestar.ageDenied'); return; }", '');
+  } },
+  { name: 'fiestar age pass no longer opens MV', mutate: s => {
+    s.appJs = s.appJs.replace("if (href) window.open(href, '_blank', 'noopener,noreferrer');", '');
+  } },
+  { name: 'fiestar age modal form hook removed', mutate: s => {
+    s.source = s.source.replace('<form class="age-modal-form" data-age-form novalidate>', '<form class="age-modal-form" novalidate>');
+  } },
+  { name: 'fiestar age modal day input removed', mutate: s => {
+    s.source = s.source.replace(' data-age-day required>', ' required>');
+  } },
+  { name: 'fiestar age denied copy removed from dictionary', mutate: s => {
+    for (const lang of LANGS) delete s.dict[lang].js['picks.fiestar.ageDenied'];
+  } },
+  { name: 'fiestar age modal no longer centered', mutate: s => {
+    s.css = s.css.replace(/\.age-modal \{[^}]*justify-content:\s*center/, '.age-modal { display: flex; justify-content: flex-start');
+  } },
+  { name: 'fiestar gate click no longer prevents default', mutate: s => {
+    s.appJs = s.appJs.replace(/(var gate = el\.closest\('\[data-age-gate\]'\);\s*if \(gate\) \{\s*)e\.preventDefault\(\);/, '$1');
+  } },
+  { name: 'fiestar age check started storing input', mutate: s => {
+    s.appJs = s.appJs.replace('var AGE_MIN = 15;', "var AGE_MIN = 15; localStorage.setItem('age', yearEl.value);");
+  } },
 ];
 /* 故障注入用：只改某张卡某个节点的文案（dict 与生成页同时改，避免只改一半）。 */
 function mutateNodeText(st, lang, slug, key, find, repl) {

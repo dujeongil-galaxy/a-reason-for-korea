@@ -704,6 +704,73 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 .review-open:hover, .review-open:focus-visible {
   border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
 }
+/* FIESTAR 15+ 年龄门槛：红色徽章 + 居中弹窗（2026-12-04 站长指令） */
+.age-badge-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 12px; }
+.age-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 40px; padding: 4px 11px; border-radius: 999px;
+  font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: .08em;
+  color: #fff; background: #B3261E; border: 1px solid #8E1D17;
+  box-shadow: 0 1px 4px rgba(142, 29, 23, .28);
+}
+.age-badge-text { font-size: 12px; color: var(--ink-faint); line-height: 1.5; }
+.age-modal {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+}
+.age-modal[hidden] { display: none; }
+body.age-modal-open { overflow: hidden; }
+.age-modal-backdrop { position: absolute; inset: 0; background: rgba(25, 20, 15, .5); }
+.age-modal-panel {
+  position: relative; width: min(460px, 100%); max-height: 90vh; overflow: auto;
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 18px; box-shadow: var(--shadow);
+}
+.age-modal-head {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 18px 24px 12px; border-bottom: 1px solid var(--line);
+}
+.age-modal-title { margin: 0; font: 600 17px/1.5 var(--serif); color: var(--ink); }
+.age-modal-close {
+  flex: 0 0 auto; width: 34px; height: 34px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  background: var(--surface-2); color: var(--ink-soft);
+  font: 400 20px/1 var(--sans); cursor: pointer;
+}
+.age-modal-close:hover, .age-modal-close:focus-visible { border-color: var(--accent); color: var(--accent); }
+.age-modal-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 16px 24px 22px; }
+.age-modal-desc { margin: 0 0 16px; font-size: 13.5px; line-height: 1.8; color: var(--ink-soft); }
+.age-modal-fields { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.age-modal-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-soft); }
+.age-modal-field input {
+  width: 100%; min-height: 42px; padding: 8px 10px;
+  border: 1px solid var(--line-strong); border-radius: 10px;
+  background: var(--surface); color: var(--ink); font: 400 15px/1.4 var(--sans);
+}
+.age-modal-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.age-modal-error {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
+  background: #FCEBEB; border: 1px solid #F09595; color: #791F1F;
+  font-size: 12.5px; line-height: 1.6;
+}
+.age-modal-error[hidden] { display: none; }
+.age-modal-foot { display: flex; gap: 10px; margin-top: 18px; }
+.age-modal-cancel, .age-modal-submit {
+  flex: 1 1 0; min-height: 44px; padding: 10px 14px;
+  border-radius: 12px; font: 600 14px/1.4 var(--sans); cursor: pointer;
+}
+.age-modal-cancel { border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink-soft); }
+.age-modal-submit { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+.age-modal-cancel:hover, .age-modal-cancel:focus-visible { border-color: var(--ink-soft); }
+.age-modal-submit:hover, .age-modal-submit:focus-visible { background: var(--surface-2); color: var(--accent); }
+@media (max-width: 720px) {
+  .age-modal-panel { width: calc(100% - 32px); border-radius: 16px; }
+  .age-modal-head { padding: 14px 18px 10px; }
+  .age-modal-body { padding: 14px 18px 18px; }
+  .age-modal-fields { grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+  .age-modal-field input { padding: 8px 6px; font-size: 14px; }
+}
 .review-modal {
   position: fixed; inset: 0; z-index: 1000;
   display: flex; align-items: center; justify-content: center;
