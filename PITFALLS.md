@@ -1108,3 +1108,12 @@
 - **坑 3（跨行 mutate 在 CRLF 失配）**：注入用 `\n` 拼的跨行串替换 app.js 不生效（Windows CRLF），改用正则 `\s*` 跨行匹配。
 - **坑 4（断言过松）**：`e.preventDefault()` 在提交 handler 也有，只查全局会漏判删掉 gate 那处的情况；断言须锁定 `var gate = ...closest('[data-age-gate]'); if (gate) { e.preventDefault()` 这段。
 - **机器强制**：新增 13 组注入，`SELF-TEST 504→521`，全判红。
+
+## 142. 多个年龄门槛弹窗并存：按 slug 隔离 + 月日下拉
+
+- **站长指令**：GIRLCRUSH 卡原先只有文字 18禁/19금，没有弹窗；要求补 18/19 门槛，并「之前的也一并优化，月、日做成下拉菜单」。阈值按页面语言：zh/en/ja 18、ko 19（韩国标准），`body[data-lang]` 取值，不要按访客 IP 或浏览器语言猜。
+- **坑 1（两个 IIFE 串台）**：FIESTAR 的点击监听原本用 `el.closest('[data-age-gate]')`，加第二张卡后点 girlcrush 会同时触发 fiestar 的 `open()`。必须把选择器收紧到 `[data-age-gate="fiestar"]` / `[data-age-gate="girlcrush"]`，各自只认自己的按钮；校验断言也要按 slug 分别锁 preventDefault。
+- **坑 2（老故障注入被第二处代码蒙混）**：`data-age-form`、`window.open(...)` 在新增第二个弹窗后各出现两次，原来的「删掉一处就判红」注入会漏判。改成数量断言（两个弹窗各一）和 `split().join()` 全量替换。
+- **坑 3（zh attr 同步）**：新增 `data-i18n-aria-label` 时，i18n.js 里 zh.attr 的值必须与 index.html 里 `aria-label` 的实际文本逐字一致，否则 verify 报 `dictionary attr out of sync`。
+- **月/日下拉**：`<select name="month" data-age-month required>` / `data-age-day`，分别 12 / 31 个 `<option>`；校验按页面统计 select 数量与 option 数（两个弹窗各一），CSS 用 `.age-modal-field input, .age-modal-field select` 共用样式，Tab 循环选择器加 `select`。
+- **机器强制**：新增 9 组注入，`SELF-TEST 521→530`，全判红。浏览器实测 84 项，四语两卡成年/未成年/边界/居中/焦点/下拉项数/不存储全过。
