@@ -931,16 +931,15 @@ function verify(state) {
   for (const lang of ['zh', ...LANGS]) {
     const p = lang === 'zh' ? source : (pages[lang] || '');
     const n = (p.match(/<span class="ai-badge">AI<\/span>/g) || []).length;
-    const need = lang === 'zh' ? 3 : 2;   // 独岛卡 data-zh-only，外文页只有 AI 视频卡 + hangroove
+    const need = 3;   // 2026-12-04：独岛卡转四语，四语各有 AI 视频卡 + hangroove + 独岛卡
     if (n < need) errors.push(lang + ': 醒目 AI 标记不足 ' + need + ' 处（实际 ' + n + '）');
     if (!p.includes('picks-chain-ai-badge')) errors.push(lang + ': 链游声明缺 AI 生成标记');
   }
   if (!/picks\.hangroove\.badgeText/.test(source) || !extractNodes(source)['picks.hangroove.badgeText'])
     errors.push('zh: hangroove 缺 AI 参与制作标记文案');
-  /* 2026-12-01 站长特批：独岛专题音乐卡涉及政治议题、国内平台未上架，
-     允许且仅允许这张中文专属卡挂原视频 YouTube 链接；其余中文内容仍按港区禁 YouTube。
-     例外按「整卡」锁定而非按域名放行，避免整站 YouTube 禁令被稀释。 */
-  const DOKDO_CARD_RE = /<article class="pick-card dokdo-card" data-zh-only>[\s\S]*?<\/article>/;
+  /* 2026-12-04 站长指令：独岛卡扩到四语，四语各挂原视频 YouTube 链接；
+     中文源仍按「整卡」白名单锁定这张卡，其余中文内容按港区禁 YouTube，避免整站禁令被稀释。 */
+  const DOKDO_CARD_RE = /<article class="pick-card dokdo-card"[^>]*>[\s\S]*?<\/article>/;
   const dokdoCard = (source.match(DOKDO_CARD_RE) || [])[0] || '';
   /* 2026-12-02 站长指令「没有 mv 的挂 QQ音乐或网易云」：JISOO / 永卓两张卡中文页挂 QQ 音乐单曲页。
      旅游大亨（momasong）本身有官方 YouTube 宣传 MV，站长同日要求「不准改，换回 YouTube」，
@@ -1021,8 +1020,56 @@ function verify(state) {
   }
   for (const lang of LANGS) {
     const page = pages[lang] || '';
-    if (page.includes(LYRICS_YT_URL)) errors.push(lang + ': 独岛专题卡 YouTube 链接不得外溢到外文页');
-    if (page.includes('dokdo-spirit-cover.jpg')) errors.push(lang + ': 独岛专题卡封面不得外溢到外文页');
+    if (!page.includes(LYRICS_YT_URL)) errors.push(lang + ': 独岛卡缺原视频 YouTube 链接');
+    if (!page.includes('dokdo-spirit-cover.jpg')) errors.push(lang + ': 独岛卡缺封面');
+    if (!page.includes('class="pick-card dokdo-card"')) errors.push(lang + ': 独岛卡缺失');
+    if (page.includes('data-zh-only')) errors.push(lang + ': 独岛卡仍有 data-zh-only 残留');
+  }
+
+  /* 2026-12-04 站长：独岛卡四语齐全 + 友情链接全量翻译（含链接文字与描述）。 */
+  const DOKDO_KEYS = ['label','imageCredit','imageAlt','aiBadgeText','title','desc','actions','note',
+    'lyricsTitle','lyricsHint','lyricsSource','stanzaChorus','stanzaBridge','stanzaHook','stanzaRant','rant'];
+  const FRIEND_SLUGS = ['sxg','putian','etc','dating','metro','formulas'];
+  for (const lang of LANGS) {
+    const tag = lang + ': ';
+    const page = pages[lang] || '';
+    const nodes = extractNodes(page);
+    const attrs = extractAttrs(page);
+    for (const key of DOKDO_KEYS) {
+      const full = 'picks.dokdo.' + key;
+      const val = key === 'imageAlt' ? attrs[full] : nodes[full];
+      if (!val) errors.push(tag + '独岛卡缺四语键 -> ' + full);
+      else if (key !== 'actions' && !page.includes(val)) errors.push(tag + '独岛卡译文未渲染 -> ' + full);
+    }
+    for (let i = 1; i <= 37; i++) {
+      const key = 'picks.dokdo.l' + String(i).padStart(2, '0');
+      const val = nodes[key];
+      if (!val) errors.push(tag + '独岛歌词缺译文 -> ' + key);
+      else if (!page.includes(val)) errors.push(tag + '独岛歌词译文未渲染 -> ' + key);
+    }
+    const card = (page.match(/<article class="pick-card dokdo-card"[\s\S]*?<\/article>/) || [])[0] || '';
+    if ((card.match(/class="lyrics-line"/g) || []).length !== 37)
+      errors.push(tag + '独岛歌词四语应为 37 行');
+    if (!card.includes('https://www.youtube.com/watch?v=AheUe-8-sDY'))
+      errors.push(tag + '独岛卡外链未锁定原视频');
+    if (/<details class="lyrics-block"[^>]*\bopen\b/.test(card))
+      errors.push(tag + '独岛歌词必须默认折叠');
+    const friendHeading = nodes['friendLinks.heading'];
+    if (!friendHeading) errors.push(tag + '友情链接标题未翻译');
+    else if (!page.includes(friendHeading)) errors.push(tag + '友情链接标题未渲染');
+    for (const slug of FRIEND_SLUGS) {
+      const name = nodes['friendLinks.' + slug + '.name'];
+      if (!name) errors.push(tag + '友链站名未翻译 -> ' + slug);
+      else if (!page.includes(name)) errors.push(tag + '友链站名未渲染 -> ' + slug);
+      if (slug !== 'formulas') {
+        const desc = nodes['friendLinks.' + slug + '.desc'];
+        if (!desc) errors.push(tag + '友链描述未翻译 -> ' + slug);
+        else if (!page.includes(desc)) errors.push(tag + '友链描述未渲染 -> ' + slug);
+      }
+    }
+    for (const cn of ['友情链接','各行业双休公司名录','公开数据整理的莆田系','各车企 ETC','婚恋数据核查与防骗','成都地铁 16 年线网','投资理财五个公式笔记','双休购 ShuangxiuGo','莆田系医院名单查询','车企 ETC 费用对比','婚恋数据溯源核查','成都地铁16年']) {
+      if (page.includes(cn)) errors.push(tag + '友链中文文案残留 -> ' + cn);
+    }
   }
   /* 2026-11-24 中文按港区：允许 Netflix title 条目深链，仍禁首页/搜索页泛链。 */
   for (const m of source.matchAll(/https:\/\/www\.netflix\.com\/[^\s"'<>]*/g)) {
@@ -5278,7 +5325,7 @@ const faults = [
     s.source = s.source.replace('watch?v=AheUe-8-sDY', 'watch?v=dQw4w9WgXcQ');
   } },
   { name: 'Dokdo music card removed', mutate: s => {
-    s.source = s.source.replace(/<article class="pick-card dokdo-card" data-zh-only>[\s\S]*?<\/article>\s*/, '');
+    s.source = s.source.replace(/<article class="pick-card dokdo-card">[\s\S]*?<\/article>\s*/, '');
   } },
   { name: 'Dokdo card lyrics truncated', mutate: s => {
     s.source = s.source.replace(/<p class="lyrics-line">[\s\S]*?<\/p>\s*/, '');
@@ -5308,7 +5355,7 @@ const faults = [
     s.source = s.source.replace('>韩国音乐 · 2025<', '>韩国音乐 · 2024<');
   } },
   { name: 'Dokdo card moved after seoeve breaks year order', mutate: s => {
-    const dm = s.source.match(/<article class="pick-card dokdo-card" data-zh-only>[\s\S]*?<\/article>\s*/);
+    const dm = s.source.match(/<article class="pick-card dokdo-card">[\s\S]*?<\/article>\s*/);
     const sm = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.seoeve\.label">[\s\S]*?<\/article>\s*/);
     if (dm && sm) s.source = s.source.replace(dm[0], '').replace(sm[0], sm[0] + dm[0]);
   } },
@@ -5993,6 +6040,22 @@ const faults = [
   { name: 'old slug back in README', mutate: s => {
     s.readme = s.readme.replace('why-i-like-korea', 'a-reason-for-korea');
   } },
+  { name: 'Dokdo card removed from English page', mutate: s => {
+    s.pages.en = s.pages.en.replace(/<article class="pick-card dokdo-card"[\s\S]*?<\/article>/, '');
+  } },
+  { name: 'Dokdo lyric translation removed from Japanese', mutate: s => {
+    delete s.dict.ja.html['picks.dokdo.l01'];
+    s.pages.ja = s.pages.ja.replace('真実は波の上に、', '');
+  } },
+  { name: 'friend link name reverted to Chinese in English', mutate: s => {
+    s.dict.en.html['friendLinks.sxg.name'] = '双休购 ShuangxiuGo';
+    s.pages.en = s.pages.en.replace('>ShuangxiuGo</a>', '>双休购 ShuangxiuGo</a>');
+  } },
+  { name: 'friend links heading left untranslated in Korean', mutate: s => {
+    delete s.dict.ko.html['friendLinks.heading'];
+    s.pages.ko = s.pages.ko.replace('친구 링크', '友情链接');
+  } },
+
 ];
 /* 故障注入用：只改某张卡某个节点的文案（dict 与生成页同时改，避免只改一半）。 */
 function mutateNodeText(st, lang, slug, key, find, repl) {
