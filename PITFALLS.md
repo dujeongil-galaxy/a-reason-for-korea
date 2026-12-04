@@ -1147,3 +1147,11 @@
 - 旧 slug 不只在 URL 里：本仓 121 处，除 canonical/og:url/hreflang/sitemap/robots/README 外，还藏在专题页、`assets/i18n.js` 的正文说明（「(a-reason-for-korea) 留存」）、CHANGELOG/PITFALLS 的历史记录、校验脚本的故障注入目标串，以及 `.workbuddy/memory/MEMORY.md` 标题。只替换域名前缀会漏。
 - **注入目标串也要跟着换**：`verify-i18n.mjs` 里指向旧域名字符串的注入若不同步替换，会找不到目标而静默失效——表面 `SELF-TEST` 全过，实际那条断言没人测。新增 5 组「旧 slug 回潮」注入（canonical/生成页/sitemap/robots/README），`SELF-TEST 549→554` 全判红。
 - **浏览器验收的 oldSlug 判断要排除本地路径**：`file://D:/.../a-reason-for-korea/` 会让整页 HTML 字符串误判含旧 slug；只查 `href="…旧slug"` / `content="…旧slug"` 才是页面内容。
+
+## 147. 把 `data-zh-only` 卡片改成四语：不能只摘标记，要先拆 i18n 节点
+
+- **站长要求**：独岛卡「推送其他语言版本」。这块当初是 `data-zh-only` 整卡，块内不带任何 `data-i18n` 键，构建脚本靠 `stripZhOnly()` 整块摘除——只把属性删掉，外文页会直接出现中文原文。
+- **正确做法**：先给整卡每个文本节点补 `data-i18n` / `data-i18n-alt`，再在 `assets/i18n.js` 的 en/ja/ko `html`（图片 alt 在 `attr`）里逐键写译文，最后重建四语页。`zh` 的 `html` 词典不用写，中文源页就是 truth；但新增的 `data-i18n-alt` 必须在四语 `attr` 里都补上，否则 `attr key set differs from zh` 判红。
+- **校验要反过来看**：原来的断言是「外文页不得出现独岛卡的链接和封面」，现在要改成「四语都必须出现」；还要补每语 16 个卡键 + 37 行译文 + 友链标题/站名/描述的渲染断言，以及中文文案残留断言。
+- **故障注入跟着改**：旧的「删除独岛卡」「歌词截断」等注入目标串里的 `data-zh-only` 已不存在，会静默失效；同步换掉，再补 4 组新注入（删外文卡、删外文歌词译文、站名退回中文、友链标题退回中文），共 558/558 判红。
+- **partial clone 的坑**：代理限速时普通 `git fetch` 会 `invalid index-pack output`，`--filter=blob:none` 能拿到提交树但 checkout / commit 会触发懒加载同一个错误。可用 raw 逐文件下载补齐工作树，再用 `git hash-object -w --stdin` 把 191 个文件写进对象库，commit 才不会再去找远端 blob。

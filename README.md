@@ -120,4 +120,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`8462c49`（2026-12-04）仓库改名 why-i-like-korea 与全站域名后缀同步；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：`51981a2`（2026-12-04）独岛卡转四语、友情链接标题与站名描述全量翻译；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
