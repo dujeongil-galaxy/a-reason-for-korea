@@ -694,6 +694,18 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
   border-left: 3px solid var(--accent);
   font-size: 14.5px; line-height: 1.85; color: var(--ink);
 }
+/* 2026-12-06 推荐理由（N.Flying《Rooftop》卡）：与「站长点评」区分，浅底 + 左侧细线，
+   明确回答「为什么推荐」而不是复述歌曲介绍。四语共用同一套样式。 */
+.pick-why {
+  margin: 16px 0 0; padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+  font-size: 14px; line-height: 1.8; color: var(--ink);
+}
+.pick-why strong {
+  display: block; margin-bottom: 4px;
+  font-size: 12px; letter-spacing: .08em; color: var(--accent);
+}
 /* 2026-12-02：《给你宇宙》译名说明从卡片内联点评改为半屏弹窗入口 */
 .review-open {
   align-self: flex-start; margin-top: 12px;

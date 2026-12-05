@@ -4105,6 +4105,54 @@ function verify(state) {
         errors.push(lang + ': 永恒轮回 desc 须补前身 Black Survival');
     }
   }
+
+  /* 1e. 2026-12-06 N.Flying《Rooftop》推荐卡：四语齐全、独立推荐理由、分区链接、素材。 */
+  const NF_SLUG = 'nflyingrooftop';
+  const NF_KEYS = ['label', 'imageCredit', 'title', 'desc', 'why', 'actions', 'note'];
+  const NF_IMG = 'assets/mv-nflying-rooftop.jpg';
+  const NF_WEBP = 'assets/mv-nflying-rooftop.webp';
+  const NF_MV = 'https://youtu.be/VpaUh_BGqE0';
+  const NF_SONG = 'https://music.163.com/song/1336855544/';
+  const nfCard = (source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.nflyingrooftop\.label">[\s\S]*?<\/article>/) || [])[0] || '';
+  if (!nfCard) errors.push('zh: Rooftop recommendation card missing');
+  for (const k of NF_KEYS) {
+    if (!(zhNodes['picks.' + NF_SLUG + '.' + k] || '').length)
+      errors.push('zh: Rooftop node missing -> ' + k);
+  }
+  if (!(zhAttrs['picks.' + NF_SLUG + '.imageAlt'] || '').length)
+    errors.push('zh: Rooftop imageAlt missing');
+  if (!nfCard.includes('为什么推荐') || !nfCard.includes('pick-why'))
+    errors.push('zh: Rooftop must carry a .pick-why recommendation paragraph');
+  if (!(zhNodes['picks.' + NF_SLUG + '.actions'] || '').includes(NF_SONG))
+    errors.push('zh: Rooftop mainland channel must be the NetEase song page');
+  if ((zhNodes['picks.' + NF_SLUG + '.actions'] || '').includes('youtu'))
+    errors.push('zh: Rooftop must not link YouTube on the Chinese page');
+  if (!assetRefs(source).includes(NF_IMG) || !source.includes('srcset="' + NF_WEBP + '"'))
+    errors.push('zh: Rooftop thumbnail not referenced (jpg + webp)');
+  if (!state.nflyingImageExists) errors.push('picks: Rooftop thumbnail missing from assets/');
+  for (const lang of LANGS) {
+    const tag = lang + ': ';
+    const page = pages[lang] || '';
+    const nodes = extractNodes(page);
+    for (const k of NF_KEYS) {
+      const val = dict[lang].html['picks.' + NF_SLUG + '.' + k];
+      if (!val) { errors.push(tag + 'Rooftop key missing -> ' + k); continue; }
+      if (!page.includes(val)) errors.push(tag + 'Rooftop translation not rendered -> ' + k);
+      if (k === 'why' && !val.includes('<strong>'))
+        errors.push(tag + 'Rooftop why-recommend label must be translated');
+    }
+    const alt = dict[lang].attr['picks.' + NF_SLUG + '.imageAlt'];
+    if (!alt) errors.push(tag + 'Rooftop imageAlt missing');
+    else if (!page.includes(alt)) errors.push(tag + 'Rooftop imageAlt not rendered');
+    const actions = dict[lang].html['picks.' + NF_SLUG + '.actions'] || '';
+    if (!actions.includes(NF_MV)) errors.push(tag + 'Rooftop must link the 1theK official MV on YouTube');
+    if ((nodes['picks.' + NF_SLUG + '.title'] || '').includes('屋塔房'))
+      errors.push(tag + 'Rooftop title left in Chinese');
+    if (!page.includes('../' + NF_IMG) || !page.includes('../' + NF_WEBP))
+      errors.push(tag + 'Rooftop thumbnail path not rewritten for language page');
+    if (page.includes('为什么推荐') || page.includes('在网易云听歌（大陆通道）'))
+      errors.push(tag + 'Rooftop Chinese copy leaked into translated page');
+  }
   return errors;
 }
 
@@ -4121,6 +4169,8 @@ const state = {
   webpImageCount: fs.readdirSync(path.join(ROOT, 'assets')).filter(f => f.endsWith('.webp')).length,
   picksImageExists: fs.existsSync(path.join(ROOT, 'assets/oh-my-gran-poster.jpg')),
   musicImageExists: fs.existsSync(path.join(ROOT, MUSIC_IMAGE)),
+  nflyingImageExists: fs.existsSync(path.join(ROOT, 'assets/mv-nflying-rooftop.jpg')) &&
+    fs.existsSync(path.join(ROOT, 'assets/mv-nflying-rooftop.webp')),
   kpopImages: Object.fromEntries([...KPOP_SLUGS, 'youngtak'].map(s => [s, fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))])),
   kpopImageMd5: Object.fromEntries(KPOP_SLUGS.map(s => [s,
     fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))
@@ -6074,6 +6124,26 @@ const faults = [
   { name: 'crab friend link name reverted to Chinese in Japanese', mutate: s => {
     s.dict.ja.html['friendLinks.crab.name'] = '螃蟹有痛觉吗？';
     s.pages.ja = s.pages.ja.replace('カニに痛覚はあるのか？</a>', '螃蟹有痛觉吗？</a>');
+  } },
+  /* 2026-12-06 Rooftop 推荐卡：删卡、删推荐理由、换错分区链接、删图、断 WebP、中文标题回潮。 */
+  { name: 'Rooftop card removed from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.nflyingrooftop\.label">[\s\S]*?<\/article>\r?\n/, '');
+  } },
+  { name: 'Rooftop why-recommend paragraph removed from English', mutate: s => {
+    delete s.dict.en.html['picks.nflyingrooftop.why'];
+    s.pages.en = s.pages.en.replace(/<p class="pick-why" data-i18n="picks\.nflyingrooftop\.why">[\s\S]*?<\/p>/, '');
+  } },
+  { name: 'Rooftop Chinese page switched to YouTube', mutate: s => {
+    s.source = s.source.replace('https://music.163.com/song/1336855544/', 'https://youtu.be/VpaUh_BGqE0');
+  } },
+  { name: 'Rooftop thumbnail deleted from assets', mutate: s => { s.nflyingImageExists = false; } },
+  { name: 'Rooftop Korean page lost WebP source', mutate: s => {
+    s.pages.ko = s.pages.ko.replace('../assets/mv-nflying-rooftop.webp', '../assets/mv-minty.webp');
+  } },
+  { name: 'Rooftop Japanese title reverted to Chinese', mutate: s => {
+    const zh = 'N.Flying（엔플라잉）— Rooftop（옥탑방，屋塔房）';
+    s.dict.ja.html['picks.nflyingrooftop.title'] = zh;
+    s.pages.ja = s.pages.ja.replace('N.Flying（エンフライング）— Rooftop（옥탑방／屋上）', zh);
   } },
 
 ];
