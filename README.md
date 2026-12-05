@@ -1,3 +1,5 @@
+> 语言：**中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
 # 哈韩的一个理由 - Nice Korea
 
 > 不是因为舞台有多亮，是因为街角那只猫，有人给它留了一碗水。

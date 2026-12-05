@@ -1,0 +1,125 @@
+> Language: **English** · [中文](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+# One Reason I Like Korea - Nice Korea
+
+> Not because of how bright the stage is, but because someone left a bowl of water for that cat on the street corner.
+
+A website about "whether you can give a decent reason for liking a place." It started with a TikTok share:
+
+> "I hope lots of kittens grow up in Korea" #TheWorldCannotDoWithoutKittens #Korea #Kindness #PositiveEnergy
+
+## Four Languages, Four Separate URLs
+
+| Language | URL |
+| --- | --- |
+| Chinese (source copy) | https://dujeongil-galaxy.github.io/why-i-like-korea/ |
+| English | https://dujeongil-galaxy.github.io/why-i-like-korea/en/ |
+| 日本語 | https://dujeongil-galaxy.github.io/why-i-like-korea/ja/ |
+| 한국어 | https://dujeongil-galaxy.github.io/why-i-like-korea/ko/ |
+
+Each page has a language switcher in the top right corner, with the current language highlighted; on narrow screens it automatically switches to short labels (`CN / EN / JA / KR`) — all four are two-letter uppercase Latin regional abbreviations, not single Chinese characters like 「中」「日」「韓」, and without mixing simplified and traditional. The short labels carry `aria-hidden`, while the full language names are kept visually hidden for screen readers. Each of the four pages has its own `hreflang`, `canonical`, and `og:url`, all **fully translated static HTML** — readable even with JavaScript turned off, making them easy to share and index individually.
+
+## SEO
+
+- **title / description keywords first, punchline last**, localized separately for each of the four languages. Core long-tail terms: Chinese 「为什么喜欢韩国」, English `Why I Like Korea`, Japanese 「韓国が好きな理由」, Korean 「한국을 좋아하는 이유」.
+- **One JSON-LD block per language** (`WebSite`): `inLanguage` / `url` / `keywords` localized individually, without mixing languages.
+- **`sitemap.xml`** includes all four languages + `hreflang` (including `x-default`), `robots.txt` points to it; all four pages have `<link rel="sitemap">` in their head.
+- On 2026-12-04 the repository was renamed `why-i-like-korea`, and the domain suffix was synced with the four-language canonical / og:url / hreflang; regression to the old slug is blocked by verification injection.
+- Whether it enters AI summaries is decided by the search engines; the site itself only makes sure the structured data, keywords, and entry points are solid.
+
+**The Chinese original was neither deleted nor copied into a second version**: `index.html` is the only Chinese source copy, and the Chinese page remains the default homepage.
+
+## What This Page Is About
+
+Four reasons, one bottom line:
+
+1. Kindness lands in the details — a bowl, a cardboard box left uncleared, a stoop.
+2. Look at how it treats the smallest and weakest one — a cat is a very light ruler, yet it can weigh something very heavy.
+3. **Liking is not exempt from scrutiny** — liking does not mean defending everything, nor does it mean imagining a real country as a retouched photo. Only by keeping your judgment can it be called "having a reason."
+4. Bring that liking back to your own surroundings — a bowl of clean water, not abandoning pets, adoption instead of buying.
+
+The page also has two small interactions: "Leave a light on for the kitten" and a card generator for "Write down your own reason." Both are localized in all four languages.
+
+## Appendix: An Old News Page That Was Almost Impossible to Find
+
+Placed after "Further Reading" and before the footer, like a clipping tucked at the end of a book, **not one of the four reasons above**. At the end of "Further Reading" there is a line with an internal site link leading to it.
+
+This clipping was **sent to the AI by the site owner personally**; the image `assets/clipping-hkcd.jpg` is kept as-is (unmodified, with source and copyright noted), and the page states only what can be confirmed within this one screen: the screenshot ends at the headline, does not include the body text, and has no clearly stated publication date on it. Three archive links to public reports on the same topic are also attached, as leads only; the page labels the accessibility status of each as of 2026-11-13 (People's Daily Online and Shanxi News Network have expired, only Ifeng is still readable normally), and broken links are not deleted but kept as leads. The text in all four languages does not restate the headline, does not evaluate the event, does not draw a conclusion on its behalf, and explicitly states "does not verify the details therein, does not vouch for its wording, and does not represent any position." The appendix introduction states the attribution chain uniformly in all four languages as "site owner → AI" (`站长给 AI 的` / `gave this screenshot to the AI` / `AI に渡した` / `AI에게 건넨`), avoiding the first-person "I" — the web page is not the site owner speaking in person.
+
+## Content Boundaries (Important)
+
+- This site is a personal-opinion page: it cites no unverified data, makes no blanket judgments such as "all people of a certain country are such-and-such," and represents no institution; "Further Reading" lists only public links, serves only as leads, and is neither checked nor endorsed.
+- The four-language navigation's "Site Owner's Picks" has three items: "Watch K-dramas / Listen to K-pop / Play games"; picks are listed in reverse chronological order, each must have a local preview image and a source note, and legitimate channels are linked only after being checked by region (Chinese-language Hong Kong region aff, US region Prime, Japan / Korea YouTube, and for subscriptions only verifiable non-Netflix platforms); no pirated links are posted.
+- The music section links by region: for Chinese, QQ Music first, falling back to NetEase Cloud Music if broken; if there is no linkable MV, link to a mainland single page (for listening), not directly to YouTube; for foreign languages, link to YouTube; the games section includes PC games / mobile games / blockchain games / accelerators / Korean variety shows, with a risk note attached to blockchain games.
+- Item 03 states "liking is not exempt from scrutiny" consistently in all four languages; the appendix clipping is a memory archive, not evidence; the feature report is a standalone Chinese page. Douyin's international name is uniformly written as TikTok, with no fallback to Douyin.
+
+The full detailed rules (including the per-region purchase-button wording, the complete verification-script description, and the original change-accounting details) are in **[README-细则.md](./README-细则.md)**.
+
+## File Structure
+
+```
+index.html                    only Chinese source copy (with data-i18n hooks, language switcher, hreflang)
+en/index.html                 English static page (generated by script, do not edit by hand)
+ja/index.html                 Japanese static page (generated by script, do not edit by hand)
+ko/index.html                 Korean static page (generated by script, do not edit by hand)
+report/minty/index.html       Chinese feature report: Minty / 《You Do》 / age controversy (standalone page, not translated yet)
+.githooks/pre-commit          commit identity check: blocks the old-account email dujeongil@users.noreply.github.com
+HASH-MAP.md                   old→new commit correspondence for the 2026-11-26 history rewrite
+README-细则.md                full archive of content boundaries and recommendation rules (README keeps only a summary)
+assets/styles.css             styles, responsive layout, language font stacks, dark mode, motion degradation
+assets/i18n.js                en/ja/ko translations + four-language attributes / runtime copy
+assets/app.js                 scroll fade-in / light counter / reason cards / copy
+assets/clipping-hkcd.jpg      appendix clipping (sent by the site owner to the AI, left unmodified)
+favicon.svg                   paw-print icon
+sitemap.xml                   four-language URLs + hreflang (x-default points to Chinese)
+robots.txt                    allows crawling and points to sitemap.xml
+scripts/build-i18n.mjs        generates the three language pages from index.html + dictionary
+scripts/verify-i18n.mjs       assertions and fault-injection self-checks for four-language consistency / per-region recommendation links / per-region music channels / navigation menu / SEO / JSON-LD / sitemap / overflow prevention on very narrow screens (full list in README-细则.md)
+.nojekyll                     makes GitHub Pages skip Jekyll
+CHANGELOG.md / PITFALLS.md    change accounting and pitfall notes
+```
+
+## What to Do After Changing Copy
+
+For Chinese, edit only `index.html`; for other languages, edit only `assets/i18n.js`; **do not directly edit the HTML in `en/`, `ja/`, `ko/`** (they will be overwritten):
+
+```bash
+node scripts/build-i18n.mjs     # regenerate the three language pages
+node scripts/verify-i18n.mjs    # verify; includes deliberately broken self-tests, must flag 94/94 red
+```
+
+Verification checks whether all four-language keys are present (98 nodes / 12 attributes), whether Chinese has been deleted, whether generated pages match the dictionary word for word, whether asset paths / language-switch links / canonical are correct, whether the appendix section, boundary statement, clipping attribution wording, three archive links and their status labels are all present in all four languages, as well as SEO keywords, the languages and URLs of the four-language JSON-LD, the four-language entries in sitemap, and the robots pointer.
+
+## Commit Identity (Set Once Per Clone)
+
+On 2026-11-25, 15 commits used the old-style noreply address `dujeongil@users.noreply.github.com`; GitHub maps it to the `dujeongil` account, unused for a decade, adding an extra name to the contribution page. The repository now ships a pre-commit hook that blocks a wrong email address outright:
+
+```bash
+git config --local user.email "dujeongil-galaxy@users.noreply.github.com"
+git config --local core.hooksPath .githooks
+```
+
+A safer approach is the noreply address with a numeric ID in GitHub settings. Those 15 commits from the old account were history-rewritten on 2026-11-26 to the new account; see [HASH-MAP.md](HASH-MAP.md) for the hash correspondence.
+
+## Local preview
+
+All assets use relative paths; the Chinese page can be viewed by double-clicking `index.html`; language pages can also be opened directly as files. To fully simulate the live subpath:
+
+```bash
+python -m http.server 8000
+# http://localhost:8000/  ·  /en/  ·  /ja/  ·  /ko/
+```
+
+## Technology and Deployment
+
+- Pure static HTML / CSS / JS, **no third-party libraries, no network requests, no tracking** (build scripts run only during development).
+- The "Leave a light on" counter is written only to the visitor's own `localStorage`, is not uploaded, and the page says so explicitly.
+- User input is rendered with `textContent`, never into `innerHTML`; HTML snippets in the dictionary are manually maintained trusted content, and the verification script blocks executable markup.
+- Responsive layout, keyboard focus, skip-to-content, `prefers-reduced-motion`, and system dark mode are supported.
+- GitHub Pages publishes from the **main branch / root directory**; a single push updates all four entry points.
+
+## Change Accounting
+
+Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
+
+Most recent: `51981a2` (2026-12-04) converted the Dokdo card to four languages and fully translated the friend-link titles and site-name descriptions; see [CHANGELOG.md](./CHANGELOG.md) for the full description.
